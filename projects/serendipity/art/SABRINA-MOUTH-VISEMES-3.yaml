@@ -1,0 +1,373 @@
+# Serendipity t-053 round 3 (2026-12-22 PT): redo of the Sabrina mouth shapes that failed the agent review of
+# round 2 (teeth, tongue, open, round, narrow), three takes each. The review is recorded on the round-2 cells. Same box as round 2
+# ([0.405, 0.262, 0.575, 0.35], MOUTH_BOXES.sabrina in Kind Robots). Prompts now name her lip color, because round 2 drifted to pink or
+# near black, and ask for a smooth finish, because Kontext drew streaks on the lips. Private, mature ledger, no conversation text.
+round: serendipity-sabrina-mouth-visemes-3
+supersedes_round: serendipity-sabrina-mouth-visemes-2
+project_slug: serendipity
+task: t-053
+designer: Serendipity companion mouth shapes
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: true
+cast_loras: false
+lanes:
+- key: kontext-mouth
+  label: Flux Kontext masked mouth edit of the Sabrina narrator portrait
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: sabrina-mouth-teeth-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: teeth (round 3, take a)'
+  asset: serendipity/narrators/sabrina-mouth-teeth-3a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813400
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. The upper front teeth clearly visible and resting on the inside edge of
+    the lower lip, which is drawn slightly inward and up, the upper lip lifted a little, the shape of saying f or v. Her
+    lips keep exactly the same deep wine-red color as in the portrait, with a smooth even satin finish and one soft rounded
+    highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic
+    makeup, the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and
+    shading.'
+  pass: The mouth clearly reads as the teeth viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-teeth-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: teeth (round 3, take b)'
+  asset: serendipity/narrators/sabrina-mouth-teeth-3b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813401
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. The upper front teeth clearly visible and resting on the inside edge of
+    the lower lip, which is drawn slightly inward and up, the upper lip lifted a little, the shape of saying f or v. Her
+    lips keep exactly the same deep wine-red color as in the portrait, with a smooth even satin finish and one soft rounded
+    highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic
+    makeup, the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and
+    shading.'
+  pass: The mouth clearly reads as the teeth viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-teeth-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: teeth (round 3, take c)'
+  asset: serendipity/narrators/sabrina-mouth-teeth-3c
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813402
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. The upper front teeth clearly visible and resting on the inside edge of
+    the lower lip, which is drawn slightly inward and up, the upper lip lifted a little, the shape of saying f or v. Her
+    lips keep exactly the same deep wine-red color as in the portrait, with a smooth even satin finish and one soft rounded
+    highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic
+    makeup, the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and
+    shading.'
+  pass: The mouth clearly reads as the teeth viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-tongue-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue (round 3, take a)'
+  asset: serendipity/narrators/sabrina-mouth-tongue-3a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813403
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips parted in a small opening with the upper and lower teeth slightly
+    apart and the rounded tip of the tongue showing just behind the upper front teeth, the shape of saying t, d, n or l.
+    Her lips keep exactly the same deep wine-red color as in the portrait, with a smooth even satin finish and one soft
+    rounded highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines
+    and gothic makeup, the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework
+    and shading.'
+  pass: The mouth clearly reads as the tongue viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-tongue-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue (round 3, take b)'
+  asset: serendipity/narrators/sabrina-mouth-tongue-3b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813404
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips parted in a small opening with the upper and lower teeth slightly
+    apart and the rounded tip of the tongue showing just behind the upper front teeth, the shape of saying t, d, n or l.
+    Her lips keep exactly the same deep wine-red color as in the portrait, with a smooth even satin finish and one soft
+    rounded highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines
+    and gothic makeup, the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework
+    and shading.'
+  pass: The mouth clearly reads as the tongue viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-tongue-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue (round 3, take c)'
+  asset: serendipity/narrators/sabrina-mouth-tongue-3c
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813405
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips parted in a small opening with the upper and lower teeth slightly
+    apart and the rounded tip of the tongue showing just behind the upper front teeth, the shape of saying t, d, n or l.
+    Her lips keep exactly the same deep wine-red color as in the portrait, with a smooth even satin finish and one soft
+    rounded highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines
+    and gothic makeup, the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework
+    and shading.'
+  pass: The mouth clearly reads as the tongue viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-open-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: open (round 3, take a)'
+  asset: serendipity/narrators/sabrina-mouth-open-3a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813406
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Jaw dropped and the mouth open in a tall relaxed oval, the upper teeth
+    showing at the top of a dark opening, the shape of saying ah. Her lips keep exactly the same deep wine-red color as
+    in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything else exactly the same:
+    Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose, chin line, cheeks and
+    skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the open viseme, keeps her original deep wine-red lip color, has smooth highlights, sits
+    where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-open-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: open (round 3, take b)'
+  asset: serendipity/narrators/sabrina-mouth-open-3b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813407
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Jaw dropped and the mouth open in a tall relaxed oval, the upper teeth
+    showing at the top of a dark opening, the shape of saying ah. Her lips keep exactly the same deep wine-red color as
+    in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything else exactly the same:
+    Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose, chin line, cheeks and
+    skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the open viseme, keeps her original deep wine-red lip color, has smooth highlights, sits
+    where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-open-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: open (round 3, take c)'
+  asset: serendipity/narrators/sabrina-mouth-open-3c
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813408
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Jaw dropped and the mouth open in a tall relaxed oval, the upper teeth
+    showing at the top of a dark opening, the shape of saying ah. Her lips keep exactly the same deep wine-red color as
+    in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything else exactly the same:
+    Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose, chin line, cheeks and
+    skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the open viseme, keeps her original deep wine-red lip color, has smooth highlights, sits
+    where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-round-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: round (round 3, take a)'
+  asset: serendipity/narrators/sabrina-mouth-round-3a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813409
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips gathered into a round O ring pushed slightly forward, a round dark
+    opening in the center with the teeth hidden, the shape of saying oh. Her lips keep exactly the same deep wine-red color
+    as in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything else exactly the
+    same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose, chin line, cheeks
+    and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-round-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: round (round 3, take b)'
+  asset: serendipity/narrators/sabrina-mouth-round-3b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813410
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips gathered into a round O ring pushed slightly forward, a round dark
+    opening in the center with the teeth hidden, the shape of saying oh. Her lips keep exactly the same deep wine-red color
+    as in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything else exactly the
+    same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose, chin line, cheeks
+    and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-round-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: round (round 3, take c)'
+  asset: serendipity/narrators/sabrina-mouth-round-3c
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813411
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips gathered into a round O ring pushed slightly forward, a round dark
+    opening in the center with the teeth hidden, the shape of saying oh. Her lips keep exactly the same deep wine-red color
+    as in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything else exactly the
+    same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose, chin line, cheeks
+    and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-narrow-3a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: narrow (round 3, take a)'
+  asset: serendipity/narrators/sabrina-mouth-narrow-3a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813412
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips puckered forward into a small tight round pucker with a tiny dark
+    opening at the center and the teeth hidden, as if about to whistle, the shape of saying oo. Her lips keep exactly the
+    same deep wine-red color as in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-narrow-3b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: narrow (round 3, take b)'
+  asset: serendipity/narrators/sabrina-mouth-narrow-3b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813413
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips puckered forward into a small tight round pucker with a tiny dark
+    opening at the center and the teeth hidden, as if about to whistle, the shape of saying oo. Her lips keep exactly the
+    same deep wine-red color as in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-narrow-3c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: narrow (round 3, take c)'
+  asset: serendipity/narrators/sabrina-mouth-narrow-3c
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813414
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips puckered forward into a small tight round pucker with a tiny dark
+    opening at the center and the teeth hidden, as if about to whistle, the shape of saying oo. Her lips keep exactly the
+    same deep wine-red color as in the portrait, with a smooth even satin finish and one soft rounded highlight. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, keeps her original deep wine-red lip color, has smooth highlights,
+    sits where the original mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or scribbles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
