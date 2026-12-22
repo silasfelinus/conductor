@@ -308,7 +308,7 @@ tasks:
   - id: t-010
     milestone: m9
     title: "Nam Edition: Carnegie Hall, from backstage to the bare bulb"
-    status: claimed
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -327,10 +327,21 @@ tasks:
       pictures t-018. Meshes go through the ArtJob mesh lane (holodeck t-015 budgets), nothing generated is
       committed to Holodeck, and pieces with no usable mesh yet may be better code-built geometry with real
       materials. See kind_robots#7788.
+
+      Done 2026-12-22 PT: kind_robots#7794 (files and browser) and holodeck#312 (headset and
+      tools/nam-set). How a set loads, for t-014 to t-017: holodeck tools/nam-set/README.md.
+      Checked: every hall- file decodes and is bound in both runtimes; each of 33 files
+      refused in turn falls back as intended; before and after pictures in both. Browser hall
+      about 171k triangles and 104 draw calls; headset 145k and 25 meshes, finale 150k. NOT
+      measured: 60 fps on a real phone and 72 fps on a Quest 2, so t-012 has to. Meshes are
+      code-built in Blender, not from the ArtJob lane, which was stalling that day. The
+      falling gold paper, the triangle's cloth and its case stay with t-017; the show has to
+      call the hall's cues (t-013).
     owner: worker
     claimed_by: 2026-12-22T21:15:30Z-hall-set
     claimed_at: '2026-12-22T21:14:43Z'
-    updated: '2026-12-22T21:14:43Z'
+    updated: '2026-12-22T22:12:09Z'
+    implementation_pr: 'silasfelinus/holodeck#312'
   - id: t-011
     milestone: m9
     title: "Nam Edition: full concert progression, practice and replay"
