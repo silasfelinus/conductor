@@ -10,3 +10,6 @@ The [seed catalog](seed-catalog.json) contains 200 unique title rows across ten 
 
 ## Migration
 Holodeck t-111 and t-113–t-124 moved verbatim except milestone assignment, dependencies on new catalog tasks and the external t-107 integration readiness check. Historical cancelled redirects in Holodeck reserve old IDs; they are not completion receipts. Existing merged work and notes remain under the original IDs in Kind Band. No separate runtime or jobs. Cross-project YouTube availability is a documented integration prerequisite rather than an invalid local dependency.
+
+## Triangle Hero: Nam Edition
+Milestone m9 turns the first playable version (holodeck/t-132) into the finished concert. Start with the [production bible](NAM-EDITION-BIBLE.md); every line is in the [script](NAM-EDITION-SCRIPT.md). Owner brief: [kind_robots#7788](https://github.com/silasfelinus/kind_robots/issues/7788).
