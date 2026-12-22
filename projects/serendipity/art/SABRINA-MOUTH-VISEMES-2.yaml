@@ -1,0 +1,392 @@
+# Serendipity t-053 round 2 (2026-12-22 PT): redo of every Sabrina mouth shape after Silas's review of round 1.
+# Round 1's box [0.32, 0.13, 0.68, 0.35] reached the eyes and cut the lower lip with its faded edge, and several
+# shapes read wrong or had marks on the lips. This box, [0.405, 0.262, 0.575, 0.35], was measured from the round-1 crops so it
+# covers only her mouth and chin; it must match MOUTH_BOXES.sabrina in Kind Robots utils/serendipityMouthArt.ts.
+# Two takes per shape (a, b); the reviewer picks one per shape after viewing the renders, and only passing
+# shapes are wired in. Private, mature ledger, no conversation text. Queued is not rendered or reviewed.
+round: serendipity-sabrina-mouth-visemes-2
+supersedes_round: serendipity-sabrina-mouth-visemes-1
+project_slug: serendipity
+task: t-053
+designer: Serendipity companion mouth shapes
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: true
+cast_loras: false
+lanes:
+- key: kontext-mouth
+  label: Flux Kontext masked mouth edit of the Sabrina narrator portrait
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: sabrina-mouth-rest-2a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: rest (round 2, take a)'
+  asset: serendipity/narrators/sabrina-mouth-rest-2a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813200
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips softly closed and relaxed in her calm resting expression with a gentle
+    hint of her usual smile, upper and lower lip meeting along one smooth line, matte painted lips with one soft highlight.
+    Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, elegant smile
+    lines, gothic makeup and platinum-white waves with one raven-black forelock, the same nose, chin line, cheeks and skin
+    tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the rest viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-rest-2b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: rest (round 2, take b)'
+  asset: serendipity/narrators/sabrina-mouth-rest-2b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813201
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips softly closed and relaxed in her calm resting expression with a gentle
+    hint of her usual smile, upper and lower lip meeting along one smooth line, matte painted lips with one soft highlight.
+    Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, elegant smile
+    lines, gothic makeup and platinum-white waves with one raven-black forelock, the same nose, chin line, cheeks and skin
+    tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the rest viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-closed-2a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: closed (round 2, take a)'
+  asset: serendipity/narrators/sabrina-mouth-closed-2a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813202
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips pressed firmly together and slightly flattened, as when humming the
+    sound m or starting the sound b, one straight seam between the lips, matte painted lips with one soft highlight. Keep
+    everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, elegant smile lines,
+    gothic makeup and platinum-white waves with one raven-black forelock, the same nose, chin line, cheeks and skin tone,
+    the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the closed viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-closed-2b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: closed (round 2, take b)'
+  asset: serendipity/narrators/sabrina-mouth-closed-2b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813203
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips pressed firmly together and slightly flattened, as when humming the
+    sound m or starting the sound b, one straight seam between the lips, matte painted lips with one soft highlight. Keep
+    everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, elegant smile lines,
+    gothic makeup and platinum-white waves with one raven-black forelock, the same nose, chin line, cheeks and skin tone,
+    the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the closed viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-teeth-2a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: teeth (round 2, take a)'
+  asset: serendipity/narrators/sabrina-mouth-teeth-2a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813204
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. The lower lip tucked up under the upper front teeth, the upper teeth resting
+    on the lower lip and the mouth otherwise closed and relaxed, the shape of saying f or v, matte painted lips with one
+    soft highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped
+    eyes, elegant smile lines, gothic makeup and platinum-white waves with one raven-black forelock, the same nose, chin
+    line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the teeth viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-teeth-2b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: teeth (round 2, take b)'
+  asset: serendipity/narrators/sabrina-mouth-teeth-2b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813205
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. The lower lip tucked up under the upper front teeth, the upper teeth resting
+    on the lower lip and the mouth otherwise closed and relaxed, the shape of saying f or v, matte painted lips with one
+    soft highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped
+    eyes, elegant smile lines, gothic makeup and platinum-white waves with one raven-black forelock, the same nose, chin
+    line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the teeth viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-tongue-2a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue (round 2, take a)'
+  asset: serendipity/narrators/sabrina-mouth-tongue-2a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813206
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips parted a little with the teeth slightly apart and the pink tip of
+    the tongue visible, pressed just behind the upper front teeth, relaxed corners, the shape of saying t, d, n or l, matte
+    painted lips with one soft highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin,
+    violet almond-shaped eyes, elegant smile lines, gothic makeup and platinum-white waves with one raven-black forelock,
+    the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the tongue viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-tongue-2b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue (round 2, take b)'
+  asset: serendipity/narrators/sabrina-mouth-tongue-2b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813207
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips parted a little with the teeth slightly apart and the pink tip of
+    the tongue visible, pressed just behind the upper front teeth, relaxed corners, the shape of saying t, d, n or l, matte
+    painted lips with one soft highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin,
+    violet almond-shaped eyes, elegant smile lines, gothic makeup and platinum-white waves with one raven-black forelock,
+    the same nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the tongue viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-wide-2a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: wide (round 2, take a)'
+  asset: serendipity/narrators/sabrina-mouth-wide-2a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813208
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips pulled sideways into a flat wide ee shape with the upper and lower
+    teeth close together and visible, corners stretched outward level with the lips, the shape of saying ee, matte painted
+    lips with one soft highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet
+    almond-shaped eyes, elegant smile lines, gothic makeup and platinum-white waves with one raven-black forelock, the same
+    nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the wide viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-wide-2b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: wide (round 2, take b)'
+  asset: serendipity/narrators/sabrina-mouth-wide-2b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813209
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips pulled sideways into a flat wide ee shape with the upper and lower
+    teeth close together and visible, corners stretched outward level with the lips, the shape of saying ee, matte painted
+    lips with one soft highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet
+    almond-shaped eyes, elegant smile lines, gothic makeup and platinum-white waves with one raven-black forelock, the same
+    nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the wide viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-open-2a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: open (round 2, take a)'
+  asset: serendipity/narrators/sabrina-mouth-open-2a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813210
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Jaw dropped and the mouth opened in a relaxed tall ah, a dark opening with
+    the upper teeth showing and the tongue resting low, the chin moved slightly lower, the shape of saying ah, matte painted
+    lips with one soft highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet
+    almond-shaped eyes, elegant smile lines, gothic makeup and platinum-white waves with one raven-black forelock, the same
+    nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the open viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-open-2b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: open (round 2, take b)'
+  asset: serendipity/narrators/sabrina-mouth-open-2b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813211
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Jaw dropped and the mouth opened in a relaxed tall ah, a dark opening with
+    the upper teeth showing and the tongue resting low, the chin moved slightly lower, the shape of saying ah, matte painted
+    lips with one soft highlight. Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet
+    almond-shaped eyes, elegant smile lines, gothic makeup and platinum-white waves with one raven-black forelock, the same
+    nose, chin line, cheeks and skin tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the open viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-round-2a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: round (round 2, take a)'
+  asset: serendipity/narrators/sabrina-mouth-round-2a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813212
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips shaped into a rounded O ring pushed slightly forward, a round dark
+    opening in the center, the corners drawn inward, the shape of saying oh, matte painted lips with one soft highlight.
+    Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, elegant smile
+    lines, gothic makeup and platinum-white waves with one raven-black forelock, the same nose, chin line, cheeks and skin
+    tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-round-2b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: round (round 2, take b)'
+  asset: serendipity/narrators/sabrina-mouth-round-2b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813213
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips shaped into a rounded O ring pushed slightly forward, a round dark
+    opening in the center, the corners drawn inward, the shape of saying oh, matte painted lips with one soft highlight.
+    Keep everything else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, elegant smile
+    lines, gothic makeup and platinum-white waves with one raven-black forelock, the same nose, chin line, cheeks and skin
+    tone, the same lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the round viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-narrow-2a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: narrow (round 2, take a)'
+  asset: serendipity/narrators/sabrina-mouth-narrow-2a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813214
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips puckered forward into a small tight circle with only a tiny dark opening
+    at the center, as if about to whistle, the shape of saying oo, matte painted lips with one soft highlight. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, elegant smile lines, gothic
+    makeup and platinum-white waves with one raven-black forelock, the same nose, chin line, cheeks and skin tone, the same
+    lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
+- key: sabrina-mouth-narrow-2b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: narrow (round 2, take b)'
+  asset: serendipity/narrators/sabrina-mouth-narrow-2b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813215
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only her lips and mouth. Lips puckered forward into a small tight circle with only a tiny dark opening
+    at the center, as if about to whistle, the shape of saying oo, matte painted lips with one soft highlight. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, violet almond-shaped eyes, elegant smile lines, gothic
+    makeup and platinum-white waves with one raven-black forelock, the same nose, chin line, cheeks and skin tone, the same
+    lighting and the same refined painted linework and shading.'
+  pass: The mouth clearly reads as the narrow viseme, sits where the original mouth sits, matches her lip color and painted
+    style, and blends into the unchanged face at the box edge.
+  fail: A different viseme, a grin where none was asked, scribbles or marks on the lips or skin, a moved or doubled mouth,
+    a seam or color shift at the box edge.
