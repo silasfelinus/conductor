@@ -1,0 +1,17 @@
+version: 1
+project: holodeck
+task: t-133
+operation: done
+owner: worker
+session: 2026-12-22T033500Z-holodeck-t-133-library-7d2c
+verify_pr: silasfelinus/holodeck#297
+note: >-
+  Merged silasfelinus/holodeck#294 (one tile per 3D asset, long gallery listing), silasfelinus/holodeck#295 (library page), silasfelinus/holodeck#296 (tablet and VR wall) and silasfelinus/holodeck#297 (category pictures, read-only Jellyfin titles and artwork). The nine category pictures are art requests holodeck-library-*-2026-12-22 (silasfelinus/conductor#9226); a tile shows a cover until its picture is drawn. Jellyfin is off until the owner runs tools/jellyfin-setup.mjs once. Unchecked on a real headset: pull and flick feel, text size, Quest 2 frame rate. Not built: a comics library folder and opening CBZ/CBR files in Holodeck.
+learning:
+  date: 2026-12-22
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Merge stacked pull requests with merge commits, bottom first, so the next one's checked head stays valid; a squash forces a conflict and another full run.
