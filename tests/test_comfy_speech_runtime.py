@@ -164,3 +164,15 @@ def test_stage_keeps_an_earlier_overlay_of_ours_and_installs_the_new_lock(tmp_pa
     assert result["overlay"] == "installed"
     assert (root / "site-overlay.previous-speech-resolution-a" / ".kr-overlay-receipt.json").is_file()
     assert json.loads((overlay / ".kr-overlay-receipt.json").read_text())["resolution"] == "speech-resolution-b"
+
+
+def test_latest_resolution_skips_incompatible_and_picks_newest(tmp_path):
+    import os
+    for name, ok, when in (("speech-resolution-a", True, 100), ("speech-resolution-b", False, 300),
+                           ("speech-resolution-c", True, 200)):
+        folder = tmp_path / name
+        folder.mkdir()
+        (folder / "summary.json").write_text(json.dumps({"compatible": ok}))
+        os.utime(folder / "summary.json", (when, when))
+    assert runtime.latest_resolution(tmp_path) == "speech-resolution-c"
+    assert runtime.latest_resolution(tmp_path / "missing") is None

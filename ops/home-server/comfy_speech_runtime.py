@@ -276,6 +276,21 @@ def reset_acl(path, run=subprocess.run):
     run(["icacls", str(path), "/reset", "/T", "/C", "/Q"], capture_output=True, timeout=600)
 
 
+def latest_resolution(receipts):
+    """Newest compatible dependency check, so the owner never copies a name."""
+    best = None
+    for folder in Path(receipts).glob("speech-resolution-*"):
+        summary = folder / "summary.json"
+        try:
+            if not json.loads(summary.read_text(encoding="utf-8")).get("compatible"):
+                continue
+        except (OSError, ValueError):
+            continue
+        if best is None or summary.stat().st_mtime > best[0]:
+            best = (summary.stat().st_mtime, folder.name)
+    return best[1] if best else None
+
+
 def stage(receipts, resolution, authorization, python=TEXT_PYTHON, run=subprocess.run):
     from stage_comfy_text import stage_source
 
@@ -346,7 +361,7 @@ def main(argv=None):
     mode.add_argument("--check-dependencies", action="store_true")
     mode.add_argument("--stage", action="store_true")
     parser.add_argument("--authorize-staging", default="")
-    parser.add_argument("--resolution", default="", help="speech-resolution-* folder from the check")
+    parser.add_argument("--resolution", default="latest", help="speech-resolution-* folder from the check; default the newest compatible one")
     parser.add_argument("--allow-upgrade", action="append", default=[],
                         help="let the overlay carry a newer copy of this package (not torch/numpy)")
     parser.add_argument("--torchaudio", default=None, help="exact torchaudio build, e.g. 2.11.1+cu132")
@@ -365,10 +380,11 @@ def main(argv=None):
             out = check_dependencies(receipts, args.allow_upgrade, args.torchaudio)
             print(json.dumps(out, indent=2))
             return 0 if out["compatible"] else 1
-        if not args.authorize_staging.strip() or not re.fullmatch(r"speech-resolution-[A-Za-z0-9_]+", args.resolution):
-            print("Refusing: --stage needs --authorize-staging and a --resolution folder name.", file=sys.stderr)
+        resolution = latest_resolution(receipts) if args.resolution in ("", "latest") else args.resolution
+        if not args.authorize_staging.strip() or not re.fullmatch(r"speech-resolution-[A-Za-z0-9_]+", resolution or ""):
+            print("Refusing: --stage needs --authorize-staging and a compatible dependency check.", file=sys.stderr)
             return 2
-        print(json.dumps(stage(receipts, args.resolution, args.authorize_staging), indent=2))
+        print(json.dumps(stage(receipts, resolution, args.authorize_staging), indent=2))
         return 0
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
         print(json.dumps({"error": f"{type(error).__name__}: {error}"[:400]}, indent=2))
