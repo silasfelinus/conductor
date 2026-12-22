@@ -599,4 +599,10 @@ Owner-directed (Silas, 2026-12-20 PT): "More flavorful and interesting power cha
 Found: played ongoing cards stop at two per player, a rule can never be held twice, and a landed chaos rule replaces that player's previous one.
 
 Art: art/POWER-EMBLEMS-ROUND-1.yaml requests 20 round emblems, one per new power, in one Krea 2 lane. The runtime will bind each render by ArtImage id at /images/checkmate-chaos/<asset>.webp. Queued is not rendered and rendered is not reviewed.
+
+KR #7786 merged as bc5c347d. The powers: Moonwalk, Full Gallop, Secret Passage, Haunted Bishops, Revolving Door, Battering Rams, Running Shoes, Battlefield Promotion, Powder Keg, Dress-Up Box, Breadcrumbs, Booby Traps, Nine Lives, Marching Orders, Magnetic Rooks, Heavy Landing, Stage Fright, Royal Umbrella, Short Leash and Party Crashers, each with two to four levels, plus Pawn Skates, Knight's Boots, Bishop's Compass, Rook's Ballet and Queen's Wings as permanent landings. See the RULES v4 addendum. Pieces carry a glow and a count, frozen pieces ice over, and a rack of medals beside the board explains each stack. No schema change.
+
+Verified: matches without stacking replay move for move the same on the old and new engine; more than 130 stacked games by CPU and random players, up to 70 effects in play, with king safety, pawn ranks, castling rights, replay and save equality checked every turn; 39 checks of single powers; all online rule sets for new and in-progress matches; run versions 1 to 4. Solo-run win rates by round matched version 3 in a small sample (6/12, 4/6, 2/4 against 6/12, 4/6, 1/4). Played in Chromium at 390x844, 768x1024, 1440x900 and 844x390: local, CPU and online Shared through the real match service with an in-memory store. Not seen: the live site, a draft or solo run on screen, two people playing each other.
+
+Remaining: the 20 emblems were still queued at merge, so medals show initials. When they render, review them, add their ArtImage ids to kind_robots server/utils/checkmateChaosArtReceipts.ts under /images/checkmate-chaos/powers/<id>.webp, and look at them on the live board.
 <!-- note:end t-030 -->
