@@ -138,3 +138,21 @@ def test_stop_bench_kills_the_launcher_tree_and_waits_for_the_port(monkeypatch, 
     monkeypatch.setattr(window.tbw, "port_open", lambda port: next(ports))
     assert host.stop_bench(clock=lambda: 0, sleep=lambda _: None) is True
     assert calls == [["taskkill", "/F", "/T", "/PID", "4242"]]
+
+
+def test_model_folder_check_stops_before_art_is_paused(tmp_path, monkeypatch):
+    good = tmp_path / "good"
+    good.mkdir()
+    (good / "config.json").write_text("{}")
+    (good / "model.safetensors").write_bytes(b"x")
+    window.check_model_dirs([good])
+    with pytest.raises(h.HandoffAborted, match="no model.safetensors"):
+        (tmp_path / "half").mkdir()
+        (tmp_path / "half" / "config.json").write_text("{}")
+        window.check_model_dirs([tmp_path / "half"])
+
+    def denied(path):
+        raise PermissionError(13, "Access is denied")
+    monkeypatch.setattr(window.os, "listdir", denied)
+    with pytest.raises(h.HandoffAborted, match="icacls"):
+        window.check_model_dirs([good])

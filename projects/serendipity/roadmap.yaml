@@ -531,6 +531,8 @@ tasks:
     2026-12-22 owner ran SpeechGen-1 on Ferngrotto (receipt D:/speech-receipts/t027-check-20261222T091156Z.txt): no speech snapshots in known roots; dependency check stopped because torchaudio==2.15.0+cu132 does not exist (newest CUDA 13.2 build 2.11.1+cu132, which declares torch>=2.11). Fix on worker/serendipity-t027-torchaudio-cuda-7a31 asks for torchaudio>=2.9.1 and refuses a wheel without the shared CUDA tag. Rerun SpeechGen-1 next; no numbers measured yet.
 
     2026-12-22 first owner window speech-20261222T100908Z: SAPI reply median 0.16 s (RTF 0.007); 0.6B process ready 43.6 s, first render failed because the node's qwen_tts 12 Hz tokenizer does not import under transformers 5.27.1, then the process stop could not be confirmed and art stayed paused until the owner lifted it. Conductor #9237 kills the launcher tree; branch worker/serendipity-t027-transformers-457-5d2a pins transformers 4.57.3 (plus tokenizers and huggingface-hub) in the speech overlay only and imports the tokenizer during staging. No Qwen numbers yet; owner reruns SpeechGen-1, -2, -3.
+
+    2026-12-22 second owner window speech-20261222T125444Z (staging with transformers 4.57.3 passed, tokenizer imported): window completed, every node and process release verified, art resumed by itself. All renders failed with Access denied on the model folders (temp-staged ACL, same as text-generation 2026-12-12). Measured: SAPI reply median 0.161 s (RTF 0.013); speech process ready 14.6-29.1 s; peak VRAM during failed loads about 1.1 GB. Fix: staging resets the models ACL and the window checks the model folders before pausing art. Owner reruns SpeechGen-3 after icacls reset.
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA

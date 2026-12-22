@@ -336,8 +336,11 @@ def stage(receipts, resolution, authorization, python=TEXT_PYTHON, run=subproces
                 {"lockSha256": summary["lockSha256"], "resolution": resolution}), encoding="utf-8")
             pending.rename(OVERLAY)
         result["overlay"] = "installed"
-    for path in (NODE_DIR, OVERLAY):
-        reset_acl(path, run)
+    # Models are staged through a temp folder too; the first window that got
+    # past the import failed with Access denied on the model folders.
+    for path in (NODE_DIR, OVERLAY, ROOT / "models"):
+        if path.exists():
+            reset_acl(path, run)
     for name in ("output", "input", "temp", "user"):
         (ROOT / name).mkdir(exist_ok=True)
     result["imports"] = import_check(python, OVERLAY, run)

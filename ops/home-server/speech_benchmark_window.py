@@ -187,11 +187,29 @@ def extra_paths_yaml(paths):
     return "\n".join(lines) + "\n" if lines else ""
 
 
+def check_model_dirs(dirs):
+    """The node lists each model folder and reads its weights; prove this
+    account can do both before art is paused (Access denied, 2026-12-22)."""
+    for folder in dirs:
+        try:
+            names = os.listdir(folder)
+            for name in ("config.json", "model.safetensors"):
+                if name not in names:
+                    raise h.HandoffAborted(f"{folder} has no {name}; nothing was paused")
+                with (Path(folder) / name).open("rb") as handle:
+                    handle.read(1)
+        except OSError as error:
+            raise h.HandoffAborted(f"cannot read {folder} from the window's account ({error.strerror}); "
+                                   "run: icacls D:\\comfy-speech-benchmark\\models /reset /T /C /Q; "
+                                   "nothing was paused") from None
+
+
 class SpeechHost(tbw.WindowHost):
     """Live host plus PM2 control of live ComfyUI and the isolated speech process."""
 
-    def __init__(self, yaml_path, log_path, **kwargs):
+    def __init__(self, yaml_path, log_path, model_dirs=(), **kwargs):
         super().__init__(TEXT_PYTHON, TEXT_COMFY, yaml_path, log_path, **kwargs)
+        self.model_dirs = tuple(model_dirs)
 
     def preflight(self):
         files = [TEXT_PYTHON, TEXT_COMFY / "main.py", NODE_DIR / "__init__.py",
@@ -203,6 +221,7 @@ class SpeechHost(tbw.WindowHost):
             except OSError as error:
                 raise h.HandoffAborted(f"cannot read {path} from the window's account "
                                        f"({error.strerror}); nothing was paused") from None
+        check_model_dirs(self.model_dirs)
         head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=NODE_DIR, capture_output=True,
                               text=True, timeout=60).stdout.strip()
         if head != speech.NODE_COMMIT:
@@ -581,7 +600,7 @@ def main(argv=None):
         return 1
     yaml_path = ROOT / "extra_model_paths_speechbench.yaml"
     yaml_path.write_text(extra_paths_yaml(paths), encoding="utf-8")
-    host = SpeechHost(yaml_path, receipts / f"t027-bench-comfy-{session}.log")
+    host = SpeechHost(yaml_path, receipts / f"t027-bench-comfy-{session}.log", model_dirs=paths.values())
     engine = SpeechEngine(host)
     print(f"[{_utc()}] window {session}: SAPI baseline, then pausing art", flush=True)
     report = run_window(host, engine, session, args.authorize_window, cycles=args.cycles,
