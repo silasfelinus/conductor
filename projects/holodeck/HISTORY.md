@@ -700,3 +700,9 @@ Slices: 1) gallery listing and tile pictures on the room service (Holodeck #294)
 
 Merged silasfelinus/holodeck#294 (one tile per 3D asset, long gallery listing), silasfelinus/holodeck#295 (library page), silasfelinus/holodeck#296 (tablet and VR wall) and silasfelinus/holodeck#297 (category pictures, read-only Jellyfin titles and artwork). The nine category pictures are art requests holodeck-library-*-2026-12-22 (silasfelinus/conductor#9226); a tile shows a cover until its picture is drawn. Jellyfin is off until the owner runs tools/jellyfin-setup.mjs once. Unchecked on a real headset: pull and flick feel, text size, Quest 2 frame rate. Not built: a comics library folder and opening CBZ/CBR files in Holodeck.
 <!-- note:end t-133 -->
+
+## t-134 — Comics in the media library: CBZ and CBR covers, and pages to read in VR
+
+<!-- note:begin t-134 -->
+Owner 2026-12-22: "we use kapowarr for comics, and the folder is / pc/comics". Merged silasfelinus/holodeck#301: the folder is read directly as a library of covers, and an open comic stands as one large page in front of the reader. The owner adds the folder once with tools/comics-setup.mjs. Unchecked: Windows' tar.exe on his own CBR files, reading comfort and frame rate on a headset. PDF and EPUB stay with Serendipity's reader.
+<!-- note:end t-134 -->

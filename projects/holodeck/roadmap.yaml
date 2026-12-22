@@ -2374,12 +2374,14 @@ tasks:
     stakes: reversible
     depends_on: [t-133]
     note: >-
-      Owner 2026-12-22: "we use kapowarr for comics, and the folder is / pc/comics". Merged silasfelinus/holodeck#301: the folder is read directly as a library of covers, and an open comic stands as one large page in front of the reader. The owner adds the folder once with tools/comics-setup.mjs. Unchecked: Windows' tar.exe on his own CBR files, reading comfort and frame rate on a headset. PDF and EPUB stay with Serendipity's reader.
+      Owner 2026-12-22: "we use kapowarr for comics, and the folder is / pc/comics".
+
+      Full history: projects/holodeck/HISTORY.md#t-134
     updated: '2026-12-22T11:00:00Z'
   - id: t-135
     milestone: m7
     title: "Save private media favorites and browse them by type"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 2026-12-22T124900Z-holodeck-t135-faves-6af1
     claimed_at: '2026-12-22T12:49:00Z'
@@ -2388,6 +2390,8 @@ tasks:
     depends_on: [t-026]
     acceptance: >-
       Mark and unmark media from the existing flat browser and VR tablet. Open All Favorites and browse by media type without leaving the library. Persist favorites privately for the signed-in account using stable catalog references. Apply the same current item authorization, maturity toggle and optional PIN to every view and playback, with no cross-account data or unauthorized titles, covers, counts, or identifiers. Locked or revoked items disappear without losing valid saved choices. Do not expand guest browsing or playback, add a second catalog, or deploy to Ferngrotto. Test add/remove, persistence, media grouping, account separation and maturity transitions with synthetic media; distinguish physical headset verification.
-    note: >-
+    note: |-
       Owner direction 2026-12-22 PT: "I should have media favorites in holodeck. Mature or other, and sorted by type. So I can choose to view all favorites, respecting mature toggles of course".
-    updated: '2026-12-22T12:49:00Z'
+
+      Holodeck worker/holodeck-t135-media-favorites-6af1 exact staged head e9734646a9c436cfbbd0b60a8f1c5ec27ce5845a adds private account media favorites and All/type filters on flat browser and tablet. Room-service 35/35 and full local unit 751 passed, 8 optional skipped; client typecheck and build passed; HTTPS test checks persistence, account isolation, private-item revocation, and default-off mature reads. Browser smoke and protected CI pending. No physical Quest or host deployment.
+    updated: '2026-12-22T12:49:10Z'
