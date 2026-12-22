@@ -310,3 +310,27 @@ slots and scenario rules above are unchanged.
   hidden, along with the seed.
 - Classic, Chess960, campaign chapters and puzzles have no clock. A match keeps
   the schedule it was created with.
+
+## v4 owner addendum: stacking powers (2026-12-22 PT)
+
+Owner direction: "More flavorful and interesting power changes. Multiple
+stacking powers instead of the power cap." In matches that start under this
+version it replaces the two-slot cap, the no-duplicate rule and the
+replace-the-last-rule behavior above. Constructed, Shared, draft and solo runs
+(run version 4) stack, against the CPU, on one device and online.
+
+- A landed power stays for the whole battle. There is no cap on how many a
+  player holds, and played ongoing cards pile up beside them.
+- Copies of one power stack into levels, two to four per power. A copy past the
+  last level would change nothing, so it cannot land or be played.
+- The pool is 20 new powers plus five movement cards that become permanent when
+  they land. About two landings in five deepen a power that side already holds.
+- What a move sets off resolves in a fixed order: what the captured piece leaves
+  behind, what the capturing piece gains, what its landing does, then marching
+  pawns. Pulls, shoves, marches and new pawns that would open the mover's own
+  king are skipped. King safety is judged after all of it.
+- Granted moves count as attacks, so check, mate and the CPU agree with them.
+- Effects that hand out free pawns stop while that side has eight pawns.
+- A card that retires an opposing effect removes one level.
+- A match, local save or solo run keeps the schedule it was created with.
+  Classic, Chess960, campaign chapters and puzzles do not stack.
