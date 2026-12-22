@@ -1,23 +1,23 @@
 # Roadmap Audit
 
-Generated: `2026-12-21T19:51:01.163077+00:00`
+Generated: `2026-12-22T17:36:12.510499+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **108** roadmaps, **4** active + **23** playtest + **14** continuous projects, **3846** tasks
-- **170 ready**, **171 waiting**, **29 needs-human**, **8 claimed/review**, **3281 done**
+- **109** roadmaps, **6** active + **22** playtest + **14** continuous projects, **3887** tasks
+- **174 ready**, **178 waiting**, **29 needs-human**, **9 claimed/review**, **3297 done**
 - Findings: **0 errors**, **17 warnings**, **139 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 8 | 6 | 0 | 0 | 94 / 108 |
+| 1 | `save-the-plumber` | active | software | 4 | 5 | 0 | 0 | 99 / 108 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
-| 4 | `kr-arcade` | playtest | software | 0 | 0 | 0 | 0 | 191 / 192 |
+| 4 | `kr-arcade` | active | software | 1 | 0 | 0 | 0 | 191 / 193 |
 | 5 | `zuzu-showdown` | paused | software | 2 | 0 | 0 | 0 | 30 / 32 |
 | 6 | `memory-dungeon` | playtest | software | 0 | 0 | 0 | 0 | 86 / 87 |
 | 7 | `cthulhuquarium` | playtest | software | 0 | 0 | 0 | 0 | 108 / 111 |
@@ -31,7 +31,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 15 | `mandarin-tutor` | paused | software | 1 | 0 | 0 | 0 | 31 / 32 |
 | 16 | `bespoke-abode` | playtest | software | 0 | 0 | 0 | 0 | 18 / 18 |
 | 17 | `interface-vision` | continuous | software | 10 | 2 | 0 | 1 | 144 / 157 |
-| 18 | `checkmate-chaos` | playtest | software | 0 | 0 | 0 | 1 | 27 / 28 |
+| 18 | `checkmate-chaos` | playtest | software | 0 | 0 | 0 | 1 | 28 / 29 |
 | 19 | `kind-radio` | playtest | software | 0 | 0 | 0 | 0 | 25 / 28 |
 | 20 | `humboldt-scoop-cms` | paused | software | 1 | 1 | 4 | 0 | 40 / 46 |
 | 21 | `digital-storefront` | paused | software | 1 | 2 | 1 | 0 | 40 / 44 |
@@ -52,39 +52,40 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 1 | 1 | 0 | 0 | 22 / 24 |
-| 39 | `serendipity` | active | software | 18 | 7 | 0 | 1 | 21 / 47 |
+| 39 | `serendipity` | active | software | 23 | 10 | 0 | 1 | 22 / 56 |
 | 40 | `daily-dream-studio` | active | software | 1 | 0 | 0 | 0 | 25 / 27 |
-| 41 | `holodeck` | active | software | 29 | 59 | 0 | 5 | 28 / 123 |
-| 42 | `kindrobots-unraid` | paused | software | 0 | 6 | 2 | 0 | 15 / 23 |
-| 43 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
-| 44 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
-| 45 | `storybook` | finished | software | 5 | 2 | 0 | 0 | 63 / 70 |
-| 46 | `coat-dance` | paused | content | 1 | 4 | 0 | 0 | 7 / 17 |
-| 47 | `conductor-app` | retired | software | 0 | 0 | 0 | 0 | 14 / 15 |
-| 48 | `media-watchlist` | finished | software | 0 | 0 | 0 | 0 | 20 / 20 |
-| 49 | `ruler-hooked` | playtest | software | 1 | 0 | 0 | 0 | 77 / 79 |
-| 50 | `brainstorm` | finished | software | 4 | 0 | 1 | 0 | 33 / 38 |
-| 51 | `dead-air` | continuous | software | 5 | 0 | 1 | 0 | 5 / 12 |
-| 52 | `comic-creator` | retired | software | 0 | 0 | 0 | 0 | 11 / 23 |
-| 53 | `kr-adventures` | retired | software | 0 | 0 | 0 | 0 | 3 / 11 |
-| 54 | `evolve-rebel-button` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
-| 55 | `robot-mashup-flipbook` | retired | software | 0 | 0 | 0 | 0 | 1 / 5 |
-| 56 | `rebel-button` | finished | software | 0 | 0 | 0 | 0 | 5 / 5 |
-| 57 | `kr-solitaire` | continuous | software | 4 | 2 | 0 | 0 | 5 / 11 |
-| 58 | `kind-oracle` | continuous | software | 2 | 3 | 0 | 0 | 6 / 12 |
-| 59 | `pocket-pet-robot` | continuous | software | 3 | 4 | 0 | 0 | 4 / 11 |
-| 60 | `robot-sound-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 61 | `kind-trivia-trail` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 62 | `kind-lantern-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 63 | `robot-species-sorting-quiz` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
-| 64 | `kind-daily-riddle` | continuous | software | 2 | 1 | 0 | 0 | 2 / 5 |
-| 65 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
-| 66 | `robot-paper-boat-regatta` | continuous | software | 2 | 1 | 0 | 0 | 3 / 6 |
-| 67 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
-| 68 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
-| 69 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
-| 70 | `hopeful-hues` | playtest | software | 1 | 0 | 0 | 0 | 14 / 15 |
-| 71 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
+| 41 | `holodeck` | active | software | 26 | 50 | 0 | 6 | 37 / 134 |
+| 42 | `kind-band` | active | software | 5 | 14 | 0 | 0 | 0 / 19 |
+| 43 | `kindrobots-unraid` | paused | software | 0 | 6 | 2 | 0 | 15 / 23 |
+| 44 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
+| 45 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
+| 46 | `storybook` | finished | software | 5 | 2 | 0 | 0 | 63 / 70 |
+| 47 | `coat-dance` | paused | content | 1 | 4 | 0 | 0 | 7 / 17 |
+| 48 | `conductor-app` | retired | software | 0 | 0 | 0 | 0 | 14 / 15 |
+| 49 | `media-watchlist` | finished | software | 0 | 0 | 0 | 0 | 20 / 20 |
+| 50 | `ruler-hooked` | playtest | software | 1 | 0 | 0 | 0 | 77 / 79 |
+| 51 | `brainstorm` | finished | software | 4 | 0 | 1 | 0 | 33 / 38 |
+| 52 | `dead-air` | continuous | software | 5 | 0 | 1 | 0 | 5 / 12 |
+| 53 | `comic-creator` | retired | software | 0 | 0 | 0 | 0 | 11 / 23 |
+| 54 | `kr-adventures` | retired | software | 0 | 0 | 0 | 0 | 3 / 11 |
+| 55 | `evolve-rebel-button` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
+| 56 | `robot-mashup-flipbook` | retired | software | 0 | 0 | 0 | 0 | 1 / 5 |
+| 57 | `rebel-button` | finished | software | 0 | 0 | 0 | 0 | 5 / 5 |
+| 58 | `kr-solitaire` | continuous | software | 4 | 2 | 0 | 0 | 5 / 11 |
+| 59 | `kind-oracle` | continuous | software | 2 | 3 | 0 | 0 | 6 / 12 |
+| 60 | `pocket-pet-robot` | continuous | software | 3 | 4 | 0 | 0 | 4 / 11 |
+| 61 | `robot-sound-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 62 | `kind-trivia-trail` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 63 | `kind-lantern-garden` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 64 | `robot-species-sorting-quiz` | continuous | software | 3 | 1 | 0 | 0 | 1 / 5 |
+| 65 | `kind-daily-riddle` | continuous | software | 2 | 1 | 0 | 0 | 2 / 5 |
+| 66 | `kind-nonogram-gallery` | continuous | software | 4 | 1 | 0 | 0 | 1 / 6 |
+| 67 | `robot-paper-boat-regatta` | continuous | software | 2 | 1 | 0 | 0 | 3 / 6 |
+| 68 | `kind-sliding-tile-gallery` | continuous | software | 4 | 0 | 0 | 0 | 1 / 5 |
+| 69 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
+| 70 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
+| 71 | `hopeful-hues` | playtest | software | 1 | 0 | 0 | 0 | 14 / 15 |
+| 72 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
 | — | `ai-art-academy` | finished | software | 0 | 0 | 0 | 0 | 79 / 79 |
 | — | `alexa-integration` | paused | software | 0 | 0 | 1 | 0 | 21 / 22 |
 | — | `animation-manager` | retired | software | 2 | 0 | 0 | 0 | 23 / 26 |
@@ -132,7 +133,7 @@ _None._
 ### Warning (17)
 
 - **POSSIBLY_UNNECESSARY_GATE** — `comic-film` / `t-009`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 5 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 6 days.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-economy` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-robots` / `t-139`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-014`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
