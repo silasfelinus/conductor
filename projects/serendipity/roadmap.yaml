@@ -426,6 +426,8 @@ tasks:
 
     Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): conversation mode was marked a problem with no reason given. That day the owner reported that the page said the voice connection was not working; kind_robots #7734 fixed that part. Demonstrated remaining defect: any reply, typed or spoken, still waits for the picture being drawn, often over ten minutes. Answering during a render (measured overlap or the CPU route in ops/home-server/text_overlap_benchmark.py) is what makes chat usable while art runs.
 
+    Owner live test 2026-12-21 22:57 PT: art held for chat, no ArtJob running, and "hello" was still never claimed. The relay had not polled for work for about an hour. Two defects shown by the code: relay_agent.main skipped the text lane whenever the model share or ComfyUI gate was closed, though chat runs on Ollama and needs neither; and the page could not say the home computer was not taking work. Branch worker/chat-without-art-gates-7733 lets text run while an art gate is closed, and the Kind Robots companion change shows the reason. Which gate or stop caused that hour is unconfirmed until the relay log is read. Render-time answering above remains.
+
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets

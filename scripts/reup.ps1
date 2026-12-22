@@ -72,6 +72,16 @@ function Update-Repo([string]$Path) {
     return 'pulled'
 }
 
+function Test-Pm2Access {
+    # PM2 answers on one Windows pipe, and that pipe keeps the rights of the
+    # logon that started the PM2 daemon. Started from an administrator window or
+    # an SSH session (Termius), it refuses an ordinary window with EPERM.
+    # Continue: Windows PowerShell 5.1 makes redirected native stderr fatal under Stop.
+    $ErrorActionPreference = 'Continue'
+    $text = & pm2 pid kr-relay 2>&1 | Out-String
+    return $text -notmatch 'EPERM'
+}
+
 foreach ($program in @('git', 'node', 'pm2')) {
     if (-not (Get-Command $program -ErrorAction SilentlyContinue)) {
         throw "Required command not found: $program"
@@ -108,68 +118,81 @@ foreach ($repo in $repos) {
     }
 }
 
-Write-Step 'Holodeck'
-$holodeck = Join-Path $CodeRoot 'holodeck'
-$launcher = Join-Path $holodeck 'tools\holodeck-up.mjs'
-$config = Join-Path $MediaRoot 'holodeck-up.json'
-if (-not $holodeckUpdated) {
-    Write-Warning 'Holodeck was not successfully updated; not restarting an uncertain checkout.'
-    $failed += 'Holodeck startup'
-} elseif (-not (Test-Path -LiteralPath $launcher -PathType Leaf) -or
-          -not (Test-Path -LiteralPath $config -PathType Leaf)) {
-    Write-Warning "Launcher or prior startup configuration missing. Expected $launcher and $config."
-    $failed += 'Holodeck startup'
-} elseif ($Preview) {
-    Write-Host "Would run node $launcher --media $MediaRoot"
-} else {
-    # Existing launcher builds a fresh release, restarts only its PM2 services,
-    # verifies the served build, and restores remembered feature settings.
-    Push-Location -LiteralPath $holodeck
-    try {
-        & node $launcher --media $MediaRoot
-        if ($LASTEXITCODE -ne 0) {
-            Write-Warning "Holodeck launcher failed (exit $LASTEXITCODE). Check the privacy-safe startup code above; configuration was not reset."
-            $failed += 'Holodeck startup'
-        }
-    } finally {
-        Pop-Location
-    }
+# Ask once, before the Holodeck build: without PM2 neither step below can finish.
+$pm2Access = $Preview -or (Test-Pm2Access)
+if (-not $pm2Access) {
+    Write-Step 'PM2 needs an administrator window'
+    Write-Warning 'PM2 was started from an administrator window or an SSH session, so Windows does not let this window control it.'
+    Write-Host 'Everything PM2 already runs is untouched, and nothing was rebuilt or restarted.'
+    Write-Host 'Open PowerShell with Run as administrator and run this script again.'
+    Write-Host 'Do not use pm2 kill: it stops ComfyUI, the relay and Holodeck together.'
+    $failed += @('Holodeck startup', 'Relay status')
 }
 
-Write-Step 'Relay'
-if ($Preview) {
-    Write-Host 'Would inspect kr-relay PID; leave a running relay alone unless -RestartIdleRelay was supplied.'
-} else {
-    # pm2 pid is used instead of jlist/env, so credentials are never printed.
-    $pidLines = @(& pm2 pid kr-relay)
-    $pidExit = $LASTEXITCODE
-    $numeric = @($pidLines | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^\d+$' })
-    if ($pidExit -ne 0 -or $numeric.Count -ne 1) {
-        Write-Warning 'Could not establish relay process state. No restart attempted.'
-        $failed += 'Relay status'
-    } elseif ($numeric[0] -eq '0' -or $RestartIdleRelay) {
-        # Never pass --update-env: retain the registered PM2 environment.
-        & pm2 restart kr-relay
-        if ($LASTEXITCODE -ne 0) {
-            $failed += 'Relay restart'
-        } else {
-            Start-Sleep -Seconds 3
-            $newPid = @(& pm2 pid kr-relay | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^[1-9]\d*$' })
-            if ($LASTEXITCODE -ne 0 -or $newPid.Count -ne 1) {
-                Write-Warning 'Relay did not return a running PID.'
-                $failed += 'Relay verification'
-            } else {
-                Write-Host 'Relay is running (PM2 PID confirmed; job processing not independently verified).'
-                & pm2 save
-                if ($LASTEXITCODE -ne 0) { $failed += 'PM2 save' }
-            }
-        }
+if ($pm2Access) {
+    Write-Step 'Holodeck'
+    $holodeck = Join-Path $CodeRoot 'holodeck'
+    $launcher = Join-Path $holodeck 'tools\holodeck-up.mjs'
+    $config = Join-Path $MediaRoot 'holodeck-up.json'
+    if (-not $holodeckUpdated) {
+        Write-Warning 'Holodeck was not successfully updated; not restarting an uncertain checkout.'
+        $failed += 'Holodeck startup'
+    } elseif (-not (Test-Path -LiteralPath $launcher -PathType Leaf) -or
+              -not (Test-Path -LiteralPath $config -PathType Leaf)) {
+        Write-Warning "Launcher or prior startup configuration missing. Expected $launcher and $config."
+        $failed += 'Holodeck startup'
+    } elseif ($Preview) {
+        Write-Host "Would run node $launcher --media $MediaRoot"
     } else {
-        Write-Host 'Relay is running; left it alone to preserve active work.'
-        Write-Host 'Use -RestartIdleRelay only after checking that no generation or delivery work is active.'
+        # Existing launcher builds a fresh release, restarts only its PM2 services,
+        # verifies the served build, and restores remembered feature settings.
+        Push-Location -LiteralPath $holodeck
+        try {
+            & node $launcher --media $MediaRoot
+            if ($LASTEXITCODE -ne 0) {
+                Write-Warning "Holodeck launcher failed (exit $LASTEXITCODE). Check the privacy-safe startup code above; configuration was not reset."
+                $failed += 'Holodeck startup'
+            }
+        } finally {
+            Pop-Location
+        }
     }
-    & pm2 status
-    if ($LASTEXITCODE -ne 0) { $failed += 'PM2 status' }
+
+    Write-Step 'Relay'
+    if ($Preview) {
+        Write-Host 'Would inspect kr-relay PID; leave a running relay alone unless -RestartIdleRelay was supplied.'
+    } else {
+        # pm2 pid is used instead of jlist/env, so credentials are never printed.
+        $pidLines = @(& pm2 pid kr-relay)
+        $pidExit = $LASTEXITCODE
+        $numeric = @($pidLines | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^\d+$' })
+        if ($pidExit -ne 0 -or $numeric.Count -ne 1) {
+            Write-Warning 'Could not establish relay process state. No restart attempted.'
+            $failed += 'Relay status'
+        } elseif ($numeric[0] -eq '0' -or $RestartIdleRelay) {
+            # Never pass --update-env: retain the registered PM2 environment.
+            & pm2 restart kr-relay
+            if ($LASTEXITCODE -ne 0) {
+                $failed += 'Relay restart'
+            } else {
+                Start-Sleep -Seconds 3
+                $newPid = @(& pm2 pid kr-relay | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^[1-9]\d*$' })
+                if ($LASTEXITCODE -ne 0 -or $newPid.Count -ne 1) {
+                    Write-Warning 'Relay did not return a running PID.'
+                    $failed += 'Relay verification'
+                } else {
+                    Write-Host 'Relay is running (PM2 PID confirmed; job processing not independently verified).'
+                    & pm2 save
+                    if ($LASTEXITCODE -ne 0) { $failed += 'PM2 save' }
+                }
+            }
+        } else {
+            Write-Host 'Relay is running; left it alone to preserve active work.'
+            Write-Host 'Use -RestartIdleRelay only after checking that no generation or delivery work is active.'
+        }
+        & pm2 status
+        if ($LASTEXITCODE -ne 0) { $failed += 'PM2 status' }
+    }
 }
 
 Write-Step 'Summary'
