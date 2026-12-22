@@ -51,6 +51,10 @@ milestones:
     title: "TOUR — shared career and media integration (future phase)"
     weight: 6
     status: not-started
+  - id: m9
+    title: "TRIANGLE HERO: NAM EDITION — cinematic concert production"
+    weight: 20
+    status: not-started
 tasks:
   - id: t-001
     milestone: m1
@@ -234,3 +238,59 @@ tasks:
     depends_on: [t-114, t-115]
     acceptance: >-
       Before YouTube integration, verify Holodeck t-107 is available; its external dependency is not a local task ID. Reuse local MP3/authorized backing integration and existing t-107 YouTube and t-108 Spotify/player pathways; no duplicate account or media service. Provide a band-specific playlist and source adapter for authorized website links, with clear source/permissions, playable chart availability, synchronization/offset calibration, seeking and restart where permitted. Use official supported playback and APIs, respect individual account access, ads and embedding restrictions; do not rip, download, cache, extract or re-stream protected audio/video, share another member's account, circumvent access controls, or assume an external player provides reliable sample-clock sync. If the source cannot guarantee timing, offer reference listening or unranked practice with local authorized audio/arranged backing for scored performance. Validate source errors, privacy, drift, play/pause and mixed client behavior.
+  - id: t-007
+    milestone: m9
+    title: "Nam Edition: complete six-act production bible and cue sheets"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Use owner-approved kind_robots#7788 to lock all six existing movements (The Debut, Not a Sound, The Marsh, The Village, Into the Dark, Every Cannon), composition/arrangement selection, scene-by-scene music and body/strike cue sheets, prelude/interludes/epilogue, asset IDs and coverage, authored dialogue, transitions and a roughly 12–15 minute concert. Mark actual delivered versus missing assets with source receipts. Preserve Herman's dignity, no represented people in memories, no casualties or targets, no forced locomotion; maintain one shared Hero core for flat and XR. Existing holodeck/t-132 is the completed vertical slice, not a claim to production readiness.
+  - id: t-008
+    milestone: m9
+    title: "Nam Edition: final orchestral soundtrack and synchronized rhythm charts"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-003]
+    acceptance: >-
+      Download verified rights-cleared orchestral recordings or render original/rights-safe arrangements into authorized local media storage for every act. Record separate composition, arrangement and recording permissions, source, attribution, revision, checksum, recording IDs and measured durations. Align three difficulty charts and all cue sheets against the exact chosen recordings; test tempo changes, offsets, calibration, seeking/restart, preload, seamless transitions, decoding, fallback and audio mixing. Deliver playable soundtrack/programme; synth remains fallback. No downloading protected sources, committing audio to Holodeck, external upload, new catalog or paid/public release.
+    note: >-
+      Reuse shared catalog and source-attachment work t-003 and existing chart/media adapters; do not create a second music store. See kind_robots#7788.
+  - id: t-009
+    milestone: m9
+    title: "Nam Edition: mastered acted voice pack and complete narrative"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      Deliver the complete acted Sully lines and reaction variants, concert announcer, appropriate internal monologue, scripted interludes and closing exchange as original prerecorded authorized local audio with stable cue IDs and delivery receipts; do not require fresh TTS during gameplay. Use existing local voice/asset pipeline and both Hero runtimes, retain device voice/caption fallback, verify clip timing, levels, audibility, no overlapping dialogue, preload and mute/dialogue volume. Treat Herman and his memories respectfully. See kind_robots#7788.
+  - id: t-010
+    milestone: m9
+    title: "Nam Edition: five cinematic environments, original art and synchronized effects"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      Deliver original generated/cleared optimized art and mesh assets for Carnegie Hall, jungle, marsh, deserted village and perimeter, triangle and instrument materials, title/act posters, illustrated programme and results. Integrate rain, water, reflections, atmospheric lighting, smoke/fire/embers, cinematic match cuts, synchronized environmental audio/effects, bounded particles, haptics and a triumphant return to the hall in both renderers. No human models in the memory environments, casualties or targets. Reuse existing ArtJob/asset storage, reference stable authorized assets, validate real decoded files and bindings; no SVG art or placeholder substitution. Preserve reduced-intensity, seated and performance modes. See kind_robots#7788.
+  - id: t-011
+    milestone: m9
+    title: "Nam Edition: full concert progression, practice and replay"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-008]
+    acceptance: >-
+      Integrate Nam-specific full-show and act selection, three distinct charts, practice/tempo calibration, pause/retry/act checkpoints, accessible inputs, seated XR, persistent settings and separate music/dialogue/effects volume, reduced sensory intensity, account progress, achievements, scrapbook/programmes and newspaper reviews, unlockable triangles, encore and records. Coordinate with holodeck/t-131 and kind-band/t-006 shared service owners; do not duplicate their implementations or change active claims. If shared functionality is not yet available, integrate the existing compatible service when ready. Test cross-device restore, reload, account isolation and score/chart version separation. See kind_robots#7788.
+  - id: t-012
+    milestone: m9
+    title: "Nam Edition: complete production QA and private playtest handoff"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-009, t-010, t-011]
+    acceptance: >-
+      Verify every act and epilogue with final delivered recordings/voice/assets in flat and XR across difficulties, normal/quiet/missed/perfect runs, practice, reload/retry, latency calibration and interruption/fallback, authorized media access and account isolation, caption and audio mix, responsive touch/keyboard/gamepad, comfortable seated and reduced effects options, optimized asset decode and frame pacing. Record real playback/device evidence where available, clearly distinguish simulations and unavailable physical tests, fix all known material defects. All actual final tracks, voice, original art and runtime bindings must be delivered; prototype, queue receipts or green CI alone are insufficient. Update dedicated kind_robots#7788 checklist with verified evidence and close only on its scoped completion; parent Kind Band and Holodeck master issues remain open for their separate scope. No deployment or publication implied.
