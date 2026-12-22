@@ -428,6 +428,8 @@ tasks:
 
     Owner live test 2026-12-21 22:57 PT: art held for chat, no ArtJob running, and "hello" was still never claimed. The relay had not polled for work for about an hour. Two defects shown by the code: relay_agent.main skipped the text lane whenever the model share or ComfyUI gate was closed, though chat runs on Ollama and needs neither; and the page could not say the home computer was not taking work. Branch worker/chat-without-art-gates-7733 lets text run while an art gate is closed, and the Kind Robots companion change shows the reason. Which gate or stop caused that hour is unconfirmed until the relay log is read. Render-time answering above remains.
 
+    Owner-approved follow-up (Silas, 2026-12-22 01:05 PT, chat-friend calls task): keep the chat model loaded for the length of a voice call. Branch worker/chat-call-keep-warm: while the site reports a live call, gpu_scheduler.run_batch no longer closes at 90 s or 8 replies (each close cost the caller a cold load although the call already held art); it renews the engine's short keep-alive in quiet stretches, ends within one poll of hanging up and is capped by KR_TEXT_CALL_WARM_MAX_SECONDS (default 1800). Synthetic tests only; no Ferngrotto measurement yet.
+
 - id: t-026
   milestone: m10
   title: Single-screen character-first cockpit and functional voice presets

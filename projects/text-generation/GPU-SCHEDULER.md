@@ -198,7 +198,7 @@ aggregate cold/warm medians, p95 and sample counts. Failed attempts, missing
 terminal or first-content receipts and conflicting duplicates are counted
 separately, not mixed into successful latency samples. These instrumentation
 changes do not themselves constitute a Ferngrotto measurement.
-Each window is bounded by the existing batch job limit and configurable
+Each local window is bounded by the existing batch job limit and configurable
 KR_TEXT_CONVERSATION_WARM_SECONDS (default 90, range 15–900 seconds; a
 running inference finishes normally); release verifies model unload and VRAM
 recovery, then yields an art admission boundary even if the request renewed.
@@ -262,3 +262,14 @@ during a live TextJob lease. A call without any known model (e.g. before its fir
 turn) remains ordinary queued work until the server can identify the model.
 The same bounded warmup, exclusive lease, verified handback and art fairness
 apply. No separate call scheduler or queue is introduced.
+
+While the site reports a live call, the model stays loaded for the whole call
+instead of one 90-second, 8-job window at a time. The site already holds the art
+claim empty during a call, so ending the window gave art nothing and made the
+caller wait for another cold load. The engine's own keep-alive stays at the
+short window and is renewed while the call is quiet, so a crashed relay still
+frees the GPU by itself. The window ends within one poll of hanging up, on a
+pause or a failed summary read, or after KR_TEXT_CALL_WARM_MAX_SECONDS (default
+1800, range 15-7200), when the usual verified release and art boundary run and
+the call may be admitted again. Local request files do not hold art, so they
+keep the shorter bound above. Not yet measured on Ferngrotto.
