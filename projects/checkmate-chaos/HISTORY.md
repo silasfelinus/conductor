@@ -590,3 +590,13 @@ Verified: 26 CPU games (owner and timing of each landing, king safety, replay an
 
 For the later stacking-powers work: `keep` in the schedule already allows several landed rules per player. What limits stacking is the duplicate rule-key check in effectSlots.ts and ACTIVE_LIMIT for played cards.
 <!-- note:end t-029 -->
+
+## t-030 — Let powers stack without a cap and write a more flavorful set
+
+<!-- note:begin t-030 -->
+Owner-directed (Silas, 2026-12-20 PT): "More flavorful and interesting power changes. Multiple stacking powers instead of the power cap." Started on "Start stacking powers" (2026-12-22 PT). Playtest iteration; the project stays playtest/normal.
+
+Found: played ongoing cards stop at two per player, a rule can never be held twice, and a landed chaos rule replaces that player's previous one.
+
+Art: art/POWER-EMBLEMS-ROUND-1.yaml requests 20 round emblems, one per new power, in one Krea 2 lane. The runtime will bind each render by ArtImage id at /images/checkmate-chaos/<asset>.webp. Queued is not rendered and rendered is not reviewed.
+<!-- note:end t-030 -->
