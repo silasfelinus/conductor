@@ -706,3 +706,13 @@ Merged silasfelinus/holodeck#294 (one tile per 3D asset, long gallery listing), 
 <!-- note:begin t-134 -->
 Owner 2026-12-22: "we use kapowarr for comics, and the folder is / pc/comics". Merged silasfelinus/holodeck#301: the folder is read directly as a library of covers, and an open comic stands as one large page in front of the reader. The owner adds the folder once with tools/comics-setup.mjs. Unchecked: Windows' tar.exe on his own CBR files, reading comfort and frame rate on a headset. PDF and EPUB stay with Serendipity's reader.
 <!-- note:end t-134 -->
+
+## t-135 — Save private media favorites and browse them by type
+
+<!-- note:begin t-135 -->
+Owner direction 2026-12-22 PT: "I should have media favorites in holodeck. Mature or other, and sorted by type. So I can choose to view all favorites, respecting mature toggles of course".
+
+Holodeck worker/holodeck-t135-media-favorites-6af1 exact staged head e9734646a9c436cfbbd0b60a8f1c5ec27ce5845a adds private account media favorites and All/type filters on flat browser and tablet. Room-service 35/35 and full local unit 751 passed, 8 optional skipped; client typecheck and build passed; HTTPS test checks persistence, account isolation, private-item revocation, and default-off mature reads. Browser smoke and protected CI pending. No physical Quest or host deployment.
+
+Holodeck #305 merged at cf61e8c9eebdc7d48843dba4e30da9cc0f8f6736, exact tested head de3c1f2bdf1e9c422cbeb92c2b210b87a0859428. Bootstrap, full browser and Quest emulator, and GitGuardian checks passed. Favorites can be starred on the media browser and tablet, viewed together or by type, and are private to the account; mature items remain hidden while off or PIN locked. Synthetic tests covered account isolation, catalog eligibility and revocation. No physical Quest test or Ferngrotto deployment.
+<!-- note:end t-135 -->
