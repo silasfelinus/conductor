@@ -690,7 +690,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -757,11 +757,26 @@ tasks:
       destination needs its way in inside the hall before it is called reachable. Browser
       smoke walks in on the flat page and enters in an emulated Quest 3. Not yet: physical
       Quest 2. Hub access is no longer remaining scope.
-    updated: '2026-12-21T22:43:33Z'
-    implementation_pr: 'silasfelinus/holodeck#280'
+
+      Owner roadmap Phase 4, gallery tablet and saved setups (2026-12-21): holodeck#284 merged
+      8f5f9ff20a745997d480d6236bed05ae03906706 from 56800648439b15f5c23d39b55e6958340877bcab after
+      bootstrap-tests, client-build and GitGuardian passed. Pointing at any screen in the gallery,
+      on the flat page or with a controller, opens that screen's controls. Fifteen gallery pages on
+      the held tablet cover layouts, environments, shapes, groups, a map of screens, folders,
+      slideshow and video programs, timing, sound, playback and saved setups; the desktop panel has
+      the same one-screen controls. Any screen can have its own program, size and shape or follow a
+      group (up to 48 groups). Setups can be named, saved, loaded, renamed, deleted and undone; the
+      last one is restored on the next visit in that browser, and a save from another device is
+      noticed instead of overwritten. Also fixed: board presses answered twice in the headset, videos
+      restarting on every folder refresh or wall change, and save conflicts not recognised in a
+      production build. 14 new unit tests; browser smoke points at a screen in an emulated Quest 3.
+      Performance page is basic; the full panel is Phase 5. Files directly at a library's top level
+      cannot be chosen, only folders. Not yet: physical Quest 2, real media, measured frame rate.
+      Remaining t-032 scope: Infinite Museum, Psychedelia, Bioluminescence and The Void, asset kits,
+      stress tests and shared sessions.
+    updated: '2026-12-22T00:01:29Z'
+    implementation_pr: 'silasfelinus/holodeck#284'
     owner: worker
-    claimed_by: 2026-12-21T22:50:00Z-t032-gallery-tablet
-    claimed_at: '2026-12-21T22:43:33Z'
 
   - id: t-033
     milestone: m7
