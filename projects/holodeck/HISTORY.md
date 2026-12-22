@@ -684,3 +684,10 @@ The route for "(Don't Fear) The Reaper", which is under copyright. The player op
 Knee, palm and finger-rake lanes on the shared core, with its own songs and staging, flat and VR.
 Merged as silasfelinus/holodeck#286 (shared core and VR theatre) and silasfelinus/kind_robots#7756 (/play/kind-band?hero=spoons). Two new songs, "Spoonlight Sonata" (after Beethoven) and "The Rakes of Marshmallow" (traditional reels). Whole songs played by simulated players in both versions, and both drawn off screen. Merged is not deployed. Not checked by a person yet: sound by ear, frame rate on a phone or Quest 2, reach in a headset, touch on a real phone.
 <!-- note:end t-129 -->
+
+## t-132 — Kind Band: Triangle Hero, Nam Edition
+
+<!-- note:begin t-132 -->
+Herman, a Vietnam veteran, debuts on the triangle at Carnegie Hall while part of him is back in 1968. Flat and VR.
+Merged as silasfelinus/kind_robots#7761 (/play/kind-band?show=nam, and a button on Triangle Hero's title) and silasfelinus/holodeck#289 (shared core in packages/hero/nam, and the headset version on the Band Stage). Six scenes run as one seven-minute night: 1812 for the debut, the Mountain King while Sully begs him to stop tinging, Swan Lake in the marsh, Dies irae in the village, the Valkyries at the edge of the light, 1812 again. Montagues and Capulets is left out: it is probably still in copyright in the United States. Simulated players finished the whole night on every level in both versions, and both were drawn off screen. Merged is not deployed. Not checked by a person yet: sound by ear, Sully's acted voice, frame rate on phones and Quest 2, and reach and comfort of the ducking in a headset.
+<!-- note:end t-132 -->

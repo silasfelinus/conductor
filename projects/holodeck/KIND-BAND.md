@@ -36,6 +36,10 @@ The joke is total sincerity. The triangle is treated as the greatest instrument 
 house that sold out for it. Nobody winks. Cowbell gets the same reverence with more sweat, and spoons
 are played by a chef who left the kitchen for this.
 
+Nam Edition (2026-12-21) laughs with Herman, never at the war. Owner's rules: "no murder", "respectfully
+explore one persons journey", "Zero human models. Only village, foliage, etc.", and the obvious
+public-domain thunder. The comedy is a man who has to ting and a friend who needs him not to.
+
 ## Look
 
 A gilded opera house taken over by an arena rock crew: velvet, brass, haze, moving beams, a
