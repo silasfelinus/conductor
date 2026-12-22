@@ -42,6 +42,7 @@ PROVIDER = "ollama"  # the live scheduler serves the default engine (t-015)
 CONVERSATION_TTL_MS = 30_000
 SERVER_CONVERSATION_TTL_S = 45
 CONVERSATION_BATCH_S = 90
+CALL_WARM_MAX_S = 1800
 
 
 def conversation_model(path, now):
@@ -94,6 +95,7 @@ class Policy:
     release_wait_s: int = 30         # wait for VRAM to come back after unload
     recovery_retry_s: int = 60
     conversation_max_s: int = CONVERSATION_BATCH_S
+    call_max_s: int = CALL_WARM_MAX_S  # a live site call keeps its model this long
     interactive_priority: int = 80
 
     @classmethod
@@ -109,6 +111,7 @@ class Policy:
             min_free_vram_mib=_env_int(env, "KR_TEXT_MIN_FREE_VRAM_MIB", 7168, 1024, 49152),
             vram_tolerance_mib=_env_int(env, "KR_TEXT_VRAM_TOLERANCE_MIB", 768, 128, 8192),
             conversation_max_s=_env_int(env, "KR_TEXT_CONVERSATION_WARM_SECONDS", 90, 15, 900),
+            call_max_s=_env_int(env, "KR_TEXT_CALL_WARM_MAX_SECONDS", CALL_WARM_MAX_S, 15, 7200),
             interactive_priority=_env_int(env, "KR_TEXT_INTERACTIVE_PRIORITY", 80, 1, 100),
         )
 
@@ -422,6 +425,19 @@ class TextScheduler:
                 return model
         return None
 
+    def call_live(self, model):
+        """True only while the site itself reports a live voice call on `model`.
+
+        That call already keeps the site's art claim empty, so holding the
+        model through it costs no picture. A local request file does not hold
+        art, so it never counts here and keeps the short window.
+        """
+        if self.server_conversation is None:
+            return False
+        hinted, expiry = self.server_conversation
+        return (hinted == model
+                and 0 < (expiry - self.now()).total_seconds() <= SERVER_CONVERSATION_TTL_S)
+
     def turn(self, art_idle):
         if self.quarantined or not self.recovered:
             if not self._recover():
@@ -516,6 +532,7 @@ class TextScheduler:
             self.log(f"gpu scheduler: text batch {decision.model} ({decision.reason}; "
                      f"<= {decision.max_jobs} jobs / {decision.max_s}s)")
             started, done, outcomes = self.clock(), 0, {}
+            touched = started  # last time the engine's keep-alive was renewed
             try:
                 if dedicated and self.requested_conversation() == decision.model:
                     self._set_gpu("text", "warming conversation model", decision.model)
@@ -523,28 +540,47 @@ class TextScheduler:
                     warm_started = self.clock()
                     self.executor.prewarm(self.policy.conversation_max_s)
                     self.log(f"gpu scheduler: conversation preload {self.clock() - warm_started:.1f}s")
+                    touched = self.clock()
                     self._set_gpu("text", "conversation model ready", decision.model)
                     self._report()
-                while done < decision.max_jobs and self.clock() - started < decision.max_s:
+                while True:
                     if dedicated:
                         # Between claims only: summary may reap an abandoned
                         # lease; never call it during active generation.
+                        # Before the bounds, so a long load or reply never
+                        # judges the call by a hint that expired meanwhile.
                         refreshed = self._read_summary(self.inventory)
                         if (refreshed.paused or self.requested_conversation() != decision.model
                                 or bool((self.host.queue_state() or {}).get("paused"))):
                             break
+                    # The job and time bounds exist to give art its turn. During
+                    # a live site call art is held anyway, and closing the batch
+                    # only made the caller wait out another cold load.
+                    elapsed = self.clock() - started
+                    in_call = dedicated and self.call_live(decision.model)
+                    if in_call:
+                        if elapsed >= max(self.policy.call_max_s, decision.max_s):
+                            break
+                    elif done >= decision.max_jobs or elapsed >= decision.max_s:
+                        break
                     outcome = run_one_text_job(
                         enabled=True, admission=lambda: nullcontext(True), post=self.post,
                         execute=self.executor, worker_id=self.worker_id,
                         models={PROVIDER: [decision.model]}, now=self.now,
                         clock=self.clock, log=self.log)
                     if outcome == "empty" and dedicated:
+                        # The keep-alive stays short, so a crashed relay's model
+                        # still leaves on its own; a quiet call renews it.
+                        if in_call and self.clock() - touched >= self.policy.conversation_max_s / 3:
+                            self.executor.prewarm(self.policy.conversation_max_s)
+                            touched = self.clock()
                         # Recheck intent and both lane controls before the next claim.
                         self.sleep(self.policy.poll_s)
                         continue
                     if outcome in ("empty", "not-admitted", "disabled"):
                         break
                     done += 1
+                    touched = self.clock()
                     outcomes[outcome] = outcomes.get(outcome, 0) + 1
                     if self.executor.batch_model is None:
                         break  # executor ended the batch after a failure

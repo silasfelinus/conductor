@@ -720,3 +720,109 @@ def test_server_hint_renews_across_cold_preload(tmp_path):
     assert scheduler.turn(False) == "text"
     assert api.calls.count("complete") == 1
     assert not scheduler.lease.held
+
+
+def call_scheduler(tmp_path, *, call_s, arrivals=(), policy=POLICY, local=False):
+    """A scheduler whose site reports a live call for `call_s` seconds, with
+    one turn arriving at each offset in `arrivals`."""
+    scheduler, api, clock, logs = make(tmp_path, policy=policy)
+    scheduler.now = lambda: NOW + timedelta(seconds=clock.t - 1000)
+    waiting = list(enumerate(arrivals, start=1))
+    path = tmp_path / "intent.json"
+    if local:
+        scheduler.conversation_request = path
+
+    def post(body):
+        elapsed = clock.t - 1000
+        while waiting and waiting[0][1] <= elapsed:
+            api.jobs.append({"id": waiting.pop(0)[0], "model": "qwen3:4b", "priority": 100})
+        status, result = api(body)
+        if body["operation"] == "heartbeat":
+            result["data"]["leaseExpiresAt"] = (scheduler.now() + timedelta(minutes=5)).isoformat()
+        if body["operation"] == "summary" and elapsed < call_s:
+            if local:
+                request_conversation(path, scheduler.now())
+            else:
+                result["data"]["conversation"] = {
+                    "model": "qwen3:4b",
+                    "expiresAt": (scheduler.now() + timedelta(seconds=40)).isoformat()}
+        elif local:
+            path.unlink(missing_ok=True)
+        return status, result
+
+    if local:
+        request_conversation(path, NOW)
+    scheduler.post = post
+    return scheduler, api, clock, logs
+
+
+def loads(scheduler):
+    events = [event[0] for event in scheduler.executor.events]
+    return events.count("begin"), events.count("end")
+
+
+def test_live_call_keeps_one_model_past_the_window_and_job_limits(tmp_path):
+    turns = range(5, 600, 20)
+    assert len(turns) > POLICY.batch_max_jobs and 600 > POLICY.conversation_max_s
+    scheduler, api, clock, _ = call_scheduler(tmp_path, call_s=600, arrivals=turns)
+    assert scheduler.turn(False) == "text"
+    assert loads(scheduler) == (1, 1)
+    assert api.calls.count("complete") == len(turns)
+    assert clock.t == 1600  # hung up: the GPU goes back at the next check
+    assert not scheduler.executor.resident
+    assert not scheduler.lease.held
+
+
+def test_quiet_call_renews_the_short_keep_alive(tmp_path):
+    scheduler, _, clock, _ = call_scheduler(tmp_path, call_s=170)
+    kept = []
+    original = scheduler.executor.prewarm
+
+    def prewarm(keep_alive_s=120):
+        kept.append((clock.t, keep_alive_s))
+        original(keep_alive_s)
+
+    scheduler.executor.prewarm = prewarm
+    assert scheduler.turn(False) == "text"
+    assert loads(scheduler) == (1, 1)
+    assert {ttl for _, ttl in kept} == {POLICY.conversation_max_s}
+    gaps = [b[0] - a[0] for a, b in zip(kept, kept[1:])]
+    assert len(kept) > 2 and max(gaps) < POLICY.conversation_max_s / 2
+    assert 1170 - kept[-1][0] < POLICY.conversation_max_s / 2
+
+
+def test_call_residency_has_a_ceiling_then_yields_art(tmp_path):
+    policy = gs.Policy(call_max_s=300)
+    scheduler, _, clock, _ = call_scheduler(tmp_path, call_s=10_000, policy=policy)
+    assert scheduler.turn(False) == "text"
+    assert clock.t == 1300
+    assert loads(scheduler) == (1, 1)
+    assert not scheduler.lease.held
+    assert scheduler.turn(False) == "art"
+
+
+def test_local_window_keeps_its_short_bound(tmp_path):
+    scheduler, _, clock, _ = call_scheduler(tmp_path, call_s=10_000, local=True)
+    assert scheduler.turn(False) == "text"
+    assert clock.t == 1000 + POLICY.conversation_max_s
+    assert not scheduler.lease.held
+
+
+def test_reply_longer_than_the_hint_does_not_end_the_call_window(tmp_path):
+    scheduler, api, clock, _ = call_scheduler(tmp_path, call_s=300, arrivals=(80, 150))
+
+    class Slow(Executor):
+        def __call__(self, job, checkpoint):
+            clock.t += 60
+            return super().__call__(job, checkpoint)
+
+    scheduler.executor = Slow()
+    assert scheduler.turn(False) == "text"
+    assert loads(scheduler) == (1, 1)
+    assert api.calls.count("complete") == 2
+
+
+def test_call_warm_ceiling_config_bounds():
+    assert gs.Policy().call_max_s == 1800
+    assert gs.Policy.from_env({"KR_TEXT_CALL_WARM_MAX_SECONDS": "99999"}).call_max_s == 7200
+    assert gs.Policy.from_env({"KR_TEXT_CALL_WARM_MAX_SECONDS": "1"}).call_max_s == 15
