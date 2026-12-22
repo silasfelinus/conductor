@@ -169,17 +169,17 @@ def test_failed_recovery_backs_off_without_clearing_reservation(tmp_path, monkey
     monkeypatch.setattr(recovery, "run_mesh_candidate", fail)
     with pytest.raises(recovery.MeshReconciliationRequired):
         runner.recover(lease)
-    now[0] = 103
+    now[0] = 159
     assert runner.recover(lease) is True
-    now[0] = 105
+    now[0] = 160
     with pytest.raises(recovery.MeshReconciliationRequired):
         runner.recover(lease)
-    now[0] = 114
+    now[0] = 279
     assert runner.recover(lease) is True
-    assert runs == [100, 105]
+    assert runs == [100, 160]
     assert lease.mesh_reservation()["attemptId"] == ATTEMPT
     assert not GpuLease("other", lease.path).try_acquire("art")
-    now[0] = 115
+    now[0] = 280
     monkeypatch.setattr(recovery, "run_mesh_candidate",
                         lambda *_a, **_k: {"status": "staged-candidate"})
     assert runner.recover(lease) is True
@@ -233,16 +233,18 @@ def test_ordinary_failures_exhaust_retry_budget_without_releasing_gpu(tmp_path, 
         raise recovery.MeshReconciliationRequired("category=reference-timeout")
 
     monkeypatch.setattr(recovery, "run_mesh_candidate", fail)
-    for instant in (100, 105):
+    for instant in (100, 160):
         now[0] = instant
         with pytest.raises(recovery.MeshReconciliationRequired, match="reference-timeout"):
             runner.recover(lease)
-    now[0] = 115
+    now[0] = 279  # still inside the second wait
+    assert runner.recover(lease) is True
+    now[0] = 280
     with pytest.raises(recovery.MeshReconciliationRequired, match="retry budget exhausted"):
         runner.recover(lease)
     now[0] = 10000
     assert runner.recover(lease) is True
-    assert runs == [100, 105, 115]
+    assert runs == [100, 160, 280]
     assert lease.mesh_reservation()["attemptId"] == ATTEMPT
     assert not GpuLease("other", lease.path).try_acquire("art")
 
@@ -264,7 +266,7 @@ def test_reports_retry_and_blocked_without_releasing_reservation(tmp_path, monke
         raise ValueError("fixture failure")
 
     monkeypatch.setattr(recovery, "run_mesh_candidate", fail)
-    for instant in (100, 105, 115):
+    for instant in (100, 160, 280):
         now[0] = instant
         with pytest.raises((ValueError, recovery.MeshReconciliationRequired)):
             runner.recover(lease)

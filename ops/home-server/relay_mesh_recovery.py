@@ -10,6 +10,8 @@ from relay_mesh_executor import MeshExecutor, MeshNativeExit, MeshReconciliation
 from relay_mesh_transport import MeshTransport
 from relay_mesh_validation import BlenderMeshValidator, MeshRejected
 
+RETRY_DELAY_SECONDS = 60
+
 
 class MeshRecovery:
     def __init__(self, executor, transport, staging_root, delivery_root=None, validator=None,
@@ -143,7 +145,10 @@ class MeshRecovery:
                     raise MeshReconciliationRequired(
                         f"{detail}; recovery retry budget exhausted; circuit open until relay restart"
                     ) from error
-                self._retry_at = self._clock() + 5 * 2 ** (self._failure_count - 1)
+                # ComfyUI can stop answering for a minute or two right after a
+                # large render (#84800, #84816 timed out reading the reference
+                # three times in under two minutes). Wait long enough to outlast that.
+                self._retry_at = self._clock() + RETRY_DELAY_SECONDS * 2 ** (self._failure_count - 1)
                 self._report("retrying")
             raise
         self._failure_count = 0
