@@ -185,3 +185,35 @@ the `tokenizers` and `huggingface-hub` versions it accepts; the text venv keeps
 tokenizer module, so this failure is caught before any GPU window. Restaging
 keeps the earlier overlay beside the new one as
 `site-overlay.previous-<resolution>` instead of deleting it.
+
+## First rendered Qwen audio, rough numbers (2026-12-22)
+
+The owner window that started about 21:25Z was the first to render Qwen
+audio on Ferngrotto: no early stop, no error, live ComfyUI restarted and art
+resumed. The numbers are rough. A cleanup of stray processes restarted live
+ComfyUI partway through the window, so live ComfyUI may have shared the GPU
+with the speech process. The owner chose to record them as rough rather than
+rerun ("Record as rough", 2026-12-22 22:29Z).
+
+| Engine | Warm reply median | Warm real-time factor | Process ready | Peak VRAM |
+|---|---|---|---|---|
+| Qwen3-TTS 1.7B CustomVoice | 22.312 s | 5.17 | 14.563 s, 14.594 s | 7147 MiB |
+| Qwen3-TTS 0.6B CustomVoice | not seen yet | not seen yet | not seen yet | not seen yet |
+| Native Windows SAPI | 0.113 s | 0.009 | n/a | n/a |
+
+Node and process releases were verified for both 1.7B cycles. The 0.6B row is
+in the window's receipt on Ferngrotto but has not been read back yet, so
+nothing is concluded about it here. First audio is not measured, because
+SaveAudio writes complete files only.
+
+Reading: at about five times slower than real time, the 1.7B voice does not
+fit live companion replies. A cleaner run would not plausibly close a gap
+against 0.11 s for Windows speech. Site speech stays on the browser voice.
+`qwenSpeechRevisions` stays unadvertised by the relay. Whether production
+qwen-tts ArtJobs run at all, and where, stays the owner's decision.
+
+Cause of the stray processes, recorded for later windows: pm2's Windows stop
+can return while the ComfyUI engine keeps running, unsupervised, on 8188.
+Since Conductor #9265, both GPU windows reap a positively identified ComfyUI
+engine on 8188 after `pm2 stop` and before `pm2 start`, and stop early naming
+the PID for anything else holding the port.
