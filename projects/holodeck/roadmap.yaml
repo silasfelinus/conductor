@@ -1789,7 +1789,9 @@ tasks:
       Tablet bridge landed (owner request 2026-12-21 for a tablet list of vault packs not imported yet, with Import). Holodeck #273 merged 950d1086 after bootstrap-tests, client-build and GitGuardian passed: tablet Objects > Assets > Unreal vault lists every vault pack with its state, filters and name search, and Import queues one canonical pack id for the PM2 holodeck-import watcher. Admin room members only; off unless holodeck-up --vault names the workspace; the room service runs the vault tool in its own process. Vault commands take "latest" for the newest inventory; new "unimported WORKSPACE [SEARCH]" command. Not run on Ferngrotto or a headset yet. Remaining: live host run of the bridge, partial-item resume, CinemAI mounts, and making delivered candidates browsable (t-090/t-093).
 
       Converted packs browsable (owner request 2026-12-21: open converted vault packs in the 3D library, private and admin-only). Holodeck #274 merged 935bb159 after bootstrap-tests, client-build and GitGuardian passed: tools/unreal-library.mjs copies still-entitled delivered candidates (runtime-v1 preferred; originals over 32 MB or 250k triangles held for Quest 2) to <private>/unreal-library/<Pack>/<Asset>.glb and records the media library "3D assets · Unreal vault" with adminOnly (media catalog roots now support it; media-provision keeps it). The holodeck-import watcher refreshes it after each converted pack. "unimported" now prints scan totals and searches file names inside packs. Single-viewer playback only; room placement and catalog registration remain t-090/t-093. Not run on Ferngrotto or a headset yet.
-    updated: '2026-12-21 13:20:00+00:00'
+
+      Host evidence, Ferngrotto. Second vault pack delivered: "Abandoned Lighthouse Island" went done with 101 of 101 static meshes, so 144 models from two packs are on the private Alexandria root. #204 merged 3dd03742 made the GPU gate need a full busy minute instead of one reading. The next 8 hour run still ended with 0 packs worked, gpu-busy at 100 percent for 60 s, so another workload really holds the card; which one is not identified yet. #288 makes the whole-vault command wait for the GPU inside its own time budget and print progress; queued and watch runs are unchanged. While waiting it holds the converter lock, so tablet imports wait too. Not yet run on the host. Counts: done 2, pending 162, held 93, blocked-dependencies 2, not-unreal 5. The 144 models have had no visual check. Remaining: the rest of the vault, a GPU sharing plan if the art queue never goes idle, partial-item resume, CinemAI project mounts, the 24 packs without a single mount, and a decision on held engine textures.
+    updated: '2026-12-22T00:24:34+00:00'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
@@ -2270,7 +2272,7 @@ tasks:
     note: >-
       Knee, palm and finger-rake lanes on the shared core, with its own songs and staging, flat and VR.
 
-      Merged as silasfelinus/holodeck#286 (shared core and VR theatre) and silasfelinus/kind_robots#7756 (/play/kind-band?hero=spoons). Two new songs, "Spoonlight Sonata" (after Beethoven) and "The Rakes of Marshmallow" (traditional reels). Whole songs played by simulated players in both versions, and both drawn off screen. Merged is not deployed. Not checked by a person yet: sound by ear, frame rate on a phone or Quest 2, reach in a headset, touch on a real phone.
+      Full history: projects/holodeck/HISTORY.md#t-129
     updated: '2026-12-21T23:45:00Z'
   - id: t-130
     milestone: m14

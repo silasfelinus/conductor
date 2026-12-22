@@ -677,3 +677,10 @@ Merged as silasfelinus/kind_robots#7747: /play/kind-band. Four songs played star
 The route for "(Don't Fear) The Reaper", which is under copyright. The player opens their own file, the beat is found on their device and can be nudged, and the file is never uploaded, committed or hosted. No lyrics, transcription or soundalike. In VR, from the authorized Holodeck media library; t-114 and t-116 keep library matching and chart editing.
 2D in kind_robots#7747: open a file, the beat is found on the device, nudge, half, double, shift, preview, forget. VR in holodeck#278: reads the track open in Music through its signed-in grant. Tested with synthetic recordings only; the owner's own copy is still to be tried.
 <!-- note:end t-128 -->
+
+## t-129 — Kind Band: Spoons Hero
+
+<!-- note:begin t-129 -->
+Knee, palm and finger-rake lanes on the shared core, with its own songs and staging, flat and VR.
+Merged as silasfelinus/holodeck#286 (shared core and VR theatre) and silasfelinus/kind_robots#7756 (/play/kind-band?hero=spoons). Two new songs, "Spoonlight Sonata" (after Beethoven) and "The Rakes of Marshmallow" (traditional reels). Whole songs played by simulated players in both versions, and both drawn off screen. Merged is not deployed. Not checked by a person yet: sound by ear, frame rate on a phone or Quest 2, reach in a headset, touch on a real phone.
+<!-- note:end t-129 -->
