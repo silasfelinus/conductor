@@ -1425,8 +1425,8 @@ tasks:
 - id: t-065
   milestone: m10
   title: Give Serendipity real texting receipts, streaming and a bounded partner picker
-  status: claimed
-  updated: '2026-12-22T02:18:36.043Z'
+  status: review
+  updated: '2026-12-22T02:23:27.062Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -1443,6 +1443,8 @@ tasks:
     Kind Robots head 52f98afcf3092cc695f8dadb1432b6cdf513a57e and Conductor relay head c05f6719db1663dd57588afdab4d465cf918f82d on worker/serendipity-t065-texting-a63f. TextJob/security and Vue compile tests, 37 relay tests, Chromium component fixture at 390/768/1440 widths. Website and relay CI plus physical phone and live local worker validation remain; do not close this task as accepted yet.
 
     Code slices merged after exact CI: Kind Robots #7749 at 35239d319d6761d365180377406fef9f6e10b102 and Conductor #9205 at 589b47302b5aa65178e261015ecac2d7129edc19. Real Vue component fixtures passed at 390, 768 and 1440 px; real Pinia stores tested with synthetic receipts, search races and account switches; TextJob/security contracts and 37 relay tests passed. No relay install, live deployment or signed-in physical phone/Quest verification was performed. Return to ready for a separately approved relay rollout and actual private local-worker and phone acceptance.
+
+    Kind Robots branch worker/serendipity-t065-messenger-719c at 735937836d34d83a9bd4394f17bf19fe74fa13a7 shares the bounded Serendipity partner picker with Messenger, preserves presets and existing thread features, adds independent named threads and older conversations, and fences stale account responses. Two pure behavior tests passed in Node using local TypeScript imports; full CI and live device acceptance pending.
   owner: worker
   claimed_by: 2026-12-22T0220Z-serendipity-t065-dock-719c
   claimed_at: '2026-12-22T02:18:36.043Z'
