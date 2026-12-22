@@ -76,7 +76,11 @@ def collect_todos(token):
     dispatch = read_queue(DISPATCH_URL, token, dispatched=True)
     # Prefer the restricted dispatch receipt for a duplicate ID. The legacy
     # queue may include the administrator's own Serendipity orders.
-    by_id = {row["id"]: row for row in account}
+    by_id = {
+        row["id"]: row
+        for row in account
+        if not str(row.get("serendipityRequestKey") or "").startswith("serendipity:")
+    }
     by_id.update({row["id"]: row for row in dispatch})
     return sorted(
         by_id.values(),
