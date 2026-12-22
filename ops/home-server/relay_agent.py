@@ -2013,15 +2013,18 @@ def main():
 
             # Do not claim what this box cannot render. A dead model
             # mount fails every job at the first model load, and the queue
-            # counts that as an attempt -- see share_available().
-            if not share_available():
-                time.sleep(POLL_SECONDS)
-                continue
-
-            # Nor claim what has no engine to render it. A crash-looping
-            # ComfyUI fails every claim at POST /prompt, after sitting out
+            # counts that as an attempt -- see share_available(). Nor claim
+            # what has no engine to render it: a crash-looping ComfyUI fails
+            # every claim at POST /prompt, after sitting out
             # COMFY_RECOVERY_SECONDS first -- see engine_available().
-            if not engine_available():
+            if not share_available() or not engine_available():
+                # Both gates are about pictures. Chat runs on Ollama, which
+                # needs neither, so text still gets its turn: a hung ComfyUI
+                # used to silence Serendipity too, with nothing on the page to
+                # say why. The scheduler still takes the shared GPU lease (a
+                # reserved mesh keeps it) and verifies free VRAM first.
+                if scheduler is not None and scheduler.turn(True) == "text":
+                    continue
                 time.sleep(POLL_SECONDS)
                 continue
 

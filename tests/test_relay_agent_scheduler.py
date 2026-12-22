@@ -117,6 +117,23 @@ def test_empty_art_claim_uses_fast_text_poll_interval(relay, monkeypatch):
     assert relay.sleep_durations[:2] == [2, 1]
 
 
+@pytest.mark.parametrize("closed", ["share_available", "engine_available"])
+def test_text_runs_while_an_art_gate_is_closed(relay, monkeypatch, closed):
+    """Chat needs neither the model share nor ComfyUI; art still waits."""
+    monkeypatch.setattr(relay, closed, lambda: False)
+    fake = FakeScheduler(["text", "text", "art", "hold"], [])
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: fake)
+    events = drive(relay, monkeypatch, [{"id": 7}], ticks=2)
+    assert set(events) == {("sleep",)}  # never a claim
+    assert fake.idle_seen[:4] == [True, True, True, True]
+
+
+def test_closed_art_gate_without_a_scheduler_only_waits(relay, monkeypatch):
+    monkeypatch.setattr(relay, "engine_available", lambda: False)
+    monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
+    assert set(drive(relay, monkeypatch, [{"id": 7}], ticks=1)) == {("sleep",)}
+
+
 def test_art_only_idle_keeps_configured_interval(relay, monkeypatch):
     monkeypatch.setattr(relay, "POLL_SECONDS", 2)
     monkeypatch.setattr(relay, "build_text_scheduler", lambda: None)
