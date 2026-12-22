@@ -129,8 +129,12 @@ helper imports it, inside try/except, and PyPI ships it as source only.
 
 1. `SpeechGen-1-CheckDependencies.ps1` (read-only, no install, no GPU).
    Lists speech snapshots already in the known roots, then runs a pip dry-run
-   inside the text venv with every installed version as a constraint and
-   `torchaudio` pinned to the exact torch build. A compatible result writes a
+   inside the text venv with every installed version as a constraint.
+   torchaudio no longer shares torch's version number (2.9 and later build on
+   the stable libtorch ABI and declare `torch>=`), so the check asks for
+   `torchaudio>=2.9.1` and the lock refuses any wheel without the shared CUDA
+   tag. First owner run (2026-12-22) found no `torchaudio==2.15.0+cu132`;
+   the newest CUDA 13.2 build is 2.11.1+cu132. A compatible result writes a
    `speech-resolution-*` folder with the report, hash lock and summary under
    `D:\speech-receipts`. A conflict names the package; rerun with
    `-AllowUpgrade <name>` to let only the overlay carry a newer copy.
@@ -139,7 +143,7 @@ helper imports it, inside try/except, and PyPI ships it as source only.
    revisions (about 7 GB) and verify every file. Node: pinned checkout into
    `custom_nodes\ComfyUI-QwenTTS`, requirements blob checked. Overlay:
    `--no-deps --require-hashes --only-binary` into a temp folder, published
-   only after success, then an import check that torchaudio matches torch,
+   only after success, then an import check that torchaudio has torch's CUDA tag,
    transformers is at least 4.57.0 and CUDA was not initialised. ACLs are
    reset so the PM2 account can read the new trees.
 3. `SpeechGen-3-BenchmarkWindow.ps1` (exclusive GPU window, about 20 minutes).

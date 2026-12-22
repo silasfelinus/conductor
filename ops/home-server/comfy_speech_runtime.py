@@ -105,13 +105,17 @@ def parse_freeze(text):
 
 
 def torchaudio_pin(installed, override=None):
+    """torchaudio no longer shares torch's version number (2.9+ builds on the
+    stable libtorch ABI and declares torch>=X). Pin only the CUDA flavour; the
+    lock check then refuses a CPU-only or other-CUDA wheel."""
     match = TORCH.fullmatch(installed.get("torch", ""))
     if not match:
         raise ValueError("text venv torch is not an exact CUDA build")
-    version = override or installed["torch"]
-    if not TORCH.fullmatch(version) or version.split("+")[1] != match.group(2):
-        raise ValueError("torchaudio must be an exact build for the same CUDA as torch")
-    return "torchaudio==" + version, match.group(2)
+    if override is None:
+        return "torchaudio>=2.9.1", match.group(2)
+    if not TORCH.fullmatch(override) or override.split("+")[1] != match.group(2):
+        raise ValueError("torchaudio must be a build for the same CUDA as torch")
+    return "torchaudio==" + override, match.group(2)
 
 
 def constraints(installed, allow_upgrade=()):
@@ -135,6 +139,10 @@ def dependency_command(python, requirements, constraint_file, cuda, report):
 def overlay_lock(report, installed, allow_upgrade=()):
     """Hash lock for the overlay plus a plain summary of what it adds."""
     lock = lock_report(report, required=("torchaudio",))
+    cuda = TORCH.fullmatch(installed.get("torch", ""))
+    audio = next(line for line in lock.splitlines() if line.startswith("torchaudio=="))
+    if not cuda or not audio.split(" ", 1)[0].endswith("+" + cuda.group(2)):
+        raise ValueError("resolution picked a torchaudio wheel without the shared CUDA build")
     allowed = {canonical_name(name) for name in allow_upgrade}
     added, upgraded = [], []
     for line in lock.splitlines():
@@ -167,12 +175,12 @@ import importlib, importlib.metadata as md, json, sys
 names = sys.argv[1].split(",")
 for name in names:
     importlib.import_module(name)
-import torch, torchaudio, transformers
+import torch, torchaudio, torchaudio.compliance.kaldi, transformers
 from packaging.version import Version
 out = {"torch": torch.__version__, "torchaudio": torchaudio.__version__,
        "transformers": transformers.__version__,
        "imported": names,
-       "torchaudio_matches_torch": torchaudio.__version__ == torch.__version__,
+       "torchaudio_matches_torch": torchaudio.__version__.partition("+")[2] == torch.__version__.partition("+")[2] != "",
        "transformers_ok": Version(transformers.__version__) >= Version("4.57.0"),
        "cuda_initialized": torch.cuda.is_initialized()}
 print(json.dumps(out))
@@ -296,7 +304,7 @@ def stage(receipts, resolution, authorization, python=TEXT_PYTHON, run=subproces
 def plan():
     return {"textRoot": str(TEXT_ROOT), "speechRoot": str(ROOT), "node": NODE_REPO,
             "nodeRevision": NODE_COMMIT, "overlay": str(OVERLAY),
-            "requirements": speech_requirements("torchaudio==<torch build>"),
+            "requirements": speech_requirements("torchaudio>=2.9.1"),
             "omitted": OMITTED, "shared": sorted(PROTECTED),
             "textVenvModified": False, "engineLaunched": False}
 
@@ -310,7 +318,7 @@ def main(argv=None):
     parser.add_argument("--resolution", default="", help="speech-resolution-* folder from the check")
     parser.add_argument("--allow-upgrade", action="append", default=[],
                         help="let the overlay carry a newer copy of this package (not torch/numpy)")
-    parser.add_argument("--torchaudio", default=None, help="exact torchaudio build, e.g. 2.15.0+cu132")
+    parser.add_argument("--torchaudio", default=None, help="exact torchaudio build, e.g. 2.11.1+cu132")
     parser.add_argument("--receipt-dir", default=str(RECEIPTS))
     args = parser.parse_args(argv)
     if not (args.check_dependencies or args.stage):
