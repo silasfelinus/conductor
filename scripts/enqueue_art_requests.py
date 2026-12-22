@@ -623,6 +623,14 @@ def build_masked_request(ledger, lane, subject, source_image, mask):
     for field in ("steps", "guidance"):
         if lane.get(field):
             body[field] = lane[field]
+    # A masked edit may keep part of the source inside the mask (serendipity t-053: mouth shapes
+    # that must keep the portrait's lip color). The Kontext route already takes denoise.
+    denoise = subject.get("denoise", lane.get("denoise"))
+    if denoise is not None:
+        denoise = float(denoise)
+        if not 0.3 <= denoise <= 1:
+            raise ValueError(f"{subject.get('key')}: masked denoise must be between 0.3 and 1")
+        body["denoise"] = denoise
     if ledger.get("designer"):
         body["designer"] = ledger["designer"]
     # The Kontext route defaults to priority 5, so a ledger's priority must ride along
