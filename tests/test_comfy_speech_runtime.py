@@ -28,7 +28,7 @@ def test_embedded_requirements_match_pinned_blob_and_drop_whisper():
     lines = runtime.speech_requirements("torchaudio>=2.9.1")
     assert "torchaudio>=2.9.1" in lines
     assert not any("whisper" in line for line in lines)
-    assert "transformers>=4.57.0" in lines
+    assert "transformers==4.57.3" in lines
 
 
 def test_torchaudio_pin_follows_shared_torch_build():
@@ -43,26 +43,38 @@ def test_torchaudio_pin_follows_shared_torch_build():
 
 def test_constraints_hold_everything_and_never_release_shared_packages():
     installed = runtime.parse_freeze(FREEZE)
-    text = runtime.constraints(installed, ["transformers"])
+    text = runtime.constraints(installed)
     assert "torch==2.15.0+cu132" in text and "transformers" not in text
     with pytest.raises(ValueError):
         runtime.constraints(installed, ["numpy"])
 
 
 def test_overlay_lock_lists_additions_and_refuses_shadowing():
-    installed = runtime.parse_freeze(FREEZE)
+    installed = runtime.parse_freeze(FREEZE + "tokenizers==0.24.0\nhuggingface-hub==1.4.0\nscipy==1.17.0\n")
     audio = wheel("torchaudio", "2.11.1+cu132", "cp313-cp313-win_amd64", "download-r2.pytorch.org")
-    lock, detail = runtime.overlay_lock(report(audio, wheel("librosa", "0.11.0")), installed)
+    pinned = wheel("transformers", "4.57.3")
+    lock, detail = runtime.overlay_lock(report(audio, pinned, wheel("librosa", "0.11.0"),
+                                               wheel("tokenizers", "0.22.1", "cp39-abi3-win_amd64"),
+                                               wheel("huggingface_hub", "0.36.0")), installed)
     assert "librosa==0.11.0 --hash=sha256:" in lock
     assert detail["added"] == ["librosa==0.11.0", "torchaudio==2.11.1+cu132"]
+    assert detail["replaced"] == ["huggingface-hub 1.4.0 -> 0.36.0 (speech only)",
+                                  "tokenizers 0.24.0 -> 0.22.1 (speech only)",
+                                  "transformers 4.57.1 -> 4.57.3 (speech only)"]
     with pytest.raises(ValueError, match="without --allow-upgrade"):
+        runtime.overlay_lock(report(audio, pinned, wheel("scipy", "1.18.0", "cp313-cp313-win_amd64")),
+                             installed)
+    with pytest.raises(ValueError, match="did not pin transformers"):
         runtime.overlay_lock(report(audio, wheel("transformers", "4.58.0")), installed)
-    _, detail = runtime.overlay_lock(report(audio, wheel("transformers", "4.58.0")), installed,
-                                     ["transformers"])
-    assert detail["upgraded"] == ["transformers 4.57.1 -> 4.58.0"]
     with pytest.raises(ValueError, match="shadow"):
-        runtime.overlay_lock(report(audio, wheel("numpy", "2.4.0", "cp313-cp313-win_amd64")),
-                             installed, ["transformers"])
+        runtime.overlay_lock(report(audio, pinned, wheel("numpy", "2.4.0", "cp313-cp313-win_amd64")),
+                             installed)
+
+
+def test_constraints_release_the_speech_only_packages():
+    installed = runtime.parse_freeze(FREEZE + "tokenizers==0.24.0\nhuggingface-hub==1.4.0\n")
+    text = runtime.constraints(installed)
+    assert "tokenizers" not in text and "huggingface-hub" not in text and "numpy==2.3.4" in text
 
 
 def test_commands_never_install_into_the_text_venv():
@@ -89,7 +101,8 @@ def test_check_dependencies_writes_lock_from_a_compatible_resolution(tmp_path):
     def run(cmd, **kwargs):
         if "list" in cmd:
             return Done(FREEZE)
-        Path(cmd[cmd.index("--report") + 1]).write_text(json.dumps(report(audio)), encoding="utf-8")
+        Path(cmd[cmd.index("--report") + 1]).write_text(
+            json.dumps(report(audio, wheel("transformers", "4.57.3"))), encoding="utf-8")
         return Done()
 
     summary = runtime.check_dependencies(tmp_path, run=run)
@@ -109,3 +122,45 @@ def test_overlay_lock_refuses_cpu_only_torchaudio():
     cpu = wheel("torchaudio", "2.11.1", "cp313-cp313-win_amd64")
     with pytest.raises(ValueError, match="CUDA"):
         runtime.overlay_lock(report(cpu), installed)
+
+
+def test_stage_keeps_an_earlier_overlay_of_ours_and_installs_the_new_lock(tmp_path, monkeypatch):
+    import hashlib
+    import stage_comfy_text
+
+    root = tmp_path / "speech"
+    node = root / "custom_nodes/ComfyUI-QwenTTS"
+    overlay = root / "site-overlay"
+    node.mkdir(parents=True)
+    (node / "requirements.txt").write_bytes(runtime.NODE_REQUIREMENTS)
+    overlay.mkdir()
+    (overlay / ".kr-overlay-receipt.json").write_text(json.dumps({"lockSha256": "old", "resolution": "speech-resolution-a"}))
+    receipts = tmp_path / "receipts"
+    folder = receipts / "speech-resolution-b"
+    folder.mkdir(parents=True)
+    lock = "transformers==4.57.3 --hash=sha256:" + "a" * 64 + "\n"
+    (folder / "overlay-lock.txt").write_text(lock)
+    (folder / "summary.json").write_text(json.dumps({
+        "compatible": True, "torch": "2.15.0+cu132", "lockSha256": hashlib.sha256(lock.encode()).hexdigest()}))
+    monkeypatch.setattr(runtime, "ROOT", root)
+    monkeypatch.setattr(runtime, "NODE_DIR", node)
+    monkeypatch.setattr(runtime, "OVERLAY", overlay)
+    monkeypatch.setattr(runtime, "RESERVE", 0)
+    monkeypatch.setattr(stage_comfy_text, "stage_source", lambda *a: "already pinned")
+    monkeypatch.setattr(runtime, "import_check", lambda *a: {"transformers": "4.57.3"})
+
+    class Done:
+        def __init__(self, stdout=""):
+            self.stdout, self.stderr, self.returncode = stdout, "", 0
+
+    def run(cmd, **kwargs):
+        if "list" in cmd:
+            return Done(FREEZE)
+        if "--target" in cmd:
+            Path(cmd[cmd.index("--target") + 1]).mkdir(parents=True)
+        return Done()
+
+    result = runtime.stage(receipts, "speech-resolution-b", "test", python="py", run=run)
+    assert result["overlay"] == "installed"
+    assert (root / "site-overlay.previous-speech-resolution-a" / ".kr-overlay-receipt.json").is_file()
+    assert json.loads((overlay / ".kr-overlay-receipt.json").read_text())["resolution"] == "speech-resolution-b"

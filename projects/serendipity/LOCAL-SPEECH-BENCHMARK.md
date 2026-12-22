@@ -166,3 +166,22 @@ model revision (`qwenSpeechRevisions`). The relay should advertise it only
 after a passing window receipt and an owner decision on where the node runs
 (live ComfyUI or the isolated process under the GPU lease). Companion reply
 speech stays on browser speech until the warm reply numbers are known.
+
+## First window result and transformers pin (2026-12-22)
+
+The first owner window (session speech-20261222T100908Z) produced no Qwen
+audio. The 0.6B process started in 43.6 s, then the first render failed: the
+node's bundled `qwen_tts` 12 Hz tokenizer does not import under the text
+venv's transformers 5.27.1 (`check_model_inputs()` changed signature). The
+node swallows that error and reports a missing `Qwen3TTSTokenizerV1Config`.
+The window then could not confirm the speech process stopped (fixed by
+killing the launcher's process tree, Conductor #9237) and left art paused
+until the owner lifted it. Native SAPI on the same run: 0.16 s median for the
+reply line, real-time factor 0.007.
+
+The overlay now pins transformers 4.57.3 for the speech process only, with
+the `tokenizers` and `huggingface-hub` versions it accepts; the text venv keeps
+5.27.1. The import check after staging also imports the node's 12 Hz
+tokenizer module, so this failure is caught before any GPU window. Restaging
+keeps the earlier overlay beside the new one as
+`site-overlay.previous-<resolution>` instead of deleting it.

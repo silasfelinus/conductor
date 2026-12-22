@@ -62,6 +62,13 @@ OMITTED = {"openai-whisper": "transcription helper only, optional import, source
 # Never shadow these in the overlay: compiled packages in the text venv
 # are built against them.
 PROTECTED = frozenset({"torch", "torchvision", "numpy"})
+# The node's bundled qwen_tts code targets transformers 4.57: under 5.x its
+# 12 Hz tokenizer fails at import (check_model_inputs changed signature;
+# first Ferngrotto window 2026-12-22). The speech process carries its own
+# 4.57.3 plus the hub and tokenizers versions it accepts; the text venv keeps
+# its newer copies.
+SPEECH_PINS = {"transformers": "4.57.3"}
+SPEECH_SHADOWED = frozenset({"transformers", "tokenizers", "huggingface-hub"})
 TORCH = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)\+(cu[0-9]{3})\Z")
 FREEZE = re.compile(r"([A-Za-z0-9][A-Za-z0-9_.-]*)==([0-9][A-Za-z0-9.!+_-]*)\Z")
 IMPORTS = ("accelerate", "einops", "huggingface_hub", "librosa", "sentencepiece",
@@ -85,7 +92,11 @@ def speech_requirements(torchaudio_pin):
         name = canonical_name(re.split(r"[<>=!~ ]", line, maxsplit=1)[0])
         if name in OMITTED:
             continue
-        lines.append(torchaudio_pin if name == "torchaudio" else line)
+        if name == "torchaudio":
+            line = torchaudio_pin
+        elif name in SPEECH_PINS:
+            line = f"{name}=={SPEECH_PINS[name]}"
+        lines.append(line)
     return lines
 
 
@@ -123,7 +134,7 @@ def constraints(installed, allow_upgrade=()):
     if allowed & PROTECTED:
         raise ValueError("torch, torchvision and numpy are shared and never shadowed")
     return "".join(f"{name}=={version}\n" for name, version in sorted(installed.items())
-                   if name not in allowed)
+                   if name not in allowed | SPEECH_SHADOWED)
 
 
 def dependency_command(python, requirements, constraint_file, cuda, report):
@@ -143,8 +154,8 @@ def overlay_lock(report, installed, allow_upgrade=()):
     audio = next(line for line in lock.splitlines() if line.startswith("torchaudio=="))
     if not cuda or not audio.split(" ", 1)[0].endswith("+" + cuda.group(2)):
         raise ValueError("resolution picked a torchaudio wheel without the shared CUDA build")
-    allowed = {canonical_name(name) for name in allow_upgrade}
-    added, upgraded = [], []
+    allowed = {canonical_name(name) for name in allow_upgrade} | SPEECH_SHADOWED
+    added, replaced = [], []
     for line in lock.splitlines():
         name, version = line.split(" ", 1)[0].split("==")
         if name in PROTECTED:
@@ -152,10 +163,14 @@ def overlay_lock(report, installed, allow_upgrade=()):
         if name in installed:
             if name not in allowed:
                 raise ValueError(f"resolution changes {name} without --allow-upgrade")
-            upgraded.append(f"{name} {installed[name]} -> {version}")
+            if installed[name] != version:
+                replaced.append(f"{name} {installed[name]} -> {version} (speech only)")
         else:
             added.append(f"{name}=={version}")
-    return lock, {"added": added, "upgraded": upgraded,
+    for name, version in SPEECH_PINS.items():
+        if f"{name}=={version} " not in lock:
+            raise ValueError(f"resolution did not pin {name} {version}")
+    return lock, {"added": added, "replaced": replaced,
                   "omitted": OMITTED, "shared": {k: installed.get(k) for k in sorted(PROTECTED)}}
 
 
@@ -175,13 +190,19 @@ import importlib, importlib.metadata as md, json, sys
 names = sys.argv[1].split(",")
 for name in names:
     importlib.import_module(name)
+import types
+root = sys.argv[2]
+for pkg, sub in (("qwen_tts", ""), ("qwen_tts.core", "/core"), ("qwen_tts.core.tokenizer_12hz", "/core/tokenizer_12hz")):
+    module = types.ModuleType(pkg); module.__path__ = [root + sub]; sys.modules[pkg] = module
+importlib.import_module("qwen_tts.core.tokenizer_12hz.modeling_qwen3_tts_tokenizer_v2")
 import torch, torchaudio, torchaudio.compliance.kaldi, transformers
 from packaging.version import Version
 out = {"torch": torch.__version__, "torchaudio": torchaudio.__version__,
        "transformers": transformers.__version__,
        "imported": names,
        "torchaudio_matches_torch": torchaudio.__version__.partition("+")[2] == torch.__version__.partition("+")[2] != "",
-       "transformers_ok": Version(transformers.__version__) >= Version("4.57.0"),
+       "transformers_ok": Version(transformers.__version__).release[:2] == (4, 57),
+       "qwen_tokenizer_imported": True,
        "cuda_initialized": torch.cuda.is_initialized()}
 print(json.dumps(out))
 """
@@ -200,7 +221,8 @@ def speech_env(overlay, base=None):
 
 def import_check(python=TEXT_PYTHON, overlay=OVERLAY, run=subprocess.run):
     with tempfile.TemporaryDirectory(prefix="speech-import-") as clean:
-        done = run([str(python), "-s", "-c", IMPORT_CHECK, ",".join(IMPORTS)], cwd=clean,
+        done = run([str(python), "-s", "-c", IMPORT_CHECK, ",".join(IMPORTS),
+                    (NODE_DIR / "qwen_tts").as_posix()], cwd=clean,
                    env=speech_env(overlay), capture_output=True, text=True, timeout=600)
     if done.returncode != 0:
         tail = (done.stderr or "").strip().splitlines()[-1:] or ["no output"]
@@ -275,8 +297,17 @@ def stage(receipts, resolution, authorization, python=TEXT_PYTHON, run=subproces
         raise ValueError("staged node requirements differ from the pinned blob")
     if OVERLAY.exists():
         marker = OVERLAY / ".kr-overlay-receipt.json"
-        if not marker.is_file() or json.loads(marker.read_text(encoding="utf-8")).get("lockSha256") != summary["lockSha256"]:
-            raise ValueError("an overlay from another resolution exists; inspect it, nothing replaced")
+        if not marker.is_file():
+            raise ValueError("an overlay without our receipt exists; inspect it, nothing replaced")
+        previous = json.loads(marker.read_text(encoding="utf-8"))
+        if previous.get("lockSha256") != summary["lockSha256"]:
+            # Ours from an earlier resolution: keep it beside the new one, never delete.
+            kept = OVERLAY.with_name("site-overlay.previous-" + str(previous.get("resolution", "unknown")))
+            if kept.exists():
+                raise ValueError("an earlier overlay copy is already kept; inspect it, nothing replaced")
+            OVERLAY.rename(kept)
+            result["previousOverlay"] = str(kept)
+    if OVERLAY.exists():
         result["overlay"] = "already installed from this lock"
     else:
         _, cuda = torchaudio_pin(installed)
