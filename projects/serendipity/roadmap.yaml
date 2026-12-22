@@ -496,7 +496,7 @@ tasks:
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
   status: ready
-  updated: '2026-12-19T19:20:00Z'
+  updated: '2026-12-22T22:35:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -533,6 +533,8 @@ tasks:
     2026-12-22 first owner window speech-20261222T100908Z: SAPI reply median 0.16 s (RTF 0.007); 0.6B process ready 43.6 s, first render failed because the node's qwen_tts 12 Hz tokenizer does not import under transformers 5.27.1, then the process stop could not be confirmed and art stayed paused until the owner lifted it. Conductor #9237 kills the launcher tree; branch worker/serendipity-t027-transformers-457-5d2a pins transformers 4.57.3 (plus tokenizers and huggingface-hub) in the speech overlay only and imports the tokenizer during staging. No Qwen numbers yet; owner reruns SpeechGen-1, -2, -3.
 
     2026-12-22 second owner window speech-20261222T125444Z (staging with transformers 4.57.3 passed, tokenizer imported): window completed, every node and process release verified, art resumed by itself. All renders failed with Access denied on the model folders (temp-staged ACL, same as text-generation 2026-12-12). Measured: SAPI reply median 0.161 s (RTF 0.013); speech process ready 14.6-29.1 s; peak VRAM during failed loads about 1.1 GB. Fix: staging resets the models ACL and the window checks the model folders before pausing art. Owner reruns SpeechGen-3 after icacls reset.
+
+    2026-12-22 window started ~21:25Z rendered Qwen audio for the first time (no early stop, art resumed). Rough numbers, owner chose "Record as rough": 1.7B warm reply median 22.312 s, warm RTF 5.17, process ready 14.6 s, peak VRAM 7147 MiB; Windows SAPI reply 0.113 s (RTF 0.009). 0.6B row is in the receipt but not read back yet. Live ComfyUI was restarted mid-window by a stray-process cleanup, so timings may be pessimistic. Conclusion: 1.7B is far too slow for live replies; site speech stays on the browser voice and the relay does not advertise qwenSpeechRevisions. Conductor #9265 makes both GPU windows reap a leftover ComfyUI engine on 8188 (cause of the stray: pm2 Windows stop leaving the engine alive). Status stays ready, partial: 0.6B numbers, then the owner decides whether qwen-tts ArtJobs are worth routing at all (t-028 seam).
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
