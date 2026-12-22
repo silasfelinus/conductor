@@ -1,0 +1,15 @@
+version: 1
+project: holodeck
+task: t-089
+operation: ready
+note: >-
+  Host evidence, Ferngrotto. Second vault pack delivered: "Abandoned Lighthouse Island" went done with 101 of 101 static
+  meshes, so 144 models from two packs are on the private Alexandria root. #204 merged 3dd03742 made the GPU gate need a
+  full busy minute instead of one reading. The next 8 hour run still ended with 0 packs worked, gpu-busy at 100 percent
+  for 60 s, so another workload really holds the card; which one is not identified yet. #288 makes the whole-vault command
+  wait for the GPU inside its own time budget and print progress; queued and watch runs are unchanged. While waiting it
+  holds the converter lock, so tablet imports wait too. Not yet run on the host.
+  Counts: done 2, pending 162, held 93, blocked-dependencies 2, not-unreal 5. The 144 models have had no visual check.
+  Remaining: the rest of the vault, a GPU sharing plan if the art queue never goes idle, partial-item resume, CinemAI
+  project mounts, the 24 packs without a single mount, and a decision on held engine textures.
+verify_pr: silasfelinus/holodeck#288
