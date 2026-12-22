@@ -1710,23 +1710,9 @@ tasks:
     passes: 0
     stakes: reversible
     note: >-
-      Silas, 2026-12-12 PT: best-time leaderboards for each level, excluding all mod use including cosmetic mods. Reuse the shared Arcade account/leaderboard infrastructure where suitable, but keep elapsed time ascending and separate from the existing high-score boards. Key by stable authored map node and ruleset/course revision, distinguish normal exits from shortcuts and cache variants, and cover every playable authored level including optional courses. Add personal bests and top times with map/course access and a restartable standardized fresh-start time-trial using the same base movement, fixed loadout/seed and normal in-course pickups; exclude Maker, demo, autopilot, endless, checkpoint resumes and any modifier-enabled attempt. Freeze eligibility for the entire attempt; turning mods off mid-run cannot restore it. Count active simulation time from start to valid finish (not menu/pause/loading), invalidate death/restart attempts, preserve unmodified personal records across save/cloud reload, and never synthesize old times from aggregate play time. Use authenticated server-side validation and bounded replay verification (or equivalent trusted simulation), rate limits, account-safe attribution and deterministic tie ordering; do not imply a client boolean is cheat-proof. No public exposure before game release approval. Verify ordinary clears, invalid/modified submissions, tampering, ordering, course identity, revision compatibility, persistence and responsive UI before handoff.
+      Silas, 2026-12-12 PT: best-time leaderboards for each level, excluding all mod use including cosmetic mods.
 
-      2026-12-22 PT: built on kind_robots worker/plumber-t108-best-times. Time trials per
-      authored course and exit, server replays the recorded buttons to set the time, personal
-      records in the save file, new additive PlumberCourseTime table. Browser review at three
-      sizes runs before merge.
-
-      2026-12-22 PT: done. kind_robots #7787 merged as dc6dce3f after all required checks.
-      Time trials for 64 courses on 80 boards (normal, secret, cache), server-side replay of
-      the recorded buttons, personal records in the save file, additive PlumberCourseTime
-      table. Evidence: 42 recorded clears replay to the same tick in two engines; altered,
-      modified, wrong-course and over-long runs refused; ties, rate limit and account save
-      checked on a local database; page played at 390x844, 768x1024, 1440x900 and 844x390 in
-      kind_robots runs 51162199590 and 51164571012 (scratch #7785, closed). Not verified: 24
-      courses and most secret exits have no recorded full trial clear, only a clean start; no
-      physical devices. Boards need sign-in and are not linked from the arcade hall before
-      release approval.
+      Full history: projects/save-the-plumber/HISTORY.md#t-108
     claimed_by: 20261222T2000Z-plumber-t108-best-times
     claimed_at: '2026-12-22T19:58:40Z'
     updated: '2026-12-22T21:00:36Z'
