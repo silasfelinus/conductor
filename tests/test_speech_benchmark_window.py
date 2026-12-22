@@ -117,3 +117,24 @@ def test_extra_model_paths_only_for_snapshots_outside_the_speech_root():
 def test_live_mode_refuses_without_authorization(monkeypatch):
     monkeypatch.setattr(window.sys, "platform", "win32")
     assert window.main(["--live"]) == 2
+
+
+def test_stop_bench_kills_the_launcher_tree_and_waits_for_the_port(monkeypatch, tmp_path):
+    calls, ports = [], iter([True, True, False, False])
+
+    class Proc:
+        pid = 4242
+        done = False
+
+        def poll(self):
+            return 0 if self.done else None
+
+        def wait(self, timeout=None):
+            self.done = True
+
+    host = window.SpeechHost.__new__(window.SpeechHost)
+    host.bench = Proc()
+    monkeypatch.setattr(window.subprocess, "run", lambda cmd, **k: calls.append(cmd))
+    monkeypatch.setattr(window.tbw, "port_open", lambda port: next(ports))
+    assert host.stop_bench(clock=lambda: 0, sleep=lambda _: None) is True
+    assert calls == [["taskkill", "/F", "/T", "/PID", "4242"]]

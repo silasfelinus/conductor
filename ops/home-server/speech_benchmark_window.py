@@ -226,9 +226,13 @@ class SpeechHost(tbw.WindowHost):
             return None
         return info if isinstance(info, dict) and speech.NODE in info else None
 
-    def stop_bench(self):
+    def stop_bench(self, clock=time.monotonic, sleep=time.sleep):
+        # A venv python.exe on Windows is a launcher; the interpreter that owns
+        # port 8192 and the GPU is its child. Kill the whole tree, then wait
+        # for the listener to close (first Ferngrotto run, 2026-12-22).
         if self.bench and self.bench.poll() is None:
-            self.bench.terminate()
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(self.bench.pid)],
+                           capture_output=True, timeout=60)
             try:
                 self.bench.wait(60)
             except subprocess.TimeoutExpired:
@@ -236,6 +240,9 @@ class SpeechHost(tbw.WindowHost):
                 self.bench.wait(30)
         exited = self.bench is None or self.bench.poll() is not None
         self.bench = None
+        deadline = clock() + 30
+        while tbw.port_open(SPEECH_PORT) and clock() < deadline:
+            sleep(1)
         return exited and not tbw.port_open(SPEECH_PORT)
 
 
