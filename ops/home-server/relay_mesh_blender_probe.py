@@ -10,6 +10,8 @@ import bmesh  # after bpy: bmesh only loads once bpy has
 MAX_TRIANGLES = 100_000
 TARGET_TRIANGLES = 90_000
 MAX_SOURCE_TRIANGLES = 2_000_000
+# Islands smaller than this share of the source are specks, not parts.
+FLOATER_SHARE = 0.01
 
 
 class Reject(ValueError):
@@ -87,16 +89,74 @@ def open_edge_fraction(objects, distance):
     return open_edges / edges if edges else 1.0
 
 
+def drop_floaters(objects, source_triangles):
+    """Delete welded islands below FLOATER_SHARE of the model's triangles.
+
+    Hunyuan's surface-net decode leaves thousands of specks around the body.
+    Collapse cannot shrink a tiny closed island, so they alone kept #84699's
+    simplified copy at 529,594 triangles. The largest island always stays.
+    """
+    floor = source_triangles * FLOATER_SHARE
+    islands = []
+    for obj in objects:
+        shape = bmesh.new()
+        shape.from_mesh(obj.data)
+        shape.faces.ensure_lookup_table()
+        seen = set()
+        for start in shape.faces:
+            if start.index in seen:
+                continue
+            seen.add(start.index)
+            group, stack = [], [start]
+            while stack:
+                face = stack.pop()
+                group.append(face.index)
+                for edge in face.edges:
+                    for other in edge.link_faces:
+                        if other.index not in seen:
+                            seen.add(other.index)
+                            stack.append(other)
+            triangles = sum(len(shape.faces[i].verts) - 2 for i in group)
+            islands.append((triangles, obj, group))
+        shape.free()
+    keep = max(islands, key=lambda island: island[0])
+    doomed = {}
+    for island in islands:
+        triangles, obj, group = island
+        if triangles < floor and island is not keep:
+            doomed.setdefault(obj.name, []).extend(group)
+    for obj in objects:
+        if obj.name not in doomed:
+            continue
+        shape = bmesh.new()
+        shape.from_mesh(obj.data)
+        shape.faces.ensure_lookup_table()
+        bmesh.ops.delete(shape, geom=[shape.faces[i] for i in doomed[obj.name]], context="FACES")
+        shape.to_mesh(obj.data)
+        shape.free()
+    survivors = [obj for obj in objects if obj.data.polygons]
+    for obj in objects:
+        if not obj.data.polygons:
+            bpy.data.objects.remove(obj, do_unlink=True)
+    remaining = 0
+    for obj in survivors:
+        obj.data.calc_loop_triangles()
+        remaining += len(obj.data.loop_triangles)
+    return survivors, remaining
+
+
 def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limit=MAX_TRIANGLES):
     # Only geometry is admitted by this pilot. Original bytes remain immutable.
-    ratio = target / source_triangles
     # glTF import keeps one vertex per face corner wherever normals split, so
     # an unwelded mesh decimates as thousands of loose pieces and tears open
     # (Mushroom Throne runtime-v1: 61% open edges from a closed source).
     distance = weld_distance(objects)
-    source_open = open_edge_fraction(objects, distance)
     for obj in objects:
         weld(obj.data, distance)
+    objects, remaining = drop_floaters(objects, source_triangles)
+    source_open = open_edge_fraction(objects, distance)
+    ratio = min(1.0, target / remaining)
+    for obj in objects:
         bpy.ops.object.select_all(action="DESELECT")
         obj.select_set(True)
         bpy.context.view_layer.objects.active = obj
