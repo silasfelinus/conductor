@@ -296,10 +296,19 @@ def test_silas_october_high_priority_projects_have_high_registry_priority():
         for item in (overrides_raw.get("overrides") or [])
         if isinstance(item, dict) and item.get("slug")
     }
+    # Silas explicitly resubmitted exterior cabinet art on 2026-12-22.
+    # Only this outstanding bounded task overrides the previous playtest handoff.
+    arcade = yaml.safe_load(
+        (ROOT / "projects" / "kr-arcade" / "roadmap.yaml").read_text(encoding="utf-8")
+    )
+    exterior = next(task for task in arcade["tasks"] if task["id"] == "t-193")
+    arcade_status = (
+        "playtest" if exterior["status"] in {"done", "cancelled"} else "active"
+    )
     expected = {
         "kind-pinball": ("finished", "high"),
         "zuzu-lair": ("paused", "normal"),
-        "kr-arcade": ("playtest", "normal"),
+        "kr-arcade": (arcade_status, "normal"),
         "zuzu-showdown": ("paused", "high"),
     }
     for slug, (status, priority) in expected.items():
