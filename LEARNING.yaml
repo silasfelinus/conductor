@@ -21009,3 +21009,13 @@ records:
   outcome: done
   failure_category: null
   lesson: Comparing updated_at before an issue PATCH is a cheap guard against overwriting concurrent edits.
+- date: '2026-12-22'
+  project: holodeck
+  task: t-133
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Merge stacked pull requests with merge commits, bottom first, so the next one's checked head
+    stays valid; a squash forces a conflict and another full run.
