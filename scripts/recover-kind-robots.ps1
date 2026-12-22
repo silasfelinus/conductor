@@ -64,21 +64,26 @@ function Assert-GitMain([string]$Path) {
 }
 
 function Assert-NoActiveCheckoutConsumers {
-    # Inspect only process status/cwd/executable; never print PM2's JSON or env.
+    # Windows PowerShell 5.1 rejects JSON objects with keys differing only in
+    # case (PM2 may include Path and PATH). Parse in Node and return a fixed
+    # decision only. Neither the environment nor process paths are printed.
     $raw = & pm2 jlist
     if ($LASTEXITCODE -ne 0) { throw 'Cannot verify PM2 state; activation refused.' }
-    try { $apps = @($raw | Out-String | ConvertFrom-Json) }
-    catch { throw 'Cannot parse PM2 state; activation refused.' }
-    if ($apps.Count -eq 0) { throw 'No PM2 inventory returned; activation refused.' }
-    foreach ($app in $apps) {
-        if ($app.pm2_env.status -in @('stopped','errored') -and [int]$app.pid -eq 0) { continue }
-        foreach ($candidate in @($app.pm2_env.pm_cwd, $app.pm2_env.pm_exec_path)) {
-            if (-not $candidate) { continue }
-            $full = [IO.Path]::GetFullPath([string]$candidate)
-            if ($full -eq $live -or $full.StartsWith($live + '\', [StringComparison]::OrdinalIgnoreCase)) {
-                throw ('PM2 process depends on the old checkout: ' + $app.name + '. No services stopped.')
-            }
-        }
+    $helper = Join-Path $PSScriptRoot 'pm2-checkout-state.mjs'
+    $oldEncoding = $OutputEncoding
+    try {
+        $OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+        $state = $raw | Out-String | & node $helper $live
+        $stateExit = $LASTEXITCODE
+    } finally {
+        $OutputEncoding = $oldEncoding
+        $raw = $null
+    }
+    if ($stateExit -eq 3 -and $state -eq 'BLOCKED') {
+        throw 'A PM2 process depends on the old checkout. No services stopped; activation refused.'
+    }
+    if ($stateExit -ne 0 -or $state -ne 'SAFE') {
+        throw 'Cannot establish safe PM2 checkout state; activation refused.'
     }
 }
 
