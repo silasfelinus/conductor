@@ -694,7 +694,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -846,11 +846,30 @@ tasks:
       in WebKit in all three layouts. Not yet: physical Quest 2, measured frame rate, the owner's
       own media. Remaining t-032 scope: asset kits and polish, stress tests and measured limits,
       shared sessions, physical headset pass.
-    updated: '2026-12-22T21:32:15Z'
-    implementation_pr: 'silasfelinus/holodeck#308'
+
+      Owner go-ahead 2026-12-22: 'Sorry, that should have been stress tests first'.
+      holodeck#313 merged 2b69cd0623e5b13f2e07c44cadee332d76ec7cff from
+      27826a84c34210503f1aa254d50fd9d1bfba654f after bootstrap-tests, client-build and
+      GitGuardian passed. A speed test of about two and a half minutes runs from the gallery
+      tablet's Home page or the desktop panel: 16, 36, 64, 100 and 200 screens, every
+      environment and layout, then 10 to 80 pieces of stand-in scenery of 5,000 triangles,
+      with pictures and videos it makes itself. It stops what is far too slow, puts the
+      visitor's setup back, and keeps the newest 12 results with their account on the room
+      service. The desktop panel has live readings (frame rate, frame time, videos, texture
+      memory, picture loading, screens on hold) and profiles for Quest 2 and desktop
+      (configuration version 5; older ones upgraded on read). No new tablet page. Measured
+      load, flat view: 36 screens went from 111 draw calls and 81,600 triangles to 15 and
+      8,700; 200 screens 110 to 15; Dreamscape 82-87 to 19-23; museum 99-103 to 29-31. Causes:
+      a draw call for every screen, floor rings of 37,600 triangles, and the hub's dressing
+      mirror drawing both eyes on every frame in every room. 788 tests pass, 9 skipped; CI's
+      emulated Quest 3 runs and stops the test; an emulated Quest 2 draws 28 calls for both
+      eyes at 36 screens. No frame rate is claimed: these machines draw in software. Not yet:
+      the test on a physical Quest 2, how many videos and how much scenery it holds, the
+      owner's own media. Remaining t-032 scope: that headset result, then asset kits and
+      polish sized by it, shared sessions, physical headset pass.
+    updated: '2026-12-22T23:11:01Z'
+    implementation_pr: 'silasfelinus/holodeck#313'
     owner: worker
-    claimed_by: 2026-12-22T21:35:00Z-t032-stress-tests
-    claimed_at: '2026-12-22T21:32:15Z'
 
   - id: t-033
     milestone: m7
