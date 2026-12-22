@@ -1,0 +1,163 @@
+# Reup-Ferngrotto.ps1
+# Windows PowerShell 5.1 / PowerShell 7. Run as your usual Ferngrotto user.
+# Defaults match the existing Holodeck setup. No changes to permissions.
+[CmdletBinding()]
+param(
+    [string]$CodeRoot = 'D:\code',
+    [string]$MediaRoot = 'D:\holodeck-media',
+    [string[]]$ExtraRepos = @(),
+    # Use ONLY after confirming no active ArtJob, TextJob, mesh or delivery work.
+    [switch]$RestartIdleRelay,
+    [switch]$Preview
+)
+
+$ErrorActionPreference = 'Stop'
+# Native exit codes are checked explicitly (including PowerShell 7).
+$PSNativeCommandUseErrorActionPreference = $false
+$failed = @()
+$pulled = @()
+$skipped = @()
+
+function Write-Step([string]$Message) {
+    Write-Host "`n== $Message ==" -ForegroundColor Cyan
+}
+
+function Update-Repo([string]$Path) {
+    if (-not (Test-Path -LiteralPath $Path -PathType Container)) {
+        return 'missing'
+    }
+    if (-not (Test-Path -LiteralPath (Join-Path $Path '.git'))) {
+        Write-Warning "Not a Git checkout: $Path"
+        return 'failed'
+    }
+    $branch = & git -C $Path branch --show-current
+    if ($LASTEXITCODE -ne 0 -or $branch -ne 'main') {
+        Write-Warning "Skipped $Path (not on main)."
+        return 'failed'
+    }
+    $changes = & git -C $Path status --porcelain --untracked-files=no
+    if ($LASTEXITCODE -ne 0 -or $changes) {
+        Write-Warning "Skipped $Path (tracked changes or status error)."
+        return 'failed'
+    }
+    if ($Preview) {
+        Write-Host "Would fast-forward origin/main: $Path"
+        return 'preview'
+    }
+    # Don't capture secrets or credentials. Git refuses non-fast-forward updates.
+    & git -C $Path pull --ff-only origin main | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "Pull failed: $Path"
+        return 'failed'
+    }
+    return 'pulled'
+}
+
+foreach ($program in @('git', 'node', 'pm2')) {
+    if (-not (Get-Command $program -ErrorAction SilentlyContinue)) {
+        throw "Required command not found: $program"
+    }
+}
+
+$required = @('conductor', 'kind_robots', 'holodeck')
+$optional = @('serendipity-voice')
+# ExtraRepos can be checkout folder names under CodeRoot or absolute paths.
+$repos = @($required + $optional + $ExtraRepos | Select-Object -Unique)
+$holodeckUpdated = $false
+foreach ($repo in $repos) {
+    $path = if ([IO.Path]::IsPathRooted($repo)) { $repo } else { Join-Path $CodeRoot $repo }
+    Write-Step "Updating $repo"
+    $result = Update-Repo $path
+    switch ($result) {
+        'pulled' {
+            $pulled += $repo
+            if ($repo -eq 'holodeck') { $holodeckUpdated = $true }
+        }
+        'preview' {
+            if ($repo -eq 'holodeck') { $holodeckUpdated = $true }
+        }
+        'missing' {
+            if ($optional -contains $repo) {
+                $skipped += $repo
+                Write-Host "Optional checkout not present: $path"
+            } else {
+                $failed += $repo
+                Write-Warning "Checkout not found: $path"
+            }
+        }
+        default { $failed += $repo }
+    }
+}
+
+Write-Step 'Holodeck'
+$holodeck = Join-Path $CodeRoot 'holodeck'
+$launcher = Join-Path $holodeck 'tools\holodeck-up.mjs'
+$config = Join-Path $MediaRoot 'holodeck-up.json'
+if (-not $holodeckUpdated) {
+    Write-Warning 'Holodeck was not successfully updated; not restarting an uncertain checkout.'
+    $failed += 'Holodeck startup'
+} elseif (-not (Test-Path -LiteralPath $launcher -PathType Leaf) -or
+          -not (Test-Path -LiteralPath $config -PathType Leaf)) {
+    Write-Warning "Launcher or prior startup configuration missing. Expected $launcher and $config."
+    $failed += 'Holodeck startup'
+} elseif ($Preview) {
+    Write-Host "Would run node $launcher --media $MediaRoot"
+} else {
+    # Existing launcher builds a fresh release, restarts only its PM2 services,
+    # verifies the served build, and restores remembered feature settings.
+    Push-Location -LiteralPath $holodeck
+    try {
+        & node $launcher --media $MediaRoot
+        if ($LASTEXITCODE -ne 0) { $failed += 'Holodeck startup' }
+    } finally {
+        Pop-Location
+    }
+}
+
+Write-Step 'Relay'
+if ($Preview) {
+    Write-Host 'Would inspect kr-relay PID; leave a running relay alone unless -RestartIdleRelay was supplied.'
+} else {
+    # pm2 pid is used instead of jlist/env, so credentials are never printed.
+    $pidLines = @(& pm2 pid kr-relay)
+    $pidExit = $LASTEXITCODE
+    $numeric = @($pidLines | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^\d+$' })
+    if ($pidExit -ne 0 -or $numeric.Count -ne 1) {
+        Write-Warning 'Could not establish relay process state. No restart attempted.'
+        $failed += 'Relay status'
+    } elseif ($numeric[0] -eq '0' -or $RestartIdleRelay) {
+        # Never pass --update-env: retain the registered PM2 environment.
+        & pm2 restart kr-relay
+        if ($LASTEXITCODE -ne 0) {
+            $failed += 'Relay restart'
+        } else {
+            Start-Sleep -Seconds 3
+            $newPid = @(& pm2 pid kr-relay | ForEach-Object { "$_".Trim() } | Where-Object { $_ -match '^[1-9]\d*$' })
+            if ($LASTEXITCODE -ne 0 -or $newPid.Count -ne 1) {
+                Write-Warning 'Relay did not return a running PID.'
+                $failed += 'Relay verification'
+            } else {
+                Write-Host 'Relay is running (PM2 PID confirmed; job processing not independently verified).'
+                & pm2 save
+                if ($LASTEXITCODE -ne 0) { $failed += 'PM2 save' }
+            }
+        }
+    } else {
+        Write-Host 'Relay is running; left it alone to preserve active work.'
+        Write-Host 'Use -RestartIdleRelay only after checking that no generation or delivery work is active.'
+    }
+    & pm2 status
+    if ($LASTEXITCODE -ne 0) { $failed += 'PM2 status' }
+}
+
+Write-Step 'Summary'
+if ($Preview) { Write-Host 'Preview only: no pulls, rebuilds or restarts performed.' }
+if ($pulled.Count) { Write-Host ('Updated: ' + ($pulled -join ', ')) }
+if ($skipped.Count) { Write-Host ('Optional checkout absent: ' + ($skipped -join ', ')) }
+Write-Host 'ComfyUI, Ollama, kr-download, and other PM2 services were not restarted.'
+if ($failed.Count) {
+    Write-Warning ('Incomplete: ' + ($failed -join ', '))
+    exit 1
+}
+Write-Host 'Maintenance completed.' -ForegroundColor Green
+exit 0
