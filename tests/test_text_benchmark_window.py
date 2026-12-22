@@ -257,3 +257,63 @@ def test_window_refuses_while_another_consumer_holds_the_lease(tmp_path):
     assert "shared GPU lease held by ferngrotto LoRA trainer" in report.stopped_early
     assert host.queue["paused"] is False and host.live_up and not report.trials
     trainer.release()
+
+
+class _Done:
+    def __init__(self, stdout=""):
+        self.stdout, self.returncode = stdout, 0
+
+
+def _fake_run(listener_cmd, calls):
+    netstat = "  TCP    127.0.0.1:8188  0.0.0.0:0    LISTENING    12148\n"
+
+    def run(args, **kwargs):
+        calls.append(args)
+        if args[0] == "netstat":
+            return _Done(netstat)
+        if args[0] == "powershell":
+            return _Done(listener_cmd)
+        return _Done()
+    return run
+
+
+def test_leftover_comfyui_engine_is_reaped_by_pid():
+    calls = []
+    cmd = r"C:\Users\silasfelinus\AppData\Local\Programs\Python\Python310\python.exe main.py --listen 127.0.0.1 --port 8188"
+    pid, seen = w.reap_live_comfy(run=_fake_run(cmd, calls), clock=iter(range(0, 999, 50)).__next__,
+                                    sleep=lambda _: None)
+    assert pid == "12148" and seen == cmd
+    assert ["taskkill", "/F", "/T", "/PID", "12148"] in calls
+
+
+def test_foreign_listener_on_8188_is_never_killed():
+    calls = []
+    w.reap_live_comfy(run=_fake_run(r"C:\Program Files\nodejs\node.exe server.js", calls),
+                        clock=iter(range(0, 999, 50)).__next__, sleep=lambda _: None)
+    assert not any(c[0] == "taskkill" for c in calls)
+
+
+def test_comfy_engine_match_mirrors_the_powershell_check():
+    assert w.is_live_comfy_engine(r"python.exe D:\comfy\comfy-fast\main.py")
+    assert w.is_live_comfy_engine("python main.py --port 8188")
+    assert not w.is_live_comfy_engine("python main.py --port 8192")
+    assert not w.is_live_comfy_engine(r"node D:\code\holodeck\room.js --port 8188")
+
+
+def test_stop_aborts_naming_the_pid_when_8188_stays_held(monkeypatch):
+    host = w.WindowHost.__new__(w.WindowHost)
+    monkeypatch.setattr(host, "_pm2", lambda *a: 0, raising=False)
+    monkeypatch.setattr(w, "port_open", lambda port: True)
+    monkeypatch.setattr(w, "reap_live_comfy", lambda **k: ("15008", "node room.js"))
+    with pytest.raises(h.HandoffAborted, match="not ComfyUI.*PID 15008"):
+        host.stop_live_comfy(clock=iter(range(0, 999, 50)).__next__, sleep=lambda _: None)
+
+
+def test_restart_clears_a_leftover_engine_before_pm2_start(monkeypatch):
+    host = w.WindowHost.__new__(w.WindowHost)
+    order = []
+    monkeypatch.setattr(host, "_pm2", lambda *a: order.append(a) or 0, raising=False)
+    monkeypatch.setattr(w, "port_open", lambda port: not order)
+    monkeypatch.setattr(w, "reap_live_comfy", lambda **k: order.append("reap") or ("1", ""))
+    assert host.start_live_comfy(clock=lambda: 0, sleep=lambda _: None)
+    assert order == ["reap", ("start", "comfyui")]

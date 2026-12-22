@@ -277,6 +277,63 @@ class ComfyLlamaEngine:
 # ---------------------------------------------------------------- host
 
 
+LIVE_COMFY_PORT = 8188
+COMFY_DIR = os.environ.get("COMFY_DIR", r"D:\comfy\comfy-fast")
+COMFY_BASE_PYTHON = os.environ.get(
+    "COMFY_BASE_PYTHON", r"C:\Users\silasfelinus\AppData\Local\Programs\Python\Python310\python.exe")
+
+
+def wait_port_closed(port, seconds, clock=time.monotonic, sleep=time.sleep):
+    deadline = clock() + seconds
+    while port_open(port) and clock() < deadline:
+        sleep(2)
+    return not port_open(port)
+
+
+def listening_pid(port, run=subprocess.run):
+    """PID listening on a TCP port, from netstat -ano."""
+    try:
+        out = run(["netstat", "-ano", "-p", "TCP"], capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 5 and parts[3].upper() == "LISTENING" and parts[1].rsplit(":", 1)[-1] == str(port):
+            return parts[4]
+    return None
+
+
+def process_command_line(pid, run=subprocess.run):
+    if not str(pid).isdigit():
+        return ""
+    try:
+        return run(["powershell", "-NoProfile", "-NonInteractive", "-Command",
+                    f"(Get-CimInstance Win32_Process -Filter 'ProcessId={pid}').CommandLine"],
+                   capture_output=True, text=True, timeout=60).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def is_live_comfy_engine(command_line, port=LIVE_COMFY_PORT):
+    """Same test as Test-IsComfyEngine in lib/Restart-ComfySupervised.ps1."""
+    line = (command_line or "").lower()
+    if "main.py" not in line:
+        return False
+    return (COMFY_DIR.lower() in line or COMFY_BASE_PYTHON.lower() in line
+            or re.search(rf"--port\s+{port}\b", line) is not None)
+
+
+def reap_live_comfy(port=LIVE_COMFY_PORT, run=subprocess.run, clock=time.monotonic, sleep=time.sleep):
+    """Kill the listener on the live ComfyUI port only if it is positively our ComfyUI engine."""
+    pid = listening_pid(port, run=run)
+    command = process_command_line(pid, run=run) if pid else ""
+    if pid and is_live_comfy_engine(command, port):
+        print(f"stopping leftover ComfyUI engine PID {pid} on port {port}", flush=True)
+        run(["taskkill", "/F", "/T", "/PID", pid], capture_output=True, timeout=60)
+        wait_port_closed(port, 30, clock, sleep)
+    return pid, command
+
+
 class WindowHost(h.LiveHost):
     """LiveHost plus PM2 control of live ComfyUI and the isolated backend process."""
 
@@ -307,11 +364,23 @@ class WindowHost(h.LiveHost):
             if not (GGUF_ROOT / model.gguf_name).is_file():
                 raise h.HandoffAborted(f"staged GGUF missing: {model.gguf_name}; nothing was paused")
 
-    def stop_live_comfy(self):
+    def stop_live_comfy(self, clock=time.monotonic, sleep=time.sleep):
         if self._pm2("stop", "comfyui") != 0:
             raise h.HandoffAborted("pm2 could not stop live ComfyUI")
+        # pm2's Windows stop can return while the engine itself lives on, still
+        # holding 8188 and the GPU (ecosystem.config.js, Restart-ComfySupervised.ps1).
+        if not wait_port_closed(LIVE_COMFY_PORT, 60, clock, sleep):
+            pid, command = reap_live_comfy(clock=clock, sleep=sleep)
+            if port_open(LIVE_COMFY_PORT):
+                what = "ComfyUI" if is_live_comfy_engine(command) else "a process that is not ComfyUI"
+                raise h.HandoffAborted(f"{what} still holds port {LIVE_COMFY_PORT} after pm2 stop"
+                                       f"{' (PID ' + pid + ')' if pid else ''}; stop it, then rerun")
 
-    def start_live_comfy(self):
+    def start_live_comfy(self, clock=time.monotonic, sleep=time.sleep):
+        # We stopped PM2's copy, so a ComfyUI on 8188 now is a leftover engine;
+        # starting PM2's copy on top of it only crash-loops on "port in use".
+        if port_open(LIVE_COMFY_PORT):
+            reap_live_comfy(clock=clock, sleep=sleep)
         return self._pm2("start", "comfyui") == 0
 
     def live_comfy_ready(self):
