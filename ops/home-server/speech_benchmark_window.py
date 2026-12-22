@@ -204,6 +204,22 @@ def check_model_dirs(dirs):
                                    "nothing was paused") from None
 
 
+LIVE_COMFY_PORT = 8188
+
+
+def listening_pid(port, run=subprocess.run):
+    """PID that listens on a loopback or any-address port, from netstat -ano."""
+    try:
+        out = run(["netstat", "-ano", "-p", "TCP"], capture_output=True, text=True, timeout=30).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    for line in out.splitlines():
+        parts = line.split()
+        if len(parts) >= 5 and parts[3].upper() == "LISTENING" and parts[1].rsplit(":", 1)[-1] == str(port):
+            return parts[4]
+    return None
+
+
 class SpeechHost(tbw.WindowHost):
     """Live host plus PM2 control of live ComfyUI and the isolated speech process."""
 
@@ -226,6 +242,18 @@ class SpeechHost(tbw.WindowHost):
                               text=True, timeout=60).stdout.strip()
         if head != speech.NODE_COMMIT:
             raise h.HandoffAborted("speech node is not at the pinned commit; nothing was paused")
+
+    def stop_live_comfy(self, clock=time.monotonic, sleep=time.sleep):
+        super().stop_live_comfy()
+        # A ComfyUI started outside PM2 survives "pm2 stop comfyui" and keeps
+        # the GPU (third Ferngrotto window, 2026-12-22, PID 12148 on 8188).
+        deadline = clock() + 60
+        while tbw.port_open(LIVE_COMFY_PORT) and clock() < deadline:
+            sleep(2)
+        if tbw.port_open(LIVE_COMFY_PORT):
+            pid = listening_pid(LIVE_COMFY_PORT)
+            raise h.HandoffAborted(f"something outside PM2 still serves ComfyUI's port {LIVE_COMFY_PORT}"
+                                   f"{' (PID ' + pid + ')' if pid else ''}; stop it, then rerun")
 
     def start_bench(self):
         args = [self.bench_python, "-s", "main.py", "--listen", "127.0.0.1", "--port", str(SPEECH_PORT),
@@ -355,8 +383,8 @@ def run_window(host, engine, session, authorization, *, sizes=SIZES, cycles=2, r
             if stop_live:
                 def take_gpu():
                     nonlocal stopped_live
+                    stopped_live = True  # restart PM2's copy even if the stop check aborts
                     host.stop_live_comfy()
-                    stopped_live = True
                 host.comfy_free = take_gpu
             handoff.acquire(report)
             for cycle in range(cycles):

@@ -156,3 +156,21 @@ def test_model_folder_check_stops_before_art_is_paused(tmp_path, monkeypatch):
     monkeypatch.setattr(window.os, "listdir", denied)
     with pytest.raises(h.HandoffAborted, match="icacls"):
         window.check_model_dirs([good])
+
+
+def test_stray_comfyui_on_8188_stops_the_window_and_is_named(monkeypatch):
+    host = window.SpeechHost.__new__(window.SpeechHost)
+    monkeypatch.setattr(window.tbw.WindowHost, "stop_live_comfy", lambda self: None)
+    monkeypatch.setattr(window.tbw, "port_open", lambda port: port == 8188)
+    monkeypatch.setattr(window, "listening_pid", lambda port: "12148")
+    t = iter(range(0, 1000, 10))
+    with pytest.raises(h.HandoffAborted, match="PID 12148"):
+        host.stop_live_comfy(clock=lambda: next(t), sleep=lambda _: None)
+
+
+def test_listening_pid_reads_netstat():
+    class Done:
+        stdout = ("  TCP    0.0.0.0:8187    0.0.0.0:0    LISTENING    1\n"
+                  "  TCP    127.0.0.1:8188  0.0.0.0:0    LISTENING    12148\n")
+    assert window.listening_pid(8188, run=lambda *a, **k: Done()) == "12148"
+    assert window.listening_pid(9999, run=lambda *a, **k: Done()) is None
