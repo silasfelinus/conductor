@@ -12,6 +12,8 @@ TARGET_TRIANGLES = 90_000
 MAX_SOURCE_TRIANGLES = 2_000_000
 # Islands smaller than this share of the source are specks, not parts.
 FLOATER_SHARE = 0.01
+COLLAPSE_PASSES = 4
+REMESH_HEADROOM = 1.5
 
 
 class Reject(ValueError):
@@ -145,6 +147,49 @@ def drop_floaters(objects, source_triangles):
     return survivors, remaining
 
 
+def triangle_count(objects):
+    total = 0
+    for obj in objects:
+        obj.data.calc_loop_triangles()
+        total += len(obj.data.loop_triangles)
+    return total
+
+
+def apply_modifier(objects, kind, **settings):
+    for obj in objects:
+        bpy.ops.object.select_all(action="DESELECT")
+        obj.select_set(True)
+        bpy.context.view_layer.objects.active = obj
+        modifier = obj.modifiers.new(name="Holodeck runtime budget", type=kind)
+        for key, value in settings.items():
+            setattr(modifier, key, value)
+        if bpy.ops.object.modifier_apply(modifier=modifier.name) != {"FINISHED"}:
+            raise Reject("simplify-failed")
+
+
+def remesh(objects, target):
+    """Voxel-rebuild each object so the whole model lands near the target."""
+    areas = []
+    for obj in objects:
+        # Work in world units so one voxel size means the same everywhere.
+        obj.data.transform(obj.matrix_world)
+        obj.matrix_world.identity()
+        areas.append(sum(polygon.area for polygon in obj.data.polygons))
+    total = sum(areas)
+    if not math.isfinite(total) or total <= 0:
+        raise Reject("simplify-failed")
+    # A voxel quad is two triangles; aim a little above the target and let
+    # one collapse pass on the now-clean surface finish the job.
+    voxel = math.sqrt(2 * total / (REMESH_HEADROOM * target))
+    apply_modifier(objects, "REMESH", mode="VOXEL", voxel_size=voxel, adaptivity=0.0)
+    for obj in [obj for obj in objects if not obj.data.polygons]:
+        objects.remove(obj)
+        bpy.data.objects.remove(obj, do_unlink=True)
+    if not objects:
+        raise Reject("simplify-failed")
+    return triangle_count(objects)
+
+
 def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limit=MAX_TRIANGLES):
     # Only geometry is admitted by this pilot. Original bytes remain immutable.
     # glTF import keeps one vertex per face corner wherever normals split, so
@@ -155,17 +200,27 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
         weld(obj.data, distance)
     objects, remaining = drop_floaters(objects, source_triangles)
     source_open = open_edge_fraction(objects, distance)
-    ratio = min(1.0, target / remaining)
+    current = remaining
+    # Collapse can stall on a raw surface-net decode: #84875 stopped at
+    # 324,724 of a 90,000 target in one pass. Repeat while it still shrinks.
+    for _ in range(COLLAPSE_PASSES):
+        if current <= target:
+            break
+        apply_modifier(objects, "DECIMATE", decimate_type="COLLAPSE",
+                       ratio=min(1.0, target / current), use_collapse_triangulate=True)
+        after = triangle_count(objects)
+        stalled = after > current * 0.95
+        current = after
+        if stalled:
+            break
+    if current > limit:
+        # Still blocked: rebuild the surface on a voxel grid sized for the
+        # budget, which drops the tangled topology collapse cannot pass.
+        current = remesh(objects, target)
+        if current > target:
+            apply_modifier(objects, "DECIMATE", decimate_type="COLLAPSE",
+                           ratio=target / current, use_collapse_triangulate=True)
     for obj in objects:
-        bpy.ops.object.select_all(action="DESELECT")
-        obj.select_set(True)
-        bpy.context.view_layer.objects.active = obj
-        modifier = obj.modifiers.new(name="Holodeck runtime budget", type="DECIMATE")
-        modifier.decimate_type = "COLLAPSE"
-        modifier.ratio = ratio
-        modifier.use_collapse_triangulate = True
-        if bpy.ops.object.modifier_apply(modifier=modifier.name) != {"FINISHED"}:
-            raise Reject("simplify-failed")
         obj.data.shade_smooth()
     if open_edge_fraction(objects, distance) > max(source_open * 1.5, 0.02):
         raise Reject("surface-torn")
