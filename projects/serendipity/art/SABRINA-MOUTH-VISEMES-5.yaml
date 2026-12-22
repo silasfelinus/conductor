@@ -1,0 +1,94 @@
+# Serendipity t-053 round 5 (2026-12-22 PT): Sabrina's tongue again, gentler. Round 4 kept her lip color
+# at denoise 0.75 and 0.88, but every tongue take painted white or pink scribble marks on the lower lip. Round 5 keeps
+# more of the original lips (denoise 0.62, 0.68, 0.72), so their own soft sheen carries over. Same box ([0.405, 0.262, 0.575, 0.35]).
+# Private, mature ledger, no conversation text.
+round: serendipity-sabrina-mouth-visemes-5
+supersedes_round: serendipity-sabrina-mouth-visemes-4
+project_slug: serendipity
+task: t-053
+designer: Serendipity companion mouth shapes
+auto_submit: true
+priority: 5
+is_public: false
+is_mature: true
+cast_loras: false
+lanes:
+- key: kontext-mouth
+  label: Flux Kontext masked mouth edit of the Sabrina narrator portrait
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+subjects:
+- key: sabrina-mouth-tongue-5a
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue (round 5, take a)'
+  asset: serendipity/narrators/sabrina-mouth-tongue-5a
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813806
+  denoise: 0.62
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only the shape of her lips and mouth. Lips parted in a small opening with the teeth slightly apart
+    and the tip of the tongue just visible behind the upper front teeth, the shape of saying t, d, n or l. Her lips keep
+    exactly the color, finish and soft painted shading they have in the portrait; only their shape changes. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework.'
+  pass: The mouth clearly reads as the tongue viseme, keeps the portrait's own lip color and shading, sits where the original
+    mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or sparkles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-tongue-5b
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue (round 5, take b)'
+  asset: serendipity/narrators/sabrina-mouth-tongue-5b
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813807
+  denoise: 0.68
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only the shape of her lips and mouth. Lips parted in a small opening with the teeth slightly apart
+    and the tip of the tongue just visible behind the upper front teeth, the shape of saying t, d, n or l. Her lips keep
+    exactly the color, finish and soft painted shading they have in the portrait; only their shape changes. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework.'
+  pass: The mouth clearly reads as the tongue viseme, keeps the portrait's own lip color and shading, sits where the original
+    mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or sparkles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
+- key: sabrina-mouth-tongue-5c
+  lane: kontext-mouth
+  entity: illustration
+  title: 'Sabrina mouth shape: tongue (round 5, take c)'
+  asset: serendipity/narrators/sabrina-mouth-tongue-5c
+  source_image_id: 290047
+  source_art_job_id: 83774
+  size: 832x1248
+  seed: 813808
+  denoise: 0.72
+  mask_box:
+  - 0.405
+  - 0.262
+  - 0.575
+  - 0.35
+  prompt_prose: 'Change only the shape of her lips and mouth. Lips parted in a small opening with the teeth slightly apart
+    and the tip of the tongue just visible behind the upper front teeth, the shape of saying t, d, n or l. Her lips keep
+    exactly the color, finish and soft painted shading they have in the portrait; only their shape changes. Keep everything
+    else exactly the same: Sabrina Casanova, with warm olive skin, elegant smile lines and gothic makeup, the same nose,
+    chin line, cheeks and skin tone, the same lighting and the same refined painted linework.'
+  pass: The mouth clearly reads as the tongue viseme, keeps the portrait's own lip color and shading, sits where the original
+    mouth sits and blends into the unchanged face at the box edge.
+  fail: A different viseme, a changed lip color, streaks or sparkles on the lips, a moved or doubled mouth, a seam or color
+    shift at the box edge.
