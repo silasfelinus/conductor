@@ -2,7 +2,8 @@
 
 From Silas's design of 2026-12-22 PT. The whole design is here. Where its newer part (the title, the
 Department, Dimensional Contraband, the interface names) differed from the older part, the newer part won.
-Numbers are his initial targets. Text marked **Agent note** was added while registering the project.
+Numbers are his initial targets. Text marked **Agent note** was added while registering the project. Later
+additions carry their date.
 
 - **Title:** Finders Keepers. Long form: *Finders Keepers: The Department of Misplaced Things*.
 - **What it is:** an absurdist VR scavenger hunt through the misplaced objects of the multiverse.
@@ -14,7 +15,7 @@ Numbers are his initial targets. Text marked **Agent note** was added while regi
   entertain people who are not particularly good at finding things.
 
 Sections: [Department](#1-the-department-of-misplaced-things), [loop](#2-core-gameplay-loop),
-[worlds](#3-the-worlds), [rooms](#4-physical-room-design), [difficulty](#5-escalating-difficulty),
+[worlds](#3-the-worlds), [constellations](#find-the-constellations), [rooms](#4-physical-room-design), [difficulty](#5-escalating-difficulty),
 [challenges](#6-challenge-types), [randomization](#7-randomization-that-works), [CHOMP](#8-chomp-the-magical-shredder),
 [progression](#9-progression-and-rewards), [entrances](#10-superfamous-map-and-hub-launcher),
 [assets](#11-asset-production), [Hunt Workshop](#12-hunt-workshop), [technical](#13-technical-priorities),
@@ -113,6 +114,38 @@ location should mainly mean supplying assets, spawn zones and challenge definiti
 **First, three genuinely polished experiences:** the haystack tutorial, the creepy curio shop and the rubber
 duck arena. Together they establish the interaction mechanics, complex object searches and large-scale
 procedural population before the more elaborate worlds.
+
+### Find the constellations
+
+Silas, 2026-12-23 PT: "Also another finding minigame; there should be find the constellations! Silly ones"
+
+And how it plays: "All you need to do is connect two stars. If they match the equivalent two stars colored in the
+constellation, then it scores. Advanced mode gives fail if too many wrong guesses"
+
+So, by his rule:
+
+1. The player is shown a silly constellation with two of its stars colored.
+2. They find that constellation in the sky and connect the same two stars.
+3. A match scores. Any other pair is a wrong guess.
+4. In **advanced mode**, too many wrong guesses fails the hunt.
+
+**Agent note.** The rest is suggestion, and any of it can change.
+
+- **Where:** the night sky over the farm, so it shares the haystack's part of the city. Working title:
+  *Constellation Prize*. The Department has filed the sky wrong.
+- **What is different:** the player looks up, and nothing is grabbed or fed to CHOMP.
+- **Connecting:** point at one star, then the other, in either order. The line catches the nearest star, and a
+  wrong one drops away. On a match the constellation lights up as its picture.
+- **Starter names:** the Lesser Spatula, Orion's Other Belt, the Shopping Trolley With One Bad Wheel, Gary.
+- **Guesses:** outside advanced mode, wrong guesses lower accuracy and never end the hunt. In advanced mode, start
+  with three wrong guesses for the whole hunt and tune it by playing. Points and medals work as in other hunts.
+- **Harder skies:** more decoy stars, tilted figures, near-identical pairs, a sky that slowly turns.
+- **Seated and standing:** every figure sits in front of the player, in a band that needs no craned neck. Snap turn
+  or a turning sky brings the rest round. It needs no floor space, so it suits the seated mode especially well.
+- **Desktop:** drag to look, click two stars, or step between stars with the keyboard.
+- **Fairness:** the right pair is always in the sky and only one pair is right: decoys never make the same figure by
+  chance. The two marked stars differ by shape as well as color.
+- **Challenge types that fit:** Classic Hunt, Time Attack, Memory Hunt, Daily Hunt and Zen Hunt.
 
 ## 4. Physical room design
 
@@ -248,18 +281,23 @@ physical entrance, original poster art, a medal display, personal bests and a qu
 central Finders Keepers launcher in Holodeck means nobody has to cross the map every time they want to play.
 
 The design calls its district names proposed mappings, not verified locations. The last column is an **agent
-note**: what the city had on 2026-12-22 PT, on the city hub branch (`packages/superfamous/town.ts`, unmerged).
+note**: what the hub city has on Holodeck main `0846229`, 2026-12-23 PT.
 
-| Proposed district | Attraction | Nearest thing in the city now |
+| Proposed district | Attraction | Nearest thing in the hub city now |
 | --- | --- | --- |
-| Rural outskirts | The Haystack Incident | Nothing rural yet |
-| Haunted district | Curiosities & Questionable Decisions | The Frontier, west, toward the cemetery |
-| Enchanted woodland | Fairy Difficult | No woodland yet |
-| Amusement district | What the Duck?! | Encore Avenue, north, by the arcade |
-| Commercial district | The Inconvenience Store | Shop fronts on every avenue, no one district |
-| Waterfront | Atlantis Lost & Found | The Deep End, south |
+| Rural outskirts | The Haystack Incident | A farm, being added past the last buildings |
+| Haunted district | Curiosities & Questionable Decisions | Slag Causeway, west, toward the Famous Last Words cemetery |
+| Enchanted woodland | Fairy Difficult | Woods, being added |
+| Amusement district | What the Duck?! | The Beautiful Catastrophe, a circus tent to the east, or the arcade on Splice Avenue |
+| Commercial district | The Inconvenience Store | Crown Market, south-east |
+| Waterfront | Atlantis Lost & Found | The Long Drain, south, in the Undertow |
 | Science district | Labsolutely Not | Accident Labs, east |
-| Central landmark | The Museum of Everything Else | The crossing where visitors arrive |
+| Central landmark | The Museum of Everything Else | The crossing where visitors arrive, by Slim Tower |
+
+**The hub changed on 2026-12-23 PT.** The city built for Superfamous is now Slime City, the place where Holodeck
+starts, and Superfamous stands above its smog, reached by a lift. So the design's "Superfamous world map" is
+this city, and entrances follow its place bible, `docs/slime-city-streets.md` in Holodeck. The same day Silas said yes
+to adding a farm and woods; the Holodeck project is building both, each with a spot kept for its entrance.
 
 The city belongs to the Holodeck project (holodeck/t-053 and its hub work). This project asks for entrances and
 does not edit the city's plan. See t-002 and t-019.
@@ -318,7 +356,9 @@ mean hundreds of continuously simulated rigid bodies.
 | Room editor | `packages/room-editor` (draft, undo, validation) | Spawn zones, tags, presets |
 | Asset sources | Approved catalogue on the tablet, Unreal library (holodeck m11), `tools/open-assets.mjs`, house kit, ArtJob mesh lane | Searchable attributes |
 | Saves, quests, achievements | Kind Robots `utils/gameSaves`, `utils/quests`, achievements catalog | Register this game |
-| A way in from the hub | Gates in the launch hub; `PLACES` in the city hub branch | This game's own entries |
+| Pointing at small far things | Telekinesis aim, `packages/superfamous/loose.ts` | Lines that catch on stars |
+| Night sky | `skyShader.ts` and the sky programs | Stars that can be pointed at; today's are only painted |
+| A way in from the hub | `PLACES` and doors in `packages/superfamous/town.ts` | This game's own entries |
 
 ## 15. Where the design and what exists disagree
 
@@ -326,7 +366,8 @@ mean hundreds of continuously simulated rigid bodies.
 
 1. **Three experiences first, but the listed vertical slice had two.** The duck arena moves into m2, and nothing
    in the wider worlds starts before it.
-2. **"5 milestones, 22 tasks" but 3 + 4 + 5 + 4 + 5 is 21.** The duck arena is the 22nd.
+2. **"5 milestones, 22 tasks" but 3 + 4 + 5 + 4 + 5 is 21.** The duck arena is the 22nd. The constellations,
+   added a day later, are the 23rd.
 3. **Room size limit.** A Holodeck room holds at most 256 objects (`packages/scene-protocol`), below Hard and
    above. Hunt rooms are therefore generated from a seed on the device and never stored as room objects.
 4. **Moving objects.** The shared-room move is a lease with quarter-metre steps, no physics. It cannot carry a
@@ -349,7 +390,7 @@ None of these blocks work.
   closes the campaign with a final Incident Report that differs with how the player worked. Only Silas can
   waive the row.
 - **Player character.** Suggestion: the employee identification card is the character maker (name, photo, title).
-- **Woodland and countryside.** Does the city gain a rural edge and a wood, or do those two attractions take
-  ordinary shop fronts?
+- **Constellations.** How it plays is settled. Title, names, place and the number of wrong guesses in advanced
+  mode are suggestions so far (section 3).
 - **Other names considered:** Seek & Shred, Lost & Frowned, Object Objection, Where the Heck?!, The Department of
   Misplaced Things, Finders Feeders, Everything Must Go!
