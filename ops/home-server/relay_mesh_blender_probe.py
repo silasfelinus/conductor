@@ -14,6 +14,9 @@ MAX_SOURCE_TRIANGLES = 2_000_000
 FLOATER_SHARE = 0.01
 COLLAPSE_PASSES = 4
 REMESH_HEADROOM = 1.5
+# Faces this small against the object's own size are slivers that round to
+# zero area once the GLB stores float32 positions.
+SLIVER_SHARE = 1e-5
 
 
 class Reject(ValueError):
@@ -190,6 +193,42 @@ def remesh(objects, target):
     return triangle_count(objects)
 
 
+def local_diagonal(mesh):
+    points = [vertex.co for vertex in mesh.vertices]
+    low = [min(point[i] for point in points) for i in range(3)]
+    high = [max(point[i] for point in points) for i in range(3)]
+    return math.dist(low, high)
+
+
+def drop_slivers(objects):
+    """Collapse or delete the zero-area faces that collapse and remesh leave.
+
+    #84972 simplified within budget and was then refused as
+    degenerate-triangle: repeated collapse leaves needle faces whose area
+    is zero, or rounds to zero in the exported float32 positions.
+    """
+    for obj in objects:
+        mesh = obj.data
+        size = max(local_diagonal(mesh) * SLIVER_SHARE, 1e-12)
+        shape = bmesh.new()
+        shape.from_mesh(mesh)
+        bmesh.ops.dissolve_degenerate(shape, dist=size, edges=shape.edges[:])
+        slivers = [face for face in shape.faces
+                   if not math.isfinite(face.calc_area()) or face.calc_area() <= size * size]
+        if slivers:
+            bmesh.ops.delete(shape, geom=slivers, context="FACES")
+        loose = [vertex for vertex in shape.verts if not vertex.link_faces]
+        if loose:
+            bmesh.ops.delete(shape, geom=loose, context="VERTS")
+        shape.to_mesh(mesh)
+        shape.free()
+    for obj in [obj for obj in objects if not obj.data.polygons]:
+        objects.remove(obj)
+        bpy.data.objects.remove(obj, do_unlink=True)
+    if not objects:
+        raise Reject("simplify-failed")
+
+
 def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limit=MAX_TRIANGLES):
     # Only geometry is admitted by this pilot. Original bytes remain immutable.
     # glTF import keeps one vertex per face corner wherever normals split, so
@@ -220,6 +259,7 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
         if current > target:
             apply_modifier(objects, "DECIMATE", decimate_type="COLLAPSE",
                            ratio=target / current, use_collapse_triangulate=True)
+    drop_slivers(objects)
     for obj in objects:
         obj.data.shade_smooth()
     if open_edge_fraction(objects, distance) > max(source_open * 1.5, 0.02):
