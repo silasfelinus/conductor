@@ -29,6 +29,12 @@ notes_from_silas: |
   and the jump orbs should be higher up and placed more often so you can chain them together and stay
   in the air"
 
+  2026-12-23, Ronin, after the fifth version: "the camera still flips I want the enemy and assist
+  designs without the eyes not the player design i like the player change the audio to be better and
+  less retro the orbs should be placed randomly in the sky and there should be more enemies and the
+  enemies should have a lesser chance of getting picked to be one of the cards if they are already in
+  the game"
+
 milestones:
   - id: m1
     title: "SHAPE - playable first version and design brief"
@@ -92,6 +98,20 @@ tasks:
       Ronin's request of 2026-12-23. The camera flip is most likely a false mouse report from the
       browser; it was not reproduced on a real mouse, so reopen if it still happens. Built in
       https://github.com/silasfelinus/kind_robots/pull/7814
+
+  - id: t-015
+    milestone: m2
+    title: "Camera flips, six new enemies, new sound and random orbs"
+    status: done
+    depends_on: t-014
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. The first camera fix was not enough. This one also limits how
+      fast the view can turn and counts false mouse jumps on the pause screen, so ask for that number
+      if it still happens. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7815
 
   - id: t-003
     milestone: m2
