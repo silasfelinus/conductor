@@ -77,6 +77,13 @@ are rejected (verdicts in the ledger).
 steady whole loop from standing pose 290713 with one blade and one boot throughout
 (frame 32 repeats frame 0). Her jump and hurt clips are rejected (verdicts in the
 ledger), so every other Nova pose keeps the painted art.
+
+2026-12-23 PT review of GEN2-HEROINE-RUN-LOOP-2, GEN2-HODAN-MOTION-2, GEN2-JIWOO-MOTION-5
+and GEN2-NOVA-MOTION-1: whole-loop runs KEEP for Hodan 291123, Odette 291126, Marisol 291128
+and Tala 291130 (frames 0-31; frame 32 repeats frame 0). Ji-woo run 291125 repeats a frame
+about every fourth step, so its spans drop the repeats (25 frames). Hodan climb 291132 keeps
+frames 0-31, and Hodan skid 291134 keeps the planted brace, frames 6-16 (0-3 smear). Ji-woo's
+climbs and Nova's runs are rejected (verdicts in the ledgers).
 """
 
 from __future__ import annotations
@@ -118,8 +125,9 @@ HEROINES = {
             "skid": (289087,),
             "hurt": (289088,),
             "climb": (289313, 289314),
+            "run": (291128,),
         },
-        "source_frames": {289088: (3, 16)},
+        "source_frames": {289088: (3, 16), 291128: (0, 31)},
     },
     "tala": {
         "clips": {
@@ -128,8 +136,9 @@ HEROINES = {
             "landing": (289091,),
             "skid": (289094,),
             "hurt": (289095,),
+            "run": (291130,),
         },
-        "source_frames": {289094: (2, 12), 289095: (3, 16)},
+        "source_frames": {289094: (2, 12), 289095: (3, 16), 291130: (0, 31)},
     },
     "jiwoo": {
         "clips": {
@@ -138,11 +147,13 @@ HEROINES = {
             "landing": (290249,),
             "skid": (290440,),
             "hurt": (290316,),
+            "run": (291125,),
         },
         "source_frames": {
             290183: ((0, 1), (6, 16)),
             290440: (8, 16),
             290316: (8, 16),
+            291125: ((0, 2), (4, 6), (8, 11), (13, 15), (17, 19), (21, 24), (26, 28), (30, 31)),
         },
     },
     "odette": {
@@ -150,8 +161,9 @@ HEROINES = {
             "idle": (290252,),
             "jump": (290318,),
             "hurt": (290324,),
+            "run": (291126,),
         },
-        "source_frames": {290324: (4, 16)},
+        "source_frames": {290324: (4, 16), 291126: (0, 31)},
     },
     "hodan": {
         "clips": {
@@ -159,8 +171,11 @@ HEROINES = {
             "jump": (290340,),
             "landing": (290342,),
             "hurt": (290443,),
+            "run": (291123,),
+            "climb": (291132,),
+            "skid": (291134,),
         },
-        "source_frames": {290443: (8, 16)},
+        "source_frames": {290443: (8, 16), 291123: (0, 31), 291132: (0, 31), 291134: (6, 16)},
     },
     "priya": {
         "clips": {
