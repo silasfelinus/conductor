@@ -119,26 +119,33 @@ procedural population before the more elaborate worlds.
 
 Silas, 2026-12-23 PT: "Also another finding minigame; there should be find the constellations! Silly ones"
 
-**Agent note.** That sentence is the whole of his direction. Everything below is a suggestion he has not answered,
-and any of it can change.
+And how it plays: "All you need to do is connect two stars. If they match the equivalent two stars colored in the
+constellation, then it scores. Advanced mode gives fail if too many wrong guesses"
+
+So, by his rule:
+
+1. The player is shown a silly constellation with two of its stars colored.
+2. They find that constellation in the sky and connect the same two stars.
+3. A match scores. Any other pair is a wrong guess.
+4. In **advanced mode**, too many wrong guesses fails the hunt.
+
+**Agent note.** The rest is suggestion, and any of it can change.
 
 - **Where:** the night sky over the farm, so it shares the haystack's part of the city. Working title:
   *Constellation Prize*. The Department has filed the sky wrong.
-- **What is different:** the player looks up, and nothing is grabbed or fed to CHOMP. The Recovery Manifest shows a
-  silly picture or a clue, and the player finds its stars among many others.
-- **How it plays:** point at a star and trace to the next. The line catches the nearest star, a wrong link drops
-  away, and a finished constellation lights up as its picture.
+- **What is different:** the player looks up, and nothing is grabbed or fed to CHOMP.
+- **Connecting:** point at one star, then the other, in either order. The line catches the nearest star, and a
+  wrong one drops away. On a match the constellation lights up as its picture.
 - **Starter names:** the Lesser Spatula, Orion's Other Belt, the Shopping Trolley With One Bad Wheel, Gary.
-- **Scoring:** the same points and medals as the other hunts, from time, difficulty and accuracy. Accuracy counts
-  wrong links in place of wrong objects. A hint shows one star and lowers the medal, not the fun.
-- **Harder skies:** more and brighter decoy stars, tilted figures, near-identical pairs, a clue without a picture, a
-  sky that slowly turns.
+- **Guesses:** outside advanced mode, wrong guesses lower accuracy and never end the hunt. In advanced mode, start
+  with three wrong guesses for the whole hunt and tune it by playing. Points and medals work as in other hunts.
+- **Harder skies:** more decoy stars, tilted figures, near-identical pairs, a sky that slowly turns.
 - **Seated and standing:** every figure sits in front of the player, in a band that needs no craned neck. Snap turn
-  or a turning sky brings the rest round. It needs no floor space, so it suits the seated mode best of all.
-- **Desktop:** drag to look, click or drag from star to star, or step between stars with the keyboard.
-- **Fairness:** a seed never makes the same figure twice from decoys, never hides one below the horizon, and never
-  relies on color or brightness alone.
-- **Challenge types that fit:** Classic Hunt, Time Attack, Odd One Out, Memory Hunt, Daily Hunt and Zen Hunt.
+  or a turning sky brings the rest round. It needs no floor space, so it suits the seated mode especially well.
+- **Desktop:** drag to look, click two stars, or step between stars with the keyboard.
+- **Fairness:** the right pair is always in the sky and only one pair is right: decoys never make the same figure by
+  chance. The two marked stars differ by shape as well as color.
+- **Challenge types that fit:** Classic Hunt, Time Attack, Memory Hunt, Daily Hunt and Zen Hunt.
 
 ## 4. Physical room design
 
@@ -349,7 +356,7 @@ mean hundreds of continuously simulated rigid bodies.
 | Room editor | `packages/room-editor` (draft, undo, validation) | Spawn zones, tags, presets |
 | Asset sources | Approved catalogue on the tablet, Unreal library (holodeck m11), `tools/open-assets.mjs`, house kit, ArtJob mesh lane | Searchable attributes |
 | Saves, quests, achievements | Kind Robots `utils/gameSaves`, `utils/quests`, achievements catalog | Register this game |
-| Tracing a shape in the air | Drawn spells, `packages/superfamous/runes.ts` | Lines that catch on stars |
+| Pointing at small far things | Telekinesis aim, `packages/superfamous/loose.ts` | Lines that catch on stars |
 | Night sky | `skyShader.ts` and the sky programs | Stars that can be pointed at; today's are only painted |
 | A way in from the hub | `PLACES` and doors in `packages/superfamous/town.ts` | This game's own entries |
 
@@ -383,6 +390,7 @@ None of these blocks work.
   closes the campaign with a final Incident Report that differs with how the player worked. Only Silas can
   waive the row.
 - **Player character.** Suggestion: the employee identification card is the character maker (name, photo, title).
-- **Constellations.** Title, names, place and way of playing are suggestions so far (section 3).
+- **Constellations.** How it plays is settled. Title, names, place and the number of wrong guesses in advanced
+  mode are suggestions so far (section 3).
 - **Other names considered:** Seek & Shred, Lost & Frowned, Object Objection, Where the Heck?!, The Department of
   Misplaced Things, Finders Feeders, Everything Must Go!
