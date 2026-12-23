@@ -2466,6 +2466,22 @@ tasks:
 
       Full history: projects/holodeck/HISTORY.md#t-135
     updated: '2026-12-22T14:09:12Z'
+  - id: t-137
+    milestone: m6
+    title: "Movies and TV kept in step with Plex: place, watched marks, Watchlist and categories"
+    status: done
+    claimed_by: 2026-12-23T014200Z-holodeck-t137-plex-7a31
+    claimed_at: '2026-12-23T01:42:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-133]
+    acceptance: >-
+      A person who links their own Plex has one place in a film or episode, whichever of the two they watched it on, and one set of watched marks. A bookmark adds to and takes from their Plex Watchlist. Plex's Continue watching, Watchlist, collections and genres are shelves on the page and the tablet. Each sign-in is used only for the Kind Robots account it was linked for, and mature libraries take no part. Without Plex nothing changes. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "Same situation with plex: can we actually get synced with plex playtimes? Watchlist? Categories?"
+
+      Holodeck #322 merged 2026-12-23. Tested with a stand-in for Plex in unit tests and the browser smoke on an emulated headset; not yet against a real Plex server, Plex's own Watchlist service (undocumented by Plex) or a physical headset. The owner still runs tools/plex-setup.mjs once on Ferngrotto.
+    updated: '2026-12-23T02:37:00Z'
   - id: t-136
     milestone: m6
     title: "Audiobooks in the media library, with the place kept in step with Audiobookshelf"
