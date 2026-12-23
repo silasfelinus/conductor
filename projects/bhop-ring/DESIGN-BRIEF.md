@@ -37,28 +37,29 @@ and scores 75%.
 
 ## Enemies
 
-| Enemy | Threat | What it does |
-| --- | --- | --- |
-| Sweeper | 1 | Rolls around on a fixed track; too tall to hop |
-| Glue Slug | 1 | Leaves glue that halves your speed if you land in it |
-| Lobber | 1 | Throws orbs where you are heading |
-| Mine Layer | 1 | Wanders and drops mines |
-| Boulder | 1 | Rolls out from the middle, straight at you |
-| Laser Fence | 1 | A tall laser that blinks on and off |
-| Dust Hound | 2 | Chases you, turns badly |
-| Spinner | 2 | Sweeps a low beam around the middle; hop it |
-| Stomper | 2 | Slams out a ring; hop it |
-| Wall Builder | 2 | Raises walls in front of you |
-| Gatekeeper | 2 | Puts a turning wall with four gaps around the middle |
-| Ram | 2 | Lines you up, then charges in a straight line |
-| Sky Ray | 2 | Hunts you in the air; cannot reach the ground |
-| Swarm | 2 | Nine little biters that spread out |
-| Mole | 3 | Tunnels under you and bursts out |
-| Shy One | 3 | Rushes you only when you look away |
-| Magnet | 3 | Drags you toward it |
-| Storm Cloud | 3 | Marks a spot ahead of you, then strikes it with lightning |
+| Enemy | What it does |
+| --- | --- |
+| Sweeper | Rolls back and forth across your way; too tall to hop |
+| Glue Slug | Crosses your path, leaving glue that halves your speed if you land in it |
+| Lobber | Throws orbs where you are heading |
+| Mine Layer | Crosses your path, dropping mines |
+| Boulder | Rolls out from the middle, straight at you |
+| Laser Fence | A tall laser that blinks on and off |
+| Dust Hound | Chases you, turns badly |
+| Spinner | Sweeps a low beam around the middle; hop it |
+| Stomper | Slams out a ring; hop it |
+| Wall Builder | Raises walls in front of you |
+| Gatekeeper | Puts a turning wall with three gaps around the middle |
+| Ram | Lines you up, then charges in a straight line |
+| Sky Ray | Swoops low and follows you up high; cannot reach the ground |
+| Swarm | Seven little biters that spread out |
+| Mole | Tunnels under you and bursts out |
+| Shy One | Rushes you only when you look away |
+| Magnet | Drags you toward it |
+| Storm Cloud | Marks a spot ahead of you, then strikes it with lightning |
 
-Threat 3 enemies are offered from round 3. An enemy already in the run is a
+All enemies are meant to be about as dangerous, and each is worth the same
+points. Any of them can be offered from round 1. An enemy already in the run is a
 quarter as likely to be offered, and less again each time it is picked. Walls stop the player and never hurt.
 They also stop hounds, stompers, the Shy One and thrown orbs. However many
 builders are drafted, walls rise at least 1.3 seconds apart.
@@ -72,6 +73,11 @@ builders are drafted, walls rise at least 1.3 seconds apart.
 | Speed Strips | Shove you up and toward the middle |
 | Freeze Flakes | Freeze every enemy for three seconds |
 | Warp Doors | Go in the far door, come out near the middle |
+| Bubble Shields | The next hit pops it instead of you; carry two |
+| Glide Wings | Fall slowly for eight seconds while you hold hop |
+| Speed Rings | Hoops in the air that make you much faster |
+| Decoys | Enemies chase it instead of you for five seconds |
+| Shock Bells | Throw enemies back and clear everything nearby |
 
 Everything that helps is green.
 
@@ -85,7 +91,7 @@ Everything that helps is green.
 
 - **Title:** Bhop Ring is the real name.
 - **Drafted enemies pile up** for the whole run.
-- **One hit ends the run.** No hearts.
+- **One hit ends the run.** No hearts. A drafted Bubble Shield is the exception.
 - **Solo game.** No friend challenges. The leaderboard stays.
 - **Look:** a really basic white circle with a blue background. Neon and ice
   stay as options in Settings.
@@ -98,4 +104,5 @@ Everything that helps is green.
 - **No eyes** on enemies or assists. Ronin likes the runner as it is.
 - **Jump orbs** are scattered at random in the sky, close enough to chain.
 - **Sound:** soft and layered, not retro.
+- **Enemies are about equally hard.** No threat levels.
 - **Enemies already in the run** turn up less often on the cards.

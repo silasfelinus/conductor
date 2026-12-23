@@ -35,6 +35,9 @@ notes_from_silas: |
   enemies should have a lesser chance of getting picked to be one of the cards if they are already in
   the game"
 
+  2026-12-23, Ronin, after the sixth version: "add new assists and make all the enemies around the
+  same difficulty"
+
 milestones:
   - id: m1
     title: "SHAPE - playable first version and design brief"
@@ -112,6 +115,19 @@ tasks:
       fast the view can turn and counts false mouse jumps on the pause screen, so ask for that number
       if it still happens. Built in
       https://github.com/silasfelinus/kind_robots/pull/7815
+
+  - id: t-016
+    milestone: m2
+    title: "Five new assists and evenly matched enemies"
+    status: done
+    depends_on: t-015
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. Balance was measured with bots, so real play may still show an
+      enemy that is off. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7823
 
   - id: t-003
     milestone: m2
