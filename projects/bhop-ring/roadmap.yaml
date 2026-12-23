@@ -20,11 +20,11 @@ milestones:
   - id: m1
     title: "SHAPE - playable first version and design brief"
     weight: 25
-    status: in-progress
+    status: done
   - id: m2
     title: "BUILD - full game to the main-game standard"
     weight: 50
-    status: not-started
+    status: in-progress
   - id: m3
     title: "POLISH & SHIP - art, sound, adversarial QA"
     weight: 25
@@ -34,18 +34,18 @@ tasks:
   - id: t-001
     milestone: m1
     title: "First playable: movement, eight enemies, draft, scoring, front end and workshop"
-    status: review
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     note: |-
-      kind_robots branch worker/bhop-ring-first-playable: /play/bhop-ring, /admin/bhop-ring
+      Merged 2026-12-23 in https://github.com/silasfelinus/kind_robots/pull/7805: /play/bhop-ring, /admin/bhop-ring
       (admin and family), 13 achievements, quests, shared account save, arcade score board.
 
   - id: t-003
     milestone: m2
     title: "Tune movement and enemies from workshop notes"
-    status: waiting
+    status: ready
     depends_on: t-001
     owner: null
     passes: 0
@@ -57,7 +57,7 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Arena variety: ramps, gaps, boost pads and themed rings"
-    status: waiting
+    status: ready
     depends_on: t-001
     owner: null
     passes: 0
@@ -67,7 +67,7 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Interactive tutorial for hopping and air strafing"
-    status: waiting
+    status: ready
     depends_on: t-001
     owner: null
     passes: 0
@@ -77,7 +77,7 @@ tasks:
   - id: t-006
     milestone: m2
     title: "Runner customization, unlockables and scrapbook"
-    status: waiting
+    status: ready
     depends_on: t-001
     owner: null
     passes: 0
@@ -112,7 +112,7 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Original generated art: enemies, title, draft cards, badges and navigation"
-    status: waiting
+    status: ready
     depends_on: t-001
     owner: null
     passes: 0
@@ -124,7 +124,7 @@ tasks:
   - id: t-010
     milestone: m3
     title: "Original music and fuller sound"
-    status: waiting
+    status: ready
     depends_on: t-001
     owner: null
     passes: 0
