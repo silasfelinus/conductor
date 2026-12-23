@@ -1,6 +1,6 @@
 # Bhop Ring: Design Brief
 
-Started 2026-12-23 from Ronin's concept. "Bhop Ring" is a working title.
+Started 2026-12-23 from Ronin's concept.
 
 ## The idea
 
@@ -17,8 +17,8 @@ The hook is that every danger in the ring is one you chose.
 3. Reaching the light clears the round and scores it.
 4. You draft one of three enemies. It joins the next round and every one after.
 
-You have three hearts. Every fourth round gives one back. The ring grows from
-85 to 150 metres in radius.
+One hit ends the run. Every round opens at a run, and nothing can hit you in the
+first second. The ring grows from 85 to 150 metres in radius.
 
 ## Movement
 
@@ -48,14 +48,11 @@ Threat 3 enemies are offered from round 3.
 - Workshop: `/admin/bhop-ring`, for admin and family accounts, linked from the
   game page. Builds test rounds and sends notes to Conductor.
 
-## Open questions
+## Ronin's decisions, 2026-12-23
 
-These were agent choices, easy to change:
-
-- **Title.** Is it Bhop Ring?
-- **Do drafted enemies stay all run?** Today they pile up. The other reading of
-  the concept is that each pick lasts one round.
-- **Hits.** Today three hearts; it could be one hit and out.
-- **Solo or with friends?** The main-game standard expects friend challenges
-  unless Silas approves a solo-only game.
-- **Look.** Desert dusk, with midnight neon and frozen aurora as options.
+- **Title:** Bhop Ring is the real name.
+- **Drafted enemies pile up** for the whole run.
+- **One hit ends the run.** No hearts.
+- **Solo game.** No friend challenges. The leaderboard stays.
+- **Look:** a really basic white circle with a blue background. Neon and ice
+  stay as options in Settings.
