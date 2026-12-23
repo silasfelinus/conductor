@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-22T23:17:35.200817+00:00",
+  "generated_at": "2026-12-23T06:14:58.736233+00:00",
   "summary": {
-    "status": "action-needed",
-    "roadmap_errors": 4,
-    "roadmap_warnings": 18,
+    "status": "semantic-review-due",
+    "roadmap_errors": 0,
+    "roadmap_warnings": 20,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
     "project_unresolved": null,
@@ -15,7 +15,7 @@
   "openai_scheduled_agent": {
     "overdue": true,
     "last_activity": "2026-12-06T10:01:07+00:00",
-    "hours_since": 397.27,
+    "hours_since": 404.23,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
@@ -24,8 +24,8 @@
     "due": true,
     "upcoming": false,
     "last_report": "INTENT-AUDIT-2026-12-16.md",
-    "days_since": 6,
-    "days_until_due": -3.0,
+    "days_since": 7,
+    "days_until_due": -4.0,
     "stale_days": 3.0,
     "failed_attempt": null
   },
@@ -35,52 +35,23 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-22T23:17:35.200823+00:00",
+    "generated_at": "2026-12-23T06:14:58.736239+00:00",
     "summary": {
-      "roadmaps": 109,
-      "active_projects": 6,
+      "roadmaps": 111,
+      "active_projects": 7,
       "continuous_projects": 14,
-      "playtest_projects": 22,
-      "tasks": 3900,
-      "ready": 174,
-      "waiting": 184,
+      "playtest_projects": 23,
+      "tasks": 3942,
+      "ready": 188,
+      "waiting": 199,
       "needs_human": 29,
-      "in_progress": 12,
-      "done": 3301,
-      "errors": 4,
-      "warnings": 18,
+      "in_progress": 11,
+      "done": 3315,
+      "errors": 0,
+      "warnings": 20,
       "info": 139
     },
-    "errors": [
-      {
-        "severity": "error",
-        "code": "WAITING_WITH_SATISFIED_DEPS",
-        "project": "kind-band",
-        "task": "t-014",
-        "message": "All dependencies are satisfied; resolver should promote this task to ready."
-      },
-      {
-        "severity": "error",
-        "code": "WAITING_WITH_SATISFIED_DEPS",
-        "project": "kind-band",
-        "task": "t-015",
-        "message": "All dependencies are satisfied; resolver should promote this task to ready."
-      },
-      {
-        "severity": "error",
-        "code": "WAITING_WITH_SATISFIED_DEPS",
-        "project": "kind-band",
-        "task": "t-016",
-        "message": "All dependencies are satisfied; resolver should promote this task to ready."
-      },
-      {
-        "severity": "error",
-        "code": "WAITING_WITH_SATISFIED_DEPS",
-        "project": "kind-band",
-        "task": "t-017",
-        "message": "All dependencies are satisfied; resolver should promote this task to ready."
-      }
-    ],
+    "errors": [],
     "warnings": [
       {
         "severity": "warning",
@@ -91,9 +62,23 @@
       },
       {
         "severity": "warning",
+        "code": "IN_PROGRESS_WITHOUT_TIMESTAMP",
+        "project": "finders-keepers",
+        "task": "t-001",
+        "message": "Claimed/review task has no parseable updated timestamp."
+      },
+      {
+        "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "holodeck",
         "task": "t-029",
+        "message": "Task has remained review for 3 days."
+      },
+      {
+        "severity": "warning",
+        "code": "STALE_IN_PROGRESS",
+        "project": "holodeck",
+        "task": "t-039",
         "message": "Task has remained review for 3 days."
       },
       {
