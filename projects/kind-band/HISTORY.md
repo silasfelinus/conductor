@@ -30,9 +30,21 @@ The foundation for t-009's new lines, t-011's checkpoints and t-017's cuts. Touc
 Done in kind_robots#7795 and holodeck#315: prelude, five interludes, bow and epilogue on one cue timeline (scenes.ts, show.ts, cues.ts, flashes.ts, talk.ts) hung on landmarks.ts. A simulated night runs 14:02, or 14:07 to 14:15 with the recorded voices. Hall cues (t-010) are called by show.hall. Not checked: a real phone, a headset, the pace by ear (t-012).
 <!-- note:end t-013 -->
 
+<<<<<<< Updated upstream
 ## t-019 — Nam Edition: real stakes, a noise meter, a glow that builds and six endings
 
 <!-- note:begin t-019 -->
 Overrides the first version of bible rule 3 (he cannot fail). Checkpoints, practice, volumes, achievements and saves stay with t-011, effect assets with t-017.
 Delivered 2026-12-22 PT by kind_robots#7798 and holodeck#316, with bible section 6a in conductor#9271. Checked: rules tests for silent to perfect nights, both kinds of stop, all six endings and the flash limit; browser screens at three sizes; the microphone in headless Chromium with a made-up sound file (talking warns, silence does not, a refusal plays on); the headset code on a flat page. Not checked: anything by ear, a real room with speakers, a phone, a headset, how hard it feels. t-011 decides whether nam-not-a- sound and nam-row-f count when acts can stop.
 <!-- note:end t-019 -->
+=======
+## t-020
+
+Band Stage: the owner's real drums, keyboard and ukulele, lined up, played and scored. Owner direction 2026-12-23.
+
+- **Layout (holodeck#317):** a mesh-pad kit with hi-hat, crash, ride, kick tower and pedals, all 88 keys and a concert ukulele, at real sizes. Each part moves by hand or by the centimetre; saved per account. Lining up touches the real instrument and moves the player: seven pads the first time, three after, two keys for the keyboard. Tracked hands are drawn once the controllers are down.
+- **Real input and play along (holodeck#320):** TD-17 and MX88 notes over Web MIDI, on the headset's own browser where it allows or through `/gear.html` on a computer and the room service's `/band/live`. The song's own parts fall onto pads and keys, three levels, three speeds, the shared Kind Band scoring. The ukulele is listened to: strums and chords, by microphone or jack. This covers a first piece of t-120 (chord and onset detection for the ukulele); the tuner, the single-note instruments and the measured benchmarks there are still open.
+- **Checked:** unit and room-service suites, CI browser smoke with a pretend kit and microphone, simulated players finishing every part on time and 120 ms late, synthesised strums in every key with room noise, off-screen pictures.
+- **Not checked by a person:** any real instrument, controller and hand-tracking accuracy on real pads, delay and frame rate on Quest 2, whether the Quest browser offers MIDI.
+- **Known limit:** the ride's real size and the exact places of the pads are read by eye; tracing the kit corrects the places, and size is on the Adjust board.
+>>>>>>> Stashed changes
