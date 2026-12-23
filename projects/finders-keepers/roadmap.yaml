@@ -57,8 +57,8 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Shared Holodeck game and Superfamous map contracts"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: []
@@ -69,14 +69,14 @@ tasks:
       not code. Hunt rooms are generated on the device from a seed; they are never stored as scene-protocol
       room objects, which stop at 256. The runtime contract covers entering, leaving, pausing and cleaning up
       a hunt inside the one Holodeck space, without ending VR. A short entrance request lists what the game
-      needs from the hub city: eight attraction entrances with poster, medal display, personal best and quick
-      start, a way into the constellation hunt, plus one launcher. Check it against the city then on Holodeck
-      main (PLACES in packages/superfamous/town.ts, and docs/slime-city-streets.md for its look) and hand it to
-      the Holodeck project; do not edit the city plan here. Decide and record how Kind Robots Play links to a
-      game that runs in Holodeck.
-    note: >-
-      Brief sections 7, 10, 14 and 15. The proposed district names are not city locations; section 10 has the
-      nearest places. The Holodeck project is adding the farm and woods.
+      needs from the city and the hub: eight attraction entrances with poster, medal display, personal best
+      and quick start, plus one launcher. Check it against the city map then on Holodeck main (PLACES in
+      packages/superfamous/town.ts once the hub branch merges) and hand it to the Holodeck project; do not
+      edit the city plan here. Decide and record how Kind Robots Play links to a game that runs in Holodeck.
+    note: "Brief sections 7, 10, 14 and 15. The proposed district names are not city locations."
+    claimed_by: 2026-12-23T09:12:00Z-fk-haystack-7c1e
+    claimed_at: '2026-12-23T09:02:31Z'
+    updated: '2026-12-23T09:02:31Z'
   - id: t-003
     milestone: m1
     title: "Room-scale calibration and accessible interaction"
