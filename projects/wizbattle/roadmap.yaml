@@ -88,13 +88,20 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Stacking mutation draft and body transformation engine"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-003]
     acceptance: >-
       Grant exactly one server-generated mutation after every death, three eligible choices with timeout/default; persist cumulative match-only build through respawn. Data-driven stable IDs, rank and synergies, bounded stats and spawn budgets; readable replicated body/arms changes and VFX without forced camera movement. Reset between matches; verify duplicate, conflict, RNG, death/reconnect and endless cap behavior.
+    note: >-
+      Shipped in holodeck#351: one of three on every fall with a timeout default, stable ids,
+      ranks, nine combos, bounded builds, bodies and arms that show every mutation, reset
+      between matches, tests for offers, bounds, save and carry on. Sending builds to other
+      players belongs to t-008.
+    updated: '2026-12-23T12:03:37Z'
+    implementation_pr: 'silasfelinus/holodeck#351'
   - id: t-006
     milestone: m2
     title: "Complete magical weapon and power roster"
