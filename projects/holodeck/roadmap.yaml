@@ -2609,3 +2609,37 @@ tasks:
     note: >-
       Owner 2026-12-22 PT: "we need audiobook support for holodeck, preferably connected to audio bookshelf so we can sync playback. The folder is /pc/audiobooks".
     updated: '2026-12-23T05:39:26Z'
+
+  - id: t-146
+    milestone: m6
+    title: "Keep the Holodeck VR entry on the first screen"
+    status: ready
+    stakes: reversible
+    passes: 0
+    acceptance: >-
+      On the standalone Holodeck first screen, make the existing VR controls reachably
+      visible without page scrolling, including short phone landscape and portrait.
+      Preserve login, room joining, non-VR navigation, loading, WebXR eligibility and
+      user control over entering VR. Measure real browser layout at representative
+      widths and report actual headset verification separately.
+    note: >-
+      Owner-directed Dec 22 Pacific: the front end should fit the screen without
+      scrolling to the VR section.
+
+  - id: t-147
+    milestone: m3
+    title: "Add persistent guestbooks to the Holodeck and Superfamous city hubs"
+    status: ready
+    stakes: reversible
+    passes: 0
+    acceptance: >-
+      Offer a discoverable guestbook at both hubs. Reuse the existing chat interface
+      or its components and durable storage where appropriate while separating the
+      books from direct messages, private rooms and other hub scopes. Persist through
+      app and host reload, and enforce existing hub audience, signed-in posting,
+      server-owned attribution, bounded plain-text input and a moderation path.
+      Verify both hub entry points and cross-scope isolation with synthetic accounts;
+      do not post to production as a test.
+    note: >-
+      Owner-directed Dec 22 Pacific. This is shared guestbook functionality, not
+      permission to change private room access or launch a public feed.
