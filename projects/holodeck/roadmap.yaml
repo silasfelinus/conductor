@@ -1229,15 +1229,20 @@ tasks:
   - id: t-050
     milestone: m9
     title: "Space Couch voyage room with playable screen/table sessions"
-    status: waiting
+    status: claimed
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T03:09:00Z'
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-078]
+    depends_on: []
     note: >-
       Priority first game room, /play/game-of-captains (stable game-of-captains). Red couch spacecraft, force bubble, crew seats, captain console, starfield and actual Classic/Expedition screen/table sessions. Demonstrate selecting/resuming voyage, crew/destination encounter and outfit action using real source rules and saves. Preserve private clues and local-vs-network mode limits. No forced motion or real-world wagering.
       Integrate the authored Space Couch scene and fixture presentation from t-078; actual source-controlled voyage remains required.
 
       Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Space Couch keeps its custom couch room and actual Classic/Expedition screen/table sessions, but is no longer the native-VR priority pilot; Slime City is. Native crew/encounter gameplay (former t-051) is cancelled.
+
+      Owner direction 2026-12-22 PT (Silas): "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The room is therefore a living room with a red couch and a TV, not the flight deck of t-078, and it no longer waits on t-045. The launch and the flight are t-138; t-051 (the game itself played natively in VR) stays cancelled.
+    updated: '2026-12-23T03:09:00Z'
 
   - id: t-051
     milestone: m9
@@ -2466,6 +2471,21 @@ tasks:
 
       Full history: projects/holodeck/HISTORY.md#t-135
     updated: '2026-12-22T14:09:12Z'
+  - id: t-138
+    milestone: m9
+    title: "Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around"
+    status: claimed
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T03:09:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      From the red couch in the Space Couch room, a hidden armrest opens onto a launch button. The ceiling opens and the couch lifts off: the ground falls away, clouds pass, it gets really cold, a translucent bubble forms and the surroundings settle. The player then flies the couch around a small solar system and has encounters there, and can come home at any time. It works seated and standing, in a headset and on the flat page, inside the Quest 2 budget, and never ends the VR session. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The couch and rider stay still and the world moves round them, so the couch is a steady reference throughout. The earlier "no forced motion" comfort rule in SPATIAL-ECOSYSTEM.md was a session's own; the liftoff is asked for.
+    updated: '2026-12-23T03:09:00Z'
+
   - id: t-137
     milestone: m6
     title: "Movies and TV kept in step with Plex: place, watched marks, Watchlist and categories"
