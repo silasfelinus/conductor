@@ -1,0 +1,17 @@
+version: 1
+project: holodeck
+task: t-091
+operation: ready
+note: >-
+  First part merged in Holodeck #345. The vault converter now turns skeletal meshes into one GLB each, with skeleton and up
+  to 32 clips that share the skeleton (idle, walk and run first), under the same licence ledger, private delivery and
+  skipped-model rules. "unreal-vault.mjs pack NAME" converts only matching packs, and the report shows animals and clips.
+  The 3D library plays the idle clip and switches clips on the tablet and desktop. Owner approved the plan 2026-12-23,
+  with animals before the held models. The same PR carries the owner's t-089 decision of the same day: models that use
+  textures shipped inside Unreal are allowed in the private library, each marked publicRelease needs-licence-check, and
+  finished packs get one extra visit for them. That licence reading is from a 2023 copy of Epic's EULA.
+  Verified with synthetic rigged files and playback in Chromium. Unreal itself has not run it: the first host proof is
+  Cute Unicorns. Remaining: that proof, finding the kitten pack (probably only in the CinemAI project, which needs a
+  per-folder source and a ledger record), Stylized Fantasy Creatures, morph targets, retargeting onto shared humanoid,
+  quadruped and creature skeletons, and facial and viseme compatibility with the avatar rig contract.
+verify_pr: silasfelinus/holodeck#345
