@@ -543,8 +543,8 @@ tasks:
   - id: t-025
     milestone: m6
     title: "Gen-2 animation: pose-to-pose WAN sprite clips, atlases and animated cinematics"
-    status: ready
-    updated: '2026-12-23T12:22:06Z'
+    status: done
+    updated: '2026-12-23T18:19:47Z'
     passes: 0
     stakes: reversible
     note: >-
@@ -607,6 +607,15 @@ tasks:
       Odette 291126, Marisol 291128 and Tala 291130, plus Hodan climb 291132 and skid 291134;
       Ji-woo's climbs and Nova's runs were rejected. Still drawing: Odette, Priya and Tala
       climb, skid, landing and hurt retries (14 clips).
+
+      2026-12-23 PT (t-025 thread): reviewed the last 14 heroine retries. Keepers: Odette
+      landing 291144 (frames 0-9), Priya hurt 291148 (2-10), Tala climb 291150 (0-31), shipped
+      in Kind Robots worker/save-the-plumber-t025-last-clips. Rejected: Odette climb and
+      skids, Priya climb and skids, other seeds (two jobs timed out). Real-play capture at
+      390x844, 768x1024 and 1440x900 drew each new clip with 0 page errors. All eight heroines
+      animate from reviewed atlases; poses without a passing clip keep painted art; Silas
+      chose to keep painted enemies; the four cutscene loops shipped from GEN2-CLIPS-1.
+      Nothing waits on art. Done.
     owner: null
   - id: t-026
     title: "Save the Plumber: ship WAN opening cinematic and animated heroine in handheld title"
