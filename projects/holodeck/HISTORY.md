@@ -808,3 +808,10 @@ Holodeck #342 merged at 355d4672247d8227dd434f8deb68bfc490686d39 after bootstrap
 Owner 2026-12-22 PT: "the city in Superfamous should be slime city, or at least one of the Burroughs. Slime city has a lot more personality for the level design, and still can focus on the glitz over substance, commercialism, etc". "for now, the Superfamous world is far above the grit and grime of slime city, if they can avoid it". "it was originally 'Slim City' on the signs, but they've all been defaced by now".
 Holodeck #343 and Kind Robots #7813 merged 2026-12-23. The place bible is holodeck docs/slime-city-streets.md; it says which lore was made up there and may be changed by the owner. Tested with unit tests, on the page and on an emulated headset. Not yet tried: a physical headset, the frame rate on a Quest 2, and the board game on the terrace streamed from the owner's PC. Open with the owner: whether the powers become mutations.
 <!-- note:end t-148 -->
+
+## t-149 — A lab accident opens onto Zuzu's wasteland
+
+<!-- note:begin t-149 -->
+Owner 2026-12-23: "Idea for the connection portal: it's a lab accident that opens a portal to zuzu's wasteland. We should have the Zuzu content there; as well as a weird west cover shooter and something that feels Logan's alleyish". The last was read as Hogan's Alley, the pop-up shooting gallery, and the owner was told so.
+Planned as three merges: the town with the portal and the games, then the cover shooter, then the gallery. The place guide is holodeck docs/zuzu-wasteland.md; it says which lore was made up there and may be changed by the owner.
+<!-- note:end t-149 -->
