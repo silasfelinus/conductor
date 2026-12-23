@@ -376,7 +376,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-008, t-009, t-010, t-011, t-013, t-014, t-015, t-016, t-017, t-018]
+    depends_on: [t-008, t-009, t-010, t-011, t-013, t-014, t-015, t-016, t-017, t-018, t-019]
     acceptance: >-
       Run at least the seven checks in projects/kind-band/NAM-EDITION-BIBLE.md section 12.
       Verify every act and epilogue with final delivered recordings/voice/assets in flat and XR across difficulties, normal/quiet/missed/perfect runs, practice, reload/retry, latency calibration and interruption/fallback, authorized media access and account isolation, caption and audio mix, responsive touch/keyboard/gamepad, comfortable seated and reduced effects options, optimized asset decode and frame pacing. Record real playback/device evidence where available, clearly distinguish simulations and unavailable physical tests, fix all known material defects. All actual final tracks, voice, original art and runtime bindings must be delivered; prototype, queue receipts or green CI alone are insufficient. Update dedicated kind_robots#7788 checklist with verified evidence and close only on its scoped completion; parent Kind Band and Holodeck master issues remain open for their separate scope. No deployment or publication implied.
@@ -495,3 +495,28 @@ tasks:
     claimed_by: 2026-12-22T21-20-00Z-nam-art-8Z9q6z
     claimed_at: '2026-12-22T21:13:03Z'
     updated: '2026-12-22T21:13:03Z'
+  - id: t-019
+    milestone: m9
+    title: "Nam Edition: real stakes, a noise meter, a glow that builds and six endings"
+    status: claimed
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-010, t-013]
+    acceptance: >-
+      Silas, 2026-12-23: the game must be possible to fail; Sully answers real tings only; ringing nothing draws
+      no protest but loses the orchestra; too much noise in the quiet scene gets a response, with optional
+      microphone listening so the player must really be quiet and written tings limited enough to keep both
+      meters happy; effects grow while the timing is kept, with a setting for how far; how well it went is
+      tracked and decides the ending. Build projects/kind-band/NAM-EDITION-BIBLE.md section 6a in the shared
+      core, the browser and the headset. A failed act never shows or implies anyone hurt. The microphone is off
+      unless turned on, stays on the device, keeps nothing, and the scene works fully without it. Growing
+      effects go through the flash counter and respect Gentle. Music, tempo and act lengths stay as they are.
+      Unit tests: silent, poor, noisy, average and perfect nights, both kinds of stop, all six endings, and never
+      more than three flashes in a second.
+    note: >-
+      Overrides the first version of bible rule 3 (he cannot fail). Checkpoints, practice, volumes, achievements
+      and saves stay with t-011, effect assets with t-017.
+    owner: worker
+    claimed_by: 2026-12-23T001000Z-nam-stakes-Tf6r
+    claimed_at: '2026-12-23T00:10:00Z'
+    updated: '2026-12-23T00:40:00Z'
