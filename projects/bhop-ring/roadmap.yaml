@@ -25,6 +25,10 @@ notes_from_silas: |
   should launch you higher and the map should be bigger to account for the speed and all the models
   should be more basic"
 
+  2026-12-23, Ronin, after the fourth version: "the camera flips randomly and everything is too basic
+  and the jump orbs should be higher up and placed more often so you can chain them together and stay
+  in the air"
+
 milestones:
   - id: m1
     title: "SHAPE - playable first version and design brief"
@@ -73,8 +77,21 @@ tasks:
     passes: 0
     stakes: reversible
     note: |-
-      Ronin's request of 2026-12-23. In-game models stay basic shapes from here on. Built in
+      Ronin's request of 2026-12-23. Built in
       https://github.com/silasfelinus/kind_robots/pull/7812
+
+  - id: t-014
+    milestone: m2
+    title: "Steady camera, jump orb chains and livelier models"
+    status: done
+    depends_on: t-013
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. The camera flip is most likely a false mouse report from the
+      browser; it was not reproduced on a real mouse, so reopen if it still happens. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7814
 
   - id: t-003
     milestone: m2

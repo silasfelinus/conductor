@@ -25,7 +25,8 @@ first second. The ring grows from 400 to 700 metres in radius, and the goal in t
 12 metres in radius.
 
 The game is third person: the camera follows behind the runner, and comes closer
-instead of going into a wall. Every model is one or two plain shapes.
+instead of going into a wall. Models are clean shapes with eyes and one
+clear feature each.
 
 ## Movement
 
@@ -60,7 +61,7 @@ builders are drafted, walls rise at least 1.3 seconds apart.
 | Assist | What it does |
 | --- | --- |
 | Jump Pads | Land on one to fly over walls |
-| Jump Orbs | Touch one in the air to hop again |
+| Jump Orbs | High chains that lead to the middle; bounce along without landing |
 | Speed Strips | Shove you up and toward the middle |
 | Freeze Flakes | Freeze every enemy for three seconds |
 | Warp Doors | Go in the far door, come out near the middle |
@@ -85,4 +86,6 @@ Everything that helps is green.
 - **More creative enemies,** like walls that stop the player.
 - **An assist pick every other round,** like jump pads or jump orbs.
 - **Faster and higher:** quick to gain speed, big launches, and a map to match.
-- **Basic models,** to go with the basic look.
+- **Models:** simple, but not plain blocks. Ronin tried those and found them too
+  basic.
+- **Jump orbs** sit high and close enough to chain and stay in the air.
