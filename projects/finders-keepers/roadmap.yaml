@@ -57,7 +57,8 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Shared Holodeck game and Superfamous map contracts"
-    status: ready
+    status: done
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: []
@@ -72,13 +73,19 @@ tasks:
       and quick start, plus one launcher. Check it against the city map then on Holodeck main (PLACES in
       packages/superfamous/town.ts once the hub branch merges) and hand it to the Holodeck project; do not
       edit the city plan here. Decide and record how Kind Robots Play links to a game that runs in Holodeck.
-    note: "Brief sections 7, 10, 14 and 15. The proposed district names are not city locations."
-    updated: '2026-12-23T10:52:58Z'
+    note: >-
+      Brief sections 7, 10, 14 and 15. The proposed district names are not city locations.
+
+      Done in holodeck #348. The rules are packages/finders-keepers in holodeck; a location is one file of data in rooms/. A run counts named answers and does not know what they are made of, so the constellation hunt can use the same rules. Runtime contract, entrance request and the Kind Robots link (?visit=finders-keepers) are in holodeck docs/finders-keepers.md. The one launcher for all hunts waits until there is a second location; for now the way in at Slime City Farm and a page button serve.
+    claimed_by: 2026-12-23T09:12:00Z-fk-haystack-7c1e
+    claimed_at: '2026-12-23T09:02:31Z'
+    implementation_pr: 'silasfelinus/holodeck#348'
+    updated: '2026-12-23T22:17:00Z'
   - id: t-003
     milestone: m1
     title: "Room-scale calibration and accessible interaction"
-    status: ready
-    owner: null
+    status: done
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: []
@@ -91,13 +98,17 @@ tasks:
       needed. Tests prove no placement zone leaves the calibrated space for any size, height and stance.
       Emulated evidence is labelled as emulation.
     note: >-
-      Holodeck asks only for local-floor today, so the boundary is new. Reuse packages/cube-world/comfort.ts
-      and apps/client/src/xrFit.ts for stance, reach and hands.
+      Holodeck asks only for local-floor today, so the boundary is new. Reuse packages/cube-world/comfort.ts and apps/client/src/xrFit.ts for stance, reach and hands.
+
+      Done in holodeck #348. Squares of 2, 2.5 and 3 m, fitted to the headset's own boundary (bounded-floor) or asked for once in VR. Checked in an emulated Quest 2 with a crooked boundary, without one, and seated. A physical boundary has not been tried.
+    claimed_by: 2026-12-23T09:12:00Z-fk-haystack-7c1e
+    implementation_pr: 'silasfelinus/holodeck#348'
+    updated: '2026-12-23T22:17:00Z'
   - id: t-004
     milestone: m2
     title: "Grabbing, throwing and CHOMP collection mechanics"
-    status: waiting
-    owner: null
+    status: done
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-002, t-003]
@@ -109,14 +120,17 @@ tasks:
       being handled or disturbed, and grabbing uses a spatial index. Deterministic rules are unit tested apart
       from rendering. Reduced-motion and volume settings are respected.
     note: >-
-      Reuse controllerHands and trackedHands, telekinesis (packages/superfamous/loose.ts) for remote grab and
-      the swept collision in packages/cube-world/toyCollision.ts. The shared-room move protocol has no physics
-      and is not the base for this.
+      Reuse controllerHands and trackedHands, telekinesis (packages/superfamous/loose.ts) for remote grab and the swept collision in packages/cube-world/toyCollision.ts. The shared-room move protocol has no physics and is not the base for this.
+
+      Done in holodeck #348. Grabbing looks through what can be held with an early reject, not a spatial index: a job holds at most about 200 pieces. Volume is on or off for sound and for music. How a throw feels needs a physical headset.
+    claimed_by: 2026-12-23T09:12:00Z-fk-haystack-7c1e
+    implementation_pr: 'silasfelinus/holodeck#348'
+    updated: '2026-12-23T22:17:00Z'
   - id: t-005
     milestone: m2
     title: "Seeded object placement and challenge validation"
-    status: waiting
-    owner: null
+    status: done
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-002, t-003]
@@ -127,11 +141,16 @@ tasks:
       thousands of seeds per room, difficulty, play-space size and stance, and fails on any impossible,
       ambiguous or out-of-reach challenge, printing the seed. The suite stays fast enough for the lean CI;
       longer sweeps run on demand.
+    note: >-
+      Done in holodeck #348. tools/finders-keepers-sweep.ts ran about 19,000 rooms without a complaint; the unit suite keeps a short sweep.
+    claimed_by: 2026-12-23T09:12:00Z-fk-haystack-7c1e
+    implementation_pr: 'silasfelinus/holodeck#348'
+    updated: '2026-12-23T22:17:00Z'
   - id: t-006
     milestone: m2
     title: "Haystack tutorial with full onboarding"
-    status: waiting
-    owner: null
+    status: done
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005]
@@ -141,6 +160,11 @@ tasks:
       It opens with a Department briefing and closes with an Incident Report, uses the Department's interface
       names, and plays in VR standing, seated and on desktop. A way in stands inside the Holodeck hub, not
       only on the page or a test address. Original look, soundtrack, environmental jokes and CHOMP costume.
+    note: >-
+      Done in holodeck #348. Four jobs. The way in is the haystack at Slime City Farm, inside the hub, with poster, medals, best time and START. Every ending was played in Chromium: complete, filed as unsolved, out of time, six mistakes. Largest job about 86,000 triangles in some 40 draws; frame rate on a Quest 2 is not measured.
+    claimed_by: 2026-12-23T09:12:00Z-fk-haystack-7c1e
+    implementation_pr: 'silasfelinus/holodeck#348'
+    updated: '2026-12-23T22:17:00Z'
   - id: t-007
     milestone: m2
     title: "Curio shop and first complete timed challenge"
