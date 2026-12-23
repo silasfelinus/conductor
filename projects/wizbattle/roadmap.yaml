@@ -62,13 +62,19 @@ tasks:
   - id: t-003
     milestone: m2
     title: "Authoritative arena simulation and match lifecycle"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
       Implement deterministic fixed-step simulation, respawn, eliminations, score and match results, first-to-5/10/20 and endless, start/reset/rematch, surrender/disconnect and join policy; validate server results and isolate rooms. Bots and humans use same rules. Unit and seeded replay tests.
+    note: >-
+      Shipped in holodeck#351: 60 Hz deterministic match, first to 5, 10, 20 or endless,
+      rematch, early end, leave and hand-over, save and carry on, replay tests. Running it in
+      the room service and checking results there belongs to t-008.
+    updated: '2026-12-23T12:03:25Z'
+    implementation_pr: 'silasfelinus/holodeck#351'
   - id: t-004
     milestone: m2
     title: "Flat and WebXR controls, comfort and tutorial"
