@@ -1,0 +1,15 @@
+version: 1
+project: holodeck
+task: t-089
+operation: ready
+note: >-
+  Cause of both failed packs found from the host's batch-result.json: Unreal's glTF writer put a bare inf in the material
+  index of refraction, which is not JSON, so inspection rejected 20 models of Construction Vehicles Pack 1 and 1 of Cartoon
+  Water Shader, and each blocked its whole batch. #318 replaces that one value with the glTF default 1.5 and records a
+  warning, delivers the usable models of a batch, lists the rest as skipped in the report with errors kept under
+  vault-skipped, and gives packs that failed for this reason one fresh start. All three checks passed. Not yet run on the
+  host. Repaired materials may look different from Unreal and need a visual check. Pull Holodeck only between runs: the
+  converter scripts are part of the batch identity.
+  Remaining: host proof of the repair, the rest of the vault, a resume of single models inside an interrupted batch, the
+  engine placeholder decision, CinemAI project mounts, the 24 packs without a single mount, and a look at delivered models.
+verify_pr: silasfelinus/holodeck#318
