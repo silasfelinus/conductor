@@ -1856,16 +1856,18 @@ tasks:
   - id: t-084
     milestone: m4
     title: "Record live 3D benchmark receipts through the leased mesh path"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-012, t-085]
-    note: >-
+    note: |-
       Split from t-012 on 2026-12-18 PT. Run the approved candidates through the actual leased ArtJob/relay mesh path and record real receipts: GPU time and memory, output quality, optimized size, triangle and texture budgets and effect on the existing art queue. Agent-run where the existing authenticated path allows it; otherwise hand Silas a ready-to-run script. Results set production throughput, not a guess.
+
+      Ten-asset matched comparison implementation on Holodeck branch worker/holodeck-t-084-mesh-comparison-551059df (head 7e3c79c167cd9d5a6467699339ce054470c5ce58). Eight focused synthetic Node tests passed. Local submission uses the existing ArtJob API; cloud exports are offline and cost-capped, no paid calls or host generation. Actual host receipts and licensed provider-neutral cloud admission are still outstanding.
     owner: worker
     claimed_by: 20261223T084107459Z-holodeck-t084-meshbench-551059df
     claimed_at: '2026-12-23T08:41:07.459Z'
-    updated: '2026-12-23T08:41:07.459Z'
+    updated: '2026-12-23T08:46:28.323Z'
 
   - id: t-085
     milestone: m4
