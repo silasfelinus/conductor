@@ -24,9 +24,9 @@ One hit ends the run. Every round opens at a run, and nothing can hit you in the
 first second. The ring grows from 400 to 700 metres in radius, and the goal in the middle is
 12 metres in radius.
 
-The game is third person: the camera follows behind the runner, and comes closer
-instead of going into a wall. Models are clean shapes with eyes and one
-clear feature each.
+The game is third person: the camera follows behind the runner. Walls never move
+it; one in the way turns see-through. Models are clean shapes with one clear
+feature each, and no eyes.
 
 ## Movement
 
@@ -43,16 +43,23 @@ and scores 75%.
 | Glue Slug | 1 | Leaves glue that halves your speed if you land in it |
 | Lobber | 1 | Throws orbs where you are heading |
 | Mine Layer | 1 | Wanders and drops mines |
+| Boulder | 1 | Rolls out from the middle, straight at you |
+| Laser Fence | 1 | A tall laser that blinks on and off |
 | Dust Hound | 2 | Chases you, turns badly |
 | Spinner | 2 | Sweeps a low beam around the middle; hop it |
 | Stomper | 2 | Slams out a ring; hop it |
 | Wall Builder | 2 | Raises walls in front of you |
 | Gatekeeper | 2 | Puts a turning wall with four gaps around the middle |
+| Ram | 2 | Lines you up, then charges in a straight line |
+| Sky Ray | 2 | Hunts you in the air; cannot reach the ground |
+| Swarm | 2 | Nine little biters that spread out |
 | Mole | 3 | Tunnels under you and bursts out |
 | Shy One | 3 | Rushes you only when you look away |
 | Magnet | 3 | Drags you toward it |
+| Storm Cloud | 3 | Marks a spot ahead of you, then strikes it with lightning |
 
-Threat 3 enemies are offered from round 3. Walls stop the player and never hurt.
+Threat 3 enemies are offered from round 3. An enemy already in the run is a
+quarter as likely to be offered, and less again each time it is picked. Walls stop the player and never hurt.
 They also stop hounds, stompers, the Shy One and thrown orbs. However many
 builders are drafted, walls rise at least 1.3 seconds apart.
 
@@ -61,7 +68,7 @@ builders are drafted, walls rise at least 1.3 seconds apart.
 | Assist | What it does |
 | --- | --- |
 | Jump Pads | Land on one to fly over walls |
-| Jump Orbs | High chains that lead to the middle; bounce along without landing |
+| Jump Orbs | Scattered all over the sky; bounce between them without landing |
 | Speed Strips | Shove you up and toward the middle |
 | Freeze Flakes | Freeze every enemy for three seconds |
 | Warp Doors | Go in the far door, come out near the middle |
@@ -88,4 +95,7 @@ Everything that helps is green.
 - **Faster and higher:** quick to gain speed, big launches, and a map to match.
 - **Models:** simple, but not plain blocks. Ronin tried those and found them too
   basic.
-- **Jump orbs** sit high and close enough to chain and stay in the air.
+- **No eyes** on enemies or assists. Ronin likes the runner as it is.
+- **Jump orbs** are scattered at random in the sky, close enough to chain.
+- **Sound:** soft and layered, not retro.
+- **Enemies already in the run** turn up less often on the cards.
