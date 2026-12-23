@@ -137,6 +137,8 @@ player affected), then the stars can be anywhere 720"
 - **Later levels** show the Earth, explain that it is in the way, and blow it up in the manner of an old slapstick
   cartoon. It is only a joke, and nothing happens to the player.
 - **After that** the stars can be anywhere: all the way round, above and underfoot.
+- **The lawn.** The player is left standing on one small singed patch of lawn, so nobody gets dizzy. That was offered
+  to him, and he answered: "Love the lawn segment! Yes!"
 
 **Agent note.** The rest is suggestion, and any of it can change.
 
@@ -150,9 +152,9 @@ player affected), then the stars can be anywhere 720"
   with three wrong guesses for the whole hunt and tune it by playing. Points and medals work as in other hunts.
 - **Harder skies:** more decoy stars, tilted figures, near-identical pairs, a sky that slowly turns.
 - **The Earth's exit:** the feel is his; the gags, sounds and drawing are our own, with nobody seen to be hurt. The
-  Department files the paperwork first. It plays in full once and can be skipped after that.
-- **After the blast:** a small platform stays steady under the player, with no camera shake, no strobing and no sense
-  of falling. Reduced motion swaps the blast for a puff of smoke.
+  Department files a complaint about the planet first. It plays in full once and can be skipped after that.
+- **After the blast:** the lawn stays perfectly steady, with no camera shake, no strobing and no sense of falling.
+  Reduced motion swaps the blast for a puff of smoke.
 - **Seated and standing:** on early levels every figure sits in front of the player, in a band that needs no craned
   neck. On later ones the player can turn the whole sky, up and down as well as round, so any star can be brought in
   front of a chair or a stiff neck. It needs no floor space.
