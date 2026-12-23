@@ -1258,7 +1258,9 @@ tasks:
   - id: t-050
     milestone: m9
     title: "Space Couch voyage room with playable screen/table sessions"
-    status: ready
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T03:09:00Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1269,7 +1271,9 @@ tasks:
       Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Space Couch keeps its custom couch room and actual Classic/Expedition screen/table sessions, but is no longer the native-VR priority pilot; Slime City is. Native crew/encounter gameplay (former t-051) is cancelled.
 
       Owner direction 2026-12-22 PT (Silas): "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The room is therefore a living room with a red couch and a TV, not the flight deck of t-078, and it no longer waits on t-045. The launch and the flight are t-138; t-051 (the game itself played natively in VR) stays cancelled.
-    updated: '2026-12-23T05:39:26Z'
+
+      Holodeck #329 merged 2026-12-23: a living room with a red couch, and the real Space Couch on its TV through the shared game screen of t-045. Tested on the page and on an emulated headset; not yet on a physical one.
+    updated: '2026-12-23T05:52:00Z'
 
   - id: t-051
     milestone: m9
@@ -2510,10 +2514,60 @@ tasks:
 
       Full history: projects/holodeck/HISTORY.md#t-135
     updated: '2026-12-22T14:09:12Z'
+  - id: t-139
+    milestone: m9
+    title: "Space Couch: a solar system worth flying round"
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T04:25:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-138]
+    acceptance: >-
+      Random encounters with pirates, the Space Bastards (police) and refugees, with moral choices that are remembered. Shy aliens to scan and minerals to mine. The Serendipity bar gives quests, sells upgrades (autopilot, speed, gear, TV screens) and has a usable casino that takes in-game credits only. Inside the Quest 2 budget. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "much like we are expanding superfamous, I would like ideas for making the space couch solar system interesting. random encounters from pirates space bastards (police force) and refugees? Moral choices. Secret aliens to scan. mineral deposits to find that can be used for space couch upgrades." and "the casino should be usable. serendipity space bar should give quests. you should be able to buy upgrades to navigate automatically, speed up your couch, other quality of life upgrades, and get better gear and tv screens."
+
+      Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
+    updated: '2026-12-23T05:52:00Z'
+  - id: t-140
+    milestone: m9
+    title: "Space Couch bounties: fetch, cargo, dogfights and squad shooters"
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T04:25:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-139]
+    acceptance: >-
+      A bounty board with things to fetch, crates to move between ports (upgrades for speed and hold), dogfights with a blaster on each side of the couch, and planetary missions that are cover based squad shooters at a space oasis, an alien zoo, an alien bordello (PG-13) and the space casino. Nobody is hurt: blasters are set to nap. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "we need bounty quests, which can include fetch quests, moving storage from one main location to another (given upgrades possible for speed and storage size), space combat (dogfighting turret style with blasts coming from either side of the couch. and planetary missions, which can include cover based squad shooters at places such as a space oasis, an alien zoo, an alien bordello (keep it pg-13), and a space casino"
+
+      Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
+    updated: '2026-12-23T05:52:00Z'
+  - id: t-141
+    milestone: m9
+    title: "Space Couch extras: flying living room, between the cushions, lost channels, comet surfing"
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T04:25:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-139]
+    acceptance: >-
+      Lost furniture is towed home and flies beside the couch from then on. Every trip leaves something between the cushions to pull out. Stray television signals lead to a hidden planet. A comet can be surfed for speed and rare ice. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT, choosing all four of the ideas offered: "Flying living room / Between the cushions / Lost channels / Comet surfing".
+
+      Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
+    updated: '2026-12-23T05:52:00Z'
   - id: t-138
     milestone: m9
     title: "Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around"
-    status: ready
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T03:09:00Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -2521,7 +2575,9 @@ tasks:
       From the red couch in the Space Couch room, a hidden armrest opens onto a launch button. The ceiling opens and the couch lifts off: the ground falls away, clouds pass, it gets really cold, a translucent bubble forms and the surroundings settle. The player then flies the couch around a small solar system and has encounters there, and can come home at any time. It works seated and standing, in a headset and on the flat page, inside the Quest 2 budget, and never ends the VR session. Physical headset evidence is separate from the emulator.
     note: >-
       Owner 2026-12-22 PT: "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The couch and rider stay still and the world moves round them, so the couch is a steady reference throughout. The earlier "no forced motion" comfort rule in SPATIAL-ECOSYSTEM.md was a session's own; the liftoff is asked for.
-    updated: '2026-12-23T05:39:26Z'
+
+      Holodeck #329 merged 2026-12-23, with a quick launch that skips the ride (owner, the same evening: "a quick launch to skip the animation when you launch the outer space couch, of course"). The living room is modelled and lit in Blender (silasfelinus/kind_robots#7804). Tested on the page and on an emulated headset; not yet on a physical one.
+    updated: '2026-12-23T05:52:00Z'
 
   - id: t-137
     milestone: m6
