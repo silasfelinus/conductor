@@ -13,7 +13,8 @@ notes_from_silas: >-
   experiences, the haystack tutorial, the creepy curio shop and the rubber duck arena, before more elaborate
   worlds. Room-scale on real feet, no artificial locomotion required, with stationary, seated and desktop
   alternatives. A generated room must never be impossible. Stable 72 FPS on Quest 2 before more objects. The
-  Hunt Workshop is particularly important: new worlds without an agent programming each one. The whole
+  Hunt Workshop is particularly important: new worlds without an agent programming each one. 2026-12-23 PT:
+  "Also another finding minigame; there should be find the constellations! Silly ones" (t-023). The whole
   design, what already exists to reuse and how conflicts were settled: DESIGN-BRIEF.md. The Holodeck project
   owns the city, the hub, hands and the asset library; ask it for changes there, do not fork them.
 milestones:
@@ -26,7 +27,7 @@ milestones:
     weight: 33
     status: not-started
   - id: m3
-    title: "CONTENT PRODUCTION: Hunt Workshop, asset library and the other five worlds"
+    title: "CONTENT PRODUCTION: Hunt Workshop, asset library, the other five worlds and the constellations"
     weight: 25
     status: not-started
   - id: m4
@@ -68,11 +69,14 @@ tasks:
       not code. Hunt rooms are generated on the device from a seed; they are never stored as scene-protocol
       room objects, which stop at 256. The runtime contract covers entering, leaving, pausing and cleaning up
       a hunt inside the one Holodeck space, without ending VR. A short entrance request lists what the game
-      needs from the city and the hub: eight attraction entrances with poster, medal display, personal best
-      and quick start, plus one launcher. Check it against the city map then on Holodeck main (PLACES in
-      packages/superfamous/town.ts once the hub branch merges) and hand it to the Holodeck project; do not
-      edit the city plan here. Decide and record how Kind Robots Play links to a game that runs in Holodeck.
-    note: "Brief sections 7, 10, 14 and 15. The proposed district names are not city locations."
+      needs from the hub city: eight attraction entrances with poster, medal display, personal best and quick
+      start, a way into the constellation hunt, plus one launcher. Check it against the city then on Holodeck
+      main (PLACES in packages/superfamous/town.ts, and docs/slime-city-streets.md for its look) and hand it to
+      the Holodeck project; do not edit the city plan here. Decide and record how Kind Robots Play links to a
+      game that runs in Holodeck.
+    note: >-
+      Brief sections 7, 10, 14 and 15. The proposed district names are not city locations; section 10 has the
+      nearest places. The Holodeck project is adding the farm and woods.
   - id: t-003
     milestone: m1
     title: "Room-scale calibration and accessible interaction"
@@ -242,6 +246,29 @@ tasks:
       bizarre exhibits, as the ultimate mixed-theme challenge, with its own kit, soundtrack, poster and CHOMP
       costume. It settles the main-game standard's endings row as Silas decided by then (brief section 16), or
       with the brief's suggestion.
+  - id: t-023
+    milestone: m3
+    title: "Find the constellations: silly ones, traced in the night sky"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      A complete finding game in a night sky full of silly constellations. The player picks a figure's stars out
+      of many others, and a finished one lights up as its picture; nothing is grabbed or fed to CHOMP. It
+      uses the shared manifest, briefing, timer, points, medals, seeds and results, with wrong links counted
+      where other hunts count wrong objects. At least 24 original constellations with pictures and clues.
+      Plays standing, seated and on desktop: every figure sits in a comfortable band in front of the player, with
+      snap turn or a turning sky, and mouse and keyboard can finish every sky. The validator proves over
+      thousands of seeds that each figure is whole, reachable by eye and unambiguous among its decoys. Stars that
+      can be picked are real points, not the painted sky, and hold 72 FPS on Quest 2.
+    note: >-
+      Silas, 2026-12-23 PT: "Also another finding minigame; there should be find the constellations! Silly ones".
+      The rest is agent suggestion: tracing with a finger, the farm at night as the place, the working title,
+      the starter names and the count of 24 (brief section 3). Ask nothing; follow his answer if he gives one. Reuse the drawn-shape
+      reading in packages/superfamous/runes.ts. It needs no Hunt Workshop, so it can start as soon as the three
+      first experiences are done.
   - id: t-014
     milestone: m4
     title: "Every challenge type, including Dimensional Contraband"
@@ -321,11 +348,11 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-002, t-011, t-012, t-013, t-016]
+    depends_on: [t-002, t-011, t-012, t-013, t-016, t-023]
     acceptance: >-
-      All eight attractions have a physical entrance in the Superfamous city with original poster, medal display,
-      personal best and quick start, and the central launcher in the Holodeck hub reaches every world and mode
-      without crossing the map. Each is entered and left without ending VR. Kind Robots Play lists the game as
+      All eight attractions have a physical entrance in the hub city with original poster, medal display, personal
+      best and quick start, the constellation hunt has its own way in, and the central launcher in the hub
+      reaches every world and mode without crossing the map. Each is entered and left without ending VR. Kind Robots Play lists the game as
       t-002 decided. World changes preload and never show an empty room.
     note: >-
       The city plan and hub belong to the Holodeck project. Entrances go in through its own work, at the places
@@ -365,7 +392,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-013, t-016, t-017, t-018, t-019]
+    depends_on: [t-013, t-016, t-017, t-018, t-019, t-023]
     acceptance: >-
       Every world and mode is played from start to result in VR emulation and on desktop, with alternate and
       hostile input, lost sessions and missing assets. Every row of docs/agents/main-game-standard.md is
