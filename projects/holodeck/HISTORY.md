@@ -775,3 +775,29 @@ Exact product head 230ffba329e432b380eab9f9f863e242960a485e adds both room-scope
 
 Holodeck #341 merged at 34b9e8f16202933e8f1b7d01fe1f6485c14c88fa, exact reviewed head 230ffba329e432b380eab9f9f863e242960a485e. Browser, bootstrap and GitGuardian CI passed. Synthetic HTTPS and browser/tablet fixtures verified durable room-scoped entry reads and writes, correct Hall/City selection and membership checks. Physical headset and production rollout not verified.
 <!-- note:end t-147 -->
+
+## t-142 — The Superfamous city is the hub: every game and room has its place in it
+
+<!-- note:begin t-142 -->
+Owner 2026-12-22 PT: "can we perhaps do this in an even more connected way? Why can't the entrance for slime city game be in the superfamous city. why can't the house with space couch?" and "let's connect each game in our play section to their eventual location in the city. tarot shop. video development studio. band. This will become the new hub, so we want a design where the places can be found in a 360 degree field. arcade. Etc." (typing slips corrected). He approved the map the same evening.
+Holodeck #336 and #337 merged 2026-12-23: 36 places on four streets off one crossing, 28 games among them, with a ring of signs where everybody starts. Slime City is down a manhole and a ladder, and the Space Couch's room stands in a house on Encore Avenue. The hall that was the start is through the arch at the cafe (holodeck docs/superfamous-city.md). Tested with unit tests, on the page and on an emulated headset. Not yet tried: a physical headset, its frame rate, and the games of the new shop fronts streamed from the owner's PC.
+<!-- note:end t-142 -->
+
+## t-143 — Headset controls: the tablet on B or Y in either hand, and grips that only hold things
+
+<!-- note:begin t-143 -->
+Owner 2026-12-22 PT: "Default controls are a little odd for holodeck. Either hand should be able to reveal the tablet with b or y. Grips shouldn't also be the toggles".
+Holodeck #339 merged 2026-12-23. Held, B or Y is the microphone once room voice is joined. Left X is play or pause, twice for the next one; in the Superfamous city a tap opens the powers and a hold uses the big one. The Cube World arena starts and pauses with A or X in place of a grip. The owner was told these new places before the build and has not answered on them. Tested with unit tests and, for the tablet, the microphone and the arena, on an emulated headset. Not yet tried: a physical headset, and whether 0.3 seconds is the right length for a hold.
+<!-- note:end t-143 -->
+
+## t-146 — Keep the Holodeck VR entry on the first screen
+
+<!-- note:begin t-146 -->
+Owner-directed Dec 22 Pacific: the front end should fit the screen without scrolling to the VR section.
+
+Owner requested first-screen VR entry; implement standalone hosted launch viewport only.
+
+Holodeck worker/holodeck-t146-fit-vr-entry-3d71 exact head 7dea08d8927f21624fa15feed812ecfcf95f659a moves the existing VR button and availability to the first row, fits the closed screen to the dynamic viewport and makes secondary controls scroll locally. Built-client Chromium rendered frames, passed no document overflow and visible VR plus Join accessibility at 390x760, 844x390, 1440x900 and four touch iPad portrait sizes including 768x620. Client typecheck/build and 1028 repo tests passed, 9 skipped. No physical device or live rollout verified.
+
+Holodeck #342 merged at 355d4672247d8227dd434f8deb68bfc490686d39 after bootstrap, full browser and GitGuardian passed on 5e52711f18d4568b96d727d52c47d858211fa413. The clean combined build with main ffcf53b passed exact TypeScript and browser checks across phone, iPad and desktop sizes, including on-screen VR control, wardrobe mirror, and Arrange drawer with authorized object move. No physical headset or live host rollout verified.
+<!-- note:end t-146 -->

@@ -2581,9 +2581,9 @@ tasks:
     acceptance: >-
       The Holodeck starts in the middle of the Superfamous city. Every game in the Kind Robots play section has a front in it that opens the real game, the studios (videos, music, band, art) too, with signs all the way round the start. The way down to Slime City is in a city alley, and the Space Couch stands in a house on a city street that lifts off over the city. Nothing that could be reached from the old hall is lost.
     note: >-
-      Owner 2026-12-22 PT: "can we perhaps do this in an even more connected way? Why can't the entrance for slime city game be in the superfamous city. why can't the house with space couch?" and "let's connect each game in our play section to their eventual location in the city. tarot shop. video development studio. band. This will become the new hub, so we want a design where the places can be found in a 360 degree field. arcade. Etc." (typing slips corrected). He approved the map the same evening.
+      Owner 2026-12-22 PT: "can we perhaps do this in an even more connected way?
 
-      Holodeck #336 and #337 merged 2026-12-23: 36 places on four streets off one crossing, 28 games among them, with a ring of signs where everybody starts. Slime City is down a manhole and a ladder, and the Space Couch's room stands in a house on Encore Avenue. The hall that was the start is through the arch at the cafe (holodeck docs/superfamous-city.md). Tested with unit tests, on the page and on an emulated headset. Not yet tried: a physical headset, its frame rate, and the games of the new shop fronts streamed from the owner's PC.
+      Full history: projects/holodeck/HISTORY.md#t-142
     updated: '2026-12-23T07:28:00Z'
   - id: t-143
     milestone: m6
@@ -2597,9 +2597,9 @@ tasks:
     acceptance: >-
       A tap of B or Y opens and closes the tablet in the hand that pressed, on either hand and in every room. A grip takes hold of things and never opens or closes anything. What those buttons did before has another place, and the help card, the tablet and the guides say where. A tap never opens the microphone, and a hold never opens the tablet. Physical headset evidence is separate from the emulator.
     note: >-
-      Owner 2026-12-22 PT: "Default controls are a little odd for holodeck. Either hand should be able to reveal the tablet with b or y. Grips shouldn't also be the toggles".
+      Owner 2026-12-22 PT: "Default controls are a little odd for holodeck.
 
-      Holodeck #339 merged 2026-12-23. Held, B or Y is the microphone once room voice is joined. Left X is play or pause, twice for the next one; in the Superfamous city a tap opens the powers and a hold uses the big one. The Cube World arena starts and pauses with A or X in place of a grip. The owner was told these new places before the build and has not answered on them. Tested with unit tests and, for the tablet, the microphone and the arena, on an emulated headset. Not yet tried: a physical headset, and whether 0.3 seconds is the right length for a hold.
+      Full history: projects/holodeck/HISTORY.md#t-143
     updated: '2026-12-23T08:16:00Z'
   - id: t-138
     milestone: m9
@@ -2650,7 +2650,7 @@ tasks:
   - id: t-146
     milestone: m6
     title: "Keep the Holodeck VR entry on the first screen"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     acceptance: >-
@@ -2659,16 +2659,13 @@ tasks:
       Preserve login, room joining, non-VR navigation, loading, WebXR eligibility and
       user control over entering VR. Measure real browser layout at representative
       widths and report actual headset verification separately.
-    note: |-
+    note: >-
       Owner-directed Dec 22 Pacific: the front end should fit the screen without scrolling to the VR section.
 
-      Owner requested first-screen VR entry; implement standalone hosted launch viewport only.
-
-      Holodeck worker/holodeck-t146-fit-vr-entry-3d71 exact head 7dea08d8927f21624fa15feed812ecfcf95f659a moves the existing VR button and availability to the first row, fits the closed screen to the dynamic viewport and makes secondary controls scroll locally. Built-client Chromium rendered frames, passed no document overflow and visible VR plus Join accessibility at 390x760, 844x390, 1440x900 and four touch iPad portrait sizes including 768x620. Client typecheck/build and 1028 repo tests passed, 9 skipped. No physical device or live rollout verified.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-146
     claimed_by: 2026-12-23T064100Z-holodeck-t146-3d71
     claimed_at: '2026-12-23T06:41:00Z'
-    updated: '2026-12-23T06:42:05Z'
+    updated: '2026-12-23T08:26:18Z'
 
   - id: t-147
     milestone: m3
