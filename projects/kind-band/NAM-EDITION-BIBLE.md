@@ -355,6 +355,9 @@ Three voices, 135 lines, about five minutes if every take were played once.
   the files replaces a 90 MB download on every player's device with about 2 MB.
 - Files are named by line ID. Captions always show who is speaking, and stay the fallback, then the device voice.
 - Nobody's real voice is imitated, and no take is used from a person without their clear agreement.
+- Silas asked on 2026-12-23 for the voices to start from a person. He records the lines himself on the admin page, and each recording is
+  turned into the character's own invented voice (t-021). The recordings stay private to admins. The portraits on that page are for
+  casting and are not shown in the game.
 
 ## 10. Asset inventory
 
