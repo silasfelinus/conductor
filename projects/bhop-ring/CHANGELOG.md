@@ -8,3 +8,4 @@
 - Ronin's third round: faster, higher launches, bigger ring, basic models
 - Ronin's fourth round: steady camera, jump orb chains, livelier models
 - Ronin's fifth round: camera flips, six new enemies, new sound, orbs all over the sky
+- Ronin's sixth round: five new assists and evenly matched enemies
