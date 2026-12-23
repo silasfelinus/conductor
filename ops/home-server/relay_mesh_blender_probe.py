@@ -229,15 +229,49 @@ def drop_slivers(objects):
         raise Reject("simplify-failed")
 
 
+def material_profile(objects):
+    """Count used materials and embedded texture dimensions, not unused slots.
+
+    GLB imports may split mesh primitives or rename datablocks. Compare unique
+    used material datablocks and their image dimensions, not Blender names.
+    This is a preservation guard, not a visual similarity measurement.
+    """
+    used = {}
+    for obj in objects:
+        slots = obj.data.materials
+        for index in {face.material_index for face in obj.data.polygons}:
+            if index >= len(slots) or slots[index] is None:
+                continue
+            material = slots[index]
+            dimensions = []
+            if material.use_nodes and material.node_tree:
+                for node in material.node_tree.nodes:
+                    if node.type != "TEX_IMAGE" or node.image is None:
+                        continue
+                    width, height = map(int, node.image.size)
+                    if not 0 < width <= 2048 or not 0 < height <= 2048:
+                        raise Reject("over-budget")
+                    if not obj.data.uv_layers:
+                        raise Reject("import-failed")
+                    dimensions.append((width, height))
+            used[material.as_pointer()] = tuple(sorted(dimensions))
+    return sorted(used.values())
+
+
 def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limit=MAX_TRIANGLES):
-    # Only geometry is admitted by this pilot. Original bytes remain immutable.
+    # Preserve authored materials and UVs; do not discard small textured parts.
+    source_materials = material_profile(objects)
+    # Original bytes remain immutable.
     # glTF import keeps one vertex per face corner wherever normals split, so
     # an unwelded mesh decimates as thousands of loose pieces and tears open
     # (Mushroom Throne runtime-v1: 61% open edges from a closed source).
     distance = weld_distance(objects)
     for obj in objects:
         weld(obj.data, distance)
-    objects, remaining = drop_floaters(objects, source_triangles)
+    if source_materials:
+        remaining = triangle_count(objects)
+    else:
+        objects, remaining = drop_floaters(objects, source_triangles)
     source_open = open_edge_fraction(objects, distance)
     current = remaining
     # Collapse can stall on a raw surface-net decode: #84875 stopped at
@@ -253,6 +287,11 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
         if stalled:
             break
     if current > limit:
+        if source_materials:
+            # Voxel remeshing destroys UVs and material boundaries. Refuse an
+            # oversized textured candidate instead of silently stripping it.
+            raise Reject("over-budget", {"stage": "simplified", "triangles": current,
+                                         "meshObjects": len(objects)})
         # Still blocked: rebuild the surface on a voxel grid sized for the
         # budget, which drops the tangled topology collapse cannot pass.
         current = remesh(objects, target)
@@ -266,11 +305,15 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
         raise Reject("surface-torn")
     geometry_metrics(limit, "simplified")
     if bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB",
-                                 export_materials="NONE", export_animations=False) != {"FINISHED"}:
+                                 export_materials="EXPORT" if source_materials else "NONE",
+                                 export_animations=False) != {"FINISHED"}:
         raise Reject("export-failed")
     # Validate the actual exported bytes by importing them into a clean scene.
     import_mesh(output)
-    return geometry_metrics(limit, "simplified")
+    objects, triangles = geometry_metrics(limit, "simplified")
+    if material_profile(objects) != source_materials:
+        raise Reject("export-failed")
+    return objects, triangles
 
 
 def main():
@@ -289,6 +332,7 @@ def main():
         objects, source_triangles = geometry_metrics(
             MAX_SOURCE_TRIANGLES if optimized is not None else limit
         )
+        material_profile(objects)
         triangles = source_triangles
         method = "none"
         if source_triangles > limit:

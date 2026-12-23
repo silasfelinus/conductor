@@ -57,3 +57,16 @@ Source bundles are never runtime assets.
 - No generated asset bytes in Git; storage is the configured delivery root.
 - A host install or model download is a one-line script handed to Silas,
   never a routine step.
+
+
+## Material-bearing static candidates (t-015 incremental implementation)
+
+The shared Blender optimizer preserves used materials and embedded image
+textures through collapse decimation and checks the reimported material/image
+inventory and UV presence. It refuses texture edges above 2048 px and will not
+voxel-remesh or prune small islands on a material-bearing mesh, because those
+operations can destroy authored textures or intentional parts. If collapse
+cannot reach the requested triangle limit, reject rather than silently strip
+materials. Geometry-only inputs keep the prior geometry cleanup path. This
+does not install Hunyuan paint nodes, bake textures, provide a cloud import
+entitlement or approve any asset. Visual inspection is still necessary.
