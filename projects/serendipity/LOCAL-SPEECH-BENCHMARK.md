@@ -198,16 +198,20 @@ rerun ("Record as rough", 2026-12-22 22:29Z).
 | Engine | Warm reply median | Warm real-time factor | Process ready | Peak VRAM |
 |---|---|---|---|---|
 | Qwen3-TTS 1.7B CustomVoice | 22.312 s | 5.17 | 14.563 s, 14.594 s | 7147 MiB |
-| Qwen3-TTS 0.6B CustomVoice | not seen yet | not seen yet | not seen yet | not seen yet |
+| Qwen3-TTS 0.6B CustomVoice | 29.539 s | 5.101 | 56.938 s, 14.625 s | 11939 MiB |
 | Native Windows SAPI | 0.113 s | 0.009 | n/a | n/a |
 
-Node and process releases were verified for both 1.7B cycles. The 0.6B row is
-in the window's receipt on Ferngrotto but has not been read back yet, so
-nothing is concluded about it here. First audio is not measured, because
-SaveAudio writes complete files only.
+Node and process releases were verified for every cycle of both sizes. The
+0.6B row was read back from the receipt on 2026-12-23: 12 renders, none
+failed, cold first renders 241.937 s and 56.625 s. The 0.6B cycles ran first,
+which is when the cleanup restarted live ComfyUI, so its near-full peak VRAM
+(11939 of 12288 MiB) and slow cold render most likely include live ComfyUI's
+share (inferred). Even so, the smaller voice was no faster than the larger
+one when warm. First audio is not measured, because SaveAudio writes complete
+files only.
 
-Reading: at about five times slower than real time, the 1.7B voice does not
-fit live companion replies. A cleaner run would not plausibly close a gap
+Reading: at about five times slower than real time, neither Qwen voice
+fits live companion replies. A cleaner run would not plausibly close a gap
 against 0.11 s for Windows speech. Site speech stays on the browser voice.
 `qwenSpeechRevisions` stays unadvertised by the relay. Whether production
 qwen-tts ArtJobs run at all, and where, stays the owner's decision.

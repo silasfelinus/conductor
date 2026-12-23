@@ -496,7 +496,7 @@ tasks:
   milestone: m10
   title: Benchmark and integrate local ComfyUI speech generation
   status: ready
-  updated: '2026-12-22T22:35:00Z'
+  updated: '2026-12-23T01:58:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -535,6 +535,8 @@ tasks:
     2026-12-22 second owner window speech-20261222T125444Z (staging with transformers 4.57.3 passed, tokenizer imported): window completed, every node and process release verified, art resumed by itself. All renders failed with Access denied on the model folders (temp-staged ACL, same as text-generation 2026-12-12). Measured: SAPI reply median 0.161 s (RTF 0.013); speech process ready 14.6-29.1 s; peak VRAM during failed loads about 1.1 GB. Fix: staging resets the models ACL and the window checks the model folders before pausing art. Owner reruns SpeechGen-3 after icacls reset.
 
     2026-12-22 window started ~21:25Z rendered Qwen audio for the first time (no early stop, art resumed). Rough numbers, owner chose "Record as rough": 1.7B warm reply median 22.312 s, warm RTF 5.17, process ready 14.6 s, peak VRAM 7147 MiB; Windows SAPI reply 0.113 s (RTF 0.009). 0.6B row is in the receipt but not read back yet. Live ComfyUI was restarted mid-window by a stray-process cleanup, so timings may be pessimistic. Conclusion: 1.7B is far too slow for live replies; site speech stays on the browser voice and the relay does not advertise qwenSpeechRevisions. Conductor #9265 makes both GPU windows reap a leftover ComfyUI engine on 8188 (cause of the stray: pm2 Windows stop leaving the engine alive). Status stays ready, partial: 0.6B numbers, then the owner decides whether qwen-tts ArtJobs are worth routing at all (t-028 seam).
+
+    2026-12-23 0.6B row read back from the same receipt: 12 renders ok, 0 failed; cold first render 241.937 s and 56.625 s; warm reply median 29.539 s, warm RTF 5.101; process ready 56.9 s and 14.6 s; peak VRAM 11939 MiB (likely includes live ComfyUI restarted mid-window, inferred). The smaller voice is no faster warm, so neither Qwen size fits live replies; browser voice stays. Left: owner decides whether qwen-tts ArtJobs (non-live, saved audio) are worth routing at all.
 - id: t-028
   milestone: m10
   title: Shared character voice resources and optional audio LoRA
