@@ -1,0 +1,369 @@
+# Owner-directed independent game project, 2026-12-22 PT. Holodeck is the runtime. Master issue kind_robots#7808.
+project: finders-keepers
+kind: software
+goal: >-
+  An absurdist scavenger hunt in Holodeck, for VR and desktop: the player works for the Department of
+  Misplaced Things, finds objects in densely packed themed rooms and feeds them to CHOMP, across eight
+  replayable worlds entered from the Superfamous city and a launcher in the hub.
+notes_from_silas: >-
+  2026-12-22 PT: "Create Finders Keepers in Conductor", with a full design. Finders Keepers is the title; the
+  Department of Misplaced Things is the fictional organization that employs the player; Dimensional
+  Contraband is a challenge type. An independent Conductor project with Holodeck as its runtime and the
+  Superfamous world map providing entrances. The first development milestone is three genuinely polished
+  experiences, the haystack tutorial, the creepy curio shop and the rubber duck arena, before more elaborate
+  worlds. Room-scale on real feet, no artificial locomotion required, with stationary, seated and desktop
+  alternatives. A generated room must never be impossible. Stable 72 FPS on Quest 2 before more objects. The
+  Hunt Workshop is particularly important: new worlds without an agent programming each one. The whole
+  design, what already exists to reuse and how conflicts were settled: DESIGN-BRIEF.md. The Holodeck project
+  owns the city, the hub, hands and the asset library; ask it for changes there, do not fork them.
+milestones:
+  - id: m1
+    title: "FOUNDATION: registration, contracts and room scale"
+    weight: 12
+    status: in-progress
+  - id: m2
+    title: "PLAYABLE VERTICAL SLICE: haystack, curio shop and duck arena, polished"
+    weight: 33
+    status: not-started
+  - id: m3
+    title: "CONTENT PRODUCTION: Hunt Workshop, asset library and the other five worlds"
+    weight: 25
+    status: not-started
+  - id: m4
+    title: "REPLAYABILITY: challenge types, difficulty, daily hunts and rewards"
+    weight: 15
+    status: not-started
+  - id: m5
+    title: "INTEGRATION AND POLISH: the Department, entrances and readiness"
+    weight: 15
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Independent project registration and master issue"
+    status: review
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Project folder, design brief, 22-task roadmap, registry entries, art prompts and master issue
+      https://github.com/silasfelinus/kind_robots/issues/7808.
+  - id: t-002
+    milestone: m1
+    title: "Shared Holodeck game and Superfamous map contracts"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A pure, unit-tested package in silasfelinus/holodeck (packages/finders-keepers) defines versioned room
+      definitions (spawn zones, object catalogue entries with tags, sizes, colors and behaviors, placement
+      rules), challenge definitions, difficulty profiles and run results, so that a new location is data and
+      not code. Hunt rooms are generated on the device from a seed; they are never stored as scene-protocol
+      room objects, which stop at 256. The runtime contract covers entering, leaving, pausing and cleaning up
+      a hunt inside the one Holodeck space, without ending VR. A short entrance request lists what the game
+      needs from the city and the hub: eight attraction entrances with poster, medal display, personal best
+      and quick start, plus one launcher. Check it against the city map then on Holodeck main (PLACES in
+      packages/superfamous/town.ts once the hub branch merges) and hand it to the Holodeck project; do not
+      edit the city plan here. Decide and record how Kind Robots Play links to a game that runs in Holodeck.
+    note: "Brief sections 7, 10, 14 and 15. The proposed district names are not city locations."
+  - id: t-003
+    milestone: m1
+    title: "Room-scale calibration and accessible interaction"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Play-space size is configurable, first 2 x 2 m and 3 x 3 m, using the headset's own boundary where the
+      browser gives one and a simple in-VR setup where it does not. Every interactive object stays inside the
+      calibrated square with the center clear, while scenery extends beyond it. Stationary and seated modes
+      add remote grabbing and optional snap turning; shelf heights and target placement adjust to the
+      player. Desktop mouse and keyboard play the same levels on the same engine. No artificial locomotion is
+      needed. Tests prove no placement zone leaves the calibrated space for any size, height and stance.
+      Emulated evidence is labelled as emulation.
+    note: >-
+      Holodeck asks only for local-floor today, so the boundary is new. Reuse packages/cube-world/comfort.ts
+      and apps/client/src/xrFit.ts for stance, reach and hands.
+  - id: t-004
+    milestone: m2
+    title: "Grabbing, throwing and CHOMP collection mechanics"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003]
+    acceptance: >-
+      Grab, inspect, throw and place small objects with controllers, hands, remote grab and mouse. CHOMP takes
+      thrown objects with a forgiving capture radius and objects placed directly inside. Correct objects give
+      particles, crunches and celebration; wrong ones are spat back with commentary; streaks escalate; it
+      complains when idle; finishing a level triggers the indigestion animation. Physics runs only for objects
+      being handled or disturbed, and grabbing uses a spatial index. Deterministic rules are unit tested apart
+      from rendering. Reduced-motion and volume settings are respected.
+    note: >-
+      Reuse controllerHands and trackedHands, telekinesis (packages/superfamous/loose.ts) for remote grab and
+      the swept collision in packages/cube-world/toyCollision.ts. The shared-room move protocol has no physics
+      and is not the base for this.
+  - id: t-005
+    milestone: m2
+    title: "Seeded object placement and challenge validation"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003]
+    acceptance: >-
+      The reusable room-population engine fills any room definition from a seed: valid orientations, surface
+      compatibility, collision avoidance and visibility, with targets that are guaranteed reachable and satisfy
+      the challenge. The same seed gives the same room on every device. An automated validator checks
+      thousands of seeds per room, difficulty, play-space size and stance, and fails on any impossible,
+      ambiguous or out-of-reach challenge, printing the seed. The suite stays fast enough for the lean CI;
+      longer sweeps run on demand.
+  - id: t-006
+    milestone: m2
+    title: "Haystack tutorial with full onboarding"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005]
+    acceptance: >-
+      The Haystack Incident is complete and polished: find an absurdly oversized needle, and learn grabbing,
+      inspecting, throwing and the portal by doing them. Later challenges have smaller needles and more hay.
+      It opens with a Department briefing and closes with an Incident Report, uses the Department's interface
+      names, and plays in VR standing, seated and on desktop. A way in stands inside the Holodeck hub, not
+      only on the page or a test address. Original look, soundtrack, environmental jokes and CHOMP costume.
+  - id: t-007
+    milestone: m2
+    title: "Curio shop and first complete timed challenge"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006]
+    acceptance: >-
+      Curiosities & Questionable Decisions is complete and polished: cursed dolls, eyeball jars, antique
+      clocks, peculiar taxidermy and judgmental porcelain cats, on shelves, in drawers and in containers. A
+      randomized Recovery Manifest with pictures and some cryptic clues runs against the Dimensional Stability
+      Window, with score, accuracy, a medal and a personal best kept on the device, ready for account saves in
+      t-017. Easy, Normal and Hard are playable from any seed.
+  - id: t-008
+    milestone: m2
+    title: "Rubber duck arena and large-scale population on Quest 2"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      What the Duck?! is complete and polished: hundreds of ducks in colors, patterns, accessories and
+      expressions, and every duck squeaks. Instanced meshes, shared materials and texture atlases; a duck
+      becomes a physical object only when handled. Object-count steps join the existing Holodeck speed test, and
+      the brief's difficulty table is corrected to counts that keep 72 FPS on Quest 2, measured on a real
+      headset when a run is available and labelled as an estimate until then. This closes the three polished
+      experiences; no m3 world starts before it.
+    note: >-
+      Moved from content production into the slice, because Silas names three first experiences. Method and
+      existing numbers: packages/gallery-core/speedTest.ts and brief section 15.
+  - id: t-009
+    milestone: m3
+    title: "Hunt Workshop: the Dimensional Engineering Division"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      An admin tool in Holodeck selects existing assets, assigns searchable attributes, configures spawn zones,
+      previews generated rooms, adjusts difficulty and saves reusable challenge presets. Building one new small
+      location end to end with it, with no code change, is the proof. Presets pass the t-005 validator before
+      they can be saved for play. Server-side admin checks on every write. It also carries the standard's
+      review surface: per-item comments with stable IDs that become deduplicated Conductor Todos.
+    note: "Build on packages/room-editor and the approved-asset tablet. Extend them; no second editor or catalogue."
+  - id: t-010
+    milestone: m3
+    title: "Searchable object library, sounds and voice lines"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      Shared production toward the brief's targets: 300 searchable models, 600 or more color and material
+      variants, 60 or more interaction sounds, 100 comedic voice lines and 15 particle presets, each with tags,
+      size, budget and provenance. Sources in order: the approved Holodeck catalogue, the Unreal library
+      (holodeck m11), the CC0 Eidoverse models after a per-file rights check, then the existing ArtJob mesh
+      lane. The catalogue is paged past its 48-entry list. Nothing generated is committed to Holodeck; assets
+      load by ID from Kind Robots storage, and a missing one falls back without breaking a hunt. Counts
+      reported are delivered assets, not queued jobs.
+  - id: t-011
+    milestone: m3
+    title: "Fairy Difficult and The Inconvenience Store"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-010]
+    acceptance: >-
+      Two complete worlds made with the Hunt Workshop, each with its environment kit, soundtrack, poster, CHOMP
+      costume and jokes. Fairies hide among flowers, mushrooms, hollow logs and waterfalls and some flutter
+      away when approached, while staying in reach. The store sells existential dread cereal, boneless bananas
+      and emotionally unavailable toothpaste in original packaging. Both pass the seed validator.
+  - id: t-012
+    milestone: m3
+    title: "Atlantis Lost & Found and Labsolutely Not"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-010]
+    acceptance: >-
+      Two complete worlds, each with its environment kit, soundtrack, poster, CHOMP costume and jokes. Atlantis
+      has sunken treasures, mismatched socks, pirate belongings and currents that gently rearrange scenery. The
+      laboratory has robots, potions and specimens that change color, grow legs or make unhelpful noises.
+      Moving and changing objects are seeded, so a run can be replayed exactly and never becomes impossible.
+  - id: t-013
+    milestone: m3
+    title: "The Museum of Everything Else"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011, t-012]
+    acceptance: >-
+      The interdimensional museum draws objects from every previous world, with gravity-defying displays and
+      bizarre exhibits, as the ultimate mixed-theme challenge, with its own kit, soundtrack, poster and CHOMP
+      costume. It settles the main-game standard's endings row as Silas decided by then (brief section 16), or
+      with the brief's suggestion.
+  - id: t-014
+    milestone: m4
+    title: "Every challenge type, including Dimensional Contraband"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      Classic Hunt, Time Attack, Odd One Out, Collector, Spot the Difference, Memory Hunt, Chain Reaction, Zen
+      Hunt and Dimensional Contraband each work in every world where they make sense, as challenge definitions
+      on the shared engine. Contraband uses the brief's location table for the worlds that exist, and
+      its anomalies grow subtler with difficulty. Each type is validated over many seeds and explained by its
+      Department briefing.
+  - id: t-015
+    milestone: m4
+    title: "Anomaly Classification: difficulty, modifiers and medals"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      Six levels from Tutorial to Unreasonable change the search itself: similar objects, smaller targets,
+      partial concealment, moving objects, subtle pattern differences, several required attributes and cryptic
+      clues, within the object counts t-008 measured. Bronze, silver, gold and platinum medals come from time,
+      accuracy and difficulty. Automated play shows each level is harder than the last and still possible.
+  - id: t-016
+    milestone: m4
+    title: "Urgent Department Memo, performance records and friend challenges"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-015]
+    acceptance: >-
+      The Daily Hunt gives everyone the same seeded challenge. Employee Performance Records rank seeded runs per
+      world, checked by the server replaying the run, with VR, seated and desktop kept apart. Friends can
+      challenge each other to the same seed in turns, with invites, notifications and rematches. Joining a
+      ranked board is a choice, and one account's results never leak to another.
+    note: >-
+      Reuse the Sprint replay, bests and leaderboard pattern in Holodeck apps/room-service and the shared Kind
+      Robots match service. No new account system.
+  - id: t-017
+    milestone: m4
+    title: "Unlocks, Employee Commendations, saves, quests and collection"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-015]
+    acceptance: >-
+      Unlockable CHOMP costumes, particle effects, room lighting, secret modes, trophies and ridiculous titles.
+      The brief's seven achievements plus at least five more, as live achievement records with original badge
+      art. Account saves across devices, daily, weekly and evergreen quests, and a scrapbook of objects, worlds
+      and Incident Reports, all through the shared Kind Robots registries. The employee identification card
+      holds the player's name, look and title. Tests cover restore on another device, account isolation and
+      reset.
+  - id: t-018
+    milestone: m5
+    title: "The Department: identity, briefings and running jokes"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      One consistent Department across every screen: original logo, seals, employee cards, motivational
+      posters, hold music and contradictory safety notices, with all ten interface names from the brief. A
+      briefing generator picks and fills short bureaucratic incident texts that always match the actual
+      challenge. Title, settings, music and sound volume, text size, reduced motion and high contrast meet the
+      main-game standard. Generated original art, no SVG art.
+  - id: t-019
+    milestone: m5
+    title: "Attraction entrances, central launcher and Play navigation"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-011, t-012, t-013, t-016]
+    acceptance: >-
+      All eight attractions have a physical entrance in the Superfamous city with original poster, medal display,
+      personal best and quick start, and the central launcher in the Holodeck hub reaches every world and mode
+      without crossing the map. Each is entered and left without ending VR. Kind Robots Play lists the game as
+      t-002 decided. World changes preload and never show an empty room.
+    note: >-
+      The city plan and hub belong to the Holodeck project. Entrances go in through its own work, at the places
+      it agrees to.
+  - id: t-020
+    milestone: m5
+    title: "Cooperative Hunt for two headsets (later addition)"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    playtest_iteration: true
+    depends_on: [t-016]
+    acceptance: >-
+      Two players search the same seeded room together, with separate lists or one enormous shared one. Both see
+      who holds what, and an object is collected once. Works across Quest 2, Quest 3 and desktop, and
+      survives a dropped connection.
+    note: "Silas calls this a later addition, so it does not hold up the first playtest."
+  - id: t-021
+    milestone: m5
+    title: "Department Headquarters as a room (eventually)"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    playtest_iteration: true
+    depends_on: [t-017, t-018]
+    acceptance: >-
+      A physical Holodeck room with filing cabinets, trophies from completed missions, dimensional portals to
+      the attractions and an employee break room of objects from incompatible realities. It shows the player's
+      own progress and can stand in for the central launcher.
+    note: "Silas says eventually, so it does not hold up the first playtest."
+  - id: t-022
+    milestone: m5
+    title: "Performance, standard audit, adversarial QA and playtest handoff"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013, t-016, t-017, t-018, t-019]
+    acceptance: >-
+      Every world and mode is played from start to result in VR emulation and on desktop, with alternate and
+      hostile input, lost sessions and missing assets. Every row of docs/agents/main-game-standard.md is
+      audited with evidence. The 72 FPS floor on Quest 2 is checked at each difficulty. Then the usual
+      playtest handoff. Physical-headset observations that are not available are listed, not claimed.
