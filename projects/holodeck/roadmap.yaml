@@ -1991,14 +1991,16 @@ tasks:
     milestone: m11
     title: "Character & Environment Engineer: skeletal meshes and animation clips"
     status: ready
-    owner: worker
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       Skeletal mesh GLB export keeping skeleton, skin weights and morph targets; animation clips extracted and named; reusable retargeting onto normalized humanoid, quadruped and creature skeletons; facial expression and viseme compatibility checked against the Holodeck avatar/NPC rig contract. Proven on Stylized Fantasy Creatures Bundle plus one of Cute Kitten, Cute Unicorn or Little Dragons, with playback verified in the Holodeck client. Same entitlement ledger and private delivery as static meshes.
-    note: >-
+    note: |-
       Lane D (Character & Environment Engineer), m11 step 5. Feeds t-082 (reusable base rig) and t-010 NPCs; the Mercenary GLB has no skeleton, so it is not a rig source.
+
+      First part merged in Holodeck #345. The vault converter now turns skeletal meshes into one GLB each, with skeleton and up to 32 clips that share the skeleton (idle, walk and run first), under the same licence ledger, private delivery and skipped-model rules. "unreal-vault.mjs pack NAME" converts only matching packs, and the report shows animals and clips. The 3D library plays the idle clip and switches clips on the tablet and desktop. Owner approved the plan 2026-12-23, with animals before the held models. The same PR carries the owner's t-089 decision of the same day: models that use textures shipped inside Unreal are allowed in the private library, each marked publicRelease needs-licence-check, and finished packs get one extra visit for them. That licence reading is from a 2023 copy of Epic's EULA. Verified with synthetic rigged files and playback in Chromium. Unreal itself has not run it: the first host proof is Cute Unicorns. Remaining: that proof, finding the kitten pack (probably only in the CinemAI project, which needs a per-folder source and a ledger record), Stylized Fantasy Creatures, morph targets, retargeting onto shared humanoid, quadruped and creature skeletons, and facial and viseme compatibility with the avatar rig contract.
+    updated: '2026-12-23T10:53:00+00:00'
   - id: t-092
     milestone: m11
     title: "Character & Environment Engineer: environments, terrain, foliage and audio"
@@ -2631,9 +2633,7 @@ tasks:
   - id: t-149
     milestone: m9
     title: "A lab accident opens onto Zuzu's wasteland, with his games, a cover shooter and a shooting gallery"
-    status: claimed
-    claimed_by: 2026-12-23T082800Z-holodeck-zuzu-wasteland-e58a
-    claimed_at: '2026-12-23T08:28:00Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-148]
@@ -2643,7 +2643,7 @@ tasks:
       Owner 2026-12-23 PT: "it's a lab accident that opens a portal to zuzu's wasteland."
 
       Full history: projects/holodeck/HISTORY.md#t-149
-    updated: '2026-12-23T09:05:00Z'
+    updated: '2026-12-23T10:52:58Z'
   - id: t-151
     milestone: m9
     title: "A farm and an enchanted wood at the edge of Slime City, with a place kept for two Finders Keepers entrances"
