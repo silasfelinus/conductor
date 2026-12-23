@@ -109,6 +109,7 @@ def main(argv=None) -> int:
 
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import enqueue_art_requests as enq
+    import submit_ledger_meshes as meshes
 
     # 2026-11-09: one ledger's status refresh hit a read timeout and the
     # uncaught exception aborted the whole alphabetical sweep, so every ledger
@@ -124,6 +125,8 @@ def main(argv=None) -> int:
                 failed += 1
             if not args.submit_only:
                 enq.main([str(path), "--status"])
+                # Subjects with a ``mesh3d`` block get a 3D model made from their finished picture.
+                meshes.sync_meshes(path)
         except Exception as exc:  # noqa: BLE001 -- keep sweeping the rest
             failed += 1
             print(f"   ERROR {rel}: {type(exc).__name__}: {exc}")
