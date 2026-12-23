@@ -1,0 +1,61 @@
+# Renders Kind Robots finished for this project that nothing in Conductor or kind_robots recorded:
+# no ledger cell, request or manifest names their ArtJob or ArtImage id. Written by
+# scripts/reconcile_unrecorded_art.py (Silas, 2026-11-11 PT: "art that was requested and made but
+# not linked"). Not auto_submit: nothing here is ever re-rendered.
+#
+# art-medic triage (docs/agents/roles/art-medic.md "Unrecorded art"): give every subject a
+# `triage:` of linked (wired into the game/site; say where in `linked_to:`), adopted (moved into
+# the ledger cell it belongs to), duplicate (`duplicate_of:` the kept job), or rejected (off-brief;
+# adult renders are marked mature, never deleted).
+round: bhop-ring-recovered-2026-12-23
+project_slug: bhop-ring
+designer: Recovered unrecorded renders
+auto_submit: false
+lanes:
+- key: recovered
+  label: Rendered by Kind Robots but recorded nowhere; adopted by reconcile_unrecorded_art.py
+  engine: recovered
+  prompt: prose
+subjects:
+- key: recovered-84997
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: a small runner in a flapping orange scarf leaping in mid-air across a vast circular desert arena
+    at dusk toward a tall glowing pillar of golden light, bright monsters chasing behind, one bold subject centred
+    on a plain bright backdrop, cel-shaded with glossy highlights and a bold dark outline, premium game icon, square
+    composition, every surface bare and unmarked
+  jobs:
+    recovered: 84997
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 291168
+  created_at: '2026-12-23T05:26:09.634Z'
+- key: recovered-84998
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: a small runner in a flapping orange scarf leaping in mid-air across a vast circular desert arena
+    at dusk toward a tall glowing pillar of golden light, bright monsters chasing behind, vertical 2:3 portrait
+    composition with a clear foreground subject and layered depth, hand-painted game illustration with rich saturated
+    color and warm rim light, every surface bare and unmarked
+  jobs:
+    recovered: 84998
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 291169
+  created_at: '2026-12-23T05:31:14.855Z'
+- key: recovered-84999
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: a small runner in a flapping orange scarf leaping in mid-air across a vast circular desert arena
+    at dusk toward a tall glowing pillar of golden light, bright monsters chasing behind, wide 16:9 landscape with
+    a strong foreground anchor and a deep atmospheric background, cinematic hand-painted game illustration, every
+    surface bare and unmarked
+  jobs:
+    recovered: 84999
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 291170
+  created_at: '2026-12-23T05:36:19.996Z'
