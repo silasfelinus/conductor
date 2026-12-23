@@ -1,0 +1,156 @@
+project: bhop-ring
+kind: software
+goal: >-
+  A complete 3D speed game: bunny-hop from the edge of a giant ring to the middle, draft one of
+  three enemies for the next round, and meet the full main-game standard plus leaderboards.
+
+notes_from_silas: |
+  2026-12-23: Silas asked for this project for Ronin, whose game concept it is. Front end at /play,
+  with an admin page that admin or family accounts can reach from that front end page, and the
+  normal achievements, leaderboards and so on.
+
+  Concept, 2026-12-23: "you start at the edge of a giant circle and have to get to the middle with
+  fast bhop movement and when you get to the middle you have to pick between 3 enemies that spawn
+  next round"
+
+  "Bhop Ring" is a working title chosen by the agent. See DESIGN-BRIEF.md for the other choices
+  that are still open.
+
+milestones:
+  - id: m1
+    title: "SHAPE - playable first version and design brief"
+    weight: 25
+    status: in-progress
+  - id: m2
+    title: "BUILD - full game to the main-game standard"
+    weight: 50
+    status: not-started
+  - id: m3
+    title: "POLISH & SHIP - art, sound, adversarial QA"
+    weight: 25
+    status: not-started
+
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "First playable: movement, eight enemies, draft, scoring, front end and workshop"
+    status: review
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      kind_robots branch worker/bhop-ring-first-playable: /play/bhop-ring, /admin/bhop-ring
+      (admin and family), 13 achievements, quests, shared account save, arcade score board.
+
+  - id: t-002
+    milestone: m1
+    title: "Confirm the title and the open design choices"
+    status: needs-human
+    owner: null
+    passes: 0
+    stakes: reversible
+    soft_gate: true
+    note: |-
+      FOR SILAS: soft checkpoint, nothing waits on it. DESIGN-BRIEF.md "Open questions" lists the
+      title, whether drafted enemies stay for the whole run, and solo versus multiplayer.
+
+  - id: t-003
+    milestone: m2
+    title: "Tune movement and enemies from workshop notes"
+    status: waiting
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Notes arrive as Conductor todos titled "[Bhop Ring review]". Keep utils/scripts/
+      verifyBhopRing.test.ts green: every enemy must stay beatable and dangerous.
+
+  - id: t-004
+    milestone: m2
+    title: "Arena variety: ramps, gaps, boost pads and themed rings"
+    status: waiting
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: "Seeded layouts per round. The middle must always be reachable."
+
+  - id: t-005
+    milestone: m2
+    title: "Interactive tutorial for hopping and air strafing"
+    status: waiting
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: "Air strafing is hard to read about. Teach it by doing, with a speed target per step."
+
+  - id: t-006
+    milestone: m2
+    title: "Runner customization, unlockables and scrapbook"
+    status: waiting
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Name and look, unlockable trails and ring themes, a page per finished run, enemy entries.
+
+  - id: t-007
+    milestone: m2
+    title: "Bosses and multiple endings"
+    status: waiting
+    depends_on: t-003
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      The first version is endless. Add endings earned by what the player drafted and how they
+      played, each with its own painted plate, and keep an endless mode.
+
+  - id: t-008
+    milestone: m2
+    title: "Friend challenges: same seed, turn-based, with invites and rematches"
+    status: waiting
+    depends_on: t-003
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Main-game standard default. Reuse the shared online match service. Runs are already seeded.
+      Skip only with a recorded solo-only exception from Silas (t-002).
+
+  - id: t-009
+    milestone: m3
+    title: "Original generated art: enemies, title, draft cards, badges and navigation"
+    status: waiting
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      The first version uses code-built 3D models and a game screenshot as title art. Queue
+      ArtJobs through the usual ledger, including the 13 achievement badges and title art.
+
+  - id: t-010
+    milestone: m3
+    title: "Original music and fuller sound"
+    status: waiting
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: "Today: synthesised effects and wind. Add rights-safe music with its own volume."
+
+  - id: t-011
+    milestone: m3
+    title: "Standard audit, adversarial QA and playtest handoff"
+    status: waiting
+    depends_on: [t-004, t-005, t-006, t-007, t-008, t-009, t-010]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Audit every row of docs/agents/main-game-standard.md. Cover phone, tablet and desktop,
+      account isolation, cross-device saves and score plausibility.
