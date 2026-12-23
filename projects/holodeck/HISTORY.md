@@ -763,3 +763,15 @@ Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an e
 Owner 2026-12-22 PT: "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The couch and rider stay still and the world moves round them, so the couch is a steady reference throughout. The earlier "no forced motion" comfort rule in SPATIAL-ECOSYSTEM.md was a session's own; the liftoff is asked for.
 Holodeck #329 merged 2026-12-23, with a quick launch that skips the ride (owner, the same evening: "a quick launch to skip the animation when you launch the outer space couch, of course"). The living room is modelled and lit in Blender (silasfelinus/kind_robots#7804). Tested on the page and on an emulated headset; not yet on a physical one.
 <!-- note:end t-138 -->
+
+## t-147 — Add persistent guestbooks to the Holodeck and Superfamous city hubs
+
+<!-- note:begin t-147 -->
+Owner-directed Dec 22 Pacific. This is shared guestbook functionality, not permission to change private room access or launch a public feed.
+
+Implement room-scoped guestbooks at the Holodeck hall and Superfamous City; preserve ephemeral chat and avoid public exposure.
+
+Exact product head 230ffba329e432b380eab9f9f863e242960a485e adds both room-scoped persistent hub ledgers and browser/tablet access. Client build and typecheck, 36 room-service checks, storage unit test, real local HTTPS route fixture (anonymous, foreign origin, nonmember and revoked access denied), phone browser and synthetic tablet-keyboard fixtures passed. No physical Quest or rollout.
+
+Holodeck #341 merged at 34b9e8f16202933e8f1b7d01fe1f6485c14c88fa, exact reviewed head 230ffba329e432b380eab9f9f863e242960a485e. Browser, bootstrap and GitGuardian CI passed. Synthetic HTTPS and browser/tablet fixtures verified durable room-scoped entry reads and writes, correct Hall/City selection and membership checks. Physical headset and production rollout not verified.
+<!-- note:end t-147 -->

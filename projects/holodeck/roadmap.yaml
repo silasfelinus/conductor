@@ -2639,7 +2639,7 @@ tasks:
   - id: t-147
     milestone: m3
     title: "Add persistent guestbooks to the Holodeck and Superfamous city hubs"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     acceptance: >-
@@ -2650,13 +2650,10 @@ tasks:
       server-owned attribution, bounded plain-text input and a moderation path.
       Verify both hub entry points and cross-scope isolation with synthetic accounts;
       do not post to production as a test.
-    note: |-
-      Owner-directed Dec 22 Pacific. This is shared guestbook functionality, not permission to change private room access or launch a public feed.
+    note: >-
+      Owner-directed Dec 22 Pacific.
 
-      Implement room-scoped guestbooks at the Holodeck hall and Superfamous City; preserve ephemeral chat and avoid public exposure.
-
-      Exact product head 230ffba329e432b380eab9f9f863e242960a485e adds both room-scoped persistent hub ledgers and browser/tablet access. Client build and typecheck, 36 room-service checks, storage unit test, real local HTTPS route fixture (anonymous, foreign origin, nonmember and revoked access denied), phone browser and synthetic tablet-keyboard fixtures passed. No physical Quest or rollout.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-147
     claimed_by: 20261223T064100Z-holodeck-t147-guestbook-13af
     claimed_at: '2026-12-23T06:41:00Z'
-    updated: '2026-12-23T06:42:09Z'
+    updated: '2026-12-23T07:24:25Z'
