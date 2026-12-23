@@ -815,3 +815,10 @@ Holodeck #343 and Kind Robots #7813 merged 2026-12-23. The place bible is holode
 Owner 2026-12-23: "Idea for the connection portal: it's a lab accident that opens a portal to zuzu's wasteland. We should have the Zuzu content there; as well as a weird west cover shooter and something that feels Logan's alleyish". The last was read as Hogan's Alley, the pop-up shooting gallery, and the owner was told so.
 Planned as three merges: the town with the portal and the games, then the cover shooter, then the gallery. The place guide is holodeck docs/zuzu-wasteland.md; it says which lore was made up there and may be changed by the owner.
 <!-- note:end t-149 -->
+
+## t-151 — A farm and an enchanted wood at the edge of Slime City
+
+<!-- note:begin t-151 -->
+Owner 2026-12-23, to the suggestion that the city needed farmland and woods for the haystack and fairy hunts: "Add farm and woods".
+Holodeck #346 merged 2026-12-23. Both lie at the south end, either side of the zoo, where the sewers come out. `outskirts()` in holodeck packages/superfamous/outskirts.ts gives each place's entrance: where a player stands and looks, the way in, and the spots for the poster, medals, best and quick start. Both ways in are nailed shut until their hunt is built, which is Finders Keepers work. The place names and the look are made up there and may be changed by the owner. Not yet tried: a physical headset and the frame rate on a Quest 2.
+<!-- note:end t-151 -->
