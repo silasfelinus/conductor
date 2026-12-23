@@ -409,7 +409,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -421,7 +421,10 @@ tasks:
       Scoped shared Blender optimizer material/UV preservation guard on worker/holodeck-t-015-texture-551059df (f55e43e320d794585ce260a280772e221276f5fd). Local Blender 4.3.2 actual textured fixture reduced 16128 to 9000 triangles, retained embedded image and UV; geometry-only regression test also passed. Texture paint, one-pass delivery and real catalog integration still outstanding; no host install or generation.
 
       Conductor #9307 merged dcbf39dcab2b056345b145c8a76a4c7b3442593e after all latest-head checks passed. Real Blender fixture and geometry-only regression passed; texture-preserving optimization is merged, not deployed. Remaining one-pass budget, painting, preview and catalog acceptance stay ready.
-    updated: '2026-12-23T09:10:48.742Z'
+    updated: '2026-12-23T23:56:16Z'
+    owner: worker
+    claimed_by: 2026-12-24T00:05:00Z-t015-ledger-meshes
+    claimed_at: '2026-12-23T23:56:16Z'
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
