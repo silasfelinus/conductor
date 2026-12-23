@@ -2328,3 +2328,15 @@ KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed o
 Owner-directed 2026-12-04 PT. Package branded PWA as MSIX for Windows 10/11; verify installation, Start menu, resizing, full screen and uninstallation. No store submission or certificate purchase. See projects/slime-city/STANDALONE-APPS-2026-12-04.md.
 KR #6634 merged 2026-12-06 as 54fdaa9222 after all 21 final-head checks passed on 198ee187. .NET 8 WebView2 host, MSIX KindRobots.SlimeCity 1.0.0.0 test-signed in CI plus portable zip. Windows runner: install, Start menu, launch, resize, F11 full screen, protocol launch, clean uninstall. Owner gates: code-signing certificate or Store association, real Windows 10/11 desktops.
 <!-- note:end t-117 -->
+
+## t-126 — Let small-screen players swipe through a readable Clash hand
+
+<!-- note:begin t-126 -->
+Owner-directed on Dec 22 Pacific after review of both phone screenshots.
+
+Owner-directed small-phone hand iteration; no desktop redesign or fan prototype.
+
+Kind Robots exact branch head 0bf7107fdc69fc7473fcd2bec8ec20bb440d70fb. Small-screen mobile Clash hand wraps both ways with stable wider cards and larger numbers. Actual Vue hand and card face compiled in a fixture with synthetic game state. Chromium touch at 390x760 and 844x390 verified both swipe directions, wrap, arrow controls, tap select, upward drop and stable widths with fewer cards; 768 and 1440 retain all five. Prettier and diff checks passed. Physical iPhone, production build and live rollout not verified.
+
+Kind Robots #7807 merged at c10b999240b917af9233c97d0094ccad97a388df after all five relevant exact-head checks passed. Touch browser fixtures checked both phone orientations, wrapping, tap, upward drag and stable card widths; 768px and 1440px kept all five. Physical iPhone and production rollout were not checked.
+<!-- note:end t-126 -->
