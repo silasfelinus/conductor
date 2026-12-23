@@ -485,3 +485,34 @@ KR #7686 (merged 6d327b2fd5e668603700808285b75ddf58b9357b at head 21273f71452045
 
 Live evidence 2026-12-19: kindrobots.org public catalog lists Mushroom Throne (Holodeck job 84083, 7,554,148-byte GLB, reviewed 9,000-triangle runtime GLB, approved 2026-12-18), and /play/holodeck fetched its runtime GLB and mounted the viewer; the cloud browser did not draw the WebGL render. No Dream Studio 3D run has been exercised live yet: KR #7686 needs a deploy, then one admin run (a character, an approved pitch, an object) with its model checked in Admin review. That run is part of t-016's "character sheets and 3D asset generation" item.
 <!-- note:end t-021 -->
+
+## t-016 — Verify Mad Libs recipe end-to-end and return Studio to playtest
+
+<!-- note:begin t-016 -->
+Original scope: Verify five independent text-only character pitches with fixed vampire hunter phrase, fixed anthropomorphic facet, one random animal facet and two random genre facets per pitch, with eligible live catalog categories; check selected ingredient provenance in created resource and ArtJob, no art during pitch stage, both provider paths and retry/regenerate semantics. Verify responsive composer at phone/tablet/desktop, current deployed image and authorized delivery; update playtest handoff and close master issue when complete. Also verify a batch of 5–10 distinct presets in one viewport, larger batches through pagination and bounded queue submissions, mixed per-preset pitch counts, editing saved presets without mutating submitted requests, and real preset artwork delivery. Also verify per-output checkpoint selection, character-sheet and pitch-to-asset lineage, validated reusable 3D catalog delivery; no duplicate queues. No production generation without appropriate authorization.
+
+Owner's final roadmap 2026-12-19 PT kept five checks: programmable recipes and multi-preset batches; pitch selection, resource creation and checkpoint-specific art delivery; character sheets and 3D asset generation; privacy, permissions and duplicate prevention; desktop, tablet and mobile. Then close the master issue and move Dream Studio to playtest. No landscapes, no new features, fix only real regressions.
+
+Live acceptance on kindrobots.org, 2026-12-19 to 2026-12-23 UTC, signed in as the owner's admin account in the cloud browser; home-GPU renders approved by Silas on 2026-12-19.
+
+- **Recipes and batches:** one batch of five presets with 1, 3, 3, 5 and 2 pitches (requests 5-9, queue day 2026-12-19 slots 1-5). Editing the saved preset "Acceptance Plot (t-016)" to 4 pitches after submitting left request 9 at 2. Earlier evidence for the console: t-018, t-027.
+- **Pitches, resources and checkpoints:** requests 1-3 delivered on three models with a per-output override, pitch-stage retry kept rolls, a repeat key returned the same request, a changed draft got 409 and a cancelled request could not be resubmitted (t-019). Batch requests 5-9 wait for the Conductor text agent (`dream_studio_agent.py`, needs KR_API_TOKEN), which this session did not have.
+- **Character sheets:** run 3 (direct) and run 4 (pitch to sheet) delivered 2/2 views; run 10 delivered view 1, then "Cancel remaining views" cancelled the run at 1/2.
+- **3D models:** run 5, existing character, reference image then mesh: job 84971 delivered 2026-12-23 01:56Z, delivery verified, Blender validated, 1582.8 KiB GLB; Silas saw it render in Holodeck admin and catalogued it as "Threshold". Run 11, object from reward art (source ArtImage 240234): job 84983 delivered 04:56Z, delivery verified, Blender validated, 1442.6 KiB; run shows 1/1. Run 7, approved pitch (materialize, reference image, mesh): materialize and the reference image worked, all three mesh attempts stalled at the picture hand-off (reference-timeout), no retries left. **The approved-pitch model was never delivered live.**
+- **Privacy:** signed out, Studio requests and completions returned 401, a private character 404, its private art was refused and the creation art route 404. Four-account checks from t-012/t-013 stand. Mesh queueing stays admin-only; a generating mesh cannot be cancelled.
+- **Layouts:** Presets, Custom, Pitches, Digest and Art Sets at 500x844, 768x992 and 1440x900 (the browser tool's minimum width is 500, so 390 was not checked). Art Sets defect fixed by kind_robots#7692.
+
+Fixes made during acceptance, all merged on green checks:
+- kind_robots#7692: Art Sets gallery bounded so the controls stay on screen.
+- kind_robots#7720 and conductor#9157: failed 3D models show their triangle counts.
+- kind_robots#7797: "Add to 3D catalog" on Holodeck admin for generated models (no screen called the catalog route before).
+- conductor#9164 and #9172: relay names an unreachable 3D folder and retries every 5 minutes instead of turning 3D off.
+- conductor#9233, #9251 and #9277: the Blender check drops stray specks, simplifies harder (voxel remesh fallback) and removes zero-area slivers, so real models fit the 100,000-triangle budget.
+- conductor#9255: picture hand-off retries wait 60 s, then 120 s.
+
+PC fixes by Silas: relay updated (2026-12-20), Alexandria share signed in again and the 3D delivery folder pointed at the LAN path with `pm2 restart kr-relay --update-env` (2026-12-22), stray ComfyUI on port 8188 cleaned up (2026-12-22).
+
+Known issues left for playtest: approved-pitch 3D model unproven live; the sheet source picker offers characters the run cannot use (start fails safely with 400); batch pitches need the text agent's KR_API_TOKEN; once, a video render (job 84484) timed out while the 3D job ran and was retried (cause not confirmed).
+
+Silas said yes on 2026-12-23 01:56Z to closing kind_robots#7096 and moving to playtest, and at 02:18Z chose one more object model first; it delivered at 04:56Z. Handoff: PLAYTEST-HANDOFF-2026-12-23.md.
+<!-- note:end t-016 -->
