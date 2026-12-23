@@ -17,6 +17,10 @@ notes_from_silas: |
   pile up; one hit ends the run; solo game; the look is "really basic white circle with a blue
   background".
 
+  2026-12-23, Ronin, after the second version: "make the game third person and the map should be
+  bigger and be more creative with the enemies like adding walls that stop the player and every other
+  round pick an assist like jump pads or jump orbs"
+
 milestones:
   - id: m1
     title: "SHAPE - playable first version and design brief"
@@ -43,6 +47,19 @@ tasks:
       Merged 2026-12-23 in https://github.com/silasfelinus/kind_robots/pull/7805: /play/bhop-ring, /admin/bhop-ring
       (admin and family), 13 achievements, quests, shared account save, arcade score board.
 
+  - id: t-012
+    milestone: m2
+    title: "Third person, bigger ring, wall enemies and assist picks"
+    status: done
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23: chase camera and runner, a ring about twice as wide, four new
+      enemies (Wall Builder, Gatekeeper, Mole, Glue Slug) and five assists picked after every second
+      round. Built in https://github.com/silasfelinus/kind_robots/pull/7810
+
   - id: t-003
     milestone: m2
     title: "Tune movement and enemies from workshop notes"
@@ -57,13 +74,15 @@ tasks:
 
   - id: t-004
     milestone: m2
-    title: "Arena variety: ramps, gaps and boost pads"
+    title: "Arena variety: ramps and gaps"
     status: ready
     depends_on: t-001
     owner: null
     passes: 0
     stakes: reversible
-    note: "Seeded layouts per round. The middle must always be reachable. Keep the basic white circle look."
+    note: |-
+      Seeded layouts per round. The middle must always be reachable. Keep the basic white circle look.
+      Boost strips and jump pads already exist as assists.
 
   - id: t-005
     milestone: m2

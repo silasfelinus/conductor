@@ -4,3 +4,4 @@
 - Project scaffolded via intake.py
 - First playable merged (kind_robots PR 7805)
 - Ronin's answers: name kept, enemies pile up, one hit, solo, white circle on blue
+- Ronin's second round: third person, bigger ring, wall enemies, assist picks
