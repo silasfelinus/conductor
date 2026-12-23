@@ -13,8 +13,9 @@ notes_from_silas: |
   fast bhop movement and when you get to the middle you have to pick between 3 enemies that spawn
   next round"
 
-  "Bhop Ring" is a working title chosen by the agent. See DESIGN-BRIEF.md for the other choices
-  that are still open.
+  2026-12-23, Ronin's answers, relayed in the same session: the name is Bhop Ring; drafted enemies
+  pile up; one hit ends the run; solo game; the look is "really basic white circle with a blue
+  background".
 
 milestones:
   - id: m1
@@ -56,13 +57,13 @@ tasks:
 
   - id: t-004
     milestone: m2
-    title: "Arena variety: ramps, gaps, boost pads and themed rings"
+    title: "Arena variety: ramps, gaps and boost pads"
     status: ready
     depends_on: t-001
     owner: null
     passes: 0
     stakes: reversible
-    note: "Seeded layouts per round. The middle must always be reachable."
+    note: "Seeded layouts per round. The middle must always be reachable. Keep the basic white circle look."
 
   - id: t-005
     milestone: m2
@@ -100,14 +101,14 @@ tasks:
   - id: t-008
     milestone: m2
     title: "Friend challenges: same seed, turn-based, with invites and rematches"
-    status: waiting
+    status: cancelled
     depends_on: t-003
     owner: null
     passes: 0
     stakes: reversible
     note: |-
-      Main-game standard default. Reuse the shared online match service. Runs are already seeded.
-      Skip only with a recorded solo-only exception from Silas.
+      Cancelled 2026-12-23. Ronin, whose game this is, chose "solo game". This is the recorded
+      solo-only exception to the main-game standard.
 
   - id: t-009
     milestone: m3
@@ -135,7 +136,7 @@ tasks:
     milestone: m3
     title: "Standard audit, adversarial QA and playtest handoff"
     status: waiting
-    depends_on: [t-004, t-005, t-006, t-007, t-008, t-009, t-010]
+    depends_on: [t-004, t-005, t-006, t-007, t-009, t-010]
     owner: null
     passes: 0
     stakes: reversible
