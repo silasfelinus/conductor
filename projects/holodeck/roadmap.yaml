@@ -1174,13 +1174,18 @@ tasks:
   - id: t-045
     milestone: m9
     title: "Build authorized spatial surface and game session bridge"
-    status: waiting
+    status: claimed
+    claimed_by: 2026-12-23T031500Z-holodeck-slime-city-5cb0
+    claimed_at: '2026-12-23T03:15:00Z'
     passes: 0
     stakes: reversible
-    depends_on: [t-044, t-007, t-072]
+    depends_on: []
     note: >-
       Implement shared allowlisted source surface/session adapter, interactive screen/table input and private flat fallback, authenticated scoped state/actions, route changes, focus, reconnect, privacy and failure behavior. Respect CSP/framing and source authorization, do not proxy credentials or bypass security. Verify real test surface interactions and desktop/XR parity; no second save or game engine.
       Integrate the fixture-tested bridge core from t-072 against the verified source inventory and actual supported source capabilities; no live source activation or complete bridge claim before t-044 closes.
+
+      Owner direction 2026-12-22 PT (Silas), asking for the Slime City, Space Couch and Superfamous rooms: "The first run is to be able to play the games on a table in a slime city room, this is what is desired." The surface piece is therefore built first and no longer waits on the route inventory (t-044): the real Kind Robots page runs in a hidden browser on the Holodeck PC, in a private context per account, and its picture and sound are streamed to a table or screen (silasfelinus/holodeck docs/game-surfaces.md). It is a list of named games, never an address from a client. Remaining here after that: reach every other game and page of the inventory.
+    updated: '2026-12-23T03:15:00Z'
 
   - id: t-046
     milestone: m9
@@ -1254,14 +1259,19 @@ tasks:
   - id: t-052
     milestone: m9
     title: "Slime City alley arena and native VR card gameplay (priority game)"
-    status: waiting
+    status: claimed
+    claimed_by: 2026-12-23T031500Z-holodeck-slime-city-5cb0
+    claimed_at: '2026-12-23T03:15:00Z'
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-049]
+    depends_on: []
     note: >-
       Playable custom five-alley room, real /play/slime-city sessions then physical private hands, legal lane placement, confirmed fighter/evolution/combat beats and readable HUD. Preserve source modes, deck/collection/Meat/reward rules and current balance; verify seeded full match and Tower flow plus async/source multiplayer privacy, saves and no duplicate awards.
 
       Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Slime City is the priority Holodeck game and the only one adapted for native VR play: real /play/slime-city screen session first, then native VR hands, lane placement and fighter/evolution/combat beats through t-049. Full original acceptance stands.
+
+      Owner direction 2026-12-22 PT (Silas): "Slime city should just be built, keeping the same aesthetic, please note that it's the gritty adult western cartoon style about bioengineered mutants on the cards, not a cutesy slime game that some of the art generators prompt. The first run is to be able to play the games on a table in a slime city room, this is what is desired. Some slime effects, dripping animations, and something gross, but the important thing is we're setting a mood, it can be a single room with view to sewers." First run: one room with a sewer view, walked into from the hub, with the real game on its table through t-045. Physical hands, lane placement and fighter beats stay with t-049 and follow it; the first run does not wait on them.
+    updated: '2026-12-23T03:15:00Z'
 
   - id: t-053
     milestone: m9
