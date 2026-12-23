@@ -1575,7 +1575,7 @@ tasks:
   - id: t-089
     milestone: m6
     title: "Gen-2 sky-1: Lamplight Rapids"
-    status: ready
+    status: done
     depends_on: [t-002, t-011, t-020, t-034]
     passes: 0
     stakes: reversible
@@ -1603,7 +1603,9 @@ tasks:
       remove t-025 from depends_on and set status ready.
 
       2026-12-19 PT (t-089 art pass): KR #7680 (58b9966c) adds the lamplight cabinet batch and a review_only dispatch that logs JPEG previews of the exact originals; KR #7693 (da983242) logs previews of every cabinet capture. Review-only run 50536681220 drew 82098/288396 gantry, 82099/288397 culvert and 82100/288398 flume in sky-1 at 390x844, 768x1024 and 1440x900. Gantry KEEP; culvert KEEP once repeated every 128 px (KR #7697, c17d14f7; at 16 px it read as static); flume REJECT (foreground plank bridges and ledges at the play line read as walkable). Install run 50538476272 on c17d14f7: both keepers written non-overwriting, served sha256 bd84202d (gantry) and 198f3d27 (culvert), both drawn from installed bytes at all three widths, no console errors. sky-1 has no stage plate, so without the flume it draws the code gradient sky. Retry lamplight-flume-r2 (empty lower third) queued in LAMPLIGHT-RAPIDS.yaml. Remaining: review, install and capture the flume retry, then close. Partial; stays ready.
-    updated: '2026-12-19T21:05:00Z'
+
+      Closed 2026-12-23 PT. Retry lamplight-flume-r2 drew as ArtJob 84518 / ArtImage 291152 (prioritized at Silas's 2026-12-22 request; he chose to wait for this art rather than close with the plain sky). KR #7822 (merged d6aa9475) pins it as LAMPLIGHT_KEEPERS.lamplightFlume. Review-only run 51408954545 drew it in sky-1 at 390x844, 768x1024 and 1440x900: KEEP, the lower third is open water and mist, and the nearest painted bridge sits well above the play line as distant scenery. Install run 51409446108 on d6aa9475 wrote it non-overwriting (served sha256 dc58ab2d), confirmed the gantry and culvert as already delivered, and drew all three keepers from installed bytes at all three widths with no console errors. Gameplay was already complete (247.9 s real-input clear, 0 deaths). Browser/deterministic evidence, not physical-device play. t-094 The Headwater is no longer blocked by t-089.
+    updated: '2026-12-23T19:10:00Z'
   - id: t-090
     milestone: m6
     title: "Gen-2 sky-2: Orchard Updraft"
