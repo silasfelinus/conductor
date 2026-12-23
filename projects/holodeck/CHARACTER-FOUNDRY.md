@@ -61,6 +61,13 @@ Measured from the front views, sRGB: Serendipity suit #5F3577, light #663A7B, te
 #7B212D, shade #631522, gold #CF8B28, light gold #ECB458, hair #B5451F, light hair
 #D15F1D, headband #B98CBF, skin #EDB48C, tattoo heart #B73932. Black line in both.
 
+### Reference views (2026-12-23 PT)
+Front, three-quarter, side and back views of both sisters were edited from Silas's front
+views and checked against them; the image files are private, outside this repository.
+Serendipity's front and Sabrina's three-quarter are Silas's own pictures. The rest are
+awaiting Silas's look. The back of each jumpsuit, the hair from behind and the plain back
+of the belts are inventions, because no supplied picture shows them.
+
 ### Reference pose
 Use the A-pose of Silas's front views for every view of the sisters: arms straight and
 well clear of the body, palms forward, fingers apart, feet apart. Meshy's rigging guide
