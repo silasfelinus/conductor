@@ -84,6 +84,12 @@ and Tala 291130 (frames 0-31; frame 32 repeats frame 0). Ji-woo run 291125 repea
 about every fourth step, so its spans drop the repeats (25 frames). Hodan climb 291132 keeps
 frames 0-31, and Hodan skid 291134 keeps the planted brace, frames 6-16 (0-3 smear). Ji-woo's
 climbs and Nova's runs are rejected (verdicts in the ledgers).
+
+2026-12-23 PT review of GEN2-ODETTE-MOTION-4, GEN2-PRIYA-MOTION-2 and GEN2-TALA-MOTION-3:
+Odette landing 291144 keeps frames 0-9 (the touchdown and settle; 10-16 stand still). Priya
+hurt 291148 keeps frames 2-10, the yelp and backward flinch (11-16 smear the feet). Tala climb
+291150 keeps frames 0-31, two clean alternating pulls. Odette's climb and skids, Priya's climb
+and skids and the other seeds are rejected or not pinned (verdicts in the ledgers).
 """
 
 from __future__ import annotations
@@ -137,8 +143,9 @@ HEROINES = {
             "skid": (289094,),
             "hurt": (289095,),
             "run": (291130,),
+            "climb": (291150,),
         },
-        "source_frames": {289094: (2, 12), 289095: (3, 16), 291130: (0, 31)},
+        "source_frames": {289094: (2, 12), 289095: (3, 16), 291130: (0, 31), 291150: (0, 31)},
     },
     "jiwoo": {
         "clips": {
@@ -162,8 +169,9 @@ HEROINES = {
             "jump": (290318,),
             "hurt": (290324,),
             "run": (291126,),
+            "landing": (291144,),
         },
-        "source_frames": {290324: (4, 16), 291126: (0, 31)},
+        "source_frames": {290324: (4, 16), 291126: (0, 31), 291144: (0, 9)},
     },
     "hodan": {
         "clips": {
@@ -183,8 +191,9 @@ HEROINES = {
             "run": (290433,),
             "jump": (290373,),
             "landing": (290375,),
+            "hurt": (291148,),
         },
-        "source_frames": {290433: (0, 31), 290373: ((0, 1), (8, 16))},
+        "source_frames": {290433: (0, 31), 290373: ((0, 1), (8, 16)), 291148: (2, 10)},
     },
     "nova": {
         "clips": {
