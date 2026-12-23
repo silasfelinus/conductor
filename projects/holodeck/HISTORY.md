@@ -801,3 +801,10 @@ Holodeck worker/holodeck-t146-fit-vr-entry-3d71 exact head 7dea08d8927f21624fa15
 
 Holodeck #342 merged at 355d4672247d8227dd434f8deb68bfc490686d39 after bootstrap, full browser and GitGuardian passed on 5e52711f18d4568b96d727d52c47d858211fa413. The clean combined build with main ffcf53b passed exact TypeScript and browser checks across phone, iPad and desktop sizes, including on-screen VR control, wardrobe mirror, and Arrange drawer with authorized object move. No physical headset or live host rollout verified.
 <!-- note:end t-146 -->
+
+## t-148 — The hub city is Slime City, with Superfamous far above its smog
+
+<!-- note:begin t-148 -->
+Owner 2026-12-22 PT: "the city in Superfamous should be slime city, or at least one of the Burroughs. Slime city has a lot more personality for the level design, and still can focus on the glitz over substance, commercialism, etc". "for now, the Superfamous world is far above the grit and grime of slime city, if they can avoid it". "it was originally 'Slim City' on the signs, but they've all been defaced by now".
+Holodeck #343 and Kind Robots #7813 merged 2026-12-23. The place bible is holodeck docs/slime-city-streets.md; it says which lore was made up there and may be changed by the owner. Tested with unit tests, on the page and on an emulated headset. Not yet tried: a physical headset, the frame rate on a Quest 2, and the board game on the terrace streamed from the owner's PC. Open with the owner: whether the powers become mutations.
+<!-- note:end t-148 -->
