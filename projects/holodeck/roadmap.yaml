@@ -2585,6 +2585,22 @@ tasks:
 
       Holodeck #336 and #337 merged 2026-12-23: 36 places on four streets off one crossing, 28 games among them, with a ring of signs where everybody starts. Slime City is down a manhole and a ladder, and the Space Couch's room stands in a house on Encore Avenue. The hall that was the start is through the arch at the cafe (holodeck docs/superfamous-city.md). Tested with unit tests, on the page and on an emulated headset. Not yet tried: a physical headset, its frame rate, and the games of the new shop fronts streamed from the owner's PC.
     updated: '2026-12-23T07:28:00Z'
+  - id: t-143
+    milestone: m6
+    title: "Headset controls: the tablet on B or Y in either hand, and grips that only hold things"
+    status: done
+    claimed_by: 2026-12-23T062000Z-holodeck-tablet-buttons-5e31
+    claimed_at: '2026-12-23T06:20:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A tap of B or Y opens and closes the tablet in the hand that pressed, on either hand and in every room. A grip takes hold of things and never opens or closes anything. What those buttons did before has another place, and the help card, the tablet and the guides say where. A tap never opens the microphone, and a hold never opens the tablet. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "Default controls are a little odd for holodeck. Either hand should be able to reveal the tablet with b or y. Grips shouldn't also be the toggles".
+
+      Holodeck #339 merged 2026-12-23. Held, B or Y is the microphone once room voice is joined. Left X is play or pause, twice for the next one; in the Superfamous city a tap opens the powers and a hold uses the big one. The Cube World arena starts and pauses with A or X in place of a grip. The owner was told these new places before the build and has not answered on them. Tested with unit tests and, for the tablet, the microphone and the arena, on an emulated headset. Not yet tried: a physical headset, and whether 0.3 seconds is the right length for a hold.
+    updated: '2026-12-23T08:16:00Z'
   - id: t-138
     milestone: m9
     title: "Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around"
