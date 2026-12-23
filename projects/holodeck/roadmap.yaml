@@ -694,7 +694,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -906,11 +906,19 @@ tasks:
       media. Not yet: a second Quest 2 speed test with its scenery steps, to fit the
       furnishing to. Remaining t-032 scope: Phase 6 (shared and private sessions, asset
       catalog, Quest 2 testing).
-    updated: '2026-12-23T06:17:50Z'
-    implementation_pr: 'silasfelinus/holodeck#332'
+
+      2026-12-23 board hides (owner: "The instruction panel for infinite gallery should hide
+      the same way the holodeck panel does"): holodeck#338 merged as
+      db9b32a919553444e484a9f4782ec95c02b72555 from d14689a588cf6ffc450b3edd304e7d4c1e90b625
+      after bootstrap-tests, client-build and GitGuardian passed. The gallery's lectern board
+      keeps the VR help card's hours: 20 seconds on arriving, then away; a left thumbstick
+      click hides it or brings it up in front of the visitor for 60 seconds, longer while
+      used. On the flat page it goes with Hide tablet. Tried in an emulated Quest 2 and 3; not
+      on a physical Quest 2. Remaining t-032 scope: Phase 6 (shared sessions, asset catalog,
+      physical Quest 2 testing).
+    updated: '2026-12-23T06:43:57Z'
+    implementation_pr: 'silasfelinus/holodeck#338'
     owner: worker
-    claimed_by: 2026-12-23T06:19:00Z-t032-board-hides
-    claimed_at: '2026-12-23T06:17:50Z'
 
   - id: t-033
     milestone: m7
