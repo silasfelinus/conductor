@@ -48,3 +48,9 @@ Owner direction 2026-12-23.
 - **Checked:** unit and room-service suites, CI browser smoke with a pretend kit and microphone, simulated players finishing every part on time and 120 ms late, synthesised strums in every key with room noise, off-screen pictures.
 - **Not checked by a person:** any real instrument, controller and hand-tracking accuracy on real pads, delay and frame rate on Quest 2, whether the Quest browser offers MIDI.
 - **Known limit:** the ride's real size and the exact places of the pads are read by eye; tracing the kit corrects the places, and size is on the Adjust board.
+
+## t-018 — Nam Edition: title, posters, programme, newspapers and badges
+
+<!-- note:begin t-018 -->
+2026-12-22 PT: 74 drawn, 39 kept, reasons in projects/kind-band/art/NAM-ROUND-1.yaml. Title, posters, programme cover, six newspapers and the record sleeve are bound in the browser; the Holodeck boards read the same files (silasfelinus/holodeck#309). Left for t-011: public/kind-band/nam/badges/nam-*.webp, public/kind-band/nam/icons/*.webp and programme-spread.webp, which no screen shows yet. Checked by drawing the screens at four sizes, not in a browser, on a phone or in a headset.
+<!-- note:end t-018 -->
