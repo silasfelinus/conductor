@@ -694,7 +694,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -867,11 +867,24 @@ tasks:
       the test on a physical Quest 2, how many videos and how much scenery it holds, the
       owner's own media. Remaining t-032 scope: that headset result, then asset kits and
       polish sized by it, shared sessions, physical headset pass.
-    updated: '2026-12-23T00:57:31Z'
-    implementation_pr: 'silasfelinus/holodeck#313'
+
+      First physical Quest 2 speed test, pasted by the owner 2026-12-23 (build 23f0886,
+      headset at 90): 16 screens 81 frames a second, 36 with 4 videos 74, 64 with 8 videos 55,
+      100 with 16 videos 6 (stopped); environments 69 to 75, Dreamscape 74, museum 63. Added
+      scenery was not tried, because 36 screens missed 90. holodeck#319 merged
+      200da9f4ad0c61508ede7a76746d226e445e6fdf from 5185e78dcd0a380009de23967b361657a2d71f4c
+      after bootstrap-tests, client-build and GitGuardian passed. Over half of the page's own
+      work a frame was Babylon asking all 568 objects, for each eye, whether to draw them: one
+      shared list a frame leaves out what is off, invisible or over 150 m away, and each glove
+      is three objects in place of twenty. In an emulated Quest 2 that took the work from 3.7
+      ms to 2.5, in every room. The gallery now asks a Quest 2 for 72 (a setting), and the
+      speed test tries scenery unless 36 screens had to be stopped. Also fixed: a busy room
+      service ended a character's walk after one step. 842 tests pass. Not yet: a second run
+      on the Quest 2, which sets the scenery budget for the asset kits; the owner's own media
+      at speed. Remaining t-032 scope: that result, asset kits and polish, shared sessions.
+    updated: '2026-12-23T01:43:23Z'
+    implementation_pr: 'silasfelinus/holodeck#319'
     owner: worker
-    claimed_by: 2026-12-23T00:59:30Z-t032-headset-pace
-    claimed_at: '2026-12-23T00:57:31Z'
 
   - id: t-033
     milestone: m7
