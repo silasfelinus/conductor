@@ -1,14 +1,14 @@
 # Roadmap Audit
 
-Generated: `2026-12-23T09:04:21.795494+00:00`
+Generated: `2026-12-23T17:25:48.042848+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **111** roadmaps, **7** active + **23** playtest + **14** continuous projects, **3951** tasks
-- **185 ready**, **198 waiting**, **29 needs-human**, **13 claimed/review**, **3324 done**
-- Findings: **1 errors**, **19 warnings**, **139 informational**
+- **112** roadmaps, **8** active + **23** playtest + **14** continuous projects, **3971** tasks
+- **193 ready**, **208 waiting**, **29 needs-human**, **11 claimed/review**, **3329 done**
+- Findings: **0 errors**, **19 warnings**, **139 informational**
 
 ## Project inventory
 
@@ -54,7 +54,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 38 | `text-generation` | finished | software | 1 | 1 | 0 | 0 | 22 / 24 |
 | 39 | `serendipity` | active | software | 23 | 10 | 0 | 1 | 22 / 56 |
 | 40 | `daily-dream-studio` | playtest | software | 0 | 0 | 0 | 0 | 26 / 27 |
-| 41 | `holodeck` | active | software | 26 | 47 | 0 | 8 | 49 / 146 |
+| 41 | `holodeck` | active | software | 29 | 47 | 0 | 7 | 50 / 148 |
 | 42 | `kind-band` | active | software | 11 | 16 | 0 | 0 | 7 / 34 |
 | 43 | `kindrobots-unraid` | paused | software | 0 | 6 | 2 | 0 | 15 / 23 |
 | 44 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
@@ -85,9 +85,10 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 69 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
 | 70 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 71 | `hopeful-hues` | playtest | software | 1 | 0 | 0 | 0 | 14 / 15 |
-| 72 | `bhop-ring` | active | software | 6 | 2 | 0 | 0 | 4 / 13 |
-| 73 | `finders-keepers` | active | software | 1 | 19 | 0 | 1 | 1 / 22 |
-| 74 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
+| 72 | `bhop-ring` | active | software | 6 | 2 | 0 | 0 | 5 / 14 |
+| 73 | `finders-keepers` | active | software | 2 | 20 | 0 | 0 | 1 / 23 |
+| 74 | `wizbattle` | active | software | 4 | 9 | 0 | 0 | 3 / 16 |
+| 75 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
 | — | `ai-art-academy` | finished | software | 0 | 0 | 0 | 0 | 79 / 79 |
 | — | `alexa-integration` | paused | software | 0 | 0 | 1 | 0 | 21 / 22 |
 | — | `animation-manager` | retired | software | 2 | 0 | 0 | 0 | 23 / 26 |
@@ -128,9 +129,9 @@ This is a conservative structural audit. It reports suspicious state; it does no
 
 ## Findings by severity
 
-### Error (1)
+### Error (0)
 
-- **INVALID_STATUS** — `holodeck` / `t-149`: Unknown task status 'in-progress'.
+_None._
 
 ### Warning (19)
 
