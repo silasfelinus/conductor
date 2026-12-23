@@ -409,7 +409,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -419,10 +419,9 @@ tasks:
       Owner direction 2026-12-18 PT: optimized, efficient and straightforward; colour (was t-086) is folded in here. One request, one relay pass, one human click. Follow projects/holodeck/ASSET-PIPELINE.md; acceptance is that document's steps working end to end on one new prop: request carries a budget class; the relay generates, welds, decimates once from the full source to the class budget, paints texture where the host has the Hunyuan paint nodes (read-only /object_info check; installs are a host script for Silas), validates, renders a review image and writes original master + runtime copy + receipt to the delivery folder; Kind Robots shows the review card and one Approve publishes both to the catalog and rooms. No manual PowerShell, share copy or second runtime pass for a normal asset. Pull the work in small merged slices; do not start parallel workers. The optimize step is shared with the m11 import lane: t-090 calls this step rather than writing its own decimation.
 
       Scoped shared Blender optimizer material/UV preservation guard on worker/holodeck-t-015-texture-551059df (f55e43e320d794585ce260a280772e221276f5fd). Local Blender 4.3.2 actual textured fixture reduced 16128 to 9000 triangles, retained embedded image and UV; geometry-only regression test also passed. Texture paint, one-pass delivery and real catalog integration still outstanding; no host install or generation.
-    owner: worker
-    claimed_by: 20261223T084107459Z-holodeck-t015-texture-551059df
-    claimed_at: '2026-12-23T08:47:59.477Z'
-    updated: '2026-12-23T08:50:37.969Z'
+
+      Conductor #9307 merged dcbf39dcab2b056345b145c8a76a4c7b3442593e after all latest-head checks passed. Real Blender fixture and geometry-only regression passed; texture-preserving optimization is merged, not deployed. Remaining one-pass budget, painting, preview and catalog acceptance stay ready.
+    updated: '2026-12-23T09:10:48.742Z'
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
