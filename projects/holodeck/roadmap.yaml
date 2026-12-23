@@ -409,7 +409,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -419,6 +419,10 @@ tasks:
       Budget at request, Silas 2026-12-18 PT ("when we make our own 3D assets I don't want them to be ten times the needed triangles"). The Mushroom Throne pilot went 2M-ish Hunyuan source -> 90k delivery -> a separate manual 9k runtime pass with two host copy steps. Replace that with: (1) a budget class on the mesh3d request (prop <=10k, hero <=30k per HOUSE-STYLE.md; characters per the rig plan), default prop; (2) the relay decimates once from the full source straight to that class's budget, after the weld and open-edge tear guard added in Conductor #9055, and writes the runtime copy and its receipt into the delivery folder itself, keeping a <=90k master for re-derivation; (3) a front/three-quarter review render in the receipt so the Admin catalog approval is one click; (4) imported Unreal/Fab assets pass the same inspect step and budget classes, reusing their shipped LODs when within budget. No manual PowerShell or share copy for a normal asset.
 
       Owner direction 2026-12-18 PT: optimized, efficient and straightforward; colour (was t-086) is folded in here. One request, one relay pass, one human click. Follow projects/holodeck/ASSET-PIPELINE.md; acceptance is that document's steps working end to end on one new prop: request carries a budget class; the relay generates, welds, decimates once from the full source to the class budget, paints texture where the host has the Hunyuan paint nodes (read-only /object_info check; installs are a host script for Silas), validates, renders a review image and writes original master + runtime copy + receipt to the delivery folder; Kind Robots shows the review card and one Approve publishes both to the catalog and rooms. No manual PowerShell, share copy or second runtime pass for a normal asset. Pull the work in small merged slices; do not start parallel workers. The optimize step is shared with the m11 import lane: t-090 calls this step rather than writing its own decimation.
+    owner: worker
+    claimed_by: 20261223T084107459Z-holodeck-t015-texture-551059df
+    claimed_at: '2026-12-23T08:47:59.477Z'
+    updated: '2026-12-23T08:47:59.477Z'
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
