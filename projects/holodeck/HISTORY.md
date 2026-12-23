@@ -733,3 +733,33 @@ Shipped 2026-12-23 in Holodeck #327, #330 and #335, with the Blender set in Kind
 Owner 2026-12-22 PT: "Same situation with plex: can we actually get synced with plex playtimes? Watchlist? Categories?"
 Holodeck #322 merged 2026-12-23. Tested with a stand-in for Plex in unit tests and the browser smoke on an emulated headset; not yet against a real Plex server, Plex's own Watchlist service (undocumented by Plex) or a physical headset. The owner still runs tools/plex-setup.mjs once on Ferngrotto.
 <!-- note:end t-137 -->
+
+## t-050 — Space Couch voyage room with playable screen/table sessions
+
+<!-- note:begin t-050 -->
+Priority first game room, /play/game-of-captains (stable game-of-captains). Red couch spacecraft, force bubble, crew seats, captain console, starfield and actual Classic/Expedition screen/table sessions. Demonstrate selecting/resuming voyage, crew/destination encounter and outfit action using real source rules and saves. Preserve private clues and local-vs-network mode limits. No forced motion or real-world wagering. Integrate the authored Space Couch scene and fixture presentation from t-078; actual source-controlled voyage remains required.
+Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Space Couch keeps its custom couch room and actual Classic/Expedition screen/table sessions, but is no longer the native-VR priority pilot; Slime City is. Native crew/encounter gameplay (former t-051) is cancelled.
+Owner direction 2026-12-22 PT (Silas): "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The room is therefore a living room with a red couch and a TV, not the flight deck of t-078, and it no longer waits on t-045. The launch and the flight are t-138; t-051 (the game itself played natively in VR) stays cancelled.
+Holodeck #329 merged 2026-12-23: a living room with a red couch, and the real Space Couch on its TV through the shared game screen of t-045. Tested on the page and on an emulated headset; not yet on a physical one.
+<!-- note:end t-050 -->
+
+## t-139 — Space Couch: a solar system worth flying round
+
+<!-- note:begin t-139 -->
+Owner 2026-12-22 PT: "much like we are expanding superfamous, I would like ideas for making the space couch solar system interesting. random encounters from pirates space bastards (police force) and refugees? Moral choices. Secret aliens to scan. mineral deposits to find that can be used for space couch upgrades." and "the casino should be usable. serendipity space bar should give quests. you should be able to buy upgrades to navigate automatically, speed up your couch, other quality of life upgrades, and get better gear and tv screens."
+Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
+<!-- note:end t-139 -->
+
+## t-140 — Space Couch bounties: fetch, cargo, dogfights and squad shooters
+
+<!-- note:begin t-140 -->
+Owner 2026-12-22 PT: "we need bounty quests, which can include fetch quests, moving storage from one main location to another (given upgrades possible for speed and storage size), space combat (dogfighting turret style with blasts coming from either side of the couch. and planetary missions, which can include cover based squad shooters at places such as a space oasis, an alien zoo, an alien bordello (keep it pg-13), and a space casino"
+Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
+<!-- note:end t-140 -->
+
+## t-138 — Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around
+
+<!-- note:begin t-138 -->
+Owner 2026-12-22 PT: "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The couch and rider stay still and the world moves round them, so the couch is a steady reference throughout. The earlier "no forced motion" comfort rule in SPATIAL-ECOSYSTEM.md was a session's own; the liftoff is asked for.
+Holodeck #329 merged 2026-12-23, with a quick launch that skips the ride (owner, the same evening: "a quick launch to skip the animation when you launch the outer space couch, of course"). The living room is modelled and lit in Blender (silasfelinus/kind_robots#7804). Tested on the page and on an emulated headset; not yet on a physical one.
+<!-- note:end t-138 -->
