@@ -17,8 +17,14 @@ The hook is that every danger in the ring is one you chose.
 3. Reaching the light clears the round and scores it.
 4. You draft one of three enemies. It joins the next round and every one after.
 
+5. After every second round you also draft one of three assists, for the rest
+   of the run.
+
 One hit ends the run. Every round opens at a run, and nothing can hit you in the
-first second. The ring grows from 85 to 150 metres in radius.
+first second. The ring grows from 190 to 340 metres in radius.
+
+The game is third person: the camera follows behind a runner in an orange
+scarf, and comes closer instead of going into a wall.
 
 ## Movement
 
@@ -27,20 +33,38 @@ while strafing the same way does. Touching the ground for long loses it.
 Easy strafe does the A and D keys for you, is on by default on touch screens,
 and scores 75%.
 
-## Enemies in the first version
+## Enemies
 
 | Enemy | Threat | What it does |
 | --- | --- | --- |
 | Sweeper | 1 | Rolls around on a fixed track; too tall to hop |
+| Glue Slug | 1 | Leaves glue that halves your speed if you land in it |
 | Lobber | 1 | Throws orbs where you are heading |
 | Mine Layer | 1 | Wanders and drops mines |
 | Dust Hound | 2 | Chases you, turns badly |
 | Spinner | 2 | Sweeps a low beam around the middle; hop it |
 | Stomper | 2 | Slams out a ring; hop it |
+| Wall Builder | 2 | Raises walls in front of you |
+| Gatekeeper | 2 | Puts a turning wall with four gaps around the middle |
+| Mole | 3 | Tunnels under you and bursts out |
 | Shy One | 3 | Rushes you only when you look away |
 | Magnet | 3 | Drags you toward it |
 
-Threat 3 enemies are offered from round 3.
+Threat 3 enemies are offered from round 3. Walls stop the player and never hurt.
+They also stop hounds, stompers, the Shy One and thrown orbs. However many
+builders are drafted, walls rise at least 1.3 seconds apart.
+
+## Assists
+
+| Assist | What it does |
+| --- | --- |
+| Jump Pads | Land on one to fly over walls |
+| Jump Orbs | Touch one in the air to hop again |
+| Speed Strips | Shove you toward the middle |
+| Freeze Flakes | Freeze every enemy for three seconds |
+| Warp Doors | Go in the far door, come out near the middle |
+
+Everything that helps is green.
 
 ## Where it lives
 
@@ -56,3 +80,6 @@ Threat 3 enemies are offered from round 3.
 - **Solo game.** No friend challenges. The leaderboard stays.
 - **Look:** a really basic white circle with a blue background. Neon and ice
   stay as options in Settings.
+- **Third person**, on a bigger map.
+- **More creative enemies,** like walls that stop the player.
+- **An assist pick every other round,** like jump pads or jump orbs.
