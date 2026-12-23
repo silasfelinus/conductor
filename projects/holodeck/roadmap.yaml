@@ -2608,7 +2608,7 @@ tasks:
   - id: t-146
     milestone: m6
     title: "Keep the Holodeck VR entry on the first screen"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     acceptance: >-
@@ -2621,15 +2621,17 @@ tasks:
       Owner-directed Dec 22 Pacific: the front end should fit the screen without scrolling to the VR section.
 
       Owner requested first-screen VR entry; implement standalone hosted launch viewport only.
+
+      Holodeck worker/holodeck-t146-fit-vr-entry-3d71 exact head 7dea08d8927f21624fa15feed812ecfcf95f659a moves the existing VR button and availability to the first row, fits the closed screen to the dynamic viewport and makes secondary controls scroll locally. Built-client Chromium rendered frames, passed no document overflow and visible VR plus Join accessibility at 390x760, 844x390, 1440x900 and four touch iPad portrait sizes including 768x620. Client typecheck/build and 1028 repo tests passed, 9 skipped. No physical device or live rollout verified.
     owner: worker
     claimed_by: 2026-12-23T064100Z-holodeck-t146-3d71
     claimed_at: '2026-12-23T06:41:00Z'
-    updated: '2026-12-23T06:41:00Z'
+    updated: '2026-12-23T06:42:05Z'
 
   - id: t-147
     milestone: m3
     title: "Add persistent guestbooks to the Holodeck and Superfamous city hubs"
-    status: claimed
+    status: review
     stakes: reversible
     passes: 0
     acceptance: >-
@@ -2644,7 +2646,9 @@ tasks:
       Owner-directed Dec 22 Pacific. This is shared guestbook functionality, not permission to change private room access or launch a public feed.
 
       Implement room-scoped guestbooks at the Holodeck hall and Superfamous City; preserve ephemeral chat and avoid public exposure.
+
+      Exact product head 230ffba329e432b380eab9f9f863e242960a485e adds both room-scoped persistent hub ledgers and browser/tablet access. Client build and typecheck, 36 room-service checks, storage unit test, real local HTTPS route fixture (anonymous, foreign origin, nonmember and revoked access denied), phone browser and synthetic tablet-keyboard fixtures passed. No physical Quest or rollout.
     owner: worker
     claimed_by: 20261223T064100Z-holodeck-t147-guestbook-13af
     claimed_at: '2026-12-23T06:41:00Z'
-    updated: '2026-12-23T06:41:00Z'
+    updated: '2026-12-23T06:42:09Z'
