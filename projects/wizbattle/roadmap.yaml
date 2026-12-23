@@ -142,13 +142,17 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Multiplayer transport, lobby and reconnect"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
     acceptance: >-
       Use Holodeck authoritative room service for private friend invites, human/bot FFA, 1v1, rematches and reconnect. Validate movement, shots, timing, mutation grants, replay protection, room access and ownership; prediction and interpolation; tests under latency, packet loss, simultaneous hits, duplicate messages and disconnect. Separate game from noncombat room.
+    note: >-
+      t-003 and t-005 are done. The match runs from plain JSON state and checked inputs at 60
+      steps a second, ready for the room service; see docs/wizbattle.md in Holodeck.
+    updated: '2026-12-23T12:03:53Z'
   - id: t-009
     milestone: m3
     title: "Asynchronous friend challenges"
