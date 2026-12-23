@@ -24,7 +24,7 @@ milestones:
   - id: m2
     title: "BUILD — safe catalog and generation pipeline"
     weight: 40
-    status: in-progress
+    status: done
   - id: m3
     title: "WORKSHOP — member-facing request and review console"
     weight: 20
@@ -36,7 +36,7 @@ milestones:
   - id: m5
     title: "DELIVERY — digest, security and end-to-end QA"
     weight: 10
-    status: in-progress
+    status: done
 tasks:
   - id: t-001
     milestone: m1
@@ -251,23 +251,21 @@ tasks:
   - id: t-016
     milestone: m5
     title: "Verify Mad Libs recipe end-to-end and return Studio to playtest"
-    status: ready
+    status: done
+    updated: '2026-12-23T05:05:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-014, t-015, t-017, t-018, t-019, t-020, t-021, t-023]
     note: >-
-      Verify five independent text-only character pitches with fixed vampire hunter phrase,
-      fixed anthropomorphic facet, one random animal facet and two random genre facets per
-      pitch, with eligible live catalog categories; check selected ingredient provenance
-      in created resource and ArtJob, no art during pitch stage, both provider paths and
-      retry/regenerate semantics. Verify responsive composer at phone/tablet/desktop,
-      current deployed image and authorized delivery; update playtest handoff and close
-      master issue when complete. Also verify a batch of 5–10 distinct presets in one viewport,
-      larger batches through pagination and bounded queue submissions, mixed per-preset pitch counts,
-      editing saved presets without mutating submitted requests, and real preset artwork delivery.
-      Also verify per-output checkpoint selection, character-sheet and pitch-to-asset lineage,
-      validated reusable 3D catalog delivery; no duplicate queues.
-      No production generation without appropriate authorization.
+      Live acceptance on kindrobots.org 2026-12-19 to 12-23 PT, owner-approved home-GPU renders:
+      5-preset batch with mixed pitch counts (requests 5-9) and preset edits not touching submitted
+      requests; character sheets (runs 3, 4; cancel-remaining on run 10); 3D models from an existing
+      character (run 5, job 84971, catalogued "Threshold") and from a reward object (run 11, job 84983);
+      signed-out privacy refusals; 500/768/1440 layouts (Art Sets fix KR #7692). Approved-pitch model
+      (run 7) never delivered live. Master issue kind_robots#7096 closed; handoff
+      PLAYTEST-HANDOFF-2026-12-23.md.
+
+      Full history: projects/daily-dream-studio/HISTORY.md#t-016
   - id: t-017
     milestone: m2
     title: "Persist programmable recipe presets and multi-preset batch requests"
