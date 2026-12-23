@@ -34,7 +34,7 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Foundation and runtime contract"
-    status: review
+    status: done
     owner: worker
     passes: 0
     stakes: reversible
@@ -43,57 +43,87 @@ tasks:
       Inspect Cube World combat/tool and room service contracts on Holodeck main; create versioned WizBattle package, seeded rules, mode/input boundaries, portal and launcher integration plan. Reuse identity, room service and existing projectile tools; no duplicate server or change to workout modes. Verify clean join/leave and isolated match state.
     claimed_by: 2026-12-23T102405Z-wizbattle-first-match-4f2c
     claimed_at: '2026-12-23T10:24:05Z'
-    updated: '2026-12-23T10:52:58Z'
+    updated: '2026-12-23T12:03:21Z'
+    note: >-
+      Shipped in holodeck#351: packages/wizbattle (pure, seeded, JSON state, checked input),
+      its own zone and the gate in the Cube World studio. No second server; workout modes
+      unchanged.
+    implementation_pr: 'silasfelinus/holodeck#351'
   - id: t-002
     milestone: m1
     title: "Design and register game launcher"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
       Create one Kind Robots Project record/Play route and optional dashboard icon, linked to Cube World portal, settings, tutorials, modes, scores and collection. Responsive art-first single-screen launcher; no chat overlay during play. Link owner-only content/art review surface with stable item IDs, feedback deduplication and Todo submission. Use server auth and shared UI.
+    note: 't-001 is done, so this can start.'
+    updated: '2026-12-23T12:03:40Z'
   - id: t-003
     milestone: m2
     title: "Authoritative arena simulation and match lifecycle"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
       Implement deterministic fixed-step simulation, respawn, eliminations, score and match results, first-to-5/10/20 and endless, start/reset/rematch, surrender/disconnect and join policy; validate server results and isolate rooms. Bots and humans use same rules. Unit and seeded replay tests.
+    note: >-
+      Shipped in holodeck#351: 60 Hz deterministic match, first to 5, 10, 20 or endless,
+      rematch, early end, leave and hand-over, save and carry on, replay tests. Running it in
+      the room service and checking results there belongs to t-008.
+    updated: '2026-12-23T12:03:25Z'
+    implementation_pr: 'silasfelinus/holodeck#351'
   - id: t-004
     milestone: m2
     title: "Flat and WebXR controls, comfort and tutorial"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-003]
     acceptance: >-
       Implement desktop FPS and XR/controller aiming and movement, seated/standing calibration, snap/smooth turn and comfort options with separately labeled rulesets; no forced view movement. Interactive training covers weapons, maze navigation, death/upgrade and restart. Test simulated XR inputs, physical Quest 2 if available, controller, touch menu and keyboard accessibility.
+    note: >-
+      First part in holodeck#351: page and headset controls, 45 degree turns, calmer effects
+      and a vignette with gentle comfort, emulated Quest smoke. Left: seated height, smooth
+      turning, a tutorial, touch, and a person in a real Quest 2.
+    updated: '2026-12-23T12:03:44Z'
   - id: t-005
     milestone: m2
     title: "Stacking mutation draft and body transformation engine"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-003]
     acceptance: >-
       Grant exactly one server-generated mutation after every death, three eligible choices with timeout/default; persist cumulative match-only build through respawn. Data-driven stable IDs, rank and synergies, bounded stats and spawn budgets; readable replicated body/arms changes and VFX without forced camera movement. Reset between matches; verify duplicate, conflict, RNG, death/reconnect and endless cap behavior.
+    note: >-
+      Shipped in holodeck#351: one of three on every fall with a timeout default, stable ids,
+      ranks, nine combos, bounded builds, bodies and arms that show every mutation, reset
+      between matches, tests for offers, bounds, save and carry on. Sending builds to other
+      players belongs to t-008.
+    updated: '2026-12-23T12:03:37Z'
+    implementation_pr: 'silasfelinus/holodeck#351'
   - id: t-006
     milestone: m2
     title: "Complete magical weapon and power roster"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-005]
     acceptance: >-
       Deliver actual superball bouncing bullets, mines, turrets, support drones, fireballs and direct gel launcher, plus diverse offensive, defensive and movement mutations. Implement counters, cooldowns, collision, owner attribution, cleanup, accessible telegraphs and capped deployables; test representative stacked combinations and extreme builds. Initial target 12+ weapons/powers and 30+ mutations, tune from evidence.
+    note: >-
+      First part in holodeck#351: six weapons, superballs, fireballs, mines, turrets, buddies,
+      guard, dash, 34 mutations, caps and owner attribution. Left: tuning from real play and
+      the extreme stacked builds that turns up.
+    updated: '2026-12-23T12:03:47Z'
   - id: t-007
     milestone: m2
     title: "Bot opponents and difficulty"
@@ -104,16 +134,25 @@ tasks:
     depends_on: [t-003, t-006]
     acceptance: >-
       Bots navigate compact maze routes, aim and react fairly, deploy equipment, choose mutations using legal offers, obey exact server rules and difficulty controls. Test 1v1 and mixed/bot fill, blocked routes, no omniscient targeting, fair reaction, repeated complete matches.
+    note: >-
+      First part in holodeck#351: easy, normal and hard bots that act only on what they could
+      see or hear, pick from legal offers and finish whole matches at every target. Left: 1v1
+      and mixed fill with several people, and fairness tuned from play.
+    updated: '2026-12-23T12:03:50Z'
   - id: t-008
     milestone: m3
     title: "Multiplayer transport, lobby and reconnect"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-005]
     acceptance: >-
       Use Holodeck authoritative room service for private friend invites, human/bot FFA, 1v1, rematches and reconnect. Validate movement, shots, timing, mutation grants, replay protection, room access and ownership; prediction and interpolation; tests under latency, packet loss, simultaneous hits, duplicate messages and disconnect. Separate game from noncombat room.
+    note: >-
+      t-003 and t-005 are done. The match runs from plain JSON state and checked inputs at 60
+      steps a second, ready for the room service; see docs/wizbattle.md in Holodeck.
+    updated: '2026-12-23T12:03:53Z'
   - id: t-009
     milestone: m3
     title: "Asynchronous friend challenges"
@@ -134,6 +173,11 @@ tasks:
     depends_on: [t-003, t-004]
     acceptance: >-
       Author tutorial and at least six compact maze arenas inspired by existing Slime City/Superfamous lore, original layouts, landmarks and modular art. Validate connected paths, clear spawns, safe exits, walls/cover, no spawn trapping; seeded variants deterministic. Bot navigation and Quest performance budgets.
+    note: >-
+      First arena, The Undergloop, is in holodeck#351, with tests for symmetry, reachability
+      and spawns. Left: five more arenas and a tutorial one, and Quest frame rates measured on
+      a device.
+    updated: '2026-12-23T12:03:56Z'
   - id: t-011
     milestone: m4
     title: "Mutation visual/audio identity and asset delivery"
