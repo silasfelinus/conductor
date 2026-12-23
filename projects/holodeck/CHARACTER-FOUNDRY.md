@@ -1,8 +1,8 @@
 # Character Foundry: Retro Space-Age
 Owner direction, 2026-12-23 PT. Production task t-150; rig acceptance t-082;
 character runtime t-010; player wardrobe and identity t-069/t-070.
-This is an original working art direction, not an approved likeness, asset
-license, credit authorization or release. The screenshot of the old avatar is a
+This is an original working art direction, not an asset license, credit
+authorization or release. The screenshot of the old avatar is a
 quality complaint, not a reference to imitate.
 
 ## Visual language
@@ -19,33 +19,85 @@ distorted anatomy, tiny unreadable eyes and excessive details. Keep clothing
 opaque, functional and appropriate for the shared hub; preserve existing
 character identity, voice and maturity boundaries.
 
-## First concept pass (proposed looks, not locked canon)
-Make three genuinely different silhouette experiments per sister locally;
-select the strongest paired direction by comparing them side by side.
-Do not spend on multiple cloud variants before a useful reference is reviewed.
-Palette, complexion, hair and wardrobe below are proposals; retain Sabrina's
-freckles and the sisters' distinct adult curvaceous silhouettes as requirements.
+## Canon looks for the sisters (Silas, 2026-12-23 PT)
+Silas supplied four pictures of the sisters ("Here is our looks"). They replace the
+bob, coral and concept-experiment proposals that stood here. The pictures stay private
+(this repository is public): two lounge scenes and one full-body front view of each
+sister. Where they differ, the front views are the default outfit.
 
-- Serendipity: warm, inquisitive, bright-eyed space-age inventor and host.
-  Sweeping dark plum or midnight-indigo sculpted bob with a distinctive silver
-  forelock, large almond eyes, expressive brows and full friendly smile,
-  graceful full-figured body with strong hips and legs. Teal and violet
-  fitted retro jumpsuit, cream piping, rounded boots, a small luminous collar
-  detail; minimal separate jewelry. Personality: curious, playful, approachable.
-- Sabrina Casanova: charismatic, worldly, mischievous and confident.
-  Warm freckled cheeks and nose with distinct painted freckles that remain
-  legible in close-up, voluminous copper/auburn curls or sweeping wavy hair,
-  bold lashes and brows, expressive wide smile and full lips, distinctly
-  buxom curvy hourglass silhouette. Deep coral/wine and gold space-lounge
-  fitted outfit, low boots, graphic contrasting panels. Personality: witty,
-  glamorous, theatrical. No nudity or transparent fabric.
+### Shared style
+- Line: one heavy black outline of varying weight around every form, thinner lines
+  inside. Black fills the deep shadows under the chin, bust and hair.
+- Shading: flat color, one darker tone with a crisp edge, and short rows of ink
+  hatching where forms turn. A few hard, glossy highlights on satin, hair and shoulders.
+- Surface: warm printed-paper grain in scenes. Leave the grain out of 3D references.
+- Color: purple, teal, burgundy, copper and gold on warm peach skin; night-blue skies.
+- Faces: wide-set almond eyes with near-black irises, a full lavender or violet lid,
+  heavy winged lashes, thick arched brows that act independently, small nose, very wide
+  dark-red mouth with one band of upper teeth.
+- Bodies: large hair and head, strong shoulders, defined waist, wide hips, heavy thighs,
+  small feet in round boots, big readable hands. Adult, confident, clothed.
+- World: space-age lounge. Lava lamps, round windows, saucer towers, curved sofas,
+  chunky dials, four-point stars.
+- Motion (proposed, not from the pictures): strong held poses, fast changes between
+  them, eyebrows leading the mouth, hair and earrings settling last.
+- Avoid: thin even vector lines, soft airbrushed gradients, photoreal skin, matching
+  faces or bodies, slimming Serendipity's muscle, removing Sabrina's freckles.
+
+| | Serendipity | Sabrina Casanova |
+| --- | --- | --- |
+| Role | inventor, guide, companion | hostess, trickster, after-hours host |
+| Personality | curious, playful, approachable | witty, glamorous, theatrical |
+| Build | heavily muscled arms, shoulders and thighs, full bust | soft full hourglass, less muscle |
+| Hair | huge black curls to the waist; one silver-white streak swept to her right | tall copper-red bouffant, curled bang, long waves; lavender headband |
+| Marks | septum ring, light cheek blush | freckles on face, shoulders and chest; flaming heart on her right upper arm |
+| Earrings | large teal hoops | large gold hoops |
+| Outfit | sleeveless purple jumpsuit, open teal collar, silver front zip, teal piping, belt with round teal stone, teal wrist cuffs | sleeveless burgundy jumpsuit, gold edging, wide gold belt with round buckle, burgundy gloves past the elbow with gold bands |
+| Boots | purple, teal top band, front stripe and sole | burgundy, gold top band, front stripe and sole |
+| Alternate | purple fingerless gloves | burgundy wrap dress with gold bangles |
+
+Measured from the front views, sRGB: Serendipity suit #5F3577, light #663A7B, teal
+#3B9898, light teal #68BAB3, skin #F8A860, shade #F29551, streak #BFBAC0. Sabrina suit
+#7B212D, shade #631522, gold #CF8B28, light gold #ECB458, hair #B5451F, light hair
+#D15F1D, headband #B98CBF, skin #EDB48C, tattoo heart #B73932. Black line in both.
+
+### Reference views (2026-12-23 PT)
+Front, three-quarter, side and back views of both sisters were edited from Silas's front
+views and checked against them; the image files are private, outside this repository.
+Serendipity's front and Sabrina's three-quarter are Silas's own pictures. The rest are
+awaiting Silas's look. The back of each jumpsuit, the hair from behind and the plain back
+of the belts are inventions, because no supplied picture shows them.
+
+### Reference pose
+Use the A-pose of Silas's front views for every view of the sisters: arms straight and
+well clear of the body, palms forward, fingers apart, feet apart. Meshy's rigging guide
+accepts A-pose or T-pose, and matching the approved front keeps all views consistent.
+Player bodies may still use the T-pose below. Side views stand with the legs together.
+Do not spend on multiple cloud variants before a useful reference is reviewed.
 
 ## Ready-to-adapt image prompts
-Use the common suffix for reference generation. Render each view separately,
-without changing anatomy, face, outfit, hair, palette or scale. In multi-image
-reconstruction, only consistent images of the exact same approved subject.
+For the sisters, edit from the approved front view instead of drawing from text alone;
+text alone loses the face and costume. Ask for one view per image and name what the
+model tends to get wrong: the tattoo is on her right arm, so it appears at the right
+edge from behind; the backs of the hands show from behind; boots are flat.
 
-Common reference suffix: original stylized 3D animated adult character,
+Serendipity: heavily muscled, full-figured adult woman, huge black curls to the waist
+with one silver-white streak, violet eyelids, winged lashes, septum ring, big open smile,
+large teal hoops, sleeveless purple jumpsuit with open teal collar and silver front zip,
+teal piping, belt and wrist cuffs, purple boots with teal bands and soles.
+[Common suffix, sister version]
+
+Sabrina Casanova: full hourglass adult woman, tall copper-red bouffant with long waves,
+lavender headband, dense freckles, lavender eyelids, sly smile, large gold hoops,
+flaming heart tattoo on her right upper arm, sleeveless burgundy jumpsuit with gold
+edging and wide gold belt, long burgundy gloves, flat burgundy boots with gold stripes.
+[Common suffix, sister version]
+
+Common suffix, sister version: 1970s hand-inked cartoon, heavy black outline, flat color
+with hatched shadow, full body from hair to soles, A-pose with arms clear of the body and
+fingers apart, one character, one view, plain light gray background, no text.
+
+Common suffix, player bodies: original stylized 3D animated adult character,
 vintage space-age science-fiction animation aesthetic, expressive graphic
 face, large beautiful eyes and eyebrows, sculpted hair, deliberate color
 blocking, clean readable volumes, stylized hand-painted surfaces, full body
@@ -56,20 +108,6 @@ background, neutral diffuse lighting, orthographic front view, no text,
 no floor shadow, game model reference. For side/back/three-quarter, substitute
 the view while preserving identity and pose. Keep frontward fingers and torso
 visible; avoid hair bridging into shoulders or garments spanning limbs.
-
-Serendipity: kind, curious adult woman inventor and futuristic concierge,
-full-figured and shapely, expressive almond eyes, large animated eyebrows,
-full smiling lips, dark indigo sculpted bob swept to one side with silver
-forelock, retro teal/violet jumpsuit with cream accent piping, rounded practical
-boots, expressive hands, welcoming face, distinct heroic cartoon silhouette.
-[Common suffix]
-
-Sabrina Casanova: charismatic adult woman space-lounge host, buxom curvy
-hourglass figure, clearly freckled nose and cheeks, voluminous sculptural
-auburn waves, large expressive eyes, bold lashes, arched brows, confident
-half-smile and full lips, fitted opaque wine/coral retro outfit with gold
-graphic panels, low boots, expressive hands, strong original silhouette.
-[Common suffix]
 
 Player bodies (first four proposed, independently customizable, not gender-locked):
 - Compact and soft: short, stocky adult build with round expressive features,
@@ -91,7 +129,7 @@ wardrobe persistence using authorized stable asset revisions.
    no private screenshot or restricted asset uploaded to a paid provider.
 2. When specifically authorized for Meshy spend/upload, check balance and
    current per-operation price, set bounded budget, generate one textured
-   smart-topology candidate per approved reference (T-pose, rig-compatible).
+   smart-topology candidate per approved reference (A- or T-pose, rig-compatible).
    Use multi-image reconstruction if appropriate; do not submit duplicate
    requests or reruns without approval. Otherwise use existing leased local
    mesh path or stop with the concrete blocker. Record provider task IDs,
