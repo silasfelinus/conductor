@@ -33,6 +33,7 @@ jobs:
             python scratch-review/fetch.py "$RUNNER_TEMP/round.yaml" "$RUNNER_TEMP/review"
           done
       - name: Encrypt, then publish only the encrypted package
+        if: ${{ contains(github.event.head_commit.message, '[copy]') }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
