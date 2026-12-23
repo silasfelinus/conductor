@@ -1125,7 +1125,7 @@ vendor API order fulfillment.
 - Reference: projects/bhop-ring/DESIGN-BRIEF.md.
 
 ### finders-keepers  (software)
-**Direction (Silas, 2026-12-22 PT):** An independent game project with Holodeck as its runtime: an absurdist scavenger hunt, for VR and desktop, in which the player works for the Department of Misplaced Things and feeds misplaced objects to CHOMP. Finish three polished experiences first (haystack tutorial, curio shop, rubber duck arena), then the Hunt Workshop and the other five worlds. Room-scale without artificial locomotion, no impossible seeds, and 72 FPS on Quest 2 before more objects.
+**Direction (Silas, 2026-12-22 PT):** An independent game project with Holodeck as its runtime: an absurdist scavenger hunt, for VR and desktop, in which the player works for the Department of Misplaced Things and feeds misplaced objects to CHOMP. Finish three polished experiences first (haystack tutorial, curio shop, rubber duck arena), then the Hunt Workshop, the other five worlds and a silly find-the-constellations hunt (added 2026-12-23 PT). Room-scale without artificial locomotion, no impossible seeds, and 72 FPS on Quest 2 before more objects.
 **Notes:**
 - Holodeck owns the Superfamous city, the hub, hands and the asset library. Request entrances there; do not edit the city plan from this project or build second copies.
 - Cooperative Hunt and the Headquarters room come later and do not hold up the first playtest.

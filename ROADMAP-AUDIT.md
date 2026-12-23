@@ -1,20 +1,20 @@
 # Roadmap Audit
 
-Generated: `2026-12-22T17:36:12.510499+00:00`
+Generated: `2026-12-23T09:04:21.795494+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **109** roadmaps, **6** active + **22** playtest + **14** continuous projects, **3887** tasks
-- **174 ready**, **178 waiting**, **29 needs-human**, **9 claimed/review**, **3297 done**
-- Findings: **0 errors**, **17 warnings**, **139 informational**
+- **111** roadmaps, **7** active + **23** playtest + **14** continuous projects, **3951** tasks
+- **185 ready**, **198 waiting**, **29 needs-human**, **13 claimed/review**, **3324 done**
+- Findings: **1 errors**, **19 warnings**, **139 informational**
 
 ## Project inventory
 
 | # | Project | State | Kind | Ready | Waiting | Human | In progress | Done / Total |
 |---:|---|---|---|---:|---:|---:|---:|---:|
-| 1 | `save-the-plumber` | active | software | 4 | 5 | 0 | 0 | 99 / 108 |
+| 1 | `save-the-plumber` | active | software | 3 | 5 | 0 | 0 | 100 / 108 |
 | 2 | `kind-pinball` | finished | software | 0 | 0 | 0 | 0 | 35 / 35 |
 | 3 | `zuzu-lair` | paused | software | 1 | 4 | 2 | 0 | 8 / 15 |
 | 4 | `kr-arcade` | active | software | 1 | 0 | 0 | 0 | 191 / 193 |
@@ -31,7 +31,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 15 | `mandarin-tutor` | paused | software | 1 | 0 | 0 | 0 | 31 / 32 |
 | 16 | `bespoke-abode` | playtest | software | 0 | 0 | 0 | 0 | 18 / 18 |
 | 17 | `interface-vision` | continuous | software | 10 | 2 | 0 | 1 | 144 / 157 |
-| 18 | `checkmate-chaos` | playtest | software | 0 | 0 | 0 | 1 | 28 / 29 |
+| 18 | `checkmate-chaos` | playtest | software | 0 | 0 | 0 | 2 | 28 / 30 |
 | 19 | `kind-radio` | playtest | software | 0 | 0 | 0 | 0 | 25 / 28 |
 | 20 | `humboldt-scoop-cms` | paused | software | 1 | 1 | 4 | 0 | 40 / 46 |
 | 21 | `digital-storefront` | paused | software | 1 | 2 | 1 | 0 | 40 / 44 |
@@ -44,7 +44,7 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 28 | `zuzu-shifting-lands` | playtest | software | 0 | 0 | 0 | 0 | 51 / 54 |
 | 29 | `shifting-desks` | playtest | software | 0 | 0 | 0 | 0 | 59 / 60 |
 | 30 | `weird-humboldt` | playtest | software | 1 | 0 | 0 | 0 | 78 / 80 |
-| 31 | `slime-city` | playtest | software | 0 | 6 | 1 | 0 | 116 / 125 |
+| 31 | `slime-city` | playtest | software | 0 | 6 | 1 | 0 | 117 / 126 |
 | 32 | `emperor-of-dust` | playtest | software | 0 | 0 | 0 | 0 | 77 / 77 |
 | 33 | `game-of-captains` | playtest | software | 0 | 0 | 0 | 0 | 57 / 58 |
 | 34 | `rainbow-bullet-hell-space-princess` | playtest | software | 1 | 0 | 0 | 0 | 65 / 68 |
@@ -53,9 +53,9 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 1 | 1 | 0 | 0 | 22 / 24 |
 | 39 | `serendipity` | active | software | 23 | 10 | 0 | 1 | 22 / 56 |
-| 40 | `daily-dream-studio` | active | software | 1 | 0 | 0 | 0 | 25 / 27 |
-| 41 | `holodeck` | active | software | 26 | 50 | 0 | 6 | 37 / 134 |
-| 42 | `kind-band` | active | software | 5 | 14 | 0 | 0 | 0 / 19 |
+| 40 | `daily-dream-studio` | playtest | software | 0 | 0 | 0 | 0 | 26 / 27 |
+| 41 | `holodeck` | active | software | 26 | 47 | 0 | 8 | 49 / 146 |
+| 42 | `kind-band` | active | software | 11 | 16 | 0 | 0 | 7 / 34 |
 | 43 | `kindrobots-unraid` | paused | software | 0 | 6 | 2 | 0 | 15 / 23 |
 | 44 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
 | 45 | `conductor` | finished | software | 1 | 0 | 0 | 0 | 222 / 223 |
@@ -85,7 +85,9 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 69 | `deepheart` | playtest | software | 0 | 0 | 0 | 0 | 45 / 49 |
 | 70 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 71 | `hopeful-hues` | playtest | software | 1 | 0 | 0 | 0 | 14 / 15 |
-| 72 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
+| 72 | `bhop-ring` | active | software | 6 | 2 | 0 | 0 | 4 / 13 |
+| 73 | `finders-keepers` | active | software | 1 | 19 | 0 | 1 | 1 / 22 |
+| 74 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
 | — | `ai-art-academy` | finished | software | 0 | 0 | 0 | 0 | 79 / 79 |
 | — | `alexa-integration` | paused | software | 0 | 0 | 1 | 0 | 21 / 22 |
 | — | `animation-manager` | retired | software | 2 | 0 | 0 | 0 | 23 / 26 |
@@ -126,14 +128,16 @@ This is a conservative structural audit. It reports suspicious state; it does no
 
 ## Findings by severity
 
-### Error (0)
+### Error (1)
 
-_None._
+- **INVALID_STATUS** — `holodeck` / `t-149`: Unknown task status 'in-progress'.
 
-### Warning (17)
+### Warning (19)
 
 - **POSSIBLY_UNNECESSARY_GATE** — `comic-film` / `t-009`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 6 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-029`: Task has remained review for 3 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-039`: Task has remained review for 3 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 7 days.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-economy` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-robots` / `t-139`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-014`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.

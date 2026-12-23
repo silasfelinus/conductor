@@ -21,6 +21,20 @@ notes_from_silas: |
   bigger and be more creative with the enemies like adding walls that stop the player and every other
   round pick an assist like jump pads or jump orbs"
 
+  2026-12-23, Ronin, after the third version: "it should be quicker to gain speed and everything
+  should launch you higher and the map should be bigger to account for the speed and all the models
+  should be more basic"
+
+  2026-12-23, Ronin, after the fourth version: "the camera flips randomly and everything is too basic
+  and the jump orbs should be higher up and placed more often so you can chain them together and stay
+  in the air"
+
+  2026-12-23, Ronin, after the fifth version: "the camera still flips I want the enemy and assist
+  designs without the eyes not the player design i like the player change the audio to be better and
+  less retro the orbs should be placed randomly in the sky and there should be more enemies and the
+  enemies should have a lesser chance of getting picked to be one of the cards if they are already in
+  the game"
+
 milestones:
   - id: m1
     title: "SHAPE - playable first version and design brief"
@@ -59,6 +73,45 @@ tasks:
       Ronin's request of 2026-12-23: chase camera and runner, a ring about twice as wide, four new
       enemies (Wall Builder, Gatekeeper, Mole, Glue Slug) and five assists picked after every second
       round. Built in https://github.com/silasfelinus/kind_robots/pull/7810
+
+  - id: t-013
+    milestone: m2
+    title: "Faster speed gain, higher launches, bigger ring and basic models"
+    status: done
+    depends_on: t-012
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7812
+
+  - id: t-014
+    milestone: m2
+    title: "Steady camera, jump orb chains and livelier models"
+    status: done
+    depends_on: t-013
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. The camera flip is most likely a false mouse report from the
+      browser; it was not reproduced on a real mouse, so reopen if it still happens. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7814
+
+  - id: t-015
+    milestone: m2
+    title: "Camera flips, six new enemies, new sound and random orbs"
+    status: done
+    depends_on: t-014
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. The first camera fix was not enough. This one also limits how
+      fast the view can turn and counts false mouse jumps on the pause screen, so ask for that number
+      if it still happens. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7815
 
   - id: t-003
     milestone: m2

@@ -413,12 +413,15 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: [t-013]
-    note: >-
+    note: |-
       Headless GLB conversion and inspection, safe imports, units/pivot/UV/materials, texture and geometry budgets, LOD/collision and optional rigging; validate malicious/malformed inputs, store locally.
-
       Budget at request, Silas 2026-12-18 PT ("when we make our own 3D assets I don't want them to be ten times the needed triangles"). The Mushroom Throne pilot went 2M-ish Hunyuan source -> 90k delivery -> a separate manual 9k runtime pass with two host copy steps. Replace that with: (1) a budget class on the mesh3d request (prop <=10k, hero <=30k per HOUSE-STYLE.md; characters per the rig plan), default prop; (2) the relay decimates once from the full source straight to that class's budget, after the weld and open-edge tear guard added in Conductor #9055, and writes the runtime copy and its receipt into the delivery folder itself, keeping a <=90k master for re-derivation; (3) a front/three-quarter review render in the receipt so the Admin catalog approval is one click; (4) imported Unreal/Fab assets pass the same inspect step and budget classes, reusing their shipped LODs when within budget. No manual PowerShell or share copy for a normal asset.
-
       Owner direction 2026-12-18 PT: optimized, efficient and straightforward; colour (was t-086) is folded in here. One request, one relay pass, one human click. Follow projects/holodeck/ASSET-PIPELINE.md; acceptance is that document's steps working end to end on one new prop: request carries a budget class; the relay generates, welds, decimates once from the full source to the class budget, paints texture where the host has the Hunyuan paint nodes (read-only /object_info check; installs are a host script for Silas), validates, renders a review image and writes original master + runtime copy + receipt to the delivery folder; Kind Robots shows the review card and one Approve publishes both to the catalog and rooms. No manual PowerShell, share copy or second runtime pass for a normal asset. Pull the work in small merged slices; do not start parallel workers. The optimize step is shared with the m11 import lane: t-090 calls this step rather than writing its own decimation.
+
+      Scoped shared Blender optimizer material/UV preservation guard on worker/holodeck-t-015-texture-551059df (f55e43e320d794585ce260a280772e221276f5fd). Local Blender 4.3.2 actual textured fixture reduced 16128 to 9000 triangles, retained embedded image and UV; geometry-only regression test also passed. Texture paint, one-pass delivery and real catalog integration still outstanding; no host install or generation.
+
+      Conductor #9307 merged dcbf39dcab2b056345b145c8a76a4c7b3442593e after all latest-head checks passed. Real Blender fixture and geometry-only regression passed; texture-preserving optimization is merged, not deployed. Remaining one-pass budget, painting, preview and catalog acceptance stay ready.
+    updated: '2026-12-23T09:10:48.742Z'
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
@@ -1307,6 +1310,8 @@ tasks:
       Owner direction 2026-12-22 PT (Silas): "Slime city should just be built, keeping the same aesthetic, please note that it's the gritty adult western cartoon style about bioengineered mutants on the cards, not a cutesy slime game that some of the art generators prompt. The first run is to be able to play the games on a table in a slime city room, this is what is desired. Some slime effects, dripping animations, and something gross, but the important thing is we're setting a mood, it can be a single room with view to sewers." First run: one room with a sewer view, walked into from the hub, with the real game on its table through t-045. Physical hands, lane placement and fighter beats stay with t-049 and follow it; the first run does not wait on them.
 
       First run merged 2026-12-23 (holodeck #331, room files in kind_robots #7802): the room stands west of the hub behind a curtain of slime, modelled and lit in Blender in the look of the cards (holodeck docs/slime-city-room.md), with the real game on its table. Seen in desktop Chromium and an emulated Quest 2 only; frame rate on a physical Quest 2 is not measured. Left here: the native hands, lanes and fighter beats, after t-049.
+
+      Its way in is in the Superfamous city too since holodeck #336: a manhole in an alley (t-142).
     updated: '2026-12-23T04:45:00Z'
 
   - id: t-053
@@ -1818,7 +1823,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015, t-085]
+    depends_on: [t-014, t-015, t-085, t-149]
     note: >-
       Asset Foundry production slice of t-016: original reviewed canonical
       full-body/multiview references for the actual Serendipity and Sabrina
@@ -1837,6 +1842,8 @@ tasks:
 
       Assessment 2026-12-18 PT (owner-approved): consume Serendipity t-053 motion and viseme packs instead of authoring a second animation set; that task is a prerequisite even though cross-project depends_on is not supported. Realistic path: one reusable rigged humanoid base customized per sister (generated textures, hair, proportions, outfits) and checked against canon, not a fresh image-to-3D mesh rigged from scratch per character. Requires a real delivered mesh path (t-085).
 
+      Owner follow-up 2026-12-23 PT: consume the distinct reviewed candidate sculpts and references from t-149, including starter player bodies. Fit/retarget each to one reusable humanoid skeleton contract rather than requiring one identical body shape or maintaining incompatible bespoke rigs. Meshy auto-rig is a candidate accelerator, not proof of face morphs, skin weights, motion compatibility or Quest performance. Preserve the previous procedural rig only as fallback. No paid work or activation inferred.
+
   - id: t-083
     milestone: m10
     title: "Assemble the Playtest 0 Living Room build and headset handoff"
@@ -1854,12 +1861,18 @@ tasks:
   - id: t-084
     milestone: m4
     title: "Record live 3D benchmark receipts through the leased mesh path"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-012, t-085]
-    note: >-
+    note: |-
       Split from t-012 on 2026-12-18 PT. Run the approved candidates through the actual leased ArtJob/relay mesh path and record real receipts: GPU time and memory, output quality, optimized size, triangle and texture budgets and effect on the existing art queue. Agent-run where the existing authenticated path allows it; otherwise hand Silas a ready-to-run script. Results set production throughput, not a guess.
+
+      Ten-asset matched comparison implementation on Holodeck branch worker/holodeck-t-084-mesh-comparison-551059df (head 7e3c79c167cd9d5a6467699339ce054470c5ce58). Eight focused synthetic Node tests passed. Local submission uses the existing ArtJob API; cloud exports are offline and cost-capped, no paid calls or host generation. Actual host receipts and licensed provider-neutral cloud admission are still outstanding.
+    owner: worker
+    claimed_by: 20261223T084107459Z-holodeck-t084-meshbench-551059df
+    claimed_at: '2026-12-23T08:41:07.459Z'
+    updated: '2026-12-23T08:46:28.323Z'
 
   - id: t-085
     milestone: m4
@@ -2567,6 +2580,70 @@ tasks:
 
       Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
     updated: '2026-12-23T05:52:00Z'
+  - id: t-142
+    milestone: m9
+    title: "The Superfamous city is the hub: every game and room has its place in it"
+    status: done
+    claimed_by: 2026-12-23T052400Z-holodeck-city-hub-7e21
+    claimed_at: '2026-12-23T05:24:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-050, t-052, t-053]
+    acceptance: >-
+      The Holodeck starts in the middle of the Superfamous city. Every game in the Kind Robots play section has a front in it that opens the real game, the studios (videos, music, band, art) too, with signs all the way round the start. The way down to Slime City is in a city alley, and the Space Couch stands in a house on a city street that lifts off over the city. Nothing that could be reached from the old hall is lost.
+    note: >-
+      Owner 2026-12-22 PT: "can we perhaps do this in an even more connected way?
+
+      Full history: projects/holodeck/HISTORY.md#t-142
+    updated: '2026-12-23T07:28:00Z'
+  - id: t-143
+    milestone: m6
+    title: "Headset controls: the tablet on B or Y in either hand, and grips that only hold things"
+    status: done
+    claimed_by: 2026-12-23T062000Z-holodeck-tablet-buttons-5e31
+    claimed_at: '2026-12-23T06:20:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A tap of B or Y opens and closes the tablet in the hand that pressed, on either hand and in every room. A grip takes hold of things and never opens or closes anything. What those buttons did before has another place, and the help card, the tablet and the guides say where. A tap never opens the microphone, and a hold never opens the tablet. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "Default controls are a little odd for holodeck.
+
+      Full history: projects/holodeck/HISTORY.md#t-143
+    updated: '2026-12-23T08:16:00Z'
+  - id: t-148
+    milestone: m9
+    title: "The hub city is Slime City, with Superfamous far above its smog"
+    status: done
+    claimed_by: 2026-12-23T071200Z-holodeck-slime-city-hub-4b7e
+    claimed_at: '2026-12-23T07:12:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-142]
+    acceptance: >-
+      The city where everybody starts is Slime City, in the gritty adult western cartoon look of its cards. Its signs were printed "Slim City" and every one has been defaced. Superfamous is a clean district far above the smog that can still be reached. All 36 places, the ring of signs, the hidden things, the fights and the visitor's own art on the billboards still work. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "the city in Superfamous should be slime city, or at least one of the Burroughs.
+
+      Full history: projects/holodeck/HISTORY.md#t-148
+    updated: '2026-12-23T08:42:00Z'
+  - id: t-149
+    milestone: m9
+    title: "A lab accident opens onto Zuzu's wasteland, with his games, a cover shooter and a shooting gallery"
+    status: claimed
+    claimed_by: 2026-12-23T082800Z-holodeck-zuzu-wasteland-e58a
+    claimed_at: '2026-12-23T08:28:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-148]
+    acceptance: >-
+      An accident in Slime City's laboratory has torn open a way to Zuzu's wasteland. It is walked through both ways with no jump, from the city's streets, its ring of signs and its deck. A frontier town stands there in the look of Zuzu's own art, and every Zuzu game is played at a place of its own in it, so that no game is left without an address. It has a weird west cover shooter and a pop-up shooting gallery where outlaws are hit and townsfolk are spared. All of it works in a headset and on the page inside the Quest 2 budget. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-23 PT: "it's a lab accident that opens a portal to zuzu's wasteland."
+
+      Full history: projects/holodeck/HISTORY.md#t-149
+    updated: '2026-12-23T09:05:00Z'
   - id: t-138
     milestone: m9
     title: "Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around"
@@ -2616,7 +2693,7 @@ tasks:
   - id: t-146
     milestone: m6
     title: "Keep the Holodeck VR entry on the first screen"
-    status: review
+    status: done
     stakes: reversible
     passes: 0
     acceptance: >-
@@ -2625,16 +2702,13 @@ tasks:
       Preserve login, room joining, non-VR navigation, loading, WebXR eligibility and
       user control over entering VR. Measure real browser layout at representative
       widths and report actual headset verification separately.
-    note: |-
+    note: >-
       Owner-directed Dec 22 Pacific: the front end should fit the screen without scrolling to the VR section.
 
-      Owner requested first-screen VR entry; implement standalone hosted launch viewport only.
-
-      Holodeck worker/holodeck-t146-fit-vr-entry-3d71 exact head 7dea08d8927f21624fa15feed812ecfcf95f659a moves the existing VR button and availability to the first row, fits the closed screen to the dynamic viewport and makes secondary controls scroll locally. Built-client Chromium rendered frames, passed no document overflow and visible VR plus Join accessibility at 390x760, 844x390, 1440x900 and four touch iPad portrait sizes including 768x620. Client typecheck/build and 1028 repo tests passed, 9 skipped. No physical device or live rollout verified.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-146
     claimed_by: 2026-12-23T064100Z-holodeck-t146-3d71
     claimed_at: '2026-12-23T06:41:00Z'
-    updated: '2026-12-23T06:42:05Z'
+    updated: '2026-12-23T08:26:18Z'
 
   - id: t-147
     milestone: m3
@@ -2657,3 +2731,35 @@ tasks:
     claimed_by: 20261223T064100Z-holodeck-t147-guestbook-13af
     claimed_at: '2026-12-23T06:41:00Z'
     updated: '2026-12-23T07:24:25Z'
+
+  - id: t-149
+    milestone: m4
+    title: "Character Foundry: original retro cartoon sisters and player body renders"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Produce and visually review coherent original front, side, back and three-quarter
+      concept references for Serendipity, Sabrina Casanova and four distinct adult
+      starter player body silhouettes; then produce actual textured full-body 3D
+      candidates through the existing local generation lane or explicitly authorized
+      Meshy generation. Compare silhouette, expressive features, freckles for Sabrina,
+      anatomy, hand separation, material fidelity and deformation suitability; reject
+      primitive-looking or malformed work. Preserve immutable source bytes, rights,
+      settings, task IDs, costs and review evidence in private storage. A PNG, raw model
+      or paid job submission alone is not delivery. Hand approved candidate revisions
+      to t-082 for shared humanoid rig and t-069 for existing player wardrobe integration.
+    note: >-
+      Owner direction Dec 23 Pacific: redesign the sisters from scratch with large
+      expressive features, voluptuous curvy adult proportions, Sabrina freckled,
+      1960s/1970s animated space-age retro style and flamboyant hand-animated arcade
+      energy; do not preserve the current procedural look. Four starter player
+      silhouettes are proposed as a tractable first set. See CHARACTER-FOUNDRY.md
+      for original prompts, reference and technical review criteria. Concept exploration
+      can begin independently of mesh/catalog completion; keep all proposed art
+      private and use existing ArtJob/local generation and catalog review. Meshy is
+      preferred for premium trials if the owner explicitly approves the concrete
+      credit budget; no subscription, paid calls, external uploads, new queue,
+      public release or production activation authorized here. The rigging and
+      runtime work stays with the existing tasks; do not duplicate it.
