@@ -472,3 +472,41 @@ def test_unreachable_share_counts_as_a_missing_folder(tmp_path, monkeypatch):
         recovery.build_mesh_recovery(base_url="", token="", agent_id="", comfy_url="", env=env)
     assert error.value.detail == "KR_MESH_PRIVATE_DELIVERY_ROOT directory unreachable (WinError 64)"
     assert share not in str(error.value)
+
+
+def test_headset_copies_are_made_between_jobs_once_each(tmp_path, monkeypatch):
+    import json
+    root = tmp_path / "private"
+    for name in ("artjob-9-attempt-1", "artjob-12-attempt-2", "artjob-30-attempt-1"):
+        (root / name).mkdir(parents=True)
+        (root / name / "delivery.json").write_text(json.dumps(
+            {"schemaVersion": 1, "artifact": {"sha256": name}}), encoding="utf-8")
+    (root / "artjob-30-attempt-1" / recovery.RUNTIME_VERSION).mkdir()  # has one already
+    (root / "artjob-31-attempt-1").mkdir()  # not delivered
+    made, log = [], []
+
+    def prepare(source, sha256, blender, output):
+        assert source == root / sha256 / "model.glb" and output == root / sha256 / "runtime-v1"
+        assert blender == Path("/blender")
+        made.append(sha256)
+        if sha256 == "artjob-12-attempt-2":
+            raise ValueError("Blender rejected runtime candidate")
+        return {"metrics": {"triangles": 9000}}
+
+    monkeypatch.setattr(recovery, "prepare_runtime_copy", prepare)
+    lease = GpuLease("relay-a relay", tmp_path / "gpu.lease")
+    runner = recovery.MeshRecovery(object(), SimpleNamespace(agent_id="relay-a"), tmp_path, root,
+                                   SimpleNamespace(executable=Path("/blender")), log=log.append)
+    # The pre-gate pass never does it, and an idle turn makes one and leaves the turn free.
+    assert runner.recover(lease, staged_only=True) is False and made == []
+    assert runner.recover(lease) is False and made == ["artjob-12-attempt-2"]
+    for _ in range(3):
+        assert runner.recover(lease) is False
+    assert made == ["artjob-12-attempt-2", "artjob-9-attempt-1"]
+    assert "no headset copy" in log[0] and "9000 triangles" in log[1]
+
+
+def test_no_headset_copy_without_blender(tmp_path, monkeypatch):
+    monkeypatch.setattr(recovery, "prepare_runtime_copy", lambda *_a: pytest.fail("no Blender here"))
+    runner = recovery.MeshRecovery(object(), SimpleNamespace(agent_id="relay-a"), tmp_path, tmp_path)
+    assert runner.recover(GpuLease("relay-a relay", tmp_path / "gpu.lease")) is False
