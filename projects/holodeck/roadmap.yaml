@@ -694,7 +694,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -882,11 +882,33 @@ tasks:
       service ended a character's walk after one step. 842 tests pass. Not yet: a second run
       on the Quest 2, which sets the scenery budget for the asset kits; the owner's own media
       at speed. Remaining t-032 scope: that result, asset kits and polish, shared sessions.
-    updated: '2026-12-23T03:49:23Z'
-    implementation_pr: 'silasfelinus/holodeck#319'
+
+      Owner roadmap Phase 3, asset kits and visual polish (2026-12-23): holodeck#332 merged
+      56f1575476c51a663636e042e8242665684bde5b from c925023908305d7e9d447b692c8396d3517c519c
+      after bootstrap-tests, client-build and GitGuardian passed. Procedural kits only
+      (packages/gallery-core/kit.ts, frames.ts, stage.ts plus museumBuild.ts and
+      environments.ts); no model files, nothing from Eidoverse or Unreal, no generated models.
+      Eight frame styles, four floating mounts, a furnished deck with sofas, trees, desks and
+      a lighting rig or pylons round the Wall of Wonders, screen reflections in its floor,
+      lanterns beyond the Dreamscape's screens, new teleport markers, museum piers, tree,
+      rugs, spotlights, pendants and sculptures, and one new piece in each of the six
+      environments (comet, whale, balloons, lotuses, ferns, hoop). Nine of the ten proposed
+      families are complete; two more kinds of stairs or bridges are left out because no
+      layout has a place for them. Hidden floors stay empty. Saved config version 6 (frames),
+      device setting performance.furnishing (Quest 2 starts without reflections and glow);
+      both on the desktop panel, no new tablet page. Counts at 36 screens, flat page, WebKit,
+      before to after: Wall in the Dark room 13 to 13 draw calls (12 with the Quest 2 setting)
+      and 6,500 to 12,300 triangles; Dreamscape in Cloud Kingdom from above 28 to 21 and
+      15,800 to 28,600; museum hall 31 to 26 and 24,100 to 25,700. The speed test has one more
+      step, the Wall with everything on. Also merged: holodeck#333
+      (22534f7baadacf1a0e2d524eee415f657a746b4f), a Plex Watchlist refresh race that failed
+      the browser check twice on #332. Not tested: physical Quest 2 look and frame rate, real
+      media. Not yet: a second Quest 2 speed test with its scenery steps, to fit the
+      furnishing to. Remaining t-032 scope: Phase 6 (shared and private sessions, asset
+      catalog, Quest 2 testing).
+    updated: '2026-12-23T04:50:39Z'
+    implementation_pr: 'silasfelinus/holodeck#332'
     owner: worker
-    claimed_by: 2026-12-23T04:00:00Z-t032-asset-kits
-    claimed_at: '2026-12-23T03:49:23Z'
 
   - id: t-033
     milestone: m7
