@@ -19,7 +19,10 @@ at him to play louder. At the end there is one note left, a silence, and a hall 
 1. **No people are shown.** No human models, bodies, silhouettes, hands or uniforms, in either version. The house is
    dark; we hear it, and we find what it left on the seats.
 2. **Nobody is hurt and nobody is a target.** "Everybody got out" is true. He fires at the dark, and the dark is empty.
-3. **He cannot fail or die.** The worst that happens is a flinch. The night always reaches the last note.
+3. **An act can fail. Nobody can be hurt by it.** Silas asked for real stakes on 2026-12-22, which replaces the first version
+   of this rule. When an act fails the hall takes a breath: music down, curtain in, a red standby lamp, and Sully says
+   everybody is fine before he says anything else. The act is then offered again. Failing never shows or implies that
+   Herman, Sully or anyone else was hurt, found, or fired on. See section 6a.
 4. **The joke is sincerity.** Everyone treats the triangle as the greatest instrument ever made. Nobody winks. We laugh
    with Herman, never at the war, never at his fear, and never at the people whose village it was.
 5. **"Charlie" is said once**, in `warn-2`, because Silas's own scene has it. No other name for anyone out there, ever.
@@ -251,9 +254,54 @@ stage. House lights come up on empty-looking dark; we still do not see anyone. `
 
 The hall after closing: one bare bulb on a stand, swept floor, a single folded programme on a seat in row F. The triangle is
 in its open case. They talk. When it is over the player can ring it once more, or not. The bulb stays on behind the results.
+How it begins and how it closes follow the ending (section 6a); the middle, with `home-6`, `home-7` and `home-14`, is in every one.
 
 This scene pays for the rest. It answers three things planted earlier: `slipped` ("It wasn't you"), `fine-3` ("I'm buying a
 ticket") and `ting-12` ("that one was lovely. Stop it!"). Cut anything before cutting `home-6`, `home-7` or `home-14`.
+
+## 6a. Stakes: two meters, the glow and six endings
+
+Added 2026-12-22 for t-019. The numbers live in `stakes.ts` in the shared core, and `listen.ts` holds the microphone.
+
+**The orchestra.** One meter, in every act. It opens at 70 percent. Notes played raise it, more for perfect ones, and written
+notes missed lower it, a little less on Easy and a little more on Hard. Below 30 percent the music thins and dulls. At nothing
+the orchestra stops. Each note is worth a share of the act by its length on the page, so thirteen notes and four hundred can both be
+lost and both be saved. Banging away without a rest costs it too, except in the finale.
+
+**The noise.** A second meter, in Act II only, from `creep-1` to `found`. Written tings on time are allowed: they can bring the
+meter to 30 percent and no further, and it drains in the rests. A ting that is not written adds a lot, a clumsy one beside a written
+note adds some. Sully warns twice, and the act can never stop before the second warning has been heard. At full, the act stops.
+
+**Sully answers sound, never silence.** His protests in Act II are only ever set off by a real ting. If the player rings nothing he
+thanks them for it and never protests, the noise meter stays empty, and the orchestra meter is what runs out.
+
+**The microphone.** Off until the player turns it on, and asked for by the browser's own permission. Then sound in the real room feeds
+the noise meter as well, during Act II's quiet half and only then: talking for about two seconds brings a warning, a murmur or a
+bump does not. The game listens to loudness across a few bands, subtracts what its own speakers put in the room, and keeps nothing:
+no recording, no storage, nothing sent. It is let go at `found`. Refused, missing or unplugged, the scene plays exactly as it does without.
+
+**When an act stops.** Curtain, red lamp, a line from Sully (`loud-…` or `fall-…`, then `stop-…`), and three ways on: "Go
+again" starts the same act over, "Go again, and never stop" does that and turns stopping off for the rest of the night, and "Leave it
+there" goes home. A ting goes again. The setting "He plays on" turns stopping off from the start, and the meters then only show.
+
+**The glow.** Playing in time builds a glow over the whole night, with four steps. It takes about ninety seconds of perfect playing
+to fill, a lapse costs some of it, and it carries from act to act; going again halves it. It makes strikes ring wider, adds sparks,
+gilds the light, and warms the triangle. It never adds a flash: all of it is light that swells and fades, under the counter of
+section 7, and Gentle shows about a third of it. The setting "How the night builds" has three values: Calm, It builds (the
+default), and Blazes. The finale never glows less than about half, however the night went.
+
+**Six endings.**
+
+| Ending | Earned by | Bow | Epilogue |
+| --- | --- | --- | --- |
+| The curtain came down | Going home from a stopped act | None | None. The paper promises tomorrow |
+| Not one sound | Never ringing it at all | As section 6 | "That was quiet." |
+| Polite applause | Under three stars | Thin clapping, no roses | "You missed a few" if he did, and Sully asks him back to play it again |
+| Everybody stayed | Three stars | As section 6 | As section 6 |
+| They stood up | Four stars, or five with an act that stopped, or would have | A second wave, and the hall goes gold | Sully heard them get to their feet |
+| They asked for more | Five stars and no stopped act | The announcer asks for one more ting, and that one sets off the bells | Sully got his encore |
+
+A whole night's ending is remembered, and the results say how many of the six have been found.
 
 ## 7. Effects: shared rules
 
@@ -292,15 +340,16 @@ Five layers, each with its own level: **Music**, **Triangle**, **Voices**, **Wor
 
 ## 9. Voices
 
-Three voices, 111 lines, about four minutes if every take were played once.
+Three voices, 135 lines, about five minutes if every take were played once.
 
 | Voice | Lines | Sound |
 | --- | --- | --- |
-| Sully | 72 | About twenty, warm, quick, a born talker made to whisper. Funny because he means it. Never a drill sergeant |
-| Herman | 28 | Older now. Plain and precise, a man keeping himself in order. Dry without knowing it. Thinks until interlude 5, then speaks |
-| Announcer | 11 | The grandest voice in New York. Never amused |
+| Sully | 89 | About twenty, warm, quick, a born talker made to whisper. Funny because he means it. Never a drill sergeant |
+| Herman | 30 | Older now. Plain and precise, a man keeping himself in order. Dry without knowing it. Thinks until interlude 5, then speaks |
+| Announcer | 16 | The grandest voice in New York. Never amused |
 
-- 34 lines are already spoken in the game and 10 of Herman's thoughts are already on screen; their words are unchanged. 67 are new.
+- 34 lines are already spoken in the game and 10 of Herman's thoughts are already on screen; their words are unchanged. 67 were new,
+  and t-019 added 24 for stopping, the noise and the endings.
 - Two takes of every Act II line, so a second night is not the first one again.
 - Sully's existing voice (Kokoro, `am_fenrir`, through `whisper()`) is the reference for casting. Rendering the pack once and shipping
   the files replaces a 90 MB download on every player's device with about 2 MB.
@@ -434,6 +483,9 @@ holodeck/t-131 and kind-band/t-006.
 - **Save.** At the start of every act and interlude: "Go on from the marsh".
 - **Encore.** After a whole night: any act again, a step faster, with the announcer.
 
+- **Stopping.** With acts allowed to stop, `nam-not-a-sound` and the silent half of `nam-row-f` need "He plays on", or "Go again, and never
+  stop". t-011 decides whether that still counts, and should say so on the page.
+
 Fourteen achievements, each readable from what the run already counts or from one flag:
 
 | Code | Name | Earned by |
@@ -468,7 +520,9 @@ finished places, one last note, and the light left on. The checks for that are i
 4. Full and Gentle, with the flash counter's log: never more than three in a second.
 5. Pause, lose focus, reload and go on, in every act and interlude.
 6. Every line ID has a file and a caption, every asset ID has a decoded file, every landmark has a time.
-7. Phone upright and sideways, tablet, desktop; keys, touch, gamepad, controllers, seated.
+7. An act stopped by noise and one stopped by the orchestra, each answered all three ways, and all six endings reached.
+8. The microphone allowed, refused and unplugged halfway, in a quiet room and a talking one, with speakers and with headphones.
+9. Phone upright and sideways, tablet, desktop; keys, touch, gamepad, controllers, seated.
 
 Sound by ear, a real Quest 2 and how the last scene feels are for a person to judge, and are recorded as not yet judged until one has.
 
@@ -480,3 +534,8 @@ Sound by ear, a real Quest 2 and how the last scene feels are for a person to ju
 - Herman's thoughts are voiced, and he first speaks aloud in interlude 5.
 - Act I stays at thirteen notes on every level.
 - No toys or shoes in the village.
+- An act that fails stops and is offered again. Nothing earned in the acts before it is lost, and "He plays on" brings back a night
+  that cannot be stopped.
+- The final note is never at risk: the finale can stop like any act, but once its silence begins the night is finished.
+- Unwritten tings outside Act II cost the orchestra a little and still score as before.
+- A five-star night with a stopped act in it gets the standing ovation, not the encore.

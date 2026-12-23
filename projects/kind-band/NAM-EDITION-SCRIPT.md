@@ -79,6 +79,14 @@ The centrepiece. One protest answers each strike, in this order, and he never ta
 | `off-2` | Sully | 3rd unwritten strike | If you're going to do it, do it right! | 0.6 |  | new |
 | `found` | Sully | `found`, if he played | Herman! Great. Now they know. Run! | 0 | Full voice at last. | spoken |
 | `slipped` | Sully | `found`, if he never played | It wasn't you. I know it wasn't you. Run! | 0 | Kind, at the top of his lungs. The epilogue answers this line. | spoken |
+| `loud-1` | Sully | Noise meter passes a third, from tings nobody wrote | Shh! That's too much. | 1 | Two takes of every line in this ladder. | new |
+| `loud-2` | Sully | The second time | Only the ones in the music. Only those. | 0.9 | Bargaining. He has given up on none. | new |
+| `loud-3` | Sully | The third time | They can hear us in Ohio, Herman. | 0.7 |  | new |
+| `loud-4` | Sully | Noise meter nearly full, whatever made the noise | One more like that and it's the whole treeline. | 0.4 | The last warning. The act never stops before he has said a warning. | new |
+| `room-1` | Sully | Microphone on: noise in the player's own room | Who said that? Was that you? | 1 | To the player. He has never met them. | new |
+| `room-2` | Sully | The second time | Whoever that is, shh! | 0.9 |  | new |
+| `room-3` | Sully | The third time | That was not a triangle. I know what a triangle sounds like now. | 0.7 | Bitter experience. | new |
+| `room-4` | Sully | Microphone on: fifteen seconds of a quiet room, once | That's it. Not even a breath. | 1 | Real admiration. | new |
 | `flee-1` | Sully | `run-2` | Don't stop now! They already know! | 0.1 | Running. | new |
 | `flee-2` | Sully | `run-4` | Why is there a faster part? | 0 | Running harder. | new |
 | `flee-3` | Sully | `chords` | Is that the end? Tell me that is the end! | 0 | Between the last chords, in the gaps. | new |
@@ -179,6 +187,20 @@ Sully wants the opposite of what he wanted in Act II, and he is just as loud abo
 | `end-6` | Herman | `silence` | Everybody is still here. | 0.5 | The best news he has ever had. | text |
 | `end-4` | Sully | `silence` + 3 s | Go on. One more. | 0.9 | Barely there. | spoken |
 
+## When an act stops
+
+The music breaks off, the lights go down and the house curtain comes in. Backstage, one red lamp. Nobody is ever hurt, and Sully says
+so. It is short, because the player is waiting to go again.
+
+| ID | Who | When | Words | Hush | Direction | Now |
+| --- | --- | --- | --- | --- | --- | --- |
+| `fall-1` | Sully | Act II, too much noise, the first time | They heard us. Everybody's fine. Go back, and quieter this time. | 0.3 | Out of breath, and nearly laughing. | new |
+| `fall-2` | Sully | Act II, too much noise, after that | And again. Everybody's still fine. Still quieter, please. | 0.3 |  | new |
+| `fall-3` | Sully | Act II, the orchestra gave up, and he never struck a note | Not one sound. That was the best night of my life. | 0.8 | Blissful. He has no idea there was an orchestra. | new |
+| `fall-4` | Sully | Acts III to VI, the orchestra gave up | You're all right, Herman. Take it from the top. | 0.2 |  | new |
+| `stop-1` | Announcer | The first stop of the night, after Sully | One moment, please. The triangle is collecting himself. | 0 | This happens to great artists. | new |
+| `stop-2` | Announcer | Any stop after that | The orchestra will go back. The triangle will go with it. | 0 | Still not amused. | new |
+
 ## The bow
 
 After the ting. Three whole seconds of nothing, then the house.
@@ -186,6 +208,8 @@ After the ting. Three whole seconds of nothing, then the house.
 | ID | Who | When | Words | Hush | Direction | Now |
 | --- | --- | --- | --- | --- | --- | --- |
 | `bow-1` | Announcer | Applause at its height | Ladies and gentlemen. The triangle. | 0 | As one would announce the moon. | new |
+| `bow-2` | Announcer | In place of `bow-1`, polite applause | Ladies and gentlemen. That was the triangle. | 0 | Accurate. | new |
+| `bow-3` | Announcer | In place of `bow-1`, they stood | Ladies and gentlemen. You may sit down. | 0 | They do not. | new |
 
 ## Epilogue: One light on
 
@@ -199,6 +223,12 @@ The house has gone home. One bare bulb on a stand. A programme on a seat in row 
 | `home-2` | Herman | After home-1 | You said I could. | 0 |  | new |
 | `home-2b` | Herman | After home-1b | I ducked. | 0 |  | new |
 | `home-2c` | Herman | After home-1c | You asked me to. | 0 |  | new |
+| `home-1d` | Sully | `bulb`, if they stood | Herman. They stood up. | 0 | He has been waiting to say it. | new |
+| `home-2d` | Herman | After home-1d | I thought they were leaving. | 0 | He did. | new |
+| `home-3d` | Sully | After home-2d, in place of `home-3` | Nobody left. | 0 | Plain. It means more than the hall. | new |
+| `home-1e` | Sully | `bulb`, if they asked for more | They asked for you again. | 0 | Proud. | new |
+| `home-2e` | Herman | After home-1e | You asked me to stop. | 0 |  | new |
+| `home-3e` | Sully | After home-2e, in place of `home-3` | I was wrong about the triangle. | 0 | A man admitting a great deal. | new |
 | `home-3` | Sully | Next | I did, didn't I. | 0 | To all three. | new |
 | `home-4` | Herman | Next | I kept you a seat. Row F. | 0 |  | new |
 | `home-5` | Sully | Next | I know. Good seat. You could really hear the triangle. | 0 | He was there. | new |
@@ -210,6 +240,7 @@ The house has gone home. One bare bulb on a stand. A programme on a seat in row 
 | `home-11` | Sully | Next | Every one of them on the beat. It drove me up the wall. | 0 | The most loving line in the piece. | new |
 | `home-12` | Herman | After 2 s | Good night, Sully. | 0 |  | new |
 | `home-13` | Sully | Next | Go home, Herman. Leave the light on. | 0 |  | new |
+| `home-13b` | Sully | In place of `home-13`, after polite applause | Come back and play it again, Herman. Leave the light on. | 0 | An invitation, not a mark. | new |
 | `home-14` | Sully | If the player rings the triangle once more, before the light fades | Lovely. | 0.4 | And this time he does not say stop it. | new |
 
 ## Programme and encore
@@ -224,4 +255,5 @@ Read by the announcer when one act is played alone, and when the house asks for 
 | `act-4` | Announcer | Before Act IV alone | The village. Verdi, with triangle. | 0 |  | new |
 | `act-5` | Announcer | Before Act V alone | Into the dark. Wagner, with triangle, at nobody. | 0 |  | new |
 | `act-6` | Announcer | Before Act VI alone | Every cannon. Tchaikovsky, with sixteen cannon. And triangle. | 0 |  | new |
-| `encore-1` | Announcer | Encore | The house has asked for the triangle again. | 0 | It is not surprised. | new |
+| `encore-1` | Announcer | The bow, when the night was brilliant and never stopped | The house has asked for the triangle again. | 0 | It is not surprised. | new |
+| `encore-2` | Announcer | After that one more ting | Thank you. There is no more triangle. Good night. | 0 | As one would close a museum. | new |

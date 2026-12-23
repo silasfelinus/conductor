@@ -694,7 +694,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -867,9 +867,11 @@ tasks:
       the test on a physical Quest 2, how many videos and how much scenery it holds, the
       owner's own media. Remaining t-032 scope: that headset result, then asset kits and
       polish sized by it, shared sessions, physical headset pass.
-    updated: '2026-12-22T23:11:01Z'
+    updated: '2026-12-23T00:57:31Z'
     implementation_pr: 'silasfelinus/holodeck#313'
     owner: worker
+    claimed_by: 2026-12-23T00:59:30Z-t032-headset-pace
+    claimed_at: '2026-12-23T00:57:31Z'
 
   - id: t-033
     milestone: m7
@@ -1884,7 +1886,9 @@ tasks:
       Converted packs browsable (owner request 2026-12-21: open converted vault packs in the 3D library, private and admin-only). Holodeck #274 merged 935bb159 after bootstrap-tests, client-build and GitGuardian passed: tools/unreal-library.mjs copies still-entitled delivered candidates (runtime-v1 preferred; originals over 32 MB or 250k triangles held for Quest 2) to <private>/unreal-library/<Pack>/<Asset>.glb and records the media library "3D assets · Unreal vault" with adminOnly (media catalog roots now support it; media-provision keeps it). The holodeck-import watcher refreshes it after each converted pack. "unimported" now prints scan totals and searches file names inside packs. Single-viewer playback only; room placement and catalog registration remain t-090/t-093. Not run on Ferngrotto or a headset yet.
 
       Host evidence, Ferngrotto. Second vault pack delivered: "Abandoned Lighthouse Island" went done with 101 of 101 static meshes, so 144 models from two packs are on the private Alexandria root. #204 merged 3dd03742 made the GPU gate need a full busy minute instead of one reading. The next 8 hour run still ended with 0 packs worked, gpu-busy at 100 percent for 60 s, so another workload really holds the card; which one is not identified yet. #288 makes the whole-vault command wait for the GPU inside its own time budget and print progress; queued and watch runs are unchanged. While waiting it holds the converter lock, so tablet imports wait too. Not yet run on the host. Counts: done 2, pending 162, held 93, blocked-dependencies 2, not-unreal 5. The 144 models have had no visual check. Remaining: the rest of the vault, a GPU sharing plan if the art queue never goes idle, partial-item resume, CinemAI project mounts, the 24 packs without a single mount, and a decision on held engine textures.
-    updated: '2026-12-22T00:24:34+00:00'
+
+      Host evidence 2026-12-22 PT, Ferngrotto, from the read-only report while a run was still active: 17 packs done with 1,789 static models delivered to the private Alexandria root, "Downtown Alley" (184) converting. Largest packs: Assetsville Town 720, Deep Elder Caves 207, Conference Room 145, Bridges 134, Advanced Village 124. Owner choice 2026-12-22: run conversions concurrently with ComfyUI (HOLODECK_GPU_BUSY_PERCENT=101), not wait for or pause art. Counts: done 17, running 1, failed 2, blocked-dependencies 8, pending 138, held 93, not-unreal 5. Failed: Cartoon Water Shader (15) and Construction Vehicles Pack 1 (34), both "Incomplete window"; the per-model error is in the retained batch-result.json and has not been read yet. One failed model currently holds back its whole window of up to 25. Five blocked packs have no static meshes at all, so they need the character and animation lane or are not models. Most held objects reference stock engine placeholder materials and textures; some packs also reference files that are not in the pack. No delivered model has had a visual check. Remaining: the rest of the vault, partial-item resume so one bad model does not block a pack, the engine placeholder decision, CinemAI project mounts, and the 24 packs without a single mount.
+    updated: '2026-12-23T00:51:11+00:00'
   - id: t-090
     milestone: m11
     title: "Material & Mesh Engineer: material baking and Quest optimization for imported assets"
