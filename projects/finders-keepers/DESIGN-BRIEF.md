@@ -129,6 +129,15 @@ So, by his rule:
 3. A match scores. Any other pair is a wrong guess.
 4. In **advanced mode**, too many wrong guesses fails the hunt.
 
+And how it grows: "The constellation segment needs to open with the sky being shown on early levels, but later, we show
+the earth and then explain it's in the way and looney tunes style blow it up (cartoon violence, purely for humor, non
+player affected), then the stars can be anywhere 720"
+
+- **Early levels** open on the sky, with the constellations overhead.
+- **Later levels** show the Earth, explain that it is in the way, and blow it up in the manner of an old slapstick
+  cartoon. It is only a joke, and nothing happens to the player.
+- **After that** the stars can be anywhere: all the way round, above and underfoot.
+
 **Agent note.** The rest is suggestion, and any of it can change.
 
 - **Where:** the night sky over the farm, so it shares the haystack's part of the city. Working title:
@@ -140,9 +149,14 @@ So, by his rule:
 - **Guesses:** outside advanced mode, wrong guesses lower accuracy and never end the hunt. In advanced mode, start
   with three wrong guesses for the whole hunt and tune it by playing. Points and medals work as in other hunts.
 - **Harder skies:** more decoy stars, tilted figures, near-identical pairs, a sky that slowly turns.
-- **Seated and standing:** every figure sits in front of the player, in a band that needs no craned neck. Snap turn
-  or a turning sky brings the rest round. It needs no floor space, so it suits the seated mode especially well.
-- **Desktop:** drag to look, click two stars, or step between stars with the keyboard.
+- **The Earth's exit:** the feel is his; the gags, sounds and drawing are our own, with nobody seen to be hurt. The
+  Department files the paperwork first. It plays in full once and can be skipped after that.
+- **After the blast:** a small platform stays steady under the player, with no camera shake, no strobing and no sense
+  of falling. Reduced motion swaps the blast for a puff of smoke.
+- **Seated and standing:** on early levels every figure sits in front of the player, in a band that needs no craned
+  neck. On later ones the player can turn the whole sky, up and down as well as round, so any star can be brought in
+  front of a chair or a stiff neck. It needs no floor space.
+- **Desktop:** drag to look, straight down included, click two stars, or step between stars with the keyboard.
 - **Fairness:** the right pair is always in the sky and only one pair is right: decoys never make the same figure by
   chance. The two marked stars differ by shape as well as color.
 - **Challenge types that fit:** Classic Hunt, Time Attack, Memory Hunt, Daily Hunt and Zen Hunt.

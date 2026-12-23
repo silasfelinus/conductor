@@ -255,24 +255,31 @@ tasks:
     stakes: reversible
     depends_on: [t-008]
     acceptance: >-
-      A complete finding game in a night sky full of silly constellations. The player sees a constellation with
-      two of its stars colored, finds it in the sky and connects the same two stars, in either order. A match
-      scores; any other pair is a wrong guess. In advanced mode too many wrong guesses fails the hunt; otherwise
-      they only lower accuracy. Nothing is grabbed or fed to CHOMP. It uses the shared manifest, briefing, timer,
-      points, medals, seeds and results. At least 24 original constellations with pictures. Plays standing,
-      seated and on desktop: every figure sits in a comfortable band in front of the player, with snap turn or
-      a turning sky, and mouse or keyboard alone can finish every sky. The marked stars do not rely on color
-      alone. The validator proves over thousands of seeds that the right pair is always there and that decoys
-      never make a second right answer. Stars that can be picked are real points, not the painted sky, and hold
-      72 FPS on Quest 2.
+      A complete finding game in a night sky full of silly constellations. The player sees a constellation
+      with two of its stars colored, finds it in the sky and connects the same two stars, in either order. A
+      match scores; any other pair is a wrong guess. In advanced mode too many wrong guesses fails the hunt;
+      otherwise they only lower accuracy. Nothing is grabbed or fed to CHOMP. It uses the shared manifest,
+      briefing, timer, points, medals, seeds and results. At least 24 original constellations with pictures.
+      Plays standing, seated and on desktop. Early levels open on the sky, with every figure in a
+      comfortable band in front of the player. Later levels show the Earth, explain that it is in the way
+      and blow it up as slapstick, with original gags and no effect on the player; after that stars can be
+      in every direction, underfoot too. The whole sky can be turned, up and down as well as round, so a
+      seated player can finish every level, and mouse or keyboard alone can too. The player keeps a steady
+      platform, with no camera shake or strobing, and the scene can be skipped once seen. The marked stars
+      do not rely on color alone. The validator proves over thousands of seeds that the right pair is always
+      there and that decoys never make a second right answer. Stars that can be picked are real points, not
+      the painted sky, and hold 72 FPS on Quest 2.
     note: >-
-      Silas, 2026-12-23 PT: "Also another finding minigame; there should be find the constellations! Silly ones",
-      then "All you need to do is connect two stars. If they match the equivalent two stars colored in the
-      constellation, then it scores. Advanced mode gives fail if too many wrong guesses". Agent suggestions, open
-      to change: the farm at night as the place, the working title, the starter names, the count of 24, three wrong
-      guesses in advanced mode, and lighting up the picture on a match (brief section 3). Aim help can reuse
-      packages/superfamous/loose.ts. It needs no Hunt Workshop, so it can start as soon as the three first
-      experiences are done.
+      Silas, 2026-12-23 PT: "Also another finding minigame; there should be find the constellations! Silly
+      ones", then "All you need to do is connect two stars. If they match the equivalent two stars colored
+      in the constellation, then it scores. Advanced mode gives fail if too many wrong guesses", then "The
+      constellation segment needs to open with the sky being shown on early levels, but later, we show the
+      earth and then explain it's in the way and looney tunes style blow it up (cartoon violence, purely for
+      humor, non player affected), then the stars can be anywhere 720". Agent suggestions, open to change:
+      the farm at night as the place, the working title, the starter names, the count of 24, three wrong
+      guesses in advanced mode, lighting up the picture on a match, and the steady platform, turning sky and
+      skip after the blast (brief section 3). Aim help can reuse packages/superfamous/loose.ts. It needs no
+      Hunt Workshop, so it can start as soon as the three first experiences are done.
   - id: t-014
     milestone: m4
     title: "Every challenge type, including Dimensional Contraband"
