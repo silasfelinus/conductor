@@ -114,3 +114,11 @@ The event director, the Leviathan, the great spiral and the coral moon are built
 
 Holodeck PR #418 merged at 78d8ca3356364b31250062f98f5ba84199a155e2 after current-head bootstrap-tests, client-build (browser smoke), and GitGuardian completed successfully. The three musical rare events, cooldowns and rarity tests are present; physical Quest performance remains separate.
 <!-- note:end t-012 -->
+
+## t-011 — Abyssal: six things your hands and body do
+
+<!-- note:begin t-011 -->
+Six local visual gestures; 26 focused tests, client typecheck/build and actual Chromium fish current passed. Physical Quest and rollout unverified.
+
+Holodeck #425 reached main as 57820157 with all GitHub checks green including the browser suite. Six underwater gestures passed focused tests and the actual desktop school current regression. Physical Quest comfort, frame rate and production rollout were not verified.
+<!-- note:end t-011 -->
