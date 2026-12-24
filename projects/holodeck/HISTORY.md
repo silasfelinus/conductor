@@ -877,3 +877,10 @@ Done 2026-12-24 in Holodeck #393 and #396: eyes rise and sink with size over a c
 Owner 2026-12-23 PT: "In general we need a tab reachable in settings for control schemes. We should be supporting motion controls, keyboard, keyboard + mouse, and various gamepads. With nice visual schema mapping controls. You know, for a nice game."
 Merged as holodeck#387: Settings > Controls with a map for motion (controllers or bare hands), touch, keyboard, keyboard with mouse and gamepads in twelve places, and gamepad play from the same table. Not tried on a real gamepad, headset, Steam Deck or iPad.
 <!-- note:end t-159 -->
+
+## t-156 — Messages on the tablet, with voice notes that Serendipity or Sabrina answers
+
+<!-- note:begin t-156 -->
+Owner 2026-12-23 PT: "I also need a button on tablet menu. Admin only. It records audio, transcribes it, and is read by serendipity/sabrina for processing and response. I should later be able to see these posts as individual threads on the serendipity front end." and "This deserves a tablet tab. I should be able to message individual bots, select from whom I've chatted with, and see past messages. Also choose the text message responder. Optionally send a screenshot from my headset or screen? Pretty sure that requires inkling, but we have it as an option". Kind Robots #7829 merged; Holodeck #374.
+Merged as holodeck#380, kind_robots#7829 and #7833: the Messages tab with chats, voice notes and the model picked for each conversation, and screenshots shown before they are sent. The owner chose Qwen3-VL 8B for reading pictures and dropped Inkling (2026-12-23 PT: "Never mind on inkling"). Pictures wait for him to download that model. Not tried in a real headset, with a real voice, or against the home computer's own models.
+<!-- note:end t-156 -->
