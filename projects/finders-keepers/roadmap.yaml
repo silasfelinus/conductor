@@ -183,19 +183,22 @@ tasks:
   - id: t-008
     milestone: m2
     title: "Rubber duck arena and large-scale population on Quest 2"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-007]
+    depends_on: [t-006]
     acceptance: >-
       What the Duck?! is complete and polished: hundreds of ducks in colors, patterns, accessories and
       expressions, and every duck squeaks. Instanced meshes, shared materials and texture atlases; a duck
       becomes a physical object only when handled. Object-count steps join the existing Holodeck speed test, and
       the brief's difficulty table is corrected to counts that keep 72 FPS on Quest 2, measured on a real
-      headset when a run is available and labelled as an estimate until then. This closes the three polished
-      experiences; no m3 world starts before it.
+      headset when a run is available and labelled as an estimate until then. With t-007 this closes the three
+      polished experiences; no m3 world starts before both.
     note: >-
+      Order changed by Silas, 2026-12-23 PT: "Start the ducks", ahead of the curio shop. It stood behind t-007 and
+      now follows t-006; t-007 stays open and unchanged, and what waited for both still waits for both.
+
       Moved from content production into the slice, because Silas names three first experiences. Method and
       existing numbers: packages/gallery-core/speedTest.ts and brief section 15.
   - id: t-009
@@ -205,7 +208,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-008]
+    depends_on: [t-007, t-008]
     acceptance: >-
       An admin tool in Holodeck selects existing assets, assigns searchable attributes, configures spawn zones,
       previews generated rooms, adjusts difficulty and saves reusable challenge presets. Building one new small
@@ -275,7 +278,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-008]
+    depends_on: [t-007, t-008]
     acceptance: >-
       A complete finding game in a night sky full of silly constellations. The player sees a constellation
       with two of its stars colored, finds it in the sky and connects the same two stars, in either order. A
@@ -311,7 +314,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-008]
+    depends_on: [t-007, t-008]
     acceptance: >-
       Classic Hunt, Time Attack, Odd One Out, Collector, Spot the Difference, Memory Hunt, Chain Reaction, Zen
       Hunt and Dimensional Contraband each work in every world where they make sense, as challenge definitions
@@ -325,7 +328,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-008]
+    depends_on: [t-007, t-008]
     acceptance: >-
       Six levels from Tutorial to Unreasonable change the search itself: similar objects, smaller targets,
       partial concealment, moving objects, subtle pattern differences, several required attributes and cryptic
@@ -369,7 +372,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-008]
+    depends_on: [t-007, t-008]
     acceptance: >-
       One consistent Department across every screen: original logo, seals, employee cards, motivational
       posters, hold music and contradictory safety notices, with all ten interface names from the brief. A
