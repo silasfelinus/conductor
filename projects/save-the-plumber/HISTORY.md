@@ -2797,3 +2797,94 @@ remove t-025 from depends_on and set status ready.
 
 Closed 2026-12-23 PT. Retry lamplight-flume-r2 drew as ArtJob 84518 / ArtImage 291152 (prioritized at Silas's 2026-12-22 request; he chose to wait for this art rather than close with the plain sky). KR #7822 (merged d6aa9475) pins it as LAMPLIGHT_KEEPERS.lamplightFlume. Review-only run 51408954545 drew it in sky-1 at 390x844, 768x1024 and 1440x900: KEEP, the lower third is open water and mist, and the nearest painted bridge sits well above the play line as distant scenery. Install run 51409446108 on d6aa9475 wrote it non-overwriting (served sha256 dc58ab2d), confirmed the gantry and culvert as already delivered, and drew all three keepers from installed bytes at all three widths with no console errors. Gameplay was already complete (247.9 s real-input clear, 0 deaths). Browser/deterministic evidence, not physical-device play. t-094 The Headwater is no longer blocked by t-089.
 <!-- note:end t-089 -->
+
+## t-027 — Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity
+
+<!-- note:begin t-027 -->
+FROM GITHUB ISSUE silasfelinus/kind_robots#4347 (https://github.com/silasfelinus/kind_robots/issues/4347), opened by @silasfelinus on 2026-10-27. Imported by scripts/sync_github_issues.py. Reference the issue in the implementing PR (`Closes silasfelinus/kind_robots#4347`) so it closes on merge; the bridge closes it otherwise once this task is done.
+
+## Save the Plumber Maker: console-grade level creation and community lifecycle
+
+### Intended experience
+A one-screen console-style Level Maker from the Save the Plumber title screen, with icon-first categorized tools, full-size playable stage/editor preview, contextual settings, bounded scrolling for object catalog, keyboard and touch editing, undo/redo, clear and copy, local drafts, browse, edit, import and export/share by link. Shared levels must launch directly in a playable run using the real Save the Plumber physics and assets, not a dead preview, and never mutate campaign save slots. Validated level serialization with schema version and limits; title/creator/theme/darkness as settings. Completed levels have rate/review UI and meaningful sorting. Player ratings must be attributed and persisted on the server before any claim of community-wide average.
+
+### Complexity target, and truthful parity report
+Audit against Super Mario Maker 1 & 2: terrain, slopes, pipes/subareas, enemies, powerups, bosses, events, switches, theme/time variants, vertical stages, auto-scroll, clear conditions, checkpoints, upload/discovery/rating, edit-test iteration. Audit against Geometry Dash 2.2: grid editing, selection/grouping, copy/paste, undo/redo, keyframe/trigger/camera/effects scripting, event timing, playtesting, online publishing/rating. Show shipped, partial, absent, and planned separately. Never claim parity on tile count alone. Finite acceptance is the listed four slices and original feature set, with reproducible editor, runtime, account/community and moderation tests. Commercial titles are comparison references, not an unbounded obligation to reproduce every future feature. Implement and verify the private publishing workflow without activating public release; optional additional parity ideas go to backlog. Maintain a shared capability catalog so the maker evolves in lockstep with the runtime mechanic registry.
+
+### Slices
+1. **Playable foundation**: typed/versioned schema + strict validator; palette automatically generated from parser/engine-supported symbols; local save/list/load/edit, undo/redo; deep-link share/import, full real-engine playtest; menu navigation + bounded console maker. Source-level tests covering import attacks, duplicate starts/goals, tile validation and campaign isolation.
+2. **Community**: authenticated ownership, user-friendly public sharing workflow with stable IDs, update/version/fork and deletion permissions, ratings (one per account per version), comments, completion/attempt metrics, browse/search/filter moderation/reporting, spoiler-aware discovery, server-side validation and rate limiting. Explicit public publication gate.
+3. **Advanced toolcraft**: drag painting, rectangle/fill/multi-select/copy, controller/touch editing, selection properties, sub-area/vertical/secret-exit editor, slopes and all runtime mechanics, instrumentation, automatic fair-play / softlock checks, clear-proof publishing gate, template and sample levels.
+4. **Complexity milestones**: specific gap matrix against Mario Maker 1/2 and Geometry Dash 2.2; aim for comparable creative depth but an original Save the Plumber identity. New runtime mechanics must register editor tools, validation, playable tests, and serialization migrations before marking maker parity.
+
+### Acceptance
+Persist and restore three drafts without corrupting campa
+
+[... truncated; read the full issue at https://github.com/silasfelinus/kind_robots/issues/4347]
+
+2026-11-22 PT: Maker route replay slice on kind_robots branch worker/save-the-plumber-t-027-seeded-replay-m7q9: seeded RNG per exact level revision, bit-packed held/press inputs, 10-minute bounded capture, editor replay controls, blur/visibility input release, deterministic physics replay regression. Remaining Maker roadmap scope stays open after this incremental PR.
+
+PR silasfelinus/kind_robots#5639 merged at 28d0c86: deterministic Maker replay and focus-safe controls, with all ten latest-head CI workflows passing. This is a partial t-027 slice. Community publishing, ratings and advanced editor tools remain; return to ready for subsequent work.
+
+2026-11-23 PT: Maker timed-course and pause safety PR in kind_robots, branch worker/save-the-plumber-t-027-timetrial-n4x8. Adds per-course personal bests, frame-accurate timing, P/R shortcuts, background pause and adversarial validation. Partial t-027 delivery; editor community and advanced tools remain.
+
+Reviewer (scheduled, 2026-11-23 PT): kind_robots#5656 (timed speed routes, personal
+bests, safe pause) merged on all-green CI (ed110e56). This is a partial slice. Community
+publishing, ratings and advanced editor tools remain, so t-027 goes back to ready.
+
+Maker revision-bound review state now invalidates on paint, undo, redo and settings changes, with regression contract assertions. Implementation branch worker/save-the-plumber-t-027-review-undo-q8n4. Remaining Maker scope stays open.
+
+Partial Maker review-state fix merged as kind_robots#5671 (9608e67). All eight latest-head PR workflow runs completed successfully. Painting, undo/redo and settings changes now clear stale revision reviews and comments; regression assertions added. Remaining Maker publishing, community sharing and editor scope is unfinished; return to ready.
+
+Partial Maker settings atomicity fix: validate before undo mutation, ignore unchanged settings, and surface invalid settings without corrupting editing history. PR pending CI. Advanced Maker and community scope remains.
+
+2026-11-23 PT: Atomic Maker settings fix merged as kind_robots#5673 at 46820f8 after all eight latest-head CI workflows completed successfully. Invalid settings no longer corrupt undo history and unchanged settings do not create undo steps. This is partial Maker work; advanced editing and community publishing remain unfinished.
+
+Fixed out-of-order Maker review loads, stale network errors and request busy-state races; added regression contract assertions. Partial Maker scope; PR pending CI.
+
+PR silasfelinus/kind_robots#5675 merged at ee0ac4b9 after all eight latest-head workflows passed. Fixed stale asynchronous Maker review results and busy/error races. Partial Maker scope; advanced editing, publication and community lifecycle remain.
+
+Maker course edits now invalidate pending review fetch generations and clear stale loading state; regression contracts added. Partial Maker scope; PR pending CI.
+
+Verified kind_robots#5677 merged at e1668063. Maker review loading fix shipped; remaining advanced Maker scope. Return to ready.
+
+Corrected Maker validation to use the same pipe-mouth pairing rule as the runtime parser instead of counting every painted pipe-body tile. Added unequal-height paired pipe share roundtrip and real bidirectional portal input regression plus rejection of equal cell counts with unequal mouth counts. Branch worker/save-the-plumber-t-027-pipes-p8n4 head d7160b0c. Full CI pending; partial t-027 scope.
+
+PR kind_robots#5894 merged at 9cdc0317; all ten implementation workflows and branch janitor passed on 8b0c3c2e. Pipe-mouth validation and portal replay shipped. Remaining advanced Maker scope stays ready.
+
+Added optional forced-scroll ranges and speed to Maker validation, serialization, settings, undo snapshots, and real runtime stage conversion. Added roundtrip, invalid input, and moving-camera gameplay regressions. App branch worker/save-the-plumber-t-027-scroll-9c4f head 01d86abb. Partial scope; CI pending, further advanced editing and community lifecycle remain.
+
+2026-11-26 PT: kind_robots#5911 merged at 464db144. Forced-scroll Maker settings, serialization and runtime replay shipped; all 11 implementation workflows passed. Remaining advanced editor and community lifecycle. Partial scope; production deployment unverified.
+
+Continuous Maker brush interpolation fills grid cells between mouse/touch samples, redraws once per event, retains one undo stroke and preserves unique start/finish brush behavior. Added contiguous direction and painted terrain regression assertions. App branch worker/save-the-plumber-t-027-stroke-3c9b at 55121e741968f5d5a595966e5145a3c0d4b506b9. Runtime CI pending. Partial t-027; no publication or community changes.
+
+PR kind_robots#5963 merged at f48d17a1; eleven implementation workflows succeeded on f30f048f; janitor cancelled. Continuous brush interpolation and regressions shipped; remaining editor/community acceptance stays open.
+
+App branch worker/save-the-plumber-t-027-mirror-5f2b9c at 45db92d9c767439b0e22059dfcf54d064951445c adds horizontal clipboard stamp mirroring, with reversed ramp and conveyor glyphs, an accessible Flip button in the existing edit toolbar, and existing validated one-step undoable paste. Adds regression cases for involution, source immutability, bounds, share-link roundtrip and component wiring; independent glyph mapping probe and exact five-file diff verified. Runtime CI pending. Partial advanced Maker scope; no publication or community mutation.
+
+Verified kind_robots#6107 merged at 236489f8; fourteen reported exact-head workflows and branch janitor succeeded on 4d5cb384. Mirrored stamps, direction-correct ramps and conveyors, regression and UI delivered. Remaining advanced Maker scope stays open. Deployment unverified.
+
+App branch worker/save-the-plumber-t-027-overlay-a93c7f at 5e4a5e29 adds optional transparent stamp overlay preserving existing tiles beneath copied empty cells, with undo/redo through applyEdit and validated marker and bounds behavior. Added regression cases for mirrored overlay, solid replacement, empty stamp no-op, start marker preservation, bounds and share roundtrip. Partial advanced Maker scope; runtime CI and viewport acceptance pending.
+
+Verified merged kind_robots#6119 at 2b0d3c8c; exact head fbbf700d has 19 successful checks and one skipped check. Transparent overlay stamps delivered; remaining advanced Maker and community acceptance stay open. Reviewer reconciliation; production deployment unverified.
+
+HOLD 2026-12-11 PT (Silas, verbatim: "I'm going to table this until we have the
+animation created."): status set to waiting and t-025 (Gen-2 animation) added to
+depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
+preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
+remove t-025 from depends_on and set status ready.
+
+Closed 2026-12-24 PT. KR #7853 (merged dff0302c, live at kindrobots.org, migration
+20261224100000_plumber_hosted_courses applied) finishes the four slices: 38 gadgets and
+course rules, linked-pipe sub-areas, region tools, touch and controller editing, a route
+and softlock check, and account courses with versions, copies, search, runs, reports,
+moderation and publishing on a clear the server replays. Public release stays OFF:
+PLUMBER_COURSES_PUBLIC is unset and turning it on is Silas's own later decision.
+Evidence: utils/scripts/verifyPlumberMaker.test.ts (editor, runtime, imports, proofs),
+the requests of cypress/e2e/api/plumber-courses.cy.ts against a local server with the
+switch off and on, browser checks at 1440, 768 and 390 px with touch and keyboard, and a
+shared course opened on the live site. Not checked: a physical phone or controller, and
+an account save on the live site. Parity table: kind_robots docs/save-plumber-maker-
+capability-audit.md. Optional backlog, nonblocking: builder-wired switches and triggers,
+clear conditions, saved object groups, multi-stretch auto-scroll, following builders.
+<!-- note:end t-027 -->
