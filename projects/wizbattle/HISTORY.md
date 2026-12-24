@@ -37,3 +37,11 @@ holodeck#382 (and #401 for its browser test), 2026-12-24: the whole display on e
 Builds on t-004 (holodeck#382), t-018 (holodeck#383) and t-020 (holodeck#386) and merges after them.
 Done 2026-12-24. On a screen in holodeck#392, in a headset (the arena as a model on a table, the wearer never moved) in holodeck#395; how it works is in Holodeck's docs/wizbattle.md, Third person. Tried by tests, a test browser and an emulated headset; how it feels to people and the frame rate on a Quest 2 are for t-015.
 <!-- note:end t-036 -->
+
+## t-037 — WizBattle's own front end in Kind Robots, for play without a headset
+
+<!-- note:begin t-037 -->
+kind_robots `/play/wizbattle`; `scripts/wizbattle/copy.mjs` there brings Holodeck's newest over. Matches among people run in the site's own server, with guests by link. Holodeck rooms and the site are separate halls. Overlaps with t-002, which keeps the scores, collection and review surface.
+
+Kind Robots #7852 (merge 1c6cc36b2839dcac40b37df9c9d5ec4884b2d3dc) and #7856 (merge 80555e12d8a9c36b01b51871cbbc7db513b85f5d) both merged with all four PR workflows successful. Author tested the game's code through a round, mutation, third person, pause, Laboratory and leaving, including two clients (one guest) in a match through built Nitro; live page checked at 1440, 844, 768 and 500 px, built game exercised in a software rendering rig, and live socket guest-link access and rejection of invalid sessions verified. No actual phone/computer or two live accounts played; retain device/game QA in t-015. Supersedes the bookkeeping-only conflict in Conductor #9375 without overwriting adjacent t-038.
+<!-- note:end t-037 -->
