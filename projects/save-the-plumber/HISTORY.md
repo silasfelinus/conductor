@@ -2726,6 +2726,15 @@ Canonical beat sheet: GEN2-WORLDS.md sky-5; new authored course, not a reused pl
 2026-12-21: CLOSED. Four reviewed renders (290871-290874) wired in kind_robots#7748 and installed, run 50917317841. The live site carried the keeper registry from kind_robots#7748, all four renders were installed without overwriting, and captures drawn from the installed bytes at 390x844, 768x1024 and 1440x900 look right. No human first-clear time was recorded; the clear times above are expert-route floors.
 <!-- note:end t-093 -->
 
+## t-094 — Gen-2 sky-6: The Headwater
+
+<!-- note:begin t-094 -->
+Canonical beat sheet: GEN2-WORLDS.md sky-6; new authored course, not a reused placeholder. sky-6 The Headwater opens from sky-5's normal exit. Clearing it switches on Downstream mode (§6). Complete every authored beat, checkpoint, room, Gear, Wildwater/Pearl, and listed exits; actual-input replays for clear, secrets, respawn, return, and shared-moveset reachability. Record measured first-clear time, original art/cues and device evidence; no human verdict required. Small scoped PRs are expected; return to ready after partial delivery. Audit existing code and art before adding or requeueing anything.
+2026-12-24: CLOSED. The audit found only the map spot. Course and Downstream mode merged in kind_robots#7841, art wired in #7851, install count fixed in #7855; the course and art code are on the live build. Real-input replays with all eight heroines, 0 deaths and 0 hits: clear 125.9 s, Gear and Pearl together 187.8 s (expert-route floors, not a human first clear; the beat sheet's target is 6 min). sky-5's normal exit opens it and nothing earlier does; clear returns to its map node and is saved with Gear and Pearl. All nine pennants restart and play on, with Gurgle waiting at the first; a fall in Source Turns puts her back at the source with the tap ready; being left behind by the Test's view restarts it cleanly. A recorded time trial (7704 ticks) is accepted by the replay judge. Pilot clear ticks for every campaign course are unchanged from before.
+Downstream mode is derived from the cleared courses, so the save has no new field: remixed palettes, tame enemies outside locked arenas (touch is safe, stomps bounce, one token each), falls, map and title running down, a closing page on the first clear, and the hidden-valves page after the credits, or straight away for a file that has already finished the game. Off in time trials, Endless and Maker levels.
+Art: ArtJobs 85169-85173 (images 291333-291337, HEADWATER.yaml), all KEEP, installed without overwriting in cabinet run 51565949778; captures drawn from the installed bytes at 390x844, 768x1024 and 1440x900 look right. Sound uses the existing cues. Not checked: a human first clear, physical devices, and the title page's Downstream tint in a browser (previewed on the still only).
+<!-- note:end t-094 -->
+
 ## t-088 — Gen-2 Stardrain Citadel: world integration and acceptance
 
 <!-- note:begin t-088 -->
