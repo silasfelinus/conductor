@@ -376,7 +376,7 @@ the end. Lists are laid out as tables where he had a name and an effect.)*
 | 4. Guns | the engine and the four builds t-018 |
 | 5. Interactions | in the task that brings each pair; all twelve named and complete in t-030 |
 | 6. Battlefield | arenas t-029 (new layouts t-010), round modifiers t-030 |
-| 7. Devices | screen, touch, gamepad, headset comfort t-004; physical mutations t-026; fairness and matchmaking t-019 |
+| 7. Devices | screen, touch, gamepad, headset comfort t-004; third person t-036; physical mutations t-026; fairness and matchmaking t-019 |
 | 8. Drafting | drafts and private rules t-021; cosmetics t-012 |
 | 9. Small features | Laboratory and build codes t-020; CCTV, replays, awards t-033; daily and hall t-034; bots, menace meter, commentary t-035 |
 | 10. Priorities | P0: t-004, t-018, t-019. P1: t-020 to t-026 (t-027 and t-028 finish the catalogue). P2: t-029 to t-032. P3: t-033 to t-035, with t-012 to t-014 |
