@@ -1,0 +1,249 @@
+# Owner-directed new full game, 2026-12-22 PT. Master issue kind_robots#7811.
+project: wizbattle
+kind: software
+goal: >-
+  Build WizBattle, the first competitive full game in Cube World, set in the Slime City/Superfamous universe. Fast original maze FPS with multiplayer, bots, VR and flat play; every lost round grants a stacking temporary mutation that changes powers, weapons and player appearance. Earn-only permanent cosmetics, global saves and leaderboards.
+notes_from_silas: >-
+  Owner requests fast high-energy matches first to 5, 10, 20 or endless; superball bullets, mines, turrets, support drones and fireballs; stack another upgrade after each death. On 2026-12-23: each round has one final survivor, every person or bot must pick an upgrade from a selection of three, and the winner gets none. Follow-up sets arenas in Slime City, with mutations transforming the player and granting superpowers. All permanent unlocks cosmetic. Holodeck owns runtime; use Kind Robots shared services and Cube World entrance, no duplicate runtime or roadmap. DESIGN-BRIEF.md records proposed implementation choices. Private development only.
+milestones:
+  - id: m1
+    title: "FOUNDATION — shared runtime and launcher"
+    weight: 12
+    status: not-started
+  - id: m2
+    title: "COMBAT — mutation arena and bots"
+    weight: 30
+    status: not-started
+  - id: m3
+    title: "MULTIPLAYER — authoritative sessions and challenges"
+    weight: 18
+    status: not-started
+  - id: m4
+    title: "SLIME CITY — arenas, transformation art and sound"
+    weight: 20
+    status: not-started
+  - id: m5
+    title: "PROGRESSION — fair permanent cosmetics and records"
+    weight: 12
+    status: not-started
+  - id: m6
+    title: "POLISH — complete QA and playtest"
+    weight: 8
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Foundation and runtime contract"
+    status: done
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Inspect Cube World combat/tool and room service contracts on Holodeck main; create versioned WizBattle package, seeded rules, mode/input boundaries, portal and launcher integration plan. Reuse identity, room service and existing projectile tools; no duplicate server or change to workout modes. Verify clean join/leave and isolated match state.
+    claimed_by: 2026-12-23T102405Z-wizbattle-first-match-4f2c
+    claimed_at: '2026-12-23T10:24:05Z'
+    updated: '2026-12-23T12:03:21Z'
+    note: >-
+      Shipped in holodeck#351: packages/wizbattle (pure, seeded, JSON state, checked input),
+      its own zone and the gate in the Cube World studio. No second server; workout modes
+      unchanged.
+    implementation_pr: 'silasfelinus/holodeck#351'
+  - id: t-002
+    milestone: m1
+    title: "Design and register game launcher"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Create one Kind Robots Project record/Play route and optional dashboard icon, linked to Cube World portal, settings, tutorials, modes, scores and collection. Responsive art-first single-screen launcher; no chat overlay during play. Link owner-only content/art review surface with stable item IDs, feedback deduplication and Todo submission. Use server auth and shared UI.
+    note: 't-001 is done, so this can start.'
+    updated: '2026-12-23T12:03:40Z'
+  - id: t-003
+    milestone: m2
+    title: "Authoritative arena simulation and match lifecycle"
+    status: done
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Implement deterministic fixed-step simulation, rounds with one last survivor, eliminations, score and match results, first-to-5/10/20 and endless, start/reset/rematch, surrender/disconnect and join policy; validate server results and isolate rooms. Bots and humans use same rules. Unit and seeded replay tests.
+    note: >-
+      Shipped in holodeck#351: 60 Hz deterministic match, first to 5, 10, 20 or endless,
+      rematch, early end, leave and hand-over, save and carry on, replay tests. holodeck#354
+      made it rounds with one last survivor, scored by rounds won (owner, 2026-12-23). Running it in
+      the room service and checking results there belongs to t-008.
+    updated: '2026-12-23T12:03:25Z'
+    implementation_pr: 'silasfelinus/holodeck#351'
+  - id: t-004
+    milestone: m2
+    title: "Flat and WebXR controls, comfort and tutorial"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    acceptance: >-
+      Implement desktop FPS and XR/controller aiming and movement, seated/standing calibration, snap/smooth turn and comfort options with separately labeled rulesets; no forced view movement. Interactive training covers weapons, maze navigation, death/upgrade and restart. Test simulated XR inputs, physical Quest 2 if available, controller, touch menu and keyboard accessibility.
+    note: >-
+      First part in holodeck#351: page and headset controls, 45 degree turns, calmer effects
+      and a vignette with gentle comfort, emulated Quest smoke. Left: seated height, smooth
+      turning, a tutorial, touch, and a person in a real Quest 2.
+    updated: '2026-12-23T12:03:44Z'
+  - id: t-005
+    milestone: m2
+    title: "Stacking mutation draft and body transformation engine"
+    status: done
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    acceptance: >-
+      After every round, everybody but its survivor takes exactly one server-generated mutation from three eligible choices, and the next round waits for them (owner, 2026-12-23), with an optional timeout/default for lobbies; persist cumulative match-only build between rounds. Data-driven stable IDs, rank and synergies, bounded stats and spawn budgets; readable replicated body/arms changes and VFX without forced camera movement. Reset between matches; verify duplicate, conflict, RNG, death/reconnect and endless cap behavior.
+    note: >-
+      Shipped in holodeck#351 and changed in holodeck#354: one of three for everybody but the
+      round's survivor, no next round until all have chosen, optional patience, stable ids,
+      ranks, nine combos, bounded builds, bodies and arms that show every mutation, reset
+      between matches, tests for offers, bounds, save and carry on. Sending builds to other
+      players belongs to t-008.
+    updated: '2026-12-23T12:03:37Z'
+    implementation_pr: 'silasfelinus/holodeck#351'
+  - id: t-006
+    milestone: m2
+    title: "Complete magical weapon and power roster"
+    status: claimed
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      Deliver actual superball bouncing bullets, mines, turrets, support drones, fireballs and direct gel launcher, plus diverse offensive, defensive and movement mutations. Implement counters, cooldowns, collision, owner attribution, cleanup, accessible telegraphs and capped deployables; test representative stacked combinations and extreme builds. Initial target 12+ weapons/powers and 30+ mutations, tune from evidence.
+    note: >-
+      First part in holodeck#351: six weapons, superballs, fireballs, mines, turrets, buddies,
+      guard, dash, 34 mutations, caps and owner attribution. Left: tuning from real play and
+      the extreme stacked builds that turns up.
+    updated: '2026-12-24T01:17:54Z'
+    claimed_by: 2026-12-24T012000Z-wizbattle-crazier-powers-9c1e
+    claimed_at: '2026-12-24T01:17:54Z'
+  - id: t-007
+    milestone: m2
+    title: "Bot opponents and difficulty"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-006]
+    acceptance: >-
+      Bots navigate compact maze routes, aim and react fairly, deploy equipment, choose mutations using legal offers, obey exact server rules and difficulty controls. Test 1v1 and mixed/bot fill, blocked routes, no omniscient targeting, fair reaction, repeated complete matches.
+    note: >-
+      First part in holodeck#351: easy, normal and hard bots that act only on what they could
+      see or hear, pick from legal offers and finish whole matches at every target. Left: 1v1
+      and mixed fill with several people, and fairness tuned from play.
+    updated: '2026-12-23T12:03:50Z'
+  - id: t-008
+    milestone: m3
+    title: "Multiplayer transport, lobby and reconnect"
+    status: review
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-005]
+    acceptance: >-
+      Use Holodeck authoritative room service for private friend invites, human/bot FFA, 1v1, rematches and reconnect. Validate movement, shots, timing, mutation grants, replay protection, room access and ownership; prediction and interpolation; tests under latency, packet loss, simultaneous hits, duplicate messages and disconnect. Separate game from noncombat room.
+    note: >-
+      t-003 and t-005 are done. The match runs from plain JSON state and checked inputs at 60
+      steps a second, ready for the room service; see docs/wizbattle.md in Holodeck.
+
+      Implementation on Holodeck branch worker/wizbattle-t-008-multiplayer: matches between
+      people run by the room service, on the page and in a headset.
+    updated: '2026-12-24T01:40:56Z'
+    claimed_by: 2026-12-24T011600Z-wizbattle-multiplayer-7c3e
+    claimed_at: '2026-12-24T01:18:36Z'
+  - id: t-009
+    milestone: m3
+    title: "Asynchronous friend challenges"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      Seeded async score/ghost challenges with invitations, saved session, notifications, privacy, server validation, results and rematches. Genuine live multiplayer remains primary; do not fake turn-based FPS.
+  - id: t-010
+    milestone: m4
+    title: "Original Slime City arena content"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004]
+    acceptance: >-
+      Author tutorial and at least six compact maze arenas inspired by existing Slime City/Superfamous lore, original layouts, landmarks and modular art. Validate connected paths, clear spawns, safe exits, walls/cover, no spawn trapping; seeded variants deterministic. Bot navigation and Quest performance budgets.
+    note: >-
+      First arena, The Undergloop, is in holodeck#351, with tests for symmetry, reachability
+      and spawns. Left: five more arenas and a tutorial one, and Quest frame rates measured on
+      a device.
+    updated: '2026-12-23T12:03:56Z'
+  - id: t-011
+    milestone: m4
+    title: "Mutation visual/audio identity and asset delivery"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-006, t-010]
+    acceptance: >-
+      Generate original 2D key art, title/outcome plates, icon/badge/collection art, weapon and mutation effects, colorful transformed bodies, arena kits, spatial SFX and rights-safe soundtrack. Use existing art pipeline/catalog and authorized GLB assets. Verify delivered IDs and actual runtime source/decode; no SVG art/placeholders. Include reduced intensity options and essential telegraphs.
+  - id: t-012
+    milestone: m5
+    title: "Account progression and cosmetic gacha"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      Reuse existing account saves and collectible registry for cosmetic weapon colors, skins, trails and mutation appearance variants, earned transparent-rarity randomized draws, duplicate conversion, no payments, no permanent gameplay advantages. Authoritative idempotent grants; versioned saves, cross-device restore, reset isolation, offline guest fallback and migration.
+  - id: t-013
+    milestone: m5
+    title: "Leaderboards and ranked integrity"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-012]
+    acceptance: >-
+      Server-issued validated match receipts and per-ruleset/version records; ranked XR/flat/assists and custom/bot scores separated. Include global and friends boards, win/loss/score stats, anti-cheat sanity checks, replay protection, pagination and privacy; test forged and duplicate results.
+  - id: t-014
+    milestone: m5
+    title: "Shared game standard: achievements, quests and scrapbook"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012, t-013]
+    acceptance: >-
+      Register 12+ original live achievements, daily/weekly/evergreen quests, cosmetic collection scrapbook with locked entries and discovery/match histories, player customization and persistent settings; shared registries not forks. Award tests, dedup, settings mute/reduced motion/high contrast/text, reset confirmation and cross-device restore. Distinct win/loss/stalemate/endless outcomes.
+  - id: t-015
+    milestone: m6
+    title: "Full gameplay, balancing and device QA"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-007, t-009, t-010, t-011, t-014]
+    acceptance: >-
+      Run full matches for each mode and map, humans/bots, stacks and bounds, load/latency, account isolation, anti-cheat, cross-device restore, actual rendered art/audio, keyboard/controller and simulated XR. Verify phone/tablet/desktop layouts and available physical Quest 2 evidence; benchmark frame times, effect/deployable budgets, repeated clean room transitions. Fix critical/high issues; distinguish unavailable live checks.
+  - id: t-016
+    milestone: m6
+    title: "Verified playtest handoff"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-015]
+    acceptance: >-
+      Verify complete original game, all promised modes, rendered assets, sound, tutorial, settings, saves, progression, achievements/quests and leaderboard correctness; document reproducible evidence, private usable entrance and known physical device limitations. Apply main-game readiness standard, move lifecycle to playtest/normal and flag/close master issue only when complete. No automatic publication/deployment.

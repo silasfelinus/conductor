@@ -1,0 +1,233 @@
+project: bhop-ring
+kind: software
+goal: >-
+  A complete 3D speed game: bunny-hop from the edge of a giant ring to the middle, draft one of
+  three enemies for the next round, and meet the full main-game standard plus leaderboards.
+
+notes_from_silas: |
+  2026-12-23: Silas asked for this project for Ronin, whose game concept it is. Front end at /play,
+  with an admin page that admin or family accounts can reach from that front end page, and the
+  normal achievements, leaderboards and so on.
+
+  Concept, 2026-12-23: "you start at the edge of a giant circle and have to get to the middle with
+  fast bhop movement and when you get to the middle you have to pick between 3 enemies that spawn
+  next round"
+
+  2026-12-23, Ronin's answers, relayed in the same session: the name is Bhop Ring; drafted enemies
+  pile up; one hit ends the run; solo game; the look is "really basic white circle with a blue
+  background".
+
+  2026-12-23, Ronin, after the second version: "make the game third person and the map should be
+  bigger and be more creative with the enemies like adding walls that stop the player and every other
+  round pick an assist like jump pads or jump orbs"
+
+  2026-12-23, Ronin, after the third version: "it should be quicker to gain speed and everything
+  should launch you higher and the map should be bigger to account for the speed and all the models
+  should be more basic"
+
+  2026-12-23, Ronin, after the fourth version: "the camera flips randomly and everything is too basic
+  and the jump orbs should be higher up and placed more often so you can chain them together and stay
+  in the air"
+
+  2026-12-23, Ronin, after the fifth version: "the camera still flips I want the enemy and assist
+  designs without the eyes not the player design i like the player change the audio to be better and
+  less retro the orbs should be placed randomly in the sky and there should be more enemies and the
+  enemies should have a lesser chance of getting picked to be one of the cards if they are already in
+  the game"
+
+  2026-12-23, Ronin, after the sixth version: "add new assists and make all the enemies around the
+  same difficulty"
+
+milestones:
+  - id: m1
+    title: "SHAPE - playable first version and design brief"
+    weight: 25
+    status: done
+  - id: m2
+    title: "BUILD - full game to the main-game standard"
+    weight: 50
+    status: in-progress
+  - id: m3
+    title: "POLISH & SHIP - art, sound, adversarial QA"
+    weight: 25
+    status: not-started
+
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "First playable: movement, eight enemies, draft, scoring, front end and workshop"
+    status: done
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Merged 2026-12-23 in https://github.com/silasfelinus/kind_robots/pull/7805: /play/bhop-ring, /admin/bhop-ring
+      (admin and family), 13 achievements, quests, shared account save, arcade score board.
+
+  - id: t-012
+    milestone: m2
+    title: "Third person, bigger ring, wall enemies and assist picks"
+    status: done
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23: chase camera and runner, a ring about twice as wide, four new
+      enemies (Wall Builder, Gatekeeper, Mole, Glue Slug) and five assists picked after every second
+      round. Built in https://github.com/silasfelinus/kind_robots/pull/7810
+
+  - id: t-013
+    milestone: m2
+    title: "Faster speed gain, higher launches, bigger ring and basic models"
+    status: done
+    depends_on: t-012
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7812
+
+  - id: t-014
+    milestone: m2
+    title: "Steady camera, jump orb chains and livelier models"
+    status: done
+    depends_on: t-013
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. The camera flip is most likely a false mouse report from the
+      browser; it was not reproduced on a real mouse, so reopen if it still happens. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7814
+
+  - id: t-015
+    milestone: m2
+    title: "Camera flips, six new enemies, new sound and random orbs"
+    status: done
+    depends_on: t-014
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. The first camera fix was not enough. This one also limits how
+      fast the view can turn and counts false mouse jumps on the pause screen, so ask for that number
+      if it still happens. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7815
+
+  - id: t-016
+    milestone: m2
+    title: "Five new assists and evenly matched enemies"
+    status: done
+    depends_on: t-015
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Ronin's request of 2026-12-23. Balance was measured with bots, so real play may still show an
+      enemy that is off. Built in
+      https://github.com/silasfelinus/kind_robots/pull/7823
+
+  - id: t-003
+    milestone: m2
+    title: "Tune movement and enemies from workshop notes"
+    status: ready
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Notes arrive as Conductor todos titled "[Bhop Ring review]". Keep utils/scripts/
+      verifyBhopRing.test.ts green: every enemy must stay beatable and dangerous.
+
+  - id: t-004
+    milestone: m2
+    title: "Arena variety: ramps and gaps"
+    status: ready
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Seeded layouts per round. The middle must always be reachable. Keep the basic white circle look.
+      Boost strips and jump pads already exist as assists.
+
+  - id: t-005
+    milestone: m2
+    title: "Interactive tutorial for hopping and air strafing"
+    status: ready
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: "Air strafing is hard to read about. Teach it by doing, with a speed target per step."
+
+  - id: t-006
+    milestone: m2
+    title: "Runner customization, unlockables and scrapbook"
+    status: ready
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Name and look, unlockable trails and ring themes, a page per finished run, enemy entries.
+
+  - id: t-007
+    milestone: m2
+    title: "Bosses and multiple endings"
+    status: waiting
+    depends_on: t-003
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      The first version is endless. Add endings earned by what the player drafted and how they
+      played, each with its own painted plate, and keep an endless mode.
+
+  - id: t-008
+    milestone: m2
+    title: "Friend challenges: same seed, turn-based, with invites and rematches"
+    status: cancelled
+    depends_on: t-003
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Cancelled 2026-12-23. Ronin, whose game this is, chose "solo game". This is the recorded
+      solo-only exception to the main-game standard.
+
+  - id: t-009
+    milestone: m3
+    title: "Original generated art: enemies, title, draft cards, badges and navigation"
+    status: ready
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      The first version uses code-built 3D models and a game screenshot as title art. Queue
+      ArtJobs through the usual ledger, including the 13 achievement badges and title art.
+
+  - id: t-010
+    milestone: m3
+    title: "Original music and fuller sound"
+    status: ready
+    depends_on: t-001
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: "Today: synthesised effects and wind. Add rights-safe music with its own volume."
+
+  - id: t-011
+    milestone: m3
+    title: "Standard audit, adversarial QA and playtest handoff"
+    status: waiting
+    depends_on: [t-004, t-005, t-006, t-007, t-009, t-010]
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: |-
+      Audit every row of docs/agents/main-game-standard.md. Cover phone, tablet and desktop,
+      account isolation, cross-device saves and score plausibility.

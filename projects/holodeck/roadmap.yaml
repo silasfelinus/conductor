@@ -413,12 +413,28 @@ tasks:
     passes: 0
     stakes: reversible
     depends_on: [t-013]
-    note: >-
+    note: |-
       Headless GLB conversion and inspection, safe imports, units/pivot/UV/materials, texture and geometry budgets, LOD/collision and optional rigging; validate malicious/malformed inputs, store locally.
-
       Budget at request, Silas 2026-12-18 PT ("when we make our own 3D assets I don't want them to be ten times the needed triangles"). The Mushroom Throne pilot went 2M-ish Hunyuan source -> 90k delivery -> a separate manual 9k runtime pass with two host copy steps. Replace that with: (1) a budget class on the mesh3d request (prop <=10k, hero <=30k per HOUSE-STYLE.md; characters per the rig plan), default prop; (2) the relay decimates once from the full source straight to that class's budget, after the weld and open-edge tear guard added in Conductor #9055, and writes the runtime copy and its receipt into the delivery folder itself, keeping a <=90k master for re-derivation; (3) a front/three-quarter review render in the receipt so the Admin catalog approval is one click; (4) imported Unreal/Fab assets pass the same inspect step and budget classes, reusing their shipped LODs when within budget. No manual PowerShell or share copy for a normal asset.
-
       Owner direction 2026-12-18 PT: optimized, efficient and straightforward; colour (was t-086) is folded in here. One request, one relay pass, one human click. Follow projects/holodeck/ASSET-PIPELINE.md; acceptance is that document's steps working end to end on one new prop: request carries a budget class; the relay generates, welds, decimates once from the full source to the class budget, paints texture where the host has the Hunyuan paint nodes (read-only /object_info check; installs are a host script for Silas), validates, renders a review image and writes original master + runtime copy + receipt to the delivery folder; Kind Robots shows the review card and one Approve publishes both to the catalog and rooms. No manual PowerShell, share copy or second runtime pass for a normal asset. Pull the work in small merged slices; do not start parallel workers. The optimize step is shared with the m11 import lane: t-090 calls this step rather than writing its own decimation.
+
+      Scoped shared Blender optimizer material/UV preservation guard on worker/holodeck-t-015-texture-551059df (f55e43e320d794585ce260a280772e221276f5fd). Local Blender 4.3.2 actual textured fixture reduced 16128 to 9000 triangles, retained embedded image and UV; geometry-only regression test also passed. Texture paint, one-pass delivery and real catalog integration still outstanding; no host install or generation.
+
+      Conductor #9307 merged dcbf39dcab2b056345b145c8a76a4c7b3442593e after all latest-head checks passed. Real Blender fixture and geometry-only regression passed; texture-preserving optimization is merged, not deployed. Remaining one-pass budget, painting, preview and catalog acceptance stay ready.
+
+      Infinite Gallery scenery (t-032), owner 2026-12-23: "Generate them". Merged: Conductor
+      #9326 (a ledger subject with a mesh3d block gets a model from its finished picture) and
+      #9327 (the relay writes runtime-v1 itself between jobs), Kind Robots #7827 (Admin steps
+      through every delivered model; one approval records the headset copy; the catalog gives
+      each ledger piece's key), Holodeck #362 (the gallery uses the approved ones, code-made
+      shapes until then). Ledger: projects/holodeck/art/GALLERY-MODELS-ROUND-1.yaml, picture
+      jobs 85093 to 85098, pending. Not yet live: the relay on Ferngrotto and the Kind Robots
+      deploy. Room for scenery from the third Quest 2 test: about 240k triangles and 78 draws
+      beside 36 screens; six full-size models stay under it (149k, 63 draws in the heaviest
+      museum view, counted, not measured). Left: owner approvals, then tuning on the real
+      models; still open here: budget class on the request, paint, review render.
+    updated: '2026-12-24T01:07:08Z'
+    owner: worker
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
@@ -694,7 +710,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -882,9 +898,55 @@ tasks:
       service ended a character's walk after one step. 842 tests pass. Not yet: a second run
       on the Quest 2, which sets the scenery budget for the asset kits; the owner's own media
       at speed. Remaining t-032 scope: that result, asset kits and polish, shared sessions.
-    updated: '2026-12-23T01:43:23Z'
-    implementation_pr: 'silasfelinus/holodeck#319'
+
+      Owner roadmap Phase 3, asset kits and visual polish (2026-12-23): holodeck#332 merged
+      56f1575476c51a663636e042e8242665684bde5b from c925023908305d7e9d447b692c8396d3517c519c
+      after bootstrap-tests, client-build and GitGuardian passed. Procedural kits only
+      (packages/gallery-core/kit.ts, frames.ts, stage.ts plus museumBuild.ts and
+      environments.ts); no model files, nothing from Eidoverse or Unreal, no generated models.
+      Eight frame styles, four floating mounts, a furnished deck with sofas, trees, desks and
+      a lighting rig or pylons round the Wall of Wonders, screen reflections in its floor,
+      lanterns beyond the Dreamscape's screens, new teleport markers, museum piers, tree,
+      rugs, spotlights, pendants and sculptures, and one new piece in each of the six
+      environments (comet, whale, balloons, lotuses, ferns, hoop). Nine of the ten proposed
+      families are complete; two more kinds of stairs or bridges are left out because no
+      layout has a place for them. Hidden floors stay empty. Saved config version 6 (frames),
+      device setting performance.furnishing (Quest 2 starts without reflections and glow);
+      both on the desktop panel, no new tablet page. Counts at 36 screens, flat page, WebKit,
+      before to after: Wall in the Dark room 13 to 13 draw calls (12 with the Quest 2 setting)
+      and 6,500 to 12,300 triangles; Dreamscape in Cloud Kingdom from above 28 to 21 and
+      15,800 to 28,600; museum hall 31 to 26 and 24,100 to 25,700. The speed test has one more
+      step, the Wall with everything on. Also merged: holodeck#333
+      (22534f7baadacf1a0e2d524eee415f657a746b4f), a Plex Watchlist refresh race that failed
+      the browser check twice on #332. Not tested: physical Quest 2 look and frame rate, real
+      media. Not yet: a second Quest 2 speed test with its scenery steps, to fit the
+      furnishing to. Remaining t-032 scope: Phase 6 (shared and private sessions, asset
+      catalog, Quest 2 testing).
+
+      2026-12-23 board hides (owner: "The instruction panel for infinite gallery should hide
+      the same way the holodeck panel does"): holodeck#338 merged as
+      db9b32a919553444e484a9f4782ec95c02b72555 from d14689a588cf6ffc450b3edd304e7d4c1e90b625
+      after bootstrap-tests, client-build and GitGuardian passed. The gallery's lectern board
+      keeps the VR help card's hours: 20 seconds on arriving, then away; a left thumbstick
+      click hides it or brings it up in front of the visitor for 60 seconds, longer while
+      used. On the flat page it goes with Hide tablet. Tried in an emulated Quest 2 and 3; not
+      on a physical Quest 2. Remaining t-032 scope: Phase 6 (shared sessions, asset catalog,
+      physical Quest 2 testing).
+
+      2026-12-23 (Pacific): second physical Quest 2 speed test by the owner at 72 Hz (build
+      03feaa1): 16 screens 68.6 fps, 36 screens with 4 videos 69.5, 64 with 8 videos 54, 100
+      with 16 videos 7; places 66 to 69; 10 to 40 scenery pieces 67, 80 pieces 61.
+      holodeck#360 merged: video copies are spread over frames (up to 8 in one frame before,
+      at most 3 now, in an emulated Quest 2), the speed test no longer redraws the tablet
+      while it measures, late frames are counted without jitter and attributed to what the
+      page had just done, three new steps separate pictures from videos. That these two were
+      the cause on the headset is inferred; a third owner run at 72 Hz tells. Remaining t-032
+      scope: that run, sharing, asset catalog, physical headset pass.
+    updated: '2026-12-24T01:03:34Z'
+    implementation_pr: 'silasfelinus/holodeck#360'
     owner: worker
+    claimed_by: 2026-12-24T01:03:33Z-t032-light-pictures
+    claimed_at: '2026-12-24T01:03:34Z'
 
   - id: t-033
     milestone: m7
@@ -1174,13 +1236,18 @@ tasks:
   - id: t-045
     milestone: m9
     title: "Build authorized spatial surface and game session bridge"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
-    depends_on: [t-044, t-007, t-072]
+    depends_on: []
     note: >-
       Implement shared allowlisted source surface/session adapter, interactive screen/table input and private flat fallback, authenticated scoped state/actions, route changes, focus, reconnect, privacy and failure behavior. Respect CSP/framing and source authorization, do not proxy credentials or bypass security. Verify real test surface interactions and desktop/XR parity; no second save or game engine.
       Integrate the fixture-tested bridge core from t-072 against the verified source inventory and actual supported source capabilities; no live source activation or complete bridge claim before t-044 closes.
+
+      Owner direction 2026-12-22 PT (Silas), asking for the Slime City, Space Couch and Superfamous rooms: "The first run is to be able to play the games on a table in a slime city room, this is what is desired." The surface piece is therefore built first and no longer waits on the route inventory (t-044): the real Kind Robots page runs in a hidden browser on the Holodeck PC, in a private context per account, and its picture and sound are streamed to a table or screen (silasfelinus/holodeck docs/game-surfaces.md). It is a list of named games, never an address from a client. Remaining here after that: reach every other game and page of the inventory.
+
+      First three games merged 2026-12-23 (holodeck #328, with a fix for where presses land in #331): Slime City, Space Couch and Superfamous can be put on any table or screen. Tried with the live Slime City page in desktop Chromium, as a guest, through a turn against the computer with dragged cards, and with a trigger in an emulated Quest 2. Not tried: a physical headset, Windows Chrome or Edge as the hidden browser, or a signed-in save.
+    updated: '2026-12-23T04:45:00Z'
 
   - id: t-046
     milestone: m9
@@ -1229,15 +1296,17 @@ tasks:
   - id: t-050
     milestone: m9
     title: "Space Couch voyage room with playable screen/table sessions"
-    status: waiting
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T03:09:00Z'
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-078]
+    depends_on: []
     note: >-
-      Priority first game room, /play/game-of-captains (stable game-of-captains). Red couch spacecraft, force bubble, crew seats, captain console, starfield and actual Classic/Expedition screen/table sessions. Demonstrate selecting/resuming voyage, crew/destination encounter and outfit action using real source rules and saves. Preserve private clues and local-vs-network mode limits. No forced motion or real-world wagering.
-      Integrate the authored Space Couch scene and fixture presentation from t-078; actual source-controlled voyage remains required.
+      Priority first game room, /play/game-of-captains (stable game-of-captains).
 
-      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Space Couch keeps its custom couch room and actual Classic/Expedition screen/table sessions, but is no longer the native-VR priority pilot; Slime City is. Native crew/encounter gameplay (former t-051) is cancelled.
+      Full history: projects/holodeck/HISTORY.md#t-050
+    updated: '2026-12-23T05:52:00Z'
 
   - id: t-051
     milestone: m9
@@ -1257,23 +1326,37 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-045, t-049]
+    depends_on: [t-049]
     note: >-
       Playable custom five-alley room, real /play/slime-city sessions then physical private hands, legal lane placement, confirmed fighter/evolution/combat beats and readable HUD. Preserve source modes, deck/collection/Meat/reward rules and current balance; verify seeded full match and Tower flow plus async/source multiplayer privacy, saves and no duplicate awards.
 
       Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Slime City is the priority Holodeck game and the only one adapted for native VR play: real /play/slime-city screen session first, then native VR hands, lane placement and fighter/evolution/combat beats through t-049. Full original acceptance stands.
 
+      Owner direction 2026-12-22 PT (Silas): "Slime city should just be built, keeping the same aesthetic, please note that it's the gritty adult western cartoon style about bioengineered mutants on the cards, not a cutesy slime game that some of the art generators prompt. The first run is to be able to play the games on a table in a slime city room, this is what is desired. Some slime effects, dripping animations, and something gross, but the important thing is we're setting a mood, it can be a single room with view to sewers." First run: one room with a sewer view, walked into from the hub, with the real game on its table through t-045. Physical hands, lane placement and fighter beats stay with t-049 and follow it; the first run does not wait on them.
+
+      First run merged 2026-12-23 (holodeck #331, room files in kind_robots #7802): the room stands west of the hub behind a curtain of slime, modelled and lit in Blender in the look of the cards (holodeck docs/slime-city-room.md), with the real game on its table. Seen in desktop Chromium and an emulated Quest 2 only; frame rate on a physical Quest 2 is not measured. Left here: the native hands, lanes and fighter beats, after t-049.
+
+      Its way in is in the Superfamous city too since holodeck #336: a manhole in an alley (t-142).
+    updated: '2026-12-23T04:45:00Z'
+
   - id: t-053
     milestone: m9
-    title: "Superfamous city studio room with playable screen/table sessions"
-    status: waiting
+    title: "Superfamous city: powers that each have a game, 12 collectibles, play at a cafe table"
+    status: done
     passes: 0
     stakes: reversible
-    depends_on: [t-045]
+    depends_on: []
+    acceptance: >-
+      A colorful outdoor superhero city reached through its own way in inside the launch hub. Powers used with motion controls mostly start unlocked, and each has a gimmick and something fun to do with it, usually a small game: super speed through generated streets with a leaderboard, jetpack flight, swinging between buildings, magic with fire, stone and ice, telekinesis, slow time, a shout, changing size, summoned creatures and a beast mode, under original names and looks. A few special powers are hidden, and an admin switch, usable inside VR, turns those on. Twelve glowing collectibles are hidden in the city, counted and remembered. Cat-themed shops, shops for heroes and villains, superhero billboards and wacky ads throughout, in invented brands and the game's own roster. The real /play/superfamous game is played at an outdoor cafe table, on the shared game surface built with Slime City (t-052). Keyboard and mouse can do all of it. Quest 2 at 72 FPS is the floor; physical headset evidence is separate from the emulator.
     note: >-
-      Playable custom /play/superfamous room, seven-location city board and spotlight scenes, physical tokens and sealed bids, reveal/showdown comics and public outcomes. Private starting hand/bids server-filtered; retain City Versus, online challenges and Legacy identities/saves. Verify full seeded City game and Legacy representative progression; no reveal before source permits.
+      Owner direction 2026-12-22 PT (Silas, typing slips corrected): "Lastly, we want superfamous.
 
-      Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Scope is now a themed room with the actual existing game playable on an in-room screen/table session (mode 1 of SPATIAL-ECOSYSTEM.md) plus room-level presentation. Native VR cards/boards/gestures and embodied gameplay beats for this game are out of scope; do not build them.
+      Full history: projects/holodeck/HISTORY.md#t-053
+    owner: worker
+    claimed_by: 2026-12-23T03:41:30Z-holodeck-t053-superfamous-5c0e
+    claimed_at: '2026-12-23T03:40:36Z'
+    updated: '2026-12-23T05:18:52Z'
+    implementation_pr: 'silasfelinus/holodeck#335'
 
   - id: t-054
     milestone: m9
@@ -1765,7 +1848,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015, t-085]
+    depends_on: [t-014, t-015, t-085, t-150]
     note: >-
       Asset Foundry production slice of t-016: original reviewed canonical
       full-body/multiview references for the actual Serendipity and Sabrina
@@ -1784,6 +1867,8 @@ tasks:
 
       Assessment 2026-12-18 PT (owner-approved): consume Serendipity t-053 motion and viseme packs instead of authoring a second animation set; that task is a prerequisite even though cross-project depends_on is not supported. Realistic path: one reusable rigged humanoid base customized per sister (generated textures, hair, proportions, outfits) and checked against canon, not a fresh image-to-3D mesh rigged from scratch per character. Requires a real delivered mesh path (t-085).
 
+      Owner follow-up 2026-12-23 PT: consume the distinct reviewed candidate sculpts and references from t-150, including starter player bodies. Fit/retarget each to one reusable humanoid skeleton contract rather than requiring one identical body shape or maintaining incompatible bespoke rigs. Meshy auto-rig is a candidate accelerator, not proof of face morphs, skin weights, motion compatibility or Quest performance. Preserve the previous procedural rig only as fallback. No paid work or activation inferred.
+
   - id: t-083
     milestone: m10
     title: "Assemble the Playtest 0 Living Room build and headset handoff"
@@ -1801,12 +1886,18 @@ tasks:
   - id: t-084
     milestone: m4
     title: "Record live 3D benchmark receipts through the leased mesh path"
-    status: ready
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-012, t-085]
-    note: >-
+    note: |-
       Split from t-012 on 2026-12-18 PT. Run the approved candidates through the actual leased ArtJob/relay mesh path and record real receipts: GPU time and memory, output quality, optimized size, triangle and texture budgets and effect on the existing art queue. Agent-run where the existing authenticated path allows it; otherwise hand Silas a ready-to-run script. Results set production throughput, not a guess.
+
+      Ten-asset matched comparison implementation on Holodeck branch worker/holodeck-t-084-mesh-comparison-551059df (head 7e3c79c167cd9d5a6467699339ce054470c5ce58). Eight focused synthetic Node tests passed. Local submission uses the existing ArtJob API; cloud exports are offline and cost-capped, no paid calls or host generation. Actual host receipts and licensed provider-neutral cloud admission are still outstanding.
+    owner: worker
+    claimed_by: 20261223T084107459Z-holodeck-t084-meshbench-551059df
+    claimed_at: '2026-12-23T08:41:07.459Z'
+    updated: '2026-12-23T08:46:28.323Z'
 
   - id: t-085
     milestone: m4
@@ -1925,14 +2016,16 @@ tasks:
     milestone: m11
     title: "Character & Environment Engineer: skeletal meshes and animation clips"
     status: ready
-    owner: worker
     passes: 0
     stakes: reversible
     depends_on: []
     acceptance: >-
       Skeletal mesh GLB export keeping skeleton, skin weights and morph targets; animation clips extracted and named; reusable retargeting onto normalized humanoid, quadruped and creature skeletons; facial expression and viseme compatibility checked against the Holodeck avatar/NPC rig contract. Proven on Stylized Fantasy Creatures Bundle plus one of Cute Kitten, Cute Unicorn or Little Dragons, with playback verified in the Holodeck client. Same entitlement ledger and private delivery as static meshes.
-    note: >-
+    note: |-
       Lane D (Character & Environment Engineer), m11 step 5. Feeds t-082 (reusable base rig) and t-010 NPCs; the Mercenary GLB has no skeleton, so it is not a rig source.
+
+      First part merged in Holodeck #345. The vault converter now turns skeletal meshes into one GLB each, with skeleton and up to 32 clips that share the skeleton (idle, walk and run first), under the same licence ledger, private delivery and skipped-model rules. "unreal-vault.mjs pack NAME" converts only matching packs, and the report shows animals and clips. The 3D library plays the idle clip and switches clips on the tablet and desktop. Owner approved the plan 2026-12-23, with animals before the held models. The same PR carries the owner's t-089 decision of the same day: models that use textures shipped inside Unreal are allowed in the private library, each marked publicRelease needs-licence-check, and finished packs get one extra visit for them. That licence reading is from a 2023 copy of Epic's EULA. Verified with synthetic rigged files and playback in Chromium. Unreal itself has not run it: the first host proof is Cute Unicorns. Remaining: that proof, finding the kitten pack (probably only in the CinemAI project, which needs a per-folder source and a ledger record), Stylized Fantasy Creatures, morph targets, retargeting onto shared humanoid, quadruped and creature skeletons, and facial and viseme compatibility with the avatar rig contract.
+    updated: '2026-12-23T10:53:00+00:00'
   - id: t-092
     milestone: m11
     title: "Character & Environment Engineer: environments, terrain, foliage and audio"
@@ -2466,12 +2559,197 @@ tasks:
 
       Full history: projects/holodeck/HISTORY.md#t-135
     updated: '2026-12-22T14:09:12Z'
+  - id: t-139
+    milestone: m9
+    title: "Space Couch: a solar system worth flying round"
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T04:25:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-138]
+    acceptance: >-
+      Random encounters with pirates, the Space Bastards (police) and refugees, with moral choices that are remembered. Shy aliens to scan and minerals to mine. The Serendipity bar gives quests, sells upgrades (autopilot, speed, gear, TV screens) and has a usable casino that takes in-game credits only. Inside the Quest 2 budget. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "much like we are expanding superfamous, I would like ideas for making the space couch solar system interesting.
+
+      Full history: projects/holodeck/HISTORY.md#t-139
+    updated: '2026-12-23T05:52:00Z'
+  - id: t-140
+    milestone: m9
+    title: "Space Couch bounties: fetch, cargo, dogfights and squad shooters"
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T04:25:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-139]
+    acceptance: >-
+      A bounty board with things to fetch, crates to move between ports (upgrades for speed and hold), dogfights with a blaster on each side of the couch, and planetary missions that are cover based squad shooters at a space oasis, an alien zoo, an alien bordello (PG-13) and the space casino. Nobody is hurt: blasters are set to nap. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "we need bounty quests, which can include fetch quests, moving storage from one main location to another (given upgrades possible for speed and storage size), space combat (dogfighting turret style with blasts coming from either side of the couch.
+
+      Full history: projects/holodeck/HISTORY.md#t-140
+    updated: '2026-12-23T05:52:00Z'
+  - id: t-141
+    milestone: m9
+    title: "Space Couch extras: flying living room, between the cushions, lost channels, comet surfing"
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T04:25:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-139]
+    acceptance: >-
+      Lost furniture is towed home and flies beside the couch from then on. Every trip leaves something between the cushions to pull out. Stray television signals lead to a hidden planet. A comet can be surfed for speed and rare ice. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT, choosing all four of the ideas offered: "Flying living room / Between the cushions / Lost channels / Comet surfing".
+
+      Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
+    updated: '2026-12-23T05:52:00Z'
+  - id: t-142
+    milestone: m9
+    title: "The Superfamous city is the hub: every game and room has its place in it"
+    status: done
+    claimed_by: 2026-12-23T052400Z-holodeck-city-hub-7e21
+    claimed_at: '2026-12-23T05:24:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-050, t-052, t-053]
+    acceptance: >-
+      The Holodeck starts in the middle of the Superfamous city. Every game in the Kind Robots play section has a front in it that opens the real game, the studios (videos, music, band, art) too, with signs all the way round the start. The way down to Slime City is in a city alley, and the Space Couch stands in a house on a city street that lifts off over the city. Nothing that could be reached from the old hall is lost.
+    note: >-
+      Owner 2026-12-22 PT: "can we perhaps do this in an even more connected way?
+
+      Full history: projects/holodeck/HISTORY.md#t-142
+    updated: '2026-12-23T07:28:00Z'
+  - id: t-143
+    milestone: m6
+    title: "Headset controls: the tablet on B or Y in either hand, and grips that only hold things"
+    status: done
+    claimed_by: 2026-12-23T062000Z-holodeck-tablet-buttons-5e31
+    claimed_at: '2026-12-23T06:20:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A tap of B or Y opens and closes the tablet in the hand that pressed, on either hand and in every room. A grip takes hold of things and never opens or closes anything. What those buttons did before has another place, and the help card, the tablet and the guides say where. A tap never opens the microphone, and a hold never opens the tablet. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "Default controls are a little odd for holodeck.
+
+      Full history: projects/holodeck/HISTORY.md#t-143
+    updated: '2026-12-23T08:16:00Z'
+  - id: t-148
+    milestone: m9
+    title: "The hub city is Slime City, with Superfamous far above its smog"
+    status: done
+    claimed_by: 2026-12-23T071200Z-holodeck-slime-city-hub-4b7e
+    claimed_at: '2026-12-23T07:12:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-142]
+    acceptance: >-
+      The city where everybody starts is Slime City, in the gritty adult western cartoon look of its cards. Its signs were printed "Slim City" and every one has been defaced. Superfamous is a clean district far above the smog that can still be reached. All 36 places, the ring of signs, the hidden things, the fights and the visitor's own art on the billboards still work. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "the city in Superfamous should be slime city, or at least one of the Burroughs.
+
+      Full history: projects/holodeck/HISTORY.md#t-148
+    updated: '2026-12-23T08:42:00Z'
+  - id: t-149
+    milestone: m9
+    title: "A lab accident opens onto Zuzu's wasteland, with his games, a cover shooter and a shooting gallery"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-148]
+    acceptance: >-
+      An accident in Slime City's laboratory has torn open a way to Zuzu's wasteland. It is walked through both ways with no jump, from the city's streets, its ring of signs and its deck. A frontier town stands there in the look of Zuzu's own art, and every Zuzu game is played at a place of its own in it, so that no game is left without an address. It has a weird west cover shooter and a pop-up shooting gallery where outlaws are hit and townsfolk are spared. All of it works in a headset and on the page inside the Quest 2 budget. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-23 PT: "it's a lab accident that opens a portal to zuzu's wasteland."
+
+      Full history: projects/holodeck/HISTORY.md#t-149
+    updated: '2026-12-23T10:52:58Z'
+  - id: t-151
+    milestone: m9
+    title: "A farm and an enchanted wood at the edge of Slime City, with a place kept for two Finders Keepers entrances"
+    status: done
+    claimed_by: 2026-12-23T085922Z-holodeck-farm-and-wood-4b7e
+    claimed_at: '2026-12-23T08:59:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-148]
+    acceptance: >-
+      Slime City has a farm and an enchanted wood past its last buildings, walked to from the streets and named on the ring of signs and the deck. The farm has mutant crops and a haystack far too big for its field. The wood is overgrown, glows and is fed by the sewers. Each keeps a place for the entrance of a Finders Keepers hunt: a poster, a medal display, a personal best and a quick start. Nothing there looks playable before the hunt exists, and no animal is in a fight. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-23: "Add farm and woods".
+
+      Full history: projects/holodeck/HISTORY.md#t-151
+    updated: '2026-12-23T10:28:00Z'
+  - id: t-152
+    milestone: m9
+    title: "Superpowers with pictures, on a Powers tab that the tablet opens on"
+    status: claimed
+    claimed_by: 2026-12-24T003351Z-holodeck-powers-tab-6d1f
+    claimed_at: '2026-12-24T00:33:51Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-148]
+    acceptance: >-
+      The creator tablet opens on a Powers tab that shows every superpower as a picture, grouped by what uses it, with the chosen ones marked. A press chooses a power. Outside the city the tab still chooses, says where powers work and leads there. While testing, every power is switched on for everybody, the hidden one and an always charged big power included, without anything being marked as found. The flat page has the same choice. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-23 PT: "We need superpowers, with pictures on a dedicated tab on the tablet. Primary tab, on by default for testing"
+    updated: '2026-12-24T00:50:00Z'
+  - id: t-153
+    milestone: m9
+    title: "The flat page: the headset's tablet beside a clear picture, and a tab to go to any place"
+    status: claimed
+    claimed_by: 2026-12-24T003349Z-holodeck-page-layout-6a1d
+    claimed_at: '2026-12-24T00:33:49Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-152]
+    acceptance: >-
+      On the page nothing lies on the picture. The headset's own tablet stands beside it in landscape and below it upright, with one list of tabs for both, and Hide tablet hides only the tablet. Lesser panels share one menu, joining a room is one open line, Enter VR is in the top row and Arrange room is gone. Without a headset a drag looks and a tap on the ground goes there. A Places tab, in the headset and on the page, goes to any main place with a picture for each; a place that cannot be entered never closes the app. Physical headset, iPad and phone evidence is separate from the browser checks.
+    note: >-
+      Owner 2026-12-23 PT: "Non-vr users should be given a flat interaction camera where they can teleport to different locations", "We should have access to the real in vr tablet outside, or at least have 1:1 parity", "We need a teleportation tab on the tablet anyway. We should be able to teleport to any main locale".
+    updated: '2026-12-24T01:25:00Z'
+  - id: t-138
+    milestone: m9
+    title: "Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around"
+    status: done
+    claimed_by: 2026-12-23T030900Z-holodeck-space-couch-b31d
+    claimed_at: '2026-12-23T03:09:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      From the red couch in the Space Couch room, a hidden armrest opens onto a launch button. The ceiling opens and the couch lifts off: the ground falls away, clouds pass, it gets really cold, a translucent bubble forms and the surroundings settle. The player then flies the couch around a small solar system and has encounters there, and can come home at any time. It works seated and standing, in a headset and on the flat page, inside the Quest 2 budget, and never ends the VR session. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "The space couch room.
+
+      Full history: projects/holodeck/HISTORY.md#t-138
+    updated: '2026-12-23T05:52:00Z'
+
+  - id: t-137
+    milestone: m6
+    title: "Movies and TV kept in step with Plex: place, watched marks, Watchlist and categories"
+    status: done
+    claimed_by: 2026-12-23T014200Z-holodeck-t137-plex-7a31
+    claimed_at: '2026-12-23T01:42:00Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-133]
+    acceptance: >-
+      A person who links their own Plex has one place in a film or episode, whichever of the two they watched it on, and one set of watched marks. A bookmark adds to and takes from their Plex Watchlist. Plex's Continue watching, Watchlist, collections and genres are shelves on the page and the tablet. Each sign-in is used only for the Kind Robots account it was linked for, and mature libraries take no part. Without Plex nothing changes. Physical headset evidence is separate from the emulator.
+    note: >-
+      Owner 2026-12-22 PT: "Same situation with plex: can we actually get synced with plex playtimes?
+
+      Full history: projects/holodeck/HISTORY.md#t-137
+    updated: '2026-12-23T02:37:00Z'
   - id: t-136
     milestone: m6
     title: "Audiobooks in the media library, with the place kept in step with Audiobookshelf"
     status: done
-    claimed_by: 2026-12-23T013800Z-holodeck-t136-audiobooks-7c1e
-    claimed_at: '2026-12-23T01:55:00Z'
     passes: 0
     stakes: reversible
     depends_on: [t-133]
@@ -2480,5 +2758,90 @@ tasks:
     note: >-
       Owner 2026-12-22 PT: "we need audiobook support for holodeck, preferably connected to audio bookshelf so we can sync playback. The folder is /pc/audiobooks".
 
-      Holodeck #323 merged 2026-12-23. Tested with a stand-in written from Audiobookshelf 3.0.1's source and in the browser smoke; not yet against a real server or on a physical headset. The owner still runs tools/audiobookshelf-setup.mjs once on Ferngrotto.
-    updated: '2026-12-23T02:14:00Z'
+      Holodeck #323 merged 2026-12-23 (053619a). Audiobookshelf 3.0.1-compatible fixture and browser
+      smoke passed; no real server or physical headset was tested. Ferngrotto setup remains separate.
+    updated: '2026-12-24T01:56:38Z'
+
+  - id: t-146
+    milestone: m6
+    title: "Keep the Holodeck VR entry on the first screen"
+    status: done
+    stakes: reversible
+    passes: 0
+    acceptance: >-
+      On the standalone Holodeck first screen, make the existing VR controls reachably
+      visible without page scrolling, including short phone landscape and portrait.
+      Preserve login, room joining, non-VR navigation, loading, WebXR eligibility and
+      user control over entering VR. Measure real browser layout at representative
+      widths and report actual headset verification separately.
+    note: >-
+      Owner-directed Dec 22 Pacific: the front end should fit the screen without scrolling to the VR section.
+
+      Full history: projects/holodeck/HISTORY.md#t-146
+    claimed_by: 2026-12-23T064100Z-holodeck-t146-3d71
+    claimed_at: '2026-12-23T06:41:00Z'
+    updated: '2026-12-23T08:26:18Z'
+
+  - id: t-147
+    milestone: m3
+    title: "Add persistent guestbooks to the Holodeck and Superfamous city hubs"
+    status: done
+    stakes: reversible
+    passes: 0
+    acceptance: >-
+      Offer a discoverable guestbook at both hubs. Reuse the existing chat interface
+      or its components and durable storage where appropriate while separating the
+      books from direct messages, private rooms and other hub scopes. Persist through
+      app and host reload, and enforce existing hub audience, signed-in posting,
+      server-owned attribution, bounded plain-text input and a moderation path.
+      Verify both hub entry points and cross-scope isolation with synthetic accounts;
+      do not post to production as a test.
+    note: >-
+      Owner-directed Dec 22 Pacific.
+
+      Full history: projects/holodeck/HISTORY.md#t-147
+    claimed_by: 20261223T064100Z-holodeck-t147-guestbook-13af
+    claimed_at: '2026-12-23T06:41:00Z'
+    updated: '2026-12-23T07:24:25Z'
+
+  - id: t-150
+    milestone: m4
+    title: "Character Foundry: original retro cartoon sisters and player body renders"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Produce and visually review coherent original front, side, back and three-quarter
+      concept references for Serendipity, Sabrina Casanova and four distinct adult
+      starter player body silhouettes; then produce actual textured full-body 3D
+      candidates through the existing local generation lane or explicitly authorized
+      Meshy generation. Compare silhouette, expressive features, freckles for Sabrina,
+      anatomy, hand separation, material fidelity and deformation suitability; reject
+      primitive-looking or malformed work. Preserve immutable source bytes, rights,
+      settings, task IDs, costs and review evidence in private storage. A PNG, raw model
+      or paid job submission alone is not delivery. Hand approved candidate revisions
+      to t-082 for shared humanoid rig and t-069 for existing player wardrobe integration.
+    note: >-
+      Owner direction Dec 23 Pacific: redesign the sisters from scratch with large
+      expressive features, voluptuous curvy adult proportions, Sabrina freckled,
+      1960s/1970s animated space-age retro style and flamboyant hand-animated arcade
+      energy; do not preserve the current procedural look. Four starter player
+      silhouettes are proposed as a tractable first set. See CHARACTER-FOUNDRY.md
+      for original prompts, reference and technical review criteria. Concept exploration
+      can begin independently of mesh/catalog completion; keep all proposed art
+      private and use existing ArtJob/local generation and catalog review. Meshy is
+      preferred for premium trials if the owner explicitly approves the concrete
+      credit budget; no subscription, paid calls, external uploads, new queue,
+      public release or production activation authorized here. The rigging and
+      runtime work stays with the existing tasks; do not duplicate it.
+
+      2026-12-23 PT: Silas supplied the sisters' real designs (four pictures). They are canon
+      and replace the earlier proposals; CHARACTER-FOUNDRY.md holds the style guide, colors,
+      reference pose and prompts. Front, three-quarter, side and back references for both
+      sisters are drawn and self-reviewed, private, awaiting Silas's look. No Meshy calls, no
+      spend, no ArtJobs. Still open: the four player bodies, 3D candidates (Meshy needs
+      Silas's yes to a cost) and updating the old colors in Holodeck and Kind Robots companion
+      defaults, which waits for Silas.
+    owner: worker
+    updated: '2026-12-23T11:21:39Z'

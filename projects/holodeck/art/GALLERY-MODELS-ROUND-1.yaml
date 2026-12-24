@@ -1,0 +1,175 @@
+# Infinite Gallery scenery as real 3D models (t-032 scenery through the t-015 lane).
+# Owner, 2026-12-23: "Generate them", answering whether to make the gallery's trees,
+# sculptures and whale as 3D models on the home GPU. Each picture is the reference for
+# one mesh-3d job (scripts/submit_ledger_meshes.py). The models come out as shape only,
+# so the gallery paints them; the pictures are plain matte forms for that reason.
+# A delivered model is not approved: that is the owner's click in Kind Robots Admin.
+round: holodeck-gallery-models-1
+project_slug: holodeck
+designer: Holodeck
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 20
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: gallery-hall-tree
+  lane: krea2
+  entity: illustration
+  title: Infinite Gallery - museum hall tree, model reference
+  size: 1024x1024
+  seed: 4101
+  prompt_prose: A single freestanding stylized shade tree sculpted from smooth matte clay, a thick gently twisting
+    trunk that flares into broad rounded roots, five sturdy limbs reaching outward, each limb topped by a dense
+    rounded cushion of green foliage carved as one solid clump, the cushions overlapping into a wide domed crown.
+    The whole tree is centered in three-quarter front view at eye level with the roots resting on a flat pale floor.
+    Chunky continuous forms, visible gaps between the limbs, brown trunk, soft green crown, evenly lit studio product
+    photography, uniform pale gray background, generous empty margin on every side, soft subtle contact shadow.
+  mesh3d:
+    profile: mv-turbo
+    seed: 4101
+    priority: 2
+  jobs:
+    krea2: 85093
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 291270
+  mesh:
+    job: 85118
+    status: PENDING
+    reference_art_image_id: 291270
+- key: gallery-potted-tree
+  lane: krea2
+  entity: illustration
+  title: Infinite Gallery - potted tree, model reference
+  size: 1024x1024
+  seed: 4102
+  prompt_prose: A single cloud-pruned ornamental tree growing from a round heavy ceramic planter, sculpted from
+    smooth matte clay, an S-curved trunk as thick as a forearm, three stout branches, four plump oval pads of green
+    foliage at stepped heights, each pad one solid rounded clump. The planter is a wide shallow gray bowl with a
+    thick rolled rim, filled with smooth dark soil. The whole plant and planter are centered in three-quarter front
+    view at eye level. Chunky continuous forms, evenly lit studio product photography, uniform pale gray background,
+    generous empty margin on every side, soft subtle contact shadow.
+  mesh3d:
+    profile: mv-turbo
+    seed: 4102
+    priority: 2
+  jobs:
+    krea2: 85094
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 291271
+  mesh:
+    job: 85119
+    status: PENDING
+    reference_art_image_id: 291271
+- key: gallery-sculpture-embrace
+  lane: krea2
+  entity: illustration
+  title: Infinite Gallery - abstract sculpture, model reference
+  size: 1024x1024
+  seed: 4103
+  prompt_prose: A museum sculpture in smooth matte white stone, two tall rounded organic forms leaning together
+    and flowing into one another at the base and at the top, one large oval opening passing clear through between
+    them, pebble-smooth curves, thick solid mass throughout, standing on a low round stone plinth. The whole sculpture
+    is centered in three-quarter front view at eye level, the pale background visible through the opening. Evenly
+    lit studio product photography, uniform pale gray background, generous empty margin on every side, soft subtle
+    contact shadow.
+  mesh3d:
+    profile: mv-turbo
+    seed: 4103
+    priority: 2
+  jobs:
+    krea2: 85095
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 291272
+  mesh:
+    job: 85120
+    status: PENDING
+    reference_art_image_id: 291272
+- key: gallery-sculpture-bear
+  lane: krea2
+  entity: illustration
+  title: Infinite Gallery - balancing bear sculpture, model reference
+  size: 1024x1024
+  seed: 4104
+  prompt_prose: A museum sculpture in smooth matte bronze of a plump round bear balancing upright on top of one
+    large ball, both short thick arms stretched out to the sides, rounded belly, small round ears, calm closed-mouth
+    smile, simplified blocky fur masses, both hind feet planted on the ball, the ball resting in a shallow round
+    plinth. The whole sculpture is centered in three-quarter front view at eye level. Chunky continuous forms, evenly
+    lit studio product photography, uniform pale gray background, generous empty margin on every side, soft subtle
+    contact shadow.
+  mesh3d:
+    profile: mv-turbo
+    seed: 4104
+    priority: 2
+  jobs:
+    krea2: 85096
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 291273
+  mesh:
+    job: 85121
+    status: PENDING
+    reference_art_image_id: 291273
+- key: gallery-sculpture-reading-robot
+  lane: krea2
+  entity: illustration
+  title: Infinite Gallery - reading robot sculpture, model reference
+  size: 1024x1024
+  seed: 4105
+  prompt_prose: A museum sculpture in smooth matte terracotta of a friendly rounded robot sitting on a thick square
+    block and reading a large open book held in its lap, a big egg-shaped head with two round eyes looking down
+    at the pages, a barrel body, thick tube arms, stout legs hanging over the front of the block, the book one solid
+    slab opened in a shallow V. The whole sculpture is centered in three-quarter front view at eye level. Chunky
+    continuous forms, evenly lit studio product photography, uniform pale gray background, generous empty margin
+    on every side, soft subtle contact shadow.
+  mesh3d:
+    profile: mv-turbo
+    seed: 4105
+    priority: 2
+  jobs:
+    krea2: 85097
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 291274
+  mesh:
+    job: 85122
+    status: PENDING
+    reference_art_image_id: 291274
+- key: gallery-whale
+  lane: krea2
+  entity: illustration
+  title: Infinite Gallery - whale, model reference
+  size: 1024x1024
+  seed: 4106
+  prompt_prose: A single humpback whale sculpted from smooth matte clay, floating level in the air, body gently
+    arched, long thick flippers spread to both sides, broad tail flukes raised and fully visible, shallow pleats
+    along a pale throat, rounded head, small dorsal fin, deep blue gray back. The entire whale from nose to flukes
+    is centered in three-quarter side view, slightly from above, showing both flippers. Solid continuous forms,
+    evenly lit studio product photography, uniform pale gray background, generous empty margin on every side.
+  mesh3d:
+    profile: mv-turbo
+    seed: 4106
+    priority: 2
+  jobs:
+    krea2: 85098
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 291275
+  mesh:
+    job: 85123
+    status: PENDING
+    reference_art_image_id: 291275

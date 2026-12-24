@@ -716,3 +716,109 @@ Holodeck worker/holodeck-t135-media-favorites-6af1 exact staged head e9734646a9c
 
 Holodeck #305 merged at cf61e8c9eebdc7d48843dba4e30da9cc0f8f6736, exact tested head de3c1f2bdf1e9c422cbeb92c2b210b87a0859428. Bootstrap, full browser and Quest emulator, and GitGuardian checks passed. Favorites can be starred on the media browser and tablet, viewed together or by type, and are private to the account; mature items remain hidden while off or PIN locked. Synthetic tests covered account isolation, catalog eligibility and revocation. No physical Quest test or Ferngrotto deployment.
 <!-- note:end t-135 -->
+
+## t-053 — Superfamous city: powers that each have a game, 12 collectibles, play at a cafe table
+
+<!-- note:begin t-053 -->
+Owner direction 2026-12-22 PT (Silas, typing slips corrected): "Lastly, we want superfamous. It should be played on a cafe table outside. When in that space. The user should be able to fly around the city and cast fireballs, motion controls. Hide 12 glowing collectibles around the city to be found (so it needs to be complex enough to hide 12 balls. This is a colorful superhero city. Lots of cat themed stores. Lots of stores aimed to sell to superheroes or villains. This city is obsessed with fame and image, superhero build boards and wacky ads are everywhere. Like that fancy city area in Japan with all the electronic billboards that look like the future".
+This replaces the earlier studio room. The flying, fireballs and collectibles are a new experience around the game; the board game itself is not adapted for native VR (Owner direction 2026-12-18 PT: "All games should have a room. But actually modified to play in vr: slime city only.").
+Owner direction 2026-12-22 PT, later the same evening (Silas, typing slips corrected): "New plan expansion for superfamous. Let's have different elemental powers. So fireballs, stone blocking, air flight, and ice breath? I dunno, it just seemed we can add to the power set by having the abilities discoverable metroidvania style". Then, asked whether flight is there from the start: "Find flight later". Then: "But give me an admin toggle to have all powers".
+Owner direction 2026-12-22 PT, replacing the discoverable-powers plan above (Silas, typing slips corrected): "Wait, better idea. There are several great powers I want to see, let's not bother unlocking them. But each one must be special and have a gimmick. Super speed: dodging object as you run through rapidly generated streets for leaderboard. Jetpack style flying. Spider-Man style swinging. Summoning creatures. Changing size big and small. The powers should mostly start unlocked. Maybe a few are special and hidden. The rest are the hidden objects. Not everything needs a minigame, but everything needs something fun you can do with it, and so, yeah, maybe each thing really should have a minigame. What other powers make great vr experiences? Other than beast mode transformation (nightcrawler teleport plus wolverine destruction)? Magic?" Names and looks stay original. Offered four more, he answered "All four": magic drawn in the air (fire, stone and ice as spells; spell duels), telekinesis (catch what is thrown and hurl it back), slow time (pluck bullets out of the air) and a super shout into the microphone (shatter the windows on a block; it listens only while the power is in use). Built in batches: swinging, jetpack and super speed first.
+Shipped 2026-12-23 in Holodeck #327, #330 and #335, with the Blender set in Kind Robots #7803. Eleven powers in four slots ("Yes, those four": mobility, attack, utility, and a big power charged by fame), frog leaping added on his word, games with best scores, twelve hidden collectibles, and three places to fight after "Some City locations should be conducive to combat": a cemetery with zombies, a lab with mutants and a zoo with aliens where hurting an animal costs a life. The cafe table uses the shared game surface from t-052. Evidence: unit tests, the browser smoke, and playthroughs with emulated hands. Not done: no physical headset run, so Quest 2 frame rate, gesture feel and fight difficulty are unmeasured, and /play/superfamous has not been opened at the cafe table on Ferngrotto. The Blender buildings appear once the Kind Robots containers are updated; until then the city is built from its plan.
+<!-- note:end t-053 -->
+
+## t-137 — Movies and TV kept in step with Plex: place, watched marks, Watchlist and categories
+
+<!-- note:begin t-137 -->
+Owner 2026-12-22 PT: "Same situation with plex: can we actually get synced with plex playtimes? Watchlist? Categories?"
+Holodeck #322 merged 2026-12-23. Tested with a stand-in for Plex in unit tests and the browser smoke on an emulated headset; not yet against a real Plex server, Plex's own Watchlist service (undocumented by Plex) or a physical headset. The owner still runs tools/plex-setup.mjs once on Ferngrotto.
+<!-- note:end t-137 -->
+
+## t-050 — Space Couch voyage room with playable screen/table sessions
+
+<!-- note:begin t-050 -->
+Priority first game room, /play/game-of-captains (stable game-of-captains). Red couch spacecraft, force bubble, crew seats, captain console, starfield and actual Classic/Expedition screen/table sessions. Demonstrate selecting/resuming voyage, crew/destination encounter and outfit action using real source rules and saves. Preserve private clues and local-vs-network mode limits. No forced motion or real-world wagering. Integrate the authored Space Couch scene and fixture presentation from t-078; actual source-controlled voyage remains required.
+Owner direction 2026-12-18 PT (Silas): "Slime City is the one we care about. All games should have a room. But actually modified to play in vr: slime city only." Space Couch keeps its custom couch room and actual Classic/Expedition screen/table sessions, but is no longer the native-VR priority pilot; Slime City is. Native crew/encounter gameplay (former t-051) is cancelled.
+Owner direction 2026-12-22 PT (Silas): "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The room is therefore a living room with a red couch and a TV, not the flight deck of t-078, and it no longer waits on t-045. The launch and the flight are t-138; t-051 (the game itself played natively in VR) stays cancelled.
+Holodeck #329 merged 2026-12-23: a living room with a red couch, and the real Space Couch on its TV through the shared game screen of t-045. Tested on the page and on an emulated headset; not yet on a physical one.
+<!-- note:end t-050 -->
+
+## t-139 — Space Couch: a solar system worth flying round
+
+<!-- note:begin t-139 -->
+Owner 2026-12-22 PT: "much like we are expanding superfamous, I would like ideas for making the space couch solar system interesting. random encounters from pirates space bastards (police force) and refugees? Moral choices. Secret aliens to scan. mineral deposits to find that can be used for space couch upgrades." and "the casino should be usable. serendipity space bar should give quests. you should be able to buy upgrades to navigate automatically, speed up your couch, other quality of life upgrades, and get better gear and tv screens."
+Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
+<!-- note:end t-139 -->
+
+## t-140 — Space Couch bounties: fetch, cargo, dogfights and squad shooters
+
+<!-- note:begin t-140 -->
+Owner 2026-12-22 PT: "we need bounty quests, which can include fetch quests, moving storage from one main location to another (given upgrades possible for speed and storage size), space combat (dogfighting turret style with blasts coming from either side of the couch. and planetary missions, which can include cover based squad shooters at places such as a space oasis, an alien zoo, an alien bordello (keep it pg-13), and a space casino"
+Holodeck #329 merged 2026-12-23. Tested with unit tests, on the page and on an emulated headset; not yet on a physical one.
+<!-- note:end t-140 -->
+
+## t-138 — Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around
+
+<!-- note:begin t-138 -->
+Owner 2026-12-22 PT: "The space couch room. While I want to play space couch on a screen on a tv while sitting on a red couch, we also should have a secret armrest that opens the launch button that enters space mode. The ceiling opens, the couch lifts off into the atmosphere. See the ground, then go through clouds, get really cold, then have a translucent bubble and the environment stabilizes, then the user can fly around a mini solar system on the couch having encounters." The couch and rider stay still and the world moves round them, so the couch is a steady reference throughout. The earlier "no forced motion" comfort rule in SPATIAL-ECOSYSTEM.md was a session's own; the liftoff is asked for.
+Holodeck #329 merged 2026-12-23, with a quick launch that skips the ride (owner, the same evening: "a quick launch to skip the animation when you launch the outer space couch, of course"). The living room is modelled and lit in Blender (silasfelinus/kind_robots#7804). Tested on the page and on an emulated headset; not yet on a physical one.
+<!-- note:end t-138 -->
+
+## t-147 — Add persistent guestbooks to the Holodeck and Superfamous city hubs
+
+<!-- note:begin t-147 -->
+Owner-directed Dec 22 Pacific. This is shared guestbook functionality, not permission to change private room access or launch a public feed.
+
+Implement room-scoped guestbooks at the Holodeck hall and Superfamous City; preserve ephemeral chat and avoid public exposure.
+
+Exact product head 230ffba329e432b380eab9f9f863e242960a485e adds both room-scoped persistent hub ledgers and browser/tablet access. Client build and typecheck, 36 room-service checks, storage unit test, real local HTTPS route fixture (anonymous, foreign origin, nonmember and revoked access denied), phone browser and synthetic tablet-keyboard fixtures passed. No physical Quest or rollout.
+
+Holodeck #341 merged at 34b9e8f16202933e8f1b7d01fe1f6485c14c88fa, exact reviewed head 230ffba329e432b380eab9f9f863e242960a485e. Browser, bootstrap and GitGuardian CI passed. Synthetic HTTPS and browser/tablet fixtures verified durable room-scoped entry reads and writes, correct Hall/City selection and membership checks. Physical headset and production rollout not verified.
+<!-- note:end t-147 -->
+
+## t-142 — The Superfamous city is the hub: every game and room has its place in it
+
+<!-- note:begin t-142 -->
+Owner 2026-12-22 PT: "can we perhaps do this in an even more connected way? Why can't the entrance for slime city game be in the superfamous city. why can't the house with space couch?" and "let's connect each game in our play section to their eventual location in the city. tarot shop. video development studio. band. This will become the new hub, so we want a design where the places can be found in a 360 degree field. arcade. Etc." (typing slips corrected). He approved the map the same evening.
+Holodeck #336 and #337 merged 2026-12-23: 36 places on four streets off one crossing, 28 games among them, with a ring of signs where everybody starts. Slime City is down a manhole and a ladder, and the Space Couch's room stands in a house on Encore Avenue. The hall that was the start is through the arch at the cafe (holodeck docs/superfamous-city.md). Tested with unit tests, on the page and on an emulated headset. Not yet tried: a physical headset, its frame rate, and the games of the new shop fronts streamed from the owner's PC.
+<!-- note:end t-142 -->
+
+## t-143 — Headset controls: the tablet on B or Y in either hand, and grips that only hold things
+
+<!-- note:begin t-143 -->
+Owner 2026-12-22 PT: "Default controls are a little odd for holodeck. Either hand should be able to reveal the tablet with b or y. Grips shouldn't also be the toggles".
+Holodeck #339 merged 2026-12-23. Held, B or Y is the microphone once room voice is joined. Left X is play or pause, twice for the next one; in the Superfamous city a tap opens the powers and a hold uses the big one. The Cube World arena starts and pauses with A or X in place of a grip. The owner was told these new places before the build and has not answered on them. Tested with unit tests and, for the tablet, the microphone and the arena, on an emulated headset. Not yet tried: a physical headset, and whether 0.3 seconds is the right length for a hold.
+<!-- note:end t-143 -->
+
+## t-146 — Keep the Holodeck VR entry on the first screen
+
+<!-- note:begin t-146 -->
+Owner-directed Dec 22 Pacific: the front end should fit the screen without scrolling to the VR section.
+
+Owner requested first-screen VR entry; implement standalone hosted launch viewport only.
+
+Holodeck worker/holodeck-t146-fit-vr-entry-3d71 exact head 7dea08d8927f21624fa15feed812ecfcf95f659a moves the existing VR button and availability to the first row, fits the closed screen to the dynamic viewport and makes secondary controls scroll locally. Built-client Chromium rendered frames, passed no document overflow and visible VR plus Join accessibility at 390x760, 844x390, 1440x900 and four touch iPad portrait sizes including 768x620. Client typecheck/build and 1028 repo tests passed, 9 skipped. No physical device or live rollout verified.
+
+Holodeck #342 merged at 355d4672247d8227dd434f8deb68bfc490686d39 after bootstrap, full browser and GitGuardian passed on 5e52711f18d4568b96d727d52c47d858211fa413. The clean combined build with main ffcf53b passed exact TypeScript and browser checks across phone, iPad and desktop sizes, including on-screen VR control, wardrobe mirror, and Arrange drawer with authorized object move. No physical headset or live host rollout verified.
+<!-- note:end t-146 -->
+
+## t-148 — The hub city is Slime City, with Superfamous far above its smog
+
+<!-- note:begin t-148 -->
+Owner 2026-12-22 PT: "the city in Superfamous should be slime city, or at least one of the Burroughs. Slime city has a lot more personality for the level design, and still can focus on the glitz over substance, commercialism, etc". "for now, the Superfamous world is far above the grit and grime of slime city, if they can avoid it". "it was originally 'Slim City' on the signs, but they've all been defaced by now".
+Holodeck #343 and Kind Robots #7813 merged 2026-12-23. The place bible is holodeck docs/slime-city-streets.md; it says which lore was made up there and may be changed by the owner. Tested with unit tests, on the page and on an emulated headset. Not yet tried: a physical headset, the frame rate on a Quest 2, and the board game on the terrace streamed from the owner's PC. Open with the owner: whether the powers become mutations.
+<!-- note:end t-148 -->
+
+## t-149 — A lab accident opens onto Zuzu's wasteland
+
+<!-- note:begin t-149 -->
+Owner 2026-12-23: "Idea for the connection portal: it's a lab accident that opens a portal to zuzu's wasteland. We should have the Zuzu content there; as well as a weird west cover shooter and something that feels Logan's alleyish". The last was read as Hogan's Alley, the pop-up shooting gallery, and the owner was told so.
+Planned as three merges: the town with the portal and the games, then the cover shooter, then the gallery. The place guide is holodeck docs/zuzu-wasteland.md; it says which lore was made up there and may be changed by the owner.
+<!-- note:end t-149 -->
+
+## t-151 — A farm and an enchanted wood at the edge of Slime City
+
+<!-- note:begin t-151 -->
+Owner 2026-12-23, to the suggestion that the city needed farmland and woods for the haystack and fairy hunts: "Add farm and woods".
+Holodeck #346 merged 2026-12-23. Both lie at the south end, either side of the zoo, where the sewers come out. `outskirts()` in holodeck packages/superfamous/outskirts.ts gives each place's entrance: where a player stands and looks, the way in, and the spots for the poster, medals, best and quick start. Both ways in are nailed shut until their hunt is built, which is Finders Keepers work. The place names and the look are made up there and may be changed by the owner. Not yet tried: a physical headset and the frame rate on a Quest 2.
+<!-- note:end t-151 -->

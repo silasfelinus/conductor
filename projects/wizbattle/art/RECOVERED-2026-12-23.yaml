@@ -1,0 +1,61 @@
+# Renders Kind Robots finished for this project that nothing in Conductor or kind_robots recorded:
+# no ledger cell, request or manifest names their ArtJob or ArtImage id. Written by
+# scripts/reconcile_unrecorded_art.py (Silas, 2026-11-11 PT: "art that was requested and made but
+# not linked"). Not auto_submit: nothing here is ever re-rendered.
+#
+# art-medic triage (docs/agents/roles/art-medic.md "Unrecorded art"): give every subject a
+# `triage:` of linked (wired into the game/site; say where in `linked_to:`), adopted (moved into
+# the ledger cell it belongs to), duplicate (`duplicate_of:` the kept job), or rejected (off-brief;
+# adult renders are marked mature, never deleted).
+round: wizbattle-recovered-2026-12-23
+project_slug: wizbattle
+designer: Recovered unrecorded renders
+auto_submit: false
+lanes:
+- key: recovered
+  label: Rendered by Kind Robots but recorded nowhere; adopted by reconcile_unrecorded_art.py
+  engine: recovered
+  prompt: prose
+subjects:
+- key: recovered-85003
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: a snarling acid-green mutant arena champion with purple crystal growths bursting from one shoulder
+    and a blazing superball gripped in an oversized fist, gritty adult western cartoon style, thick rough ink outlines,
+    strong silhouette, hot magenta rim light, premium action game icon, square composition, every surface bare and
+    unmarked
+  jobs:
+    recovered: 85003
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 291174
+  created_at: '2026-12-23T10:36:51.090Z'
+- key: recovered-85004
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: bioengineered mutant prizefighters mid-transformation in a grimy neon maze alley under television
+    floodlights, one hurling a fireball, ricocheting rubber balls leaving bright streaks, a tiny hovering support
+    creature at one shoulder, gritty adult western cartoon style, thick rough ink outlines, strong foreground silhouette,
+    vertical 2:3 composition, every surface bare and unmarked
+  jobs:
+    recovered: 85004
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 291175
+  created_at: '2026-12-23T10:41:53.317Z'
+- key: recovered-85005
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: cinematic wide view of a televised mutant combat sport in a rusted sewer maze glowing with toxic
+    green goo, bioengineered contestants with crystal arms and swollen armored bodies trading fireballs and bouncing
+    energy spheres, gilded broadcast rigs and floodlights overhead, gritty adult western cartoon style, thick rough
+    ink outlines, dramatic depth, wide 16:9 landscape, every surface bare and unmarked
+  jobs:
+    recovered: 85005
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 291176
+  created_at: '2026-12-23T10:46:56.347Z'

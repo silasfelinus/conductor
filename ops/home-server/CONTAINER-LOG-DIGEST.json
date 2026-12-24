@@ -1,304 +1,664 @@
 {
-  "generated_at": "2026-12-22T15:00:02.054884+00:00",
+  "generated_at": "2026-12-23T15:00:01.378830+00:00",
   "host": "alexandria",
   "new": [
     {
       "baseline": null,
-      "container": "proxysql",
-      "count": 10,
-      "fingerprint": "6d829122704a",
-      "sample": "2026-12-22 02:56:32 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 191 , user kindrobot, query SELECT `ArtJob`.`id`, `ArtJob`.`createdAt`, `ArtJob`.`updatedAt`",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artjob`.`id`, `artjob`.`createdat`, `artjob`.`updatedat`, `artjob`.`status`, `artjob`.`engine`, `artjob`.`payload`, `artjob`.`priority`, `artjob`.`attempts`, `artjob`.`cl"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
+      "container": "radarr",
       "count": 2,
-      "fingerprint": "fe1115b28774",
-      "sample": "2026-12-22 01:47:46 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 632 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, MAX(`AgentAutoPostRun`.`create",
+      "fingerprint": "1ee7a703a93a",
+      "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://radarr.servarr.com/v1/update/master?version=7.0.3.10918&os=linux&arch=X64&runtime=netcore&runtimeVer=10.0.15&dbType=SQLite&includeMajorVersi",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, max(`agentautopostrun`.`createdat`) as `_max$createdat`, `agentautopostrun`.`characterid` from `agentautopostrun` where (`agentautopostrun`.`aut"
+      "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.badgateway (<num> bytes)"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
+      "container": "radarr",
       "count": 2,
-      "fingerprint": "1cca69de115d",
-      "sample": "sqlite3.IntegrityError: UNIQUE constraint failed: volume_external_ids.provider_id, volume_external_ids.external_id",
+      "fingerprint": "ae788f915b04",
+      "sample": "[v7.0.3.10918] NzbDrone.Common.Http.HttpException: HTTP request failed: [502:BadGateway] [GET] at [https://radarr.servarr.com/v1/update/master?version=7.0.3.10918&os=linux&arch=X64&runtime=netcore&run",
       "severity": "error",
-      "skeleton": "sqlite3.integrityerror: unique constraint failed: volume_external_ids.provider_id, volume_external_ids.external_id"
-    },
-    {
-      "baseline": null,
-      "container": "files",
-      "count": 1,
-      "fingerprint": "7c2301740ec4",
-      "sample": "2026/12/21 16:01:20 [WARN ] cacheDir slow write speed detected: 9.84 MB/s (1016.49 ms)",
-      "severity": "warn",
-      "skeleton": "<num>/<num>/<num> <ts> [warn ] cachedir slow write speed detected: <num> mb/s (<num> ms)"
+      "skeleton": "[v7.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:badgateway] [get] at [<url>"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "1a76dcb6600b",
-      "sample": "[2026-12-21 07:24:49.238] INFO: [SocketAuthority] Socket CFFccKfeDkWcc6GDAAAP disconnected from client \"superkate\" after 120797ms (Reason: ping timeout)",
+      "fingerprint": "ca0709bd351c",
+      "sample": "[2026-12-22 15:48:06.419] INFO: [SocketAuthority] Socket ixYZ8NIiMLF0y3cyAAAB disconnected from client \"superkate\" after 95046ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket cffcckfedkwcc6gdaaap disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket ixyz8niimlf0y3cyaaab disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "f0da4cd3aec9",
-      "sample": "[2026-12-21 08:12:13.647] INFO: [SocketAuthority] Socket Ep-0GsVJ1N8w8GwXAAAD disconnected from client \"superkate\" after 145283ms (Reason: ping timeout)",
+      "fingerprint": "f022d4fe2c35",
+      "sample": "[2026-12-22 16:17:05.083] INFO: [SocketAuthority] Socket IzQmpg-Sl-vd2RzNAAAD disconnected from client \"superkate\" after 95847ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ep-0gsvj1n8w8gwxaaad disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket izqmpg-sl-vd2rznaaad disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "fb647bdb3c61",
-      "sample": "[2026-12-21 15:21:56.673] INFO: [SocketAuthority] Unauth socket v-t9rPUV7dyTmIQlAAAH disconnected (Reason: ping timeout)",
+      "fingerprint": "ec93e7e184e5",
+      "sample": "[2026-12-22 17:19:25.214] INFO: [SocketAuthority] Socket DSeIvT680cjOYdbnAAAF disconnected from client \"superkate\" after 170687ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] unauth socket v-t9rpuv7dytmiqlaaah disconnected (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket dseivt680cjoydbnaaaf disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "f58fce91d800",
-      "sample": "[2026-12-21 15:23:18.055] INFO: [SocketAuthority] Socket oT_RLDB36yA2_30TAAAJ disconnected from client \"superkate\" after 95172ms (Reason: ping timeout)",
+      "fingerprint": "d18666e40901",
+      "sample": "[2026-12-22 17:25:02.856] INFO: [SocketAuthority] Socket Ijc37_-0EFrzdVH6AAAH disconnected from client \"superkate\" after 95154ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket ot_rldb36ya2_30taaaj disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket ijc37_-0efrzdvh6aaah disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "audiobookshelf",
       "count": 1,
-      "fingerprint": "e82c061f596b",
-      "sample": "[2026-12-21 22:58:39.353] INFO: [SocketAuthority] Socket bEmi2kuT0pcliVKdAAAL disconnected from client \"poopyloopy\" after 145965ms (Reason: ping timeout)",
+      "fingerprint": "6478c7d54049",
+      "sample": "[2026-12-22 17:29:04.901] INFO: [SocketAuthority] Socket qFZsQ0mMe_mg4m1DAAAJ disconnected from client \"superkate\" after 146057ms (Reason: ping timeout)",
       "severity": "other",
-      "skeleton": "[<ts>] info: [socketauthority] socket bemi2kut0pclivkdaaal disconnected from client <str> after <num> (reason: ping timeout)"
+      "skeleton": "[<ts>] info: [socketauthority] socket qfzsq0mme_mg4m1daaaj disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "4951acc2de71",
+      "sample": "[2026-12-22 17:34:11.578] INFO: [SocketAuthority] Socket Ab7CS3Xm42qtCNdBAAAL disconnected from client \"superkate\" after 95893ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket ab7cs3xm42qtcndbaaal disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "53852f355f70",
+      "sample": "[2026-12-22 18:04:48.018] INFO: [SocketAuthority] Socket qMSSacUQILQNcPYfAAAN disconnected from client \"superkate\" after 95194ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket qmssacuqilqncpyfaaan disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "4190445ea822",
+      "sample": "[2026-12-22 20:22:49.473] INFO: [SocketAuthority] Socket 5VAll1lkXlxiX2RzAAAP disconnected from client \"superkate\" after 120502ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket 5vall1lkxlxix2rzaaap disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "2f3f284fc0a6",
+      "sample": "[2026-12-22 22:01:43.728] INFO: [SocketAuthority] Socket V3YV3Ui7EQJMsQAFAAAR disconnected from client \"poopyloopy\" after 127548ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket v3yv3ui7eqjmsqafaaar disconnected from client <str> after <num> (reason: ping timeout)"
+    },
+    {
+      "baseline": null,
+      "container": "audiobookshelf",
+      "count": 1,
+      "fingerprint": "27f3749c645e",
+      "sample": "[2026-12-23 06:32:20.106] INFO: [SocketAuthority] Socket jYh2wxUMDi1MAcHxAAAT disconnected from client \"superkate\" after 120081ms (Reason: ping timeout)",
+      "severity": "other",
+      "skeleton": "[<ts>] info: [socketauthority] socket jyh2wxumdi1machxaaat disconnected from client <str> after <num> (reason: ping timeout)"
     },
     {
       "baseline": null,
       "container": "proxysql",
       "count": 1,
-      "fingerprint": "fc517d446fff",
-      "sample": "2026-12-22 02:57:24 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 383 , user kindrobot, query SELECT `ArtJob`.`id`, `ArtJob`.`status`, `ArtJob`.`attempts`, `A",
+      "fingerprint": "7f027a04a602",
+      "sample": "2026-12-22 19:38:12 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 436 , user kindrobot, query SELECT `ArtJob`.`id`, `ArtJob`.`status`, `ArtJob`.`attempts`, `A",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artjob`.`id`, `artjob`.`status`, `artjob`.`attempts`, `artjob`.`artimageid`, `artjob`.`attemptfingerprint`, `artjob`.`updatedat`, `artjob`.`payload` from `artjob` where ("
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artjob`.`id`, `artjob`.`status`, `artjob`.`attempts`, `artjob`.`artimageid`, `artjob`.`attemptfingerprint`, `artjob`.`updatedat`, `artjob`.`payload`, `artjob`.`projectslu"
     },
     {
       "baseline": null,
-      "container": "proxysql",
+      "container": "scoopspress",
       "count": 1,
-      "fingerprint": "78b2c09fcb85",
-      "sample": "2026-12-22 03:01:05 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 36 , user kindrobot, query SELECT `ArtJob`.`id`, `ArtJob`.`updatedAt` FROM `ArtJob` WHERE (`",
+      "fingerprint": "cc7858cf87ae",
+      "sample": "20.14.168.166 - - [22/Dec/2026:12:32:46 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c1607%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 1,
+      "fingerprint": "a91567f95256",
+      "sample": "20.14.168.166 - - [22/Dec/2026:12:32:50 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c8fa3%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 1,
+      "fingerprint": "f148691132f5",
+      "sample": "20.14.168.166 - - [22/Dec/2026:12:32:54 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c9756%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 1,
+      "fingerprint": "aa406a13323f",
+      "sample": "20.14.168.166 - - [22/Dec/2026:12:32:59 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c63e7%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 1,
+      "fingerprint": "5c97a17759a0",
+      "sample": "20.14.168.166 - - [22/Dec/2026:12:32:59 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c9d93%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 1,
+      "fingerprint": "146d4dce7575",
+      "sample": "20.14.168.166 - - [22/Dec/2026:12:33:02 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c6335%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 1,
+      "fingerprint": "f36e6fb128a8",
+      "sample": "20.14.168.166 - - [22/Dec/2026:12:33:06 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9cbe5b%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "864900b9226c",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:02 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c4f24%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "9699fb647931",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:07 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9ca59c%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "75b271675427",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:13 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c5836%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "e0a0163b879d",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:18 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c75af%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "6e36f028ad15",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:19 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c51fd%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "01bb589d4d07",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:22 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9cd9ba%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "3f2432d97a9a",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:25 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c5236%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "f9915d3ec0d2",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:28 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c4cb3%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "e4241b9627c9",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:29 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9cda9f%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "9931b0585317",
+      "sample": "34.73.155.12 - - [22/Dec/2026:21:58:32 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9cefd2%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "e12ce94e286e",
+      "sample": "35.231.74.255 - - [22/Dec/2026:22:52:20 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9ca61b%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "63d01b82c142",
+      "sample": "35.231.74.255 - - [22/Dec/2026:22:52:25 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9ce7f6%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "e7f2cb9be3f6",
+      "sample": "35.231.74.255 - - [22/Dec/2026:22:52:30 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c861d%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "e2c864215b4a",
+      "sample": "35.231.74.255 - - [22/Dec/2026:22:52:32 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c3661%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "bdb79c392c69",
+      "sample": "35.231.74.255 - - [22/Dec/2026:22:52:35 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9cb880%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "16b0c3894c01",
+      "sample": "35.231.74.255 - - [22/Dec/2026:22:52:39 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c917c%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "6419f80337d3",
+      "sample": "35.231.74.255 - - [22/Dec/2026:22:52:42 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c649b%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "41ed74069802",
+      "sample": "35.231.74.255 - - [22/Dec/2026:22:52:45 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpConte",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c77b7%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "5c1f5595a403",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:41:39 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c3978%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "a6a34fc5e05e",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:41:43 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c308b%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "7726d6ac2111",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:41:47 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9cba16%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "ff7f083e5c6b",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:41:52 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c9694%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "f3e5b3511d48",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:41:53 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c3e23%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "772b7f1b1ec1",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:41:55 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9ce450%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "8f489a5f8720",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:41:57 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c6c26%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "df46339b925c",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:42:00 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9ced31%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "065000e685e9",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:42:01 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "other",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9c1be4%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "hairpress",
+      "count": 1,
+      "fingerprint": "a6f6dbbb5a6c",
+      "sample": "34.73.155.12 - - [23/Dec/2026:04:42:02 -0800] \"GET /(X(A))/a:%E2%80%9D,1)%E2%80%A8%23If%20N=0%E2%80%A8%23Const%20N=1%E2%80%A8End%20Sub%E2%80%A8Dim%20z=G%E2%80%A8Function%20G%E2%80%A8Dim%20c=HttpContex",
+      "severity": "error",
+      "skeleton": "<ip> - - [<ts>] \"get /(x(a))/a:%e2%<num><num>,<num>)%e2%<num>a8%23if%20n=<num>e2%<num>a8%23const%20n=<num>e2%<num>a8end%20sub%e2%<num>a8dim%20z=g%e2%<num>a8function%20g%e2%<num>a8dim%20c=httpcontext.current%e2%<num>a8dim%<num>=%e2%<num>9ccf87%e2%<num><num>%<num>e2%<num>%<hex>%e2%<num><num>%<num>e2%<"
+    },
+    {
+      "baseline": null,
+      "container": "komga",
+      "count": 1,
+      "fingerprint": "67e016181cc3",
+      "sample": "2026-12-22T07:36:07.769-08:00  WARN 1 --- [taskProcessor-2] o.g.k.i.m.divina.RarExtractor            : Could not analyze entry: Uncle_Scrooge_071_27.jpg",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artjob`.`id`, `artjob`.`updatedat` from `artjob` where (`artjob`.`status` = ? and `artjob`.`error` like concat(<str>, ?, <str>)) order by `artjob`.`updatedat` desc limit "
+      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] o.g.k.i.m.divina.rarextractor : could not analyze entry: uncle_scrooge_071_27.jpg"
     },
     {
       "baseline": null,
-      "container": "proxysql",
+      "container": "komga",
       "count": 1,
-      "fingerprint": "5b8f50a90b7f",
-      "sample": "2026-12-22 03:01:05 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 35 , user kindrobot, query SELECT `ArtJob`.`id`, `ArtJob`.`updatedAt` FROM `ArtJob` WHERE `A",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artjob`.`id`, `artjob`.`updatedat` from `artjob` where `artjob`.`status` = ? order by `artjob`.`updatedat` desc limit ? offset ?"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 1,
-      "fingerprint": "6afe9bb863eb",
-      "sample": "2026-12-22 03:01:05 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 34 , user kindrobot, query SELECT `ArtJob`.`id`, `ArtJob`.`engine`, `ArtJob`.`attempts`, `Ar",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artjob`.`id`, `artjob`.`engine`, `artjob`.`attempts`, `artjob`.`error`, `artjob`.`updatedat`, `artjob`.`projectslug` from `artjob` where `artjob`.`status` = ? order by `a"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "4512e563a007",
-      "sample": "Invalid session uEBetJNExZb_NviGAAAI (further occurrences of this error will be logged with level INFO)",
+      "fingerprint": "5fb43b461480",
+      "sample": "java.io.IOException: Extraction failed",
       "severity": "error",
-      "skeleton": "invalid session uebetjnexzb_nvigaaai (further occurrences of this error will be logged with level info)"
+      "skeleton": "java.io.ioexception: extraction failed"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
+      "container": "komga",
       "count": 1,
-      "fingerprint": "ae44a23392c6",
-      "sample": "\u001b[1;31:40m[05:47:37][ERROR] Could not convert /content/Scrooge McDuck/Uncle Scrooge (1953)/Uncle Scrooge 071 (1953) (8).cbr: rar exited 3 and extracted nothing. Leaving the original alone -- a convers",
+      "fingerprint": "51f4e82b2e26",
+      "sample": "Caused by: com.github.junrar.exception.RarException: java.io.EOFException",
       "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] could not convert <path>"
+      "skeleton": "caused by: com.github.junrar.exception.rarexception: java.io.eofexception"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
+      "container": "radarr",
       "count": 1,
-      "fingerprint": "c043783745bb",
-      "sample": "\u001b[1;31:40m[06:01:26][ERROR] Publisher automation failed for bad bug media|bobby jo and the appalachian alien apocalypse|6|2026-12-17",
+      "fingerprint": "b86b7c1a3cef",
+      "sample": "[v7.0.3.10918] NzbDrone.Mono.Disk.LinuxPermissionsException: Error setting group: ENOENT",
       "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for bad bug media|bobby jo and the appalachian alien apocalypse|<num>|<date>"
-    },
-    {
-      "baseline": null,
-      "container": "kapowarr",
-      "count": 1,
-      "fingerprint": "b18e24dca2b1",
-      "sample": "\u001b[1;31:40m[06:02:13][ERROR] Publisher automation failed for comixology|zero instance|4|2026-12-22",
-      "severity": "error",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][error] publisher automation failed for comixology|zero instance|<num>|<date>"
+      "skeleton": "[v7.<num>.<num>] nzbdrone.mono.disk.linuxpermissionsexception: error setting group: enoent"
     }
   ],
   "quiet": [
     {
-      "baseline": 85.5,
+      "baseline": 1435.0,
+      "container": "critical-mass",
+      "count": 0,
+      "fingerprint": "82f1df2d2f65",
+      "sample": "2026-12-21 07:34:30: \u274c \ud83d\udcca Scorecard journal write failed type=prediction err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); ",
+      "severity": "error",
+      "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=prediction err=scorecard maintenance lock <path>"
+    },
+    {
+      "baseline": 138.0,
+      "container": "netdata",
+      "count": 0,
+      "fingerprint": "2107195e439a",
+      "sample": "2026-12-22T02:01:56.617862Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
+      "severity": "error",
+      "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
+    },
+    {
+      "baseline": 60.0,
       "container": "critical-mass",
       "count": 0,
       "fingerprint": "66e5e147a739",
       "sample": "2026-12-20 14:37:01: \u274c \ud83d\udcca Scorecard journal write failed type=outcome err=Scorecard maintenance lock /app/data/updown/scorecard/.maintenance-lock still held after 120s (no readable owner metadata); if ",
       "severity": "error",
       "skeleton": "<ts>: \u274c \ud83d\udcca scorecard journal write failed type=outcome err=scorecard maintenance lock <path>"
-    }
-  ],
-  "scan": {
-    "containers_failed": [],
-    "containers_scanned": 46,
-    "containers_total": 46,
-    "high_cardinality": [],
-    "lines_matched": 13782,
-    "lines_read": 192272,
-    "signatures_total": 377,
-    "truncated": []
-  },
-  "spiking": [
-    {
-      "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 291,
-      "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[07:35:30][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
     },
     {
-      "baseline": 0.0,
+      "baseline": 48.0,
       "container": "sonarr",
-      "count": 280,
+      "count": 0,
       "fingerprint": "39069f455224",
       "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
       "severity": "warn",
       "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.notextended (<num> bytes)"
     },
     {
-      "baseline": 0.0,
+      "baseline": 48.0,
       "container": "sonarr",
-      "count": 280,
+      "count": 0,
       "fingerprint": "55b528497e1f",
       "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
       "severity": "error",
       "skeleton": "[v4.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
     },
     {
-      "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 280,
-      "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[07:35:30][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
-    },
-    {
-      "baseline": 10.0,
-      "container": "scoopspress",
-      "count": 184,
-      "fingerprint": "4798ff1f70e0",
-      "sample": "[Mon Dec 21 11:50:32.064863 2026] [php:warn] [pid 22:tid 22] [client 35.217.22.9:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90, referer: ",
-      "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>, referer: <url>"
-    },
-    {
-      "baseline": 14.0,
-      "container": "kapowarr",
-      "count": 167,
-      "fingerprint": "9dfcdf588b86",
-      "sample": "Traceback (most recent call last):",
-      "severity": "error",
-      "skeleton": "traceback (most recent call last):"
-    },
-    {
-      "baseline": 0.0,
+      "baseline": 16.0,
       "container": "sonarr",
-      "count": 93,
-      "fingerprint": "95a902660124",
-      "sample": "[Error] Sabnzbd: Downloading nzb for episode '[CBT] Gintama 151 [DVDrip 760x576 x264 FLAC]' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
-      "severity": "error",
-      "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
-    },
-    {
-      "baseline": 0.0,
-      "container": "sonarr",
-      "count": 93,
-      "fingerprint": "c52d93b2c84c",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release '[CBT] Gintama 151 [DVDrip 760x576 x264 FLAC]' from Indexer NzbPlanet (Prowlarr) to download queue.",
-      "severity": "warn",
-      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
-    },
-    {
-      "baseline": 0.0,
-      "container": "sonarr",
-      "count": 93,
-      "fingerprint": "d746d3ecb830",
-      "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
-      "severity": "error",
-      "skeleton": "[v4.<num>.<num>] nzbdrone.core.exceptions.releasedownloadexception: downloading nzb failed"
-    },
-    {
-      "baseline": 0.0,
-      "container": "sonarr",
-      "count": 93,
+      "count": 0,
       "fingerprint": "67cb04f05066",
       "sample": "---> NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
       "severity": "error",
       "skeleton": "---> nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
     },
     {
-      "baseline": 8.0,
+      "baseline": 16.0,
       "container": "sonarr",
-      "count": 93,
-      "fingerprint": "e75ce1720010",
-      "sample": "--- End of inner exception stack trace ---",
+      "count": 0,
+      "fingerprint": "95a902660124",
+      "sample": "[Error] Sabnzbd: Downloading nzb for episode '[CBT] Gintama 151 [DVDrip 760x576 x264 FLAC]' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
       "severity": "error",
-      "skeleton": "--- end of inner exception stack trace ---"
+      "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
     },
+    {
+      "baseline": 16.0,
+      "container": "sonarr",
+      "count": 0,
+      "fingerprint": "c52d93b2c84c",
+      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release '[CBT] Gintama 151 [DVDrip 760x576 x264 FLAC]' from Indexer NzbPlanet (Prowlarr) to download queue.",
+      "severity": "warn",
+      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
+    },
+    {
+      "baseline": 16.0,
+      "container": "sonarr",
+      "count": 0,
+      "fingerprint": "d746d3ecb830",
+      "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
+      "severity": "error",
+      "skeleton": "[v4.<num>.<num>] nzbdrone.core.exceptions.releasedownloadexception: downloading nzb failed"
+    }
+  ],
+  "scan": {
+    "containers_failed": [],
+    "containers_scanned": 45,
+    "containers_total": 45,
+    "high_cardinality": [],
+    "lines_matched": 14472,
+    "lines_read": 190334,
+    "signatures_total": 234,
+    "truncated": []
+  },
+  "spiking": [
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 87,
+      "count": 1638,
       "fingerprint": "9c5d6305b2fd",
-      "sample": "\u001b[1;31:40m[04:59:17][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
+      "sample": "\u001b[1;31:40m[07:06:25][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>remote end closed connection without response')': /api?mode=queue&output=json&apikey=<redacted>"
     },
     {
       "baseline": 0.0,
-      "container": "proxysql",
-      "count": 71,
-      "fingerprint": "7ada29ceece5",
-      "sample": "2026-12-21 07:43:11 MyHGC.cpp:324:get_random_MySrvC(): [ERROR] Hostgroup 10 has no servers available! Checking servers shunned for more than 1 second",
-      "severity": "error",
-      "skeleton": "<ts> myhgc.cpp<ip>get_random_mysrvc(): [error] hostgroup <num> has no servers available! checking servers shunned for more than <num> second"
+      "container": "kapowarr",
+      "count": 975,
+      "fingerprint": "512bc9539252",
+      "sample": "\u001b[1;31:40m[05:59:05][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
+    },
+    {
+      "baseline": 5.0,
+      "container": "kapowarr",
+      "count": 274,
+      "fingerprint": "5f87adda8786",
+      "sample": "\u001b[1;31:40m[07:34:12][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
     },
     {
       "baseline": 0.0,
       "container": "kapowarr",
-      "count": 54,
+      "count": 270,
+      "fingerprint": "16185a7aa503",
+      "sample": "\u001b[1;31:40m[07:34:12][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 144,
+      "fingerprint": "aa4df17ab706",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Adam.Strange.01.21/Adam Strange #01.cbr",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
+    },
+    {
+      "baseline": 16.0,
+      "container": "proxysql",
+      "count": 88,
+      "fingerprint": "e15ac48aee10",
+      "sample": "2026-12-22 10:46:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 386 , user kindrobot, query SELECT `ArtImage`.`id`, `ArtImage`.`createdAt`, `ArtImage`.`upda",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artimage`.`id`, `artimage`.`createdat`, `artimage`.`updatedat`, `artimage`.`filename`, `artimage`.`filetype`, `artimage`.`path`, `artimage`.`imagepath`, `artimage`.`artpr"
+    },
+    {
+      "baseline": 16.0,
+      "container": "proxysql",
+      "count": 87,
+      "fingerprint": "0307c55b574c",
+      "sample": "2026-12-22 10:46:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 391 , user kindrobot, query SELECT `Reward`.`id`, `Reward`.`createdAt`, `Reward`.`updatedAt`",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `reward`.`id`, `reward`.`createdat`, `reward`.`updatedat`, `reward`.`name`, `reward`.`slug`, `reward`.`description`, `reward`.`flavortext`, `reward`.`effect`, `reward`.`ic"
+    },
+    {
+      "baseline": 16.0,
+      "container": "proxysql",
+      "count": 85,
+      "fingerprint": "38c234a558d1",
+      "sample": "2026-12-22 10:46:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 389 , user kindrobot, query SELECT `Character`.`id`, `Character`.`createdAt`, `Character`.`u",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `character`.`id`, `character`.`createdat`, `character`.`updatedat`, `character`.`name`, `character`.`honorific`, `character`.`title`, `character`.`role`, `character`.`spec"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 73,
+      "fingerprint": "6c8b3d58f4a7",
+      "sample": "\u001b[1;31:40m[07:43:11][WARNING] The file/folder /content/Beano (1938)<REDACTED-BLOB>.pdf already exists; replacing with downloaded file",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] the file/folder <path>"
+    },
+    {
+      "baseline": 0.0,
+      "container": "komga",
+      "count": 66,
+      "fingerprint": "c4a56760173f",
+      "sample": "2026-12-22T07:36:42.657-08:00  WARN 1 --- [taskProcessor-2] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
+      "severity": "warn",
+      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
+    },
+    {
+      "baseline": 8.0,
+      "container": "kapowarr",
+      "count": 40,
       "fingerprint": "be33d366519a",
       "sample": "--- Logging error ---",
       "severity": "error",
@@ -307,256 +667,256 @@
     {
       "baseline": 0.0,
       "container": "proxysql",
-      "count": 45,
-      "fingerprint": "b55fd5e80411",
-      "sample": "2026-12-21 07:43:11 MySQL_Monitor.cpp:3446:monitor_ping(): [ERROR] Server mariadb-kindrobots2:3306 missed 3 heartbeats, shunning it and killing all the connections. Disabling other checks until the no",
-      "severity": "error",
-      "skeleton": "<ts> mysql_monitor.cpp<ip>monitor_ping(): [error] server mariadb-kindrobots2:<num> missed <num> heartbeats, shunning it and killing all the connections. disabling other checks until the node comes back online."
-    },
-    {
-      "baseline": 0.0,
-      "container": "proxysql",
-      "count": 44,
-      "fingerprint": "256cd3416fc7",
-      "sample": "2026-12-21 11:39:17 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 182 , user kindrobot, query",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query"
-    },
-    {
-      "baseline": 0.0,
-      "container": "proxysql",
-      "count": 43,
+      "count": 31,
       "fingerprint": "9119c28722e8",
-      "sample": "2026-12-21 11:22:43 MySQL_Variables.cpp:516:validate_charset(): [WARNING] Server doesn't support collation (255) utf8mb4_0900_ai_ci. Replacing it with the configured default (33) utf8_general_ci. Clie",
+      "sample": "2026-12-22 09:12:07 MySQL_Variables.cpp:516:validate_charset(): [WARNING] Server doesn't support collation (255) utf8mb4_0900_ai_ci. Replacing it with the configured default (33) utf8_general_ci. Clie",
       "severity": "warn",
       "skeleton": "<ts> mysql_variables.cpp<ip>validate_charset(): [warning] server doesn't support collation (<num>) utf8mb4_0900_ai_ci. replacing it with the configured default (<num>) utf8_general_ci. client <ip>"
     },
     {
-      "baseline": 4.0,
-      "container": "subtitles",
-      "count": 42,
-      "fingerprint": "581e297308ed",
-      "sample": "2026-12-21 07:35:52,072 - root                             (14fd99ad7b30) :  ERROR (utils:63) - BAZARR Error ('.bin' is not a valid video extension) trying to get video information for this file: /pc/",
-      "severity": "error",
-      "skeleton": "<ts> - root (<hex>) : error (utils:<num>) - bazarr error (<str> is not a valid video extension) trying to get video information for this file: <path>"
-    },
-    {
-      "baseline": 4.0,
-      "container": "KindRobots",
-      "count": 36,
-      "fingerprint": "3d84f1a8fd12",
-      "sample": "Operation rejected: {",
-      "severity": "other",
-      "skeleton": "operation rejected: {"
-    },
-    {
-      "baseline": 4.0,
-      "container": "KindRobots",
-      "count": 36,
-      "fingerprint": "bb9501289941",
-      "sample": "name: 'Error',",
-      "severity": "error",
-      "skeleton": "name: <str>,"
-    },
-    {
       "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 35,
-      "fingerprint": "2cdf70273bde",
-      "sample": "\u001b[1;31:40m[05:01:57][WARNING] GET request to https://getcomics.<REDACTED-BLOB>:tUUYphvH4X6d/VTxLFQHEw== returned with code 403",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request to <url> returned with code <num>"
-    },
-    {
-      "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 34,
-      "fingerprint": "533b40e055a2",
-      "sample": "\u001b[1;31:40m[05:59:49][WARNING] GET to https://metron.cloud/api/series/1249/ is rate limited; waiting the 5s it asked for",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get to <url> is rate limited; waiting the <num> it asked for"
-    },
-    {
-      "baseline": 0.0,
-      "container": "kapowarr",
-      "count": 34,
-      "fingerprint": "bdf55f360fff",
-      "sample": "\u001b[1;31:40m[06:02:10][WARNING] Refused by Cloudflare without a cf-mitigated: challenge header, so FlareSolverr was not asked. If this is a challenge, that header is what Kapowarr looks for.",
-      "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] refused by cloudflare without a cf-mitigated: challenge header, so flaresolverr was not asked. if this is a challenge, that header is what kapowarr looks for."
-    },
-    {
-      "baseline": 0.0,
-      "container": "proxysql",
-      "count": 33,
-      "fingerprint": "ba1505042c52",
-      "sample": "2026-12-21 07:44:04 mysql_connection.cpp:1571:handler(): [ERROR] Failed to mysql_real_connect() on 10:mariadb-kindrobots2:3306 , FD (Conn:72 , MyDS:72) , 2013: Lost connection to server at 'handshake:",
-      "severity": "error",
-      "skeleton": "<ts> mysql_connection.cpp<ip>handler(): [error] failed to mysql_real_connect() on <num>:mariadb-kindrobots2:<num> , fd (conn:<num> , myds:<num>) , <num>: lost connection to server at <str>, system error: <num>."
-    },
-    {
-      "baseline": 0.0,
-      "container": "proxysql",
-      "count": 28,
-      "fingerprint": "d558b7812f86",
-      "sample": "2026-12-21 07:43:21 MySQL_Session.cpp:4468:handler_again___status_CONNECTING_SERVER(): [ERROR] Max connect timeout reached while reaching hostgroup 10 after 10000ms . HG status: [{\"Bytes_recv\":\"487732",
-      "severity": "error",
-      "skeleton": "<ts> mysql_session.cpp<ip>handler_again___status_connecting_server(): [error] max connect timeout reached while reaching hostgroup <num> after <num> . hg status: [{<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str>:<str>,<str"
-    },
-    {
-      "baseline": 0.0,
-      "container": "kapowarr",
+      "container": "ubooquity",
       "count": 26,
-      "fingerprint": "6c8b3d58f4a7",
-      "sample": "\u001b[1;31:40m[07:36:06][WARNING] The file/folder /content/Hello Kitty Cinnamoroll (Unknown Year)/Hello Kitty and Friends - Cinnamoroll (2026) (digital) (Salem-Empire).cbr already exists; replacing with d",
+      "fingerprint": "71b2cffbb43c",
+      "sample": "WARNING: exception in archive constructor maybe file is encrypted or currupt",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] the file/folder <path>"
+      "skeleton": "warning: exception in archive constructor maybe file is encrypted or currupt"
     },
     {
       "baseline": 0.0,
-      "container": "explore",
-      "count": 20,
-      "fingerprint": "37efdbf11d8a",
-      "sample": "error 3: BadWindow (invalid Window parameter) request 20 minor 0 serial 443",
+      "container": "ubooquity",
+      "count": 26,
+      "fingerprint": "0daae14e602c",
+      "sample": "com.github.junrar.exception.RarException: badRarArchive",
       "severity": "error",
-      "skeleton": "error <num>: badwindow (invalid window parameter) request <num> minor <num> serial <num>"
+      "skeleton": "com.github.junrar.exception.rarexception: badrararchive"
+    },
+    {
+      "baseline": 0.0,
+      "container": "ubooquity",
+      "count": 26,
+      "fingerprint": "aa4ec05157ef",
+      "sample": "20261222 18:52:52 [Scanner thread] WARN  com.ubooquity.f.a - Could not open file: RarException: notRarArchive",
+      "severity": "warn",
+      "skeleton": "<hex> <ts> [scanner thread] warn com.ubooquity.f.a - could not open file: rarexception: notrararchive"
+    },
+    {
+      "baseline": 0.0,
+      "container": "ubooquity",
+      "count": 26,
+      "fingerprint": "360e9856f6a1",
+      "sample": "20261222 18:52:52 [Scanner thread] WARN  com.ubooquity.f.a - Failed to read file based on extension format, now checking file header",
+      "severity": "warn",
+      "skeleton": "<hex> <ts> [scanner thread] warn com.ubooquity.f.a - failed to read file based on extension format, now checking file header"
+    },
+    {
+      "baseline": 0.0,
+      "container": "ubooquity",
+      "count": 26,
+      "fingerprint": "fc1e7148605b",
+      "sample": "20261222 18:52:52 [Scanner thread] WARN  com.ubooquity.b.c - Could not read document metadata for file: /comics/Batman/Batman - Wayne Family Adventures (2021)/Batman - Wayne Family Adventures - Mini-E",
+      "severity": "warn",
+      "skeleton": "<hex> <ts> [scanner thread] warn com.ubooquity.b.c - could not read document metadata for file: <path>"
+    },
+    {
+      "baseline": 3.0,
+      "container": "radarr",
+      "count": 25,
+      "fingerprint": "aa426eb83d56",
+      "sample": "--- End of inner exception stack trace ---",
+      "severity": "error",
+      "skeleton": "--- end of inner exception stack trace ---"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 24,
+      "fingerprint": "0fdd328b5c75",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads: 18 file(s) could not be imported because their name matches more than one volume in the library, across 6 set(s) of competing volumes. Nothing in a fi",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: <num> file(s) could not be imported because their name matches more than one volume in the library, across <num> set(s) of competing volumes. nothing in a filename can separate these -- the library has more than one entry for the same run of com"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 24,
+      "fingerprint": "0c76e3b2dbce",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads:   7 file(s): Adam Strange (2004) [id 208]; Adam Strange (1990) [id 908]",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: <num> file(s): adam strange (<num>) [id <num>]; adam strange (<num>) [id <num>]"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 24,
+      "fingerprint": "c69ad01c145b",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads:   6 file(s): Ultimate Spider-Man (2000) [id 4595]; Ultimate Spider-Man (2024) [id 4596]; Ultimate Spider-Man (2012) [id 5447]",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: <num> file(s): ultimate spider-man (<num>) [id <num>]; ultimate spider-man (<num>) [id <num>]; ultimate spider-man (<num>) [id <num>]"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 24,
+      "fingerprint": "01e246332c08",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads:   2 file(s): Azrael (1995) [id 1639]; Azrael (2009) [id 5581]",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: <num> file(s): azrael (<num>) [id <num>]; azrael (<num>) [id <num>]"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 24,
+      "fingerprint": "64b903bd47dd",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads:   1 file(s): Hell Her Way (2024) [id 1622]; Hell Her Way (2023) [id 5958]",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: <num> file(s): hell her way (<num>) [id <num>]; hell her way (<num>) [id <num>]"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 24,
+      "fingerprint": "19f1c5fc01ba",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads:   1 file(s): Catwoman (1993) [id 28]; Catwoman (2018) [id 32]; Catwoman (2022) [id 44]; Catwoman (2011) [id 1741]",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: <num> file(s): catwoman (<num>) [id <num>]; catwoman (<num>) [id <num>]; catwoman (<num>) [id <num>]; catwoman (<num>) [id <num>]"
+    },
+    {
+      "baseline": 0.0,
+      "container": "kapowarr",
+      "count": 24,
+      "fingerprint": "d3033380d7a1",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads:   1 file(s): Vampirella Strikes (2013) [id 5126]; Vampirella Strikes (2022) [id 5127]",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: <num> file(s): vampirella strikes (<num>) [id <num>]; vampirella strikes (<num>) [id <num>]"
+    },
+    {
+      "baseline": 0.0,
+      "container": "yac",
+      "count": 24,
+      "fingerprint": "e2d775e155cd",
+      "sample": "WARN  2026-12-23T05:09:39.129 QIODevice::write (QTcpSocket): device not open",
+      "severity": "warn",
+      "skeleton": "warn <ts> qiodevice<ip>write (qtcpsocket): device not open"
     }
   ],
   "top": [
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3850,
+      "count": 3851,
       "fingerprint": "7f642122dd3d",
-      "sample": "[vist#0:0/h264 @ 0x14b1d4eb9480] [dec:h264 @ 0x14b1d4e9d640] Error submitting packet to decoder: Invalid data found when processing input",
+      "sample": "[vist#0:0/h264 @ 0x152f060b9480] [dec:h264 @ 0x152f0609d640] Error submitting packet to decoder: Invalid data found when processing input",
       "severity": "error",
       "skeleton": "[vist#<num>:<num>/h264 @ <hex>] [dec:h264 @ <hex>] error submitting packet to decoder: invalid data found when processing input"
     },
     {
       "baseline": null,
       "container": "jellyfin",
-      "count": 3849,
+      "count": 3850,
       "fingerprint": "0adacf397c67",
-      "sample": "[h264 @ 0x14b1d4ecf500] Error splitting the input into NAL units.",
+      "sample": "[h264 @ 0x152f060cf500] Error splitting the input into NAL units.",
       "severity": "error",
       "skeleton": "[h264 @ <hex>] error splitting the input into nal units."
     },
     {
       "baseline": null,
-      "container": "proxysql",
-      "count": 619,
-      "fingerprint": "010ce32319d5",
-      "sample": "2026-12-21 07:30:34 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 6 , user kindrobot, query SELECT `ChatMessage`.`id`, `ChatMessage`.`threadId` FROM `ChatMess",
+      "container": "kapowarr",
+      "count": 1638,
+      "fingerprint": "9c5d6305b2fd",
+      "sample": "\u001b[1;31:40m[07:06:25][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `chatmessage`.`id`, `chatmessage`.`threadid` from `chatmessage` left join `chatthread` as `j0` on (`j0`.`id`) = (`chatmessage`.`threadid`) where (`chatmessage`.`sender` = "
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>remote end closed connection without response')': /api?mode=queue&output=json&apikey=<redacted>"
+    },
+    {
+      "baseline": null,
+      "container": "kapowarr",
+      "count": 975,
+      "fingerprint": "512bc9539252",
+      "sample": "\u001b[1;31:40m[05:59:05][WARNING] GET request failed for url https://comicvine.gamespot.<REDACTED-BLOB>.jpg (ConnectionTimeoutError: Connection timeout to host https://comicvine.gamespot.<REDACTED-BLOB>.j",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] get request failed for url <url> (connectiontimeouterror: connection timeout to host <url> retrying for round <num>..."
+    },
+    {
+      "baseline": null,
+      "container": "scoopspress",
+      "count": 366,
+      "fingerprint": "6497ddc377f6",
+      "sample": "[Tue Dec 22 07:21:30.307170 2026] [php:warn] [pid 21:tid 21] [client 109.65.51.45:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90",
+      "severity": "warn",
+      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>"
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 398,
+      "count": 339,
       "fingerprint": "a9cfc33818b3",
-      "sample": "2026-12-21 07:31:17 MySQL_Thread.cpp:5216:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:56814 , user 'kindrobot' , hostgroup 10 , connection 0",
+      "sample": "2026-12-22 10:45:58 MySQL_Thread.cpp:5216:ProcessAllSessions_Healthy0(): [WARNING] Closing unhealthy client connection 172.21.0.1:45886 , user 'kindrobot_migrate' , hostgroup 30 , connection 35208",
       "severity": "warn",
       "skeleton": "<ts> mysql_thread.cpp<ip>processallsessions_healthy0(): [warning] closing unhealthy client connection <ip> , user <str> , hostgroup <num> , connection <num>"
     },
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 291,
+      "count": 274,
       "fingerprint": "5f87adda8786",
-      "sample": "\u001b[1;31:40m[07:35:30][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
+      "sample": "\u001b[1;31:40m[07:34:12][WARNING] Unable to add indexer download; fail_reason=\"This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.\"",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] unable to add indexer download; fail_reason=<str>"
     },
     {
       "baseline": null,
-      "container": "sonarr",
-      "count": 280,
-      "fingerprint": "39069f455224",
-      "sample": "[Warn] HttpClient: HTTP Error - Res: HTTP/2.0 [GET] https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>: 510.NotExtended (1983 bytes)",
-      "severity": "warn",
-      "skeleton": "[warn] httpclient: http error - res: http/<num> [get] <url> <num>.notextended (<num> bytes)"
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 280,
-      "fingerprint": "55b528497e1f",
-      "sample": "[v4.0.20.3014] NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
-      "severity": "error",
-      "skeleton": "[v4.<num>.<num>] nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
-    },
-    {
-      "baseline": null,
       "container": "kapowarr",
-      "count": 280,
+      "count": 270,
       "fingerprint": "16185a7aa503",
-      "sample": "\u001b[1;31:40m[07:35:30][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
+      "sample": "\u001b[1;31:40m[07:34:12][WARNING] Failed to enqueue download: This release does not match the issue you asked for. Use Download anyway (next to Download) to add it regardless.",
       "severity": "warn",
       "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] failed to enqueue download: this release does not match the issue you asked for. use download anyway (next to download) to add it regardless."
     },
     {
       "baseline": null,
-      "container": "scoopspress",
-      "count": 184,
-      "fingerprint": "4798ff1f70e0",
-      "sample": "[Mon Dec 21 11:50:32.064863 2026] [php:warn] [pid 22:tid 22] [client 35.217.22.9:0] PHP Warning:  Undefined variable $enable_postal_code in <REDACTED-BLOB>.cf7sa.front.action.php on line 90, referer: ",
+      "container": "proxysql",
+      "count": 158,
+      "fingerprint": "010ce32319d5",
+      "sample": "2026-12-22 11:48:56 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 6 , user kindrobot, query SELECT `ChatMessage`.`id`, `ChatMessage`.`threadId` FROM `ChatMess",
       "severity": "warn",
-      "skeleton": "[<ts>] [php:warn] [pid <num>:tid <num>] [client <ip>] php warning: undefined variable $enable_postal_code in <redacted-blob>.cf7sa.front.action.php on line <num>, referer: <url>"
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `chatmessage`.`id`, `chatmessage`.`threadid` from `chatmessage` left join `chatthread` as `j0` on (`j0`.`id`) = (`chatmessage`.`threadid`) where (`chatmessage`.`sender` = "
     },
     {
       "baseline": null,
       "container": "kapowarr",
-      "count": 167,
-      "fingerprint": "9dfcdf588b86",
-      "sample": "Traceback (most recent call last):",
-      "severity": "error",
-      "skeleton": "traceback (most recent call last):"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 159,
-      "fingerprint": "993b76b9f7b7",
-      "sample": "2026-12-21 07:31:09 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 30 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtJob`.`status` FROM `ArtJob`",
+      "count": 144,
+      "fingerprint": "aa4df17ab706",
+      "sample": "\u001b[1;31:40m[07:03:16][WARNING] Orphaned downloads:     e.g. /app/temp_downloads/Adam.Strange.01.21/Adam Strange #01.cbr",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artjob`.`status` from `artjob` where `artjob`.`createdat` >= ? group by `artjob`.`status`"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 158,
-      "fingerprint": "dd842dcdbf48",
-      "sample": "2026-12-21 07:31:06 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 38 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtImage`.`serverName` FROM `A",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artimage`.`servername` from `artimage` where `artimage`.`createdat` >= ? group by `artimage`.`servername`"
-    },
-    {
-      "baseline": null,
-      "container": "proxysql",
-      "count": 149,
-      "fingerprint": "b154641729cb",
-      "sample": "2026-12-21 08:46:16 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 31 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtJob`.`status` FROM `ArtJob`",
-      "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artjob`.`status` from `artjob` where <num>=<num> group by `artjob`.`status`"
-    },
-    {
-      "baseline": null,
-      "container": "netdata",
-      "count": 139,
-      "fingerprint": "2107195e439a",
-      "sample": "2026-12-22T02:01:56.617862Z  WARN ThreadId(09) journal_registry::registry::monitor: 23: Failed to send file system event: receiver dropped (channel closed)",
-      "severity": "error",
-      "skeleton": "<ts> warn threadid(<num>) journal_registry<ip>registry<ip>monitor: <num>: failed to send file system event: receiver dropped (channel closed)"
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] orphaned downloads: e.g. <path>"
     },
     {
       "baseline": null,
       "container": "requests",
-      "count": 104,
+      "count": 110,
       "fingerprint": "b0b22d3dd961",
-      "sample": "2026-12-22T12:34:43.491Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 265411\",\"title\"",
+      "sample": "2026-12-23T12:34:35.298Z [error][Sonarr Scan]: Failed to process Sonarr media {\"errorMessage\":\"[TMDB] Failed to get TV show using the external TVDB ID: No show returned from API for ID 351587\",\"title\"",
       "severity": "error",
       "skeleton": "<ts> [error][sonarr scan]: failed to process sonarr media {<str>:<str>,<str>:<str>}"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 105,
+      "fingerprint": "6be9eac1d154",
+      "sample": "2026-12-22 10:46:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 388 , user kindrobot, query SELECT `ArtCollection`.`id`, `ArtCollection`.`createdAt`, `ArtCo",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artcollection`.`id`, `artcollection`.`createdat`, `artcollection`.`updatedat`, `artcollection`.`label`, `artcollection`.`description`, `artcollection`.`imagepath`, `artco"
+    },
+    {
+      "baseline": null,
+      "container": "proxysql",
+      "count": 97,
+      "fingerprint": "4e205a3337c1",
+      "sample": "2026-12-22 10:46:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 390 , user kindrobot, query SELECT `Scenario`.`id`, `Scenario`.`createdAt`, `Scenario`.`upda",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `scenario`.`id`, `scenario`.`createdat`, `scenario`.`updatedat`, `scenario`.`title`, `scenario`.`description`, `scenario`.`intros`, `scenario`.`userid`, `scenario`.`artima"
     },
     {
       "baseline": null,
@@ -569,71 +929,35 @@
     },
     {
       "baseline": null,
-      "container": "sonarr",
-      "count": 93,
-      "fingerprint": "95a902660124",
-      "sample": "[Error] Sabnzbd: Downloading nzb for episode '[CBT] Gintama 151 [DVDrip 760x576 x264 FLAC]' failed (https://prowlarr.acrocatranch.com/27/download?apikey=<REDACTED>",
-      "severity": "error",
-      "skeleton": "[error] sabnzbd: downloading nzb for episode <str> failed (<url>"
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 93,
-      "fingerprint": "c52d93b2c84c",
-      "sample": "[Warn] ProcessDownloadDecisions: Couldn't add release '[CBT] Gintama 151 [DVDrip 760x576 x264 FLAC]' from Indexer NzbPlanet (Prowlarr) to download queue.",
+      "container": "proxysql",
+      "count": 88,
+      "fingerprint": "e15ac48aee10",
+      "sample": "2026-12-22 10:46:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 386 , user kindrobot, query SELECT `ArtImage`.`id`, `ArtImage`.`createdAt`, `ArtImage`.`upda",
       "severity": "warn",
-      "skeleton": "[warn] processdownloaddecisions: couldn't add release <str> from indexer nzbplanet (prowlarr) to download queue."
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 93,
-      "fingerprint": "d746d3ecb830",
-      "sample": "[v4.0.20.3014] NzbDrone.Core.Exceptions.ReleaseDownloadException: Downloading nzb failed",
-      "severity": "error",
-      "skeleton": "[v4.<num>.<num>] nzbdrone.core.exceptions.releasedownloadexception: downloading nzb failed"
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 93,
-      "fingerprint": "67cb04f05066",
-      "sample": "---> NzbDrone.Common.Http.HttpException: HTTP request failed: [510:NotExtended] [GET] at [https://api.nzbplanet.<REDACTED-BLOB>.nzb&i=425756&<REDACTED-BLOB>]",
-      "severity": "error",
-      "skeleton": "---> nzbdrone.common.http.httpexception: http request failed: [<num>:notextended] [get] at [<url>"
-    },
-    {
-      "baseline": null,
-      "container": "sonarr",
-      "count": 93,
-      "fingerprint": "e75ce1720010",
-      "sample": "--- End of inner exception stack trace ---",
-      "severity": "error",
-      "skeleton": "--- end of inner exception stack trace ---"
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `artimage`.`id`, `artimage`.`createdat`, `artimage`.`updatedat`, `artimage`.`filename`, `artimage`.`filetype`, `artimage`.`path`, `artimage`.`imagepath`, `artimage`.`artpr"
     },
     {
       "baseline": null,
       "container": "proxysql",
-      "count": 92,
-      "fingerprint": "956ee5933c4e",
-      "sample": "2026-12-21 12:23:13 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 193 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `TextJob`.`status` FROM `TextJ",
+      "count": 87,
+      "fingerprint": "0307c55b574c",
+      "sample": "2026-12-22 10:46:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 391 , user kindrobot, query SELECT `Reward`.`id`, `Reward`.`createdAt`, `Reward`.`updatedAt`",
       "severity": "warn",
-      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `textjob`.`status` from `textjob` where <num>=<num> group by `textjob`.`status`"
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `reward`.`id`, `reward`.`createdat`, `reward`.`updatedat`, `reward`.`name`, `reward`.`slug`, `reward`.`description`, `reward`.`flavortext`, `reward`.`effect`, `reward`.`ic"
     },
     {
       "baseline": null,
-      "container": "kapowarr",
-      "count": 87,
-      "fingerprint": "9c5d6305b2fd",
-      "sample": "\u001b[1;31:40m[04:59:17][WARNING] Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'RemoteDisconnected('Remote end closed connection without respon",
+      "container": "proxysql",
+      "count": 85,
+      "fingerprint": "38c234a558d1",
+      "sample": "2026-12-22 10:46:08 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 389 , user kindrobot, query SELECT `Character`.`id`, `Character`.`createdAt`, `Character`.`u",
       "severity": "warn",
-      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] retrying (retry(total=<num>, connect=none, read=none, redirect=none, status=none)) after connection broken by <str>remote end closed connection without response')': /api?mode=queue&output=json&apikey=<redacted>"
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select `character`.`id`, `character`.`createdat`, `character`.`updatedat`, `character`.`name`, `character`.`honorific`, `character`.`title`, `character`.`role`, `character`.`spec"
     },
     {
       "baseline": null,
       "container": "radarr",
-      "count": 79,
+      "count": 78,
       "fingerprint": "508bdd381667",
       "sample": "[Error] DownloadedMovieImportService: Import failed, path does not exist or is not accessible by Radarr: /pc/miss_kitty/radarr/avengers.doomsday.2026.web.h264-rbb/. Ensure the path exists and the user",
       "severity": "error",
@@ -641,12 +965,66 @@
     },
     {
       "baseline": null,
+      "container": "kapowarr",
+      "count": 73,
+      "fingerprint": "6c8b3d58f4a7",
+      "sample": "\u001b[1;31:40m[07:43:11][WARNING] The file/folder /content/Beano (1938)<REDACTED-BLOB>.pdf already exists; replacing with downloaded file",
+      "severity": "warn",
+      "skeleton": "\u001b[<num>;<num>:<num>[<ts>][warning] the file/folder <path>"
+    },
+    {
+      "baseline": null,
+      "container": "netdata",
+      "count": 72,
+      "fingerprint": "24756dae8afd",
+      "sample": "time=2026-12-22T17:41:50.800-08:00 comm=spawn-unnamed source=collector level=warning tid=2593458  msg=\"SPAWN SERVER: child with pid 2593461 (request 1) exited with exit code 1: /usr/libexec/netdata/pl",
+      "severity": "warn",
+      "skeleton": "time=<ts> comm=spawn-unnamed source=collector level=warning tid=<num> msg=\"spawn server: child with pid <num> (request <num>) exited with exit code <num>: <path>"
+    },
+    {
+      "baseline": null,
       "container": "proxysql",
-      "count": 71,
-      "fingerprint": "7ada29ceece5",
-      "sample": "2026-12-21 07:43:11 MyHGC.cpp:324:get_random_MySrvC(): [ERROR] Hostgroup 10 has no servers available! Checking servers shunned for more than 1 second",
+      "count": 70,
+      "fingerprint": "b154641729cb",
+      "sample": "2026-12-22 11:48:56 MySQL_PreparedStatement.cpp:561:update_metadata(): [WARNING] Updating metadata for stmt 31 , user kindrobot, query SELECT COUNT(*) AS `_count$_all`, `ArtJob`.`status` FROM `ArtJob`",
+      "severity": "warn",
+      "skeleton": "<ts> mysql_preparedstatement.cpp<ip>update_metadata(): [warning] updating metadata for stmt <num> , user kindrobot, query select count(*) as `_count$_all`, `artjob`.`status` from `artjob` where <num>=<num> group by `artjob`.`status`"
+    },
+    {
+      "baseline": null,
+      "container": "komga",
+      "count": 66,
+      "fingerprint": "c4a56760173f",
+      "sample": "2026-12-22T07:36:42.657-08:00  WARN 1 --- [taskProcessor-2] org.apache.pdfbox.pdfparser.COSParser    : found wrong object number. expected [2] found [1]",
+      "severity": "warn",
+      "skeleton": "<ts> warn <num> --- [taskprocessor-<num>] org.apache.pdfbox.pdfparser.cosparser : found wrong object number. expected [<num>] found [<num>]"
+    },
+    {
+      "baseline": null,
+      "container": "kapowarr",
+      "count": 60,
+      "fingerprint": "9dfcdf588b86",
+      "sample": "Traceback (most recent call last):",
       "severity": "error",
-      "skeleton": "<ts> myhgc.cpp<ip>get_random_mysrvc(): [error] hostgroup <num> has no servers available! checking servers shunned for more than <num> second"
+      "skeleton": "traceback (most recent call last):"
+    },
+    {
+      "baseline": null,
+      "container": "jellyfin",
+      "count": 55,
+      "fingerprint": "88ae24b890c7",
+      "sample": "[03:02:31] [ERR] [61] Jellyfin.Server.Implementations.Trickplay.TrickplayManager: Error creating trickplay images.",
+      "severity": "error",
+      "skeleton": "[<ts>] [err] [<num>] jellyfin.server.implementations.trickplay.trickplaymanager: error creating trickplay images."
+    },
+    {
+      "baseline": null,
+      "container": "jellyfin",
+      "count": 55,
+      "fingerprint": "c1a1d19b3cee",
+      "sample": "MediaBrowser.Common.FfmpegException: ffmpeg image extraction failed for /usr/lib/jellyfin-ffmpeg/ffmpeg -loglevel error -threads 1 -i file:\"/personal/silas/video/vids/badfamilypov.25.06.28.the.best.st",
+      "severity": "error",
+      "skeleton": "mediabrowser.common.ffmpegexception: ffmpeg image extraction failed for <path>"
     }
   ],
   "version": 1,
