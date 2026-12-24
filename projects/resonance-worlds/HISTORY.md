@@ -70,3 +70,11 @@ Sixteen effects, three presets and their tests are built and open as a pull requ
 
 Holodeck PR #417 merged (716a14a2143908d174b91aa5abe149ec2adf48fc); latest-head Holodeck CI 51613566018 passed client-build and bootstrap-tests, branch removed. Sixteen registry effects, ambient/immersive/rave profiles, reduced flashing and silence behavior tested; author reported headless WebGL visual checks. Physical Quest frame rate and deployment remain unverified, not claimed.
 <!-- note:end t-010 -->
+
+## t-014 — DJ booths, console work and the dance floor
+
+<!-- note:begin t-014 -->
+Holodeck branch worker/resonance-dj-booth, head bfed34e. Booth, console work, walking, sets and the dance floor in packages/choreography, first dressed in the Abyssal Symphony. Unit suites, room service, typecheck and build pass here; the browser smoke runs on GitHub. No physical headset.
+
+Merged in holodeck as 08fb9c0 after the full browser check, which walks to the booth and asks Serendipity down on the page and in an emulated Quest. Not tried in a physical headset; frame time on a Quest 2 is not measured. How the next world dresses a booth is in docs/dj-booth.md there.
+<!-- note:end t-014 -->
