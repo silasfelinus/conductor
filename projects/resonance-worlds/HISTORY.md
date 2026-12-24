@@ -88,3 +88,9 @@ Built and pushed on holodeck branch worker/resonance-motion, with Sandbox Mode (
 
 Holodeck PR #414 merged at ce97f71a9f9ac80d63de4ce49ca1b9eb03b3c31b after latest-head 1fc24844 CI run 51631080586 completed bootstrap-tests and client-build successfully. Motion recognizers, registry, hand/page controls and sandbox verified by automated tests; slow-frame regression covered at 8–900 ms. Physical headset and frame rate not verified; per-world Abyssal activation remains t-011.
 <!-- note:end t-006 -->
+
+## t-008 — Sandbox Mode
+
+<!-- note:begin t-008 -->
+Prerequisites t-006 and t-007 verified done. Holodeck #414 delivered Motion sandbox preset, configurable emitter switches, color, size, trail, symmetry and inner timing in shared profiles, with page and tablet controls. Latest head 1fc24844 passed CI 51631080586 including browser smoke selecting the sandbox; merged ce97f71a9f9ac80d63de4ce49ca1b9eb03b3c31b. Available where world lists motion support; individual world integration is tracked separately. Physical XR not verified.
+<!-- note:end t-008 -->
