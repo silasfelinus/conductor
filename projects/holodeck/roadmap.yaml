@@ -2749,7 +2749,7 @@ tasks:
   - id: t-136
     milestone: m6
     title: "Audiobooks in the media library, with the place kept in step with Audiobookshelf"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-133]
@@ -2757,7 +2757,10 @@ tasks:
       The /pc/audiobooks folder is a library of covers, one tile per book however many files it is kept in. A book plays in VR and on the page with chapters, 30 second skips and speed, and starts and seeks without copying the whole file. With Audiobookshelf connected, its list supplies titles, covers and chapters, and the listener's place moves both ways. Each listener has their own place; one person's is never written to another's account. Without Audiobookshelf the folder still plays and Holodeck keeps the place. Physical headset evidence is separate from the emulator.
     note: >-
       Owner 2026-12-22 PT: "we need audiobook support for holodeck, preferably connected to audio bookshelf so we can sync playback. The folder is /pc/audiobooks".
-    updated: '2026-12-23T05:39:26Z'
+
+      Holodeck #323 merged 2026-12-23 (053619a). Audiobookshelf 3.0.1-compatible fixture and browser
+      smoke passed; no real server or physical headset was tested. Ferngrotto setup remains separate.
+    updated: '2026-12-24T01:56:38Z'
 
   - id: t-146
     milestone: m6
