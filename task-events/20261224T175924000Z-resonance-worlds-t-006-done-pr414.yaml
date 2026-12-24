@@ -1,0 +1,12 @@
+version: 1
+project: resonance-worlds
+task: t-006
+operation: done
+updated: '2026-12-24T17:59:24.000Z'
+note: >-
+  Holodeck PR #414 merged at ce97f71a9f9ac80d63de4ce49ca1b9eb03b3c31b after latest-head 1fc24844 CI run 51631080586 completed bootstrap-tests and client-build successfully. Motion recognizers, registry, hand/page controls and sandbox verified by automated tests; slow-frame regression covered at 8–900 ms. Physical headset and frame rate not verified; per-world Abyssal activation remains t-011.
+learning:
+  kind: software
+  stakes: reversible
+  lesson: >-
+    Preserve the first wide gesture pose and bound synthetic deltas so slower browser frames still recognize gather and release.
