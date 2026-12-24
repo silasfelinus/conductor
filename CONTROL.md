@@ -1133,3 +1133,11 @@ vendor API order fulfillment.
 
 ### wizbattle  (software)
 **Direction (Silas, 2026-12-22 PT):** New independent full game, first competitive Cube World offering inside Holodeck, set in Slime City / Superfamous. Fast multiplayer or bot FPS, VR and flat, maze-like arenas, cumulative match-only mutations after each death: transform contestants and grant powers and weapon upgrades including bouncing superballs, mines, turrets, support drones and fireballs. First to 5/10/20 or endless, big original effects, cosmetic-only permanent weapon colors and earned randomized collection, global saves and leaderboards. Reuse Holodeck runtime and Kind Robots shared identity/progression, keep original Cube World workouts intact. Main-game standard applies. No paid draws, new account, public deployment or publication authorized. [Design brief](projects/wizbattle/DESIGN-BRIEF.md), [roadmap](projects/wizbattle/roadmap.yaml), [master issue](https://github.com/silasfelinus/kind_robots/issues/7811).
+
+### resonance-worlds  (software)
+**Direction (Silas, 2026-12-23 PT):** Living music worlds in Holodeck, for VR and desktop, considerably beyond visualizers: the Abyssal Symphony (the reference world), the Faerie Frequency, Neon Neko Underground and an optional Dream Theatre, all on one shared Resonance Engine with the existing music effects moved onto it. Themed music players, Serendipity and Sabrina as resident DJs, motion magic, saveable profiles, rare events. Goal: his favorite place to listen to music, even with no intention of playing a game.
+**Notes:**
+- One music engine; no second visualizer. Integrated with Kind Band, not dependent on its training games.
+- Holodeck owns the city, the tablet's tabs and layout, hands and character rigs. Ask for changes there. Every world's way in is in Slime City from its first version.
+- 72 FPS on Quest 2 and at most three flashes a second come before more effects.
+- Reference: projects/resonance-worlds/DESIGN-BRIEF.md. [Master issue kind_robots#7830](https://github.com/silasfelinus/kind_robots/issues/7830).
