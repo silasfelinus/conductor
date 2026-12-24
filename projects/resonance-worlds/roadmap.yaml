@@ -1,0 +1,455 @@
+# Owner-directed independent project, 2026-12-23 PT. Holodeck is the runtime. Master issue kind_robots#7830.
+project: resonance-worlds
+kind: software
+goal: >-
+  Living music worlds in Holodeck, for VR and desktop, on one shared music engine: the Abyssal Symphony, the
+  Faerie Frequency, Neon Neko Underground and the optional Dream Theatre, so that Holodeck becomes Silas's
+  favorite place to listen to music.
+notes_from_silas: >-
+  2026-12-23 PT, with a full design: "I'd like to take this considerably beyond music visualizers." Music becomes
+  part of the physics, lighting, wildlife, architecture and magic of each world; enjoyable sitting still, with
+  more to discover when walking, dancing or interacting in VR. One shared Resonance Engine, with the existing
+  effects migrated "rather than maintaining two competing visualizer frameworks". "I'd establish this as a
+  dedicated Holodeck roadmap project, integrated with Kind Band but not dependent on its instrument-training
+  games." Abyssal Symphony is the reference world. Themed music players, Serendipity and Sabrina as resident
+  DJs, motion magic, saveable profiles, rare events. "The ultimate design goal: Holodeck should become my
+  favorite place to listen to music, even when I have absolutely no intention of playing a game." The whole
+  design, the audit and settled conflicts: DESIGN-BRIEF.md. The Holodeck project owns the city, the tablet's
+  tabs and layout, hands and the character rigs; ask it for changes there, do not fork them.
+milestones:
+  - id: m1
+    title: "PHASE 1: audit and the shared Resonance Engine"
+    weight: 10
+    status: in-progress
+  - id: m2
+    title: "PHASE 2: shared music player, tablet controls and saved profiles"
+    weight: 12
+    status: not-started
+  - id: m3
+    title: "PHASE 3: motion magic, chromatic color in the worlds, sandbox"
+    weight: 10
+    status: not-started
+  - id: m4
+    title: "PHASE 4: the Abyssal Symphony, the reference world"
+    weight: 16
+    status: not-started
+  - id: m5
+    title: "PHASE 5: Serendipity and Sabrina, resident DJs"
+    weight: 12
+    status: not-started
+  - id: m6
+    title: "PHASE 6: the Faerie Frequency"
+    weight: 11
+    status: not-started
+  - id: m7
+    title: "PHASE 7: Neon Neko Underground"
+    weight: 11
+    status: not-started
+  - id: m8
+    title: "PHASE 8: theatre screens and the Dream Theatre"
+    weight: 7
+    status: not-started
+  - id: m9
+    title: "PHASE 9: rare events, shared visits and performance"
+    weight: 6
+    status: not-started
+  - id: m10
+    title: "PHASE 10: Resonance Studio and custom effects"
+    weight: 5
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Project registration, whole design and ten-phase roadmap"
+    status: review
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      The design brief holds Silas's whole design, the audit of Holodeck's existing music effects and
+      the settled conflicts; the roadmap covers all ten phases with his finished-world list as the bar;
+      the project is registered and has one master issue.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-002
+    milestone: m1
+    title: "The Resonance Engine, with today's skies and pulse moved onto it"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      A pure, unit-tested package in Holodeck hears sub-bass, bass, mids, treble, beats with tempo and
+      position in the beat, separate low, mid and high percussion hits, all twelve pitch classes with
+      the leading note and octave levels, intensity, crescendos, drops, real changes of section, and
+      silence, each with a confidence where it can be wrong. Effects are declared in one registry, with
+      what they follow, their limits and their cost, and any room can reuse them. The sky, room light,
+      glowing trim and floor ripples run on it, and the old analyser is gone. The three-flashes-a-second
+      limit and brightness cap hold for every effect, sound keeps its one playback route, no microphone
+      is ever heard, and a browser that cannot listen shows ambient movement. Tested on synthetic music
+      with known notes, tempo and sections. Headset frame rate and timing are a handoff note, not a
+      gate.
+    note: >-
+      Brief sections 3, 9 and 11. Replaces the analyser of holodeck/t-105.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-003
+    milestone: m2
+    title: "One shared music player that plays on between rooms"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      The player that Holodeck has gains album artwork, favorites, a crossfade of chosen length, even
+      loudness between tracks, and play-on when walking between rooms, zones and in or out of VR, with
+      its queue, shuffle and repeat kept. Same authorized libraries, playlists and playback grants; no
+      second catalog or queue. The engine hears one steady source through a crossfade. Kind Band's Music
+      Manager can supply song information where it has it, and nothing breaks where it does not.
+    note: >-
+      Builds on docs/personal-music.md and docs/shared-media.md in Holodeck. Spotify cannot be a source.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-004
+    milestone: m2
+    title: "Effect profiles and the world's tablet page"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Four presets (Ambient relaxation, Immersive listening, Full psychedelic rave, Motion sandbox) and
+      the design's controls: visual intensity, motion sensitivity, bass response, particle density,
+      palette, creatures, environmental movement, locomotion, dance effects, resident DJ, theatre
+      screen, reduced flashing, reset. Profiles are saved to the account, with undo, like the Infinite
+      Gallery's setups, one current profile for each world. All of it fits two tablet pages at most,
+      with the same controls on the flat page.
+    note: >-
+      The tablet's tabs and layout belong to the Holodeck project (t-152 to t-154). Owner on the gallery
+      tablet: "15 pages is so unwieldy."
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-005
+    milestone: m2
+    title: "The physical music player every world builds on"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    acceptance: >-
+      One in-world player: art, track, progress, previous, play, next, volume, a shelf of playlists and
+      albums, worked by pointing, touching or clicking. Its body is swappable, so each world supplies
+      only a shape. A plain version stands in the old hall first.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-006
+    milestone: m3
+    title: "Motion emitters: hands, bodies and objects that make magic"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-004]
+    acceptance: >-
+      Hands, controllers, avatars and objects can carry an emitter. Recognised with tests on recorded
+      motion: sweeps, hands together and apart, circles, dancing, pointing, walking and stillness. Each
+      drives effects through the engine's registry, free or locked to the beat, and stillness gradually
+      gives the world back to itself. Desktop has a pointer and keyboard equivalent for each. Uses
+      Holodeck's hand tracking; never fires while the tablet is being worked.
+    note: >-
+      Waits also on Holodeck's hands work (holodeck/t-154 and the hands branch).
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-007
+    milestone: m3
+    title: "Chromatic color in the worlds: palettes, chords and a song's own look"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Each world has a palette that keeps the twelve notes' relationships. Chords mix their colors,
+      higher octaves are brighter and finer, and a song's long-run notes give it a look that is the same
+      each time it is played and different from another song's. Shown with at least ten different
+      pieces. Color never changes fast enough to flash, and shapes carry the meaning too, for
+      color-blind visitors.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-008
+    milestone: m3
+    title: "Sandbox Mode"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-007]
+    acceptance: >-
+      A place to play with light by moving, with no music: every emitter effect, its color, size,
+      persistence and symmetry chosen from the world's page, and a gentle inner beat that can be
+      switched on. Works in any world and saves as a profile.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-009
+    milestone: m4
+    title: "The Abyssal Symphony opens: the sanctuary, its way in and its console"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005]
+    acceptance: >-
+      A sanctuary to sit, stand or swim in: coral gardens, submerged ruins, shafts of light and far blue
+      water, alive with no music at all. Its entrance stands in Slime City, with its place on the Places
+      tab, from this first version. The crystalline seashell console plays music there. A declared
+      budget of draw calls, triangles and particles for Quest 2, with detail that steps down before the
+      frame rate does.
+    note: >-
+      Proposed entrance: The Long Drain in the Undertow. Start from the gallery's Oceanic Dream pieces
+      and approved whale.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-010
+    milestone: m4
+    title: "Abyssal: twelve ways the ocean hears the music"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-009]
+    acceptance: >-
+      At least twelve distinct effects from the registry, among them ripples through the water on bass,
+      slow swells on sub-bass, jellyfish on the beat, coral lit by the notes being played, fish schools
+      that change formation with the melody, plankton on treble, manta rays in time, ruins that light by
+      section, and a calm sea in silence. Each can be told apart by somebody watching. Ambient,
+      immersive and high-energy presets.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-011
+    milestone: m4
+    title: "Abyssal: six things your hands and body do"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-009]
+    acceptance: >-
+      At least six interactions, among them glowing trails behind the hands, gathering plankton, a
+      pushed ring of water, a vortex drawn in the air, pointing a school of fish, and creatures that
+      come to somebody who stays still.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-012
+    milestone: m4
+    title: "Abyssal: the Leviathan and two more events"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010]
+    acceptance: >-
+      A small event director with musical prerequisites, cooldowns and rarity. The Leviathan rises on a
+      sustained crescendo, passes overhead and scatters plankton. Two more events of the same weight.
+      Over a test album none is predictable and none repeats within its cooldown.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-013
+    milestone: m5
+    title: "Dance and choreography that follow the phrase"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Dance clips blend on the beat at any tempo from 60 to 180, change with bars, phrases, builds,
+      drops and sections, and do not visibly repeat across a whole album. Two styles, Serendipity's and
+      Sabrina's, with an intensity setting. Falls back to idling when the tempo is not certain.
+    note: >-
+      Uses the rigs of holodeck/t-082 and t-150 and existing animation clips; no second rig.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-014
+    milestone: m5
+    title: "DJ booths, console work and the dance floor"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013]
+    acceptance: >-
+      A booth any world can dress. The DJs work its console, react to visitors and to the music, play
+      solo or together, make their own entrances, and leave the booth to dance on the floor and come
+      back. Sabrina appears only for accounts that allow mature content; for others Serendipity plays
+      alone and nothing looks missing.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-015
+    milestone: m5
+    title: "Themed costumes for the first world, and how to add more"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014]
+    acceptance: >-
+      Serendipity and Sabrina each have an Abyssal costume from the modular wardrobe, true to their
+      settled looks, moving with the dances without breaking. The steps for the next world's costumes
+      are written down.
+    note: >-
+      Looks: projects/holodeck/CHARACTER-FOUNDRY.md.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-016
+    milestone: m6
+    title: "The Faerie Frequency opens: the glen, its way in, its altar and its music"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-011, t-012]
+    acceptance: >-
+      An enchanted wood that is alive in silence, with its entrance in Slime City from the first version
+      and the wooden altar with runes and crystals as its player. At least twelve distinct effects,
+      among them flowers that bloom on melodic notes, mushrooms that light in chromatic runs, fairies
+      between the trees, spores on percussion and ancient trees that wake on crescendos. Three presets,
+      within the Quest 2 budget.
+    note: >-
+      Proposed entrance: Overflow Wood, shared with Finders Keepers. Start from the gallery's
+      Bioluminescence pieces.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-017
+    milestone: m6
+    title: "Faerie: hands, the Fairy Gathering, costumes and booth"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-015, t-016]
+    acceptance: >-
+      At least six interactions, three events with the Fairy Gathering among them, a booth and both
+      costumes, and theatre screens as an option once t-020 is in.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-018
+    milestone: m7
+    title: "Neon Neko Underground opens: the club, its way in, its decks and its music"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-011, t-012, t-014]
+    acceptance: >-
+      A cyberpunk catgirl nightclub with a skyline, its entrance in Slime City from the first version
+      and working DJ decks as its player. At least twelve distinct effects, among them buildings as
+      frequency displays, a floor that pulses underfoot, holographic cats and dancers that follow
+      phrases, and lasers and particle formations on drops. Flash limits hold at the highest setting.
+      Three presets, within the Quest 2 budget.
+    note: >-
+      Proposed entrance: Chimera Heights, the Gene Riot Catgirls' turf.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-019
+    milestone: m4
+    title: "The Abyssal Symphony meets the finished-world list"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-011, t-012, t-015, t-020]
+    acceptance: >-
+      Checked line by line against section 10 of the brief: twelve effects, six interactions, three
+      events, player and booth, both costumes, three presets, optional screens, desktop and Quest 2.
+      What needs a person in a real headset is listed as a handoff note.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-020
+    milestone: m8
+    title: "Theatre screens for any world"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-009]
+    acceptance: >-
+      Floating screens, placed, sized and switched off from the world's page, for music videos, visual
+      albums and concerts from the authorized libraries. Built on the Infinite Gallery's screen engine.
+      The engine hears the film's sound, and the scenery round the screen answers it without pulling the
+      eye from it.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-021
+    milestone: m8
+    title: "The Dream Theatre"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020]
+    acceptance: >-
+      The optional fourth world: a seat, floating screens, reactive scenery and the retro-futuristic
+      hi-fi as its player, with its entrance in Slime City.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-022
+    milestone: m7
+    title: "Neon Neko: hands, the Neon Cat God, costumes and booth"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-015, t-018, t-020]
+    acceptance: >-
+      At least six interactions, three events with the Neon Cat God on a dramatic drop among them,
+      elaborate cyberpunk DJ outfits for both sisters, a booth, and theatre screens as an option.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-023
+    milestone: m9
+    title: "Rare events everywhere, with rarity you choose"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012, t-017, t-022]
+    acceptance: >-
+      One event director for all worlds: rarity from never to often, cooldowns across visits,
+      prerequisites from the engine, a reduced-effects version of each event, and no event at the same
+      place in the same song twice running.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-024
+    milestone: m9
+    title: "Visiting together: one song, one world, one Leviathan"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-023]
+    acceptance: >-
+      Visitors who may each open the track hear it in step and see the same section changes, colors and
+      events at the same moment; somebody who arrives late joins the world as it stands. Somebody
+      without access to the track sees the ambient world and is told why. No sound or analysis goes
+      through the server, only the event and its time.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-025
+    milestone: m9
+    title: "Speed on Quest 2 and desktop, measured"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019, t-017, t-022]
+    acceptance: >-
+      A speed test like the gallery's runs every world at every preset and names what to turn down.
+      Defaults for Quest 2 come from its numbers, with 72 frames a second as the floor.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-026
+    milestone: m10
+    title: "Resonance Studio: see what the engine hears, and tune it"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-025]
+    acceptance: >-
+      An admin page and in-world bench that shows the engine's signals live beside a playing track, and
+      edits which signal drives which effect, its strength, smoothing, palette and limits, with undo and
+      saved versions. Flash and budget limits cannot be edited away.
+    updated: '2026-12-24T02:45:00Z'
+  - id: t-027
+    milestone: m10
+    title: "Custom effects and new worlds without code"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-026]
+    acceptance: >-
+      A new effect is made in the Studio from existing shapes, movements, particles and signals, saved,
+      reused in any world and shared with the household. A small new world is put together that way as
+      the proof, and the steps are written down.
+    updated: '2026-12-24T02:45:00Z'
