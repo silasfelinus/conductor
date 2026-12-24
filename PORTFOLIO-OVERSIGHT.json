@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24T06:22:06.115699+00:00",
+  "generated_at": "2026-12-24T18:55:27.707010+00:00",
   "summary": {
     "status": "semantic-review-due",
     "roadmap_errors": 0,
-    "roadmap_warnings": 20,
+    "roadmap_warnings": 23,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
     "project_unresolved": null,
@@ -15,7 +15,7 @@
   "openai_scheduled_agent": {
     "overdue": true,
     "last_activity": "2026-12-06T10:01:07+00:00",
-    "hours_since": 428.35,
+    "hours_since": 440.91,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
@@ -35,24 +35,38 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-24T06:22:06.115705+00:00",
+    "generated_at": "2026-12-24T18:55:27.707014+00:00",
     "summary": {
       "roadmaps": 115,
       "active_projects": 11,
       "continuous_projects": 14,
       "playtest_projects": 23,
-      "tasks": 4062,
-      "ready": 199,
-      "waiting": 266,
-      "needs_human": 29,
-      "in_progress": 15,
-      "done": 3352,
+      "tasks": 4067,
+      "ready": 200,
+      "waiting": 227,
+      "needs_human": 30,
+      "in_progress": 13,
+      "done": 3396,
       "errors": 0,
-      "warnings": 20,
-      "info": 139
+      "warnings": 23,
+      "info": 140
     },
     "errors": [],
     "warnings": [
+      {
+        "severity": "warning",
+        "code": "SOFT_NEEDS_HUMAN",
+        "project": "alien-midwife",
+        "task": "t-025",
+        "message": "needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate."
+      },
+      {
+        "severity": "warning",
+        "code": "STALE_IN_PROGRESS",
+        "project": "checkmate-chaos",
+        "task": "t-028",
+        "message": "Task has remained review for 3 days."
+      },
       {
         "severity": "warning",
         "code": "POSSIBLY_UNNECESSARY_GATE",
@@ -80,6 +94,13 @@
         "project": "holodeck",
         "task": "t-039",
         "message": "Task has remained review for 4 days."
+      },
+      {
+        "severity": "warning",
+        "code": "STALE_IN_PROGRESS",
+        "project": "holodeck",
+        "task": "t-069",
+        "message": "Task has remained review for 3 days."
       },
       {
         "severity": "warning",
