@@ -613,6 +613,23 @@ tasks:
     claimed_by: 2026-12-24T093500Z-wizbattle-kind-robots-1c7f
     claimed_at: '2026-12-24T09:56:57Z'
     updated: '2026-12-24T09:56:57Z'
+  - id: t-038
+    milestone: m3
+    title: "Invite friends to a Holodeck room or a match by a link, no account needed"
+    status: done
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      Owner request, 2026-12-23 PT: "I should be able to invite friends to my room or wizbattle game in holodeck", and
+      "Guests from a link". The room's owner makes a link on the page or in a headset; a friend opens it, gives a name
+      and is in the room or the match, and reaches nothing that belongs to an account.
+    note: >-
+      How it works and what a guest can reach: Holodeck's docs/invites.md. Checked in CI with a second browser and an
+      emulated Quest. Not tried: two real people on two networks, or a real headset. Voice works only on one network.
+    updated: '2026-12-24T11:31:09Z'
+    implementation_pr: 'silasfelinus/holodeck#410'
   - id: t-015
     milestone: m6
     title: "Full gameplay, balancing and device QA"
