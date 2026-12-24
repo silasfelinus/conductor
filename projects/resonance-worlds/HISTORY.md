@@ -26,3 +26,13 @@ Built and pushed on holodeck branch worker/resonance-song-colors. Unit suite, ty
 
 Merged in holodeck pull request 399. Four world palettes with the twelve notes apart in each, chords of up to three notes mixed, low notes deep and broad and high ones bright and fine, and a look for each song (three colors and a twelve-petal flower), compared over fifteen pieces and the same on a replay. Colors cannot pass three flashes a second, by test. Note shapes and the flower carry it for color-blind visitors. Not tested on commercial recordings or a physical headset.
 <!-- note:end t-007 -->
+
+## t-003 — One shared music player that plays on between rooms
+
+<!-- note:begin t-003 -->
+Builds on docs/personal-music.md and docs/shared-media.md in Holodeck. Spotify cannot be a source.
+
+Implementation is up as a Holodeck pull request on branch worker/resonance-music-player, awaiting its browser check. Unit tests, room service tests, typecheck and build pass locally. Not tried in a physical headset.
+
+Merged into Holodeck. One player goes along from room to room, with artwork, favorites, queue, shuffle, repeat, crossfade and even loudness; see docs/music-player.md there. The physical player (t-005) should drive that same player. Every GitHub check passed. Not tried in a physical headset, on commercial recordings or on the real library. Kind Band's Music Manager is not built yet, so nothing is connected to it.
+<!-- note:end t-003 -->

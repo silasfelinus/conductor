@@ -101,8 +101,7 @@ tasks:
   - id: t-003
     milestone: m2
     title: "One shared music player that plays on between rooms"
-    status: review
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -112,11 +111,11 @@ tasks:
       its queue, shuffle and repeat kept. Same authorized libraries, playlists and playback grants; no
       second catalog or queue. The engine hears one steady source through a crossfade. Kind Band's Music
       Manager can supply song information where it has it, and nothing breaks where it does not.
-    note: |-
-      Builds on docs/personal-music.md and docs/shared-media.md in Holodeck. Spotify cannot be a source.
+    note: >-
+      Builds on docs/personal-music.md and docs/shared-media.md in Holodeck.
 
-      Implementation is up as a Holodeck pull request on branch worker/resonance-music-player, awaiting its browser check. Unit tests, room service tests, typecheck and build pass locally. Not tried in a physical headset.
-    updated: '2026-12-24T07:23:58+00:00'
+      Full history: projects/resonance-worlds/HISTORY.md#t-003
+    updated: '2026-12-24T10:32:31+00:00'
     claimed_by: 2026-12-24T063009Z-resonance-player-8c2e
     claimed_at: '2026-12-24T06:30:10Z'
   - id: t-004
@@ -143,7 +142,7 @@ tasks:
   - id: t-005
     milestone: m2
     title: "The physical music player every world builds on"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
