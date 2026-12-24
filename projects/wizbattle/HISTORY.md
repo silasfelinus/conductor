@@ -30,3 +30,10 @@ Merged in holodeck#371: a match is opened from the console, everybody else in th
 First part in holodeck#351: page and headset controls, 45 degree turns, calmer effects and a vignette with gentle comfort, emulated Quest smoke. holodeck#377: the tablet stays away in a match. Widened on 2026-12-24 to his P0 item; the tutorial moved to the Mutation Laboratory (t-020), verification across devices to t-019, mutations worked by hand to t-026.
 holodeck#382 (and #401 for its browser test), 2026-12-24: the whole display on every device, thumbs, controller, settings, wrist display, headset comfort. Already covers of t-019: matches open to everybody, headsets or screens, and a limit on real steps. Never tried on a real phone, tablet, controller or headset.
 <!-- note:end t-004 -->
+
+## t-036 — P0: a comfortable third person view, on a screen first and then in a headset
+
+<!-- note:begin t-036 -->
+Builds on t-004 (holodeck#382), t-018 (holodeck#383) and t-020 (holodeck#386) and merges after them.
+Done 2026-12-24. On a screen in holodeck#392, in a headset (the arena as a model on a table, the wearer never moved) in holodeck#395; how it works is in Holodeck's docs/wizbattle.md, Third person. Tried by tests, a test browser and an emulated headset; how it feels to people and the frame rate on a Quest 2 are for t-015.
+<!-- note:end t-036 -->

@@ -870,3 +870,10 @@ Owner 2026-12-23 PT: "Our assets tab needs to start with actual generatable item
 Owner 2026-12-23 PT: "As to powers: beast mode is boring and needs to be replaced. Is there a reason the growing effect looks like the city is shrinking instead of me growing? The cat summoning power is silly but we need something else. The web power and zip powers need finessing. I still have no idea why my left arm pulses but it looks like it should be interactive but isn't."
 Done 2026-12-24 in Holodeck #393 and #396: eyes rise and sink with size over a city that is never scaled, a round button on the left wrist for the big power, swing with catch rings and a reel, leap, ZIP as its own power, spare arms for beast mode and a black hole for the cats. The three pictures are on the media host. Tried in an emulated headset only: a real headset, Quest 2 frame rate and a real iPad are untested. Follow-ups open in Holodeck: #404 (catch pull, momentum) and #405 (web button beside the camera). Known: a toy trampoline does not lift somebody who is carried by the spare arms.
 <!-- note:end t-160 -->
+
+## t-159 — Controls in settings: a drawn map for every way to play, and gamepads and the keyboard that really play
+
+<!-- note:begin t-159 -->
+Owner 2026-12-23 PT: "In general we need a tab reachable in settings for control schemes. We should be supporting motion controls, keyboard, keyboard + mouse, and various gamepads. With nice visual schema mapping controls. You know, for a nice game."
+Merged as holodeck#387: Settings > Controls with a map for motion (controllers or bare hands), touch, keyboard, keyboard with mouse and gamepads in twelve places, and gamepad play from the same table. Not tried on a real gamepad, headset, Steam Deck or iPad.
+<!-- note:end t-159 -->
