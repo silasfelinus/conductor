@@ -409,7 +409,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -421,10 +421,20 @@ tasks:
       Scoped shared Blender optimizer material/UV preservation guard on worker/holodeck-t-015-texture-551059df (f55e43e320d794585ce260a280772e221276f5fd). Local Blender 4.3.2 actual textured fixture reduced 16128 to 9000 triangles, retained embedded image and UV; geometry-only regression test also passed. Texture paint, one-pass delivery and real catalog integration still outstanding; no host install or generation.
 
       Conductor #9307 merged dcbf39dcab2b056345b145c8a76a4c7b3442593e after all latest-head checks passed. Real Blender fixture and geometry-only regression passed; texture-preserving optimization is merged, not deployed. Remaining one-pass budget, painting, preview and catalog acceptance stay ready.
-    updated: '2026-12-23T23:56:16Z'
+
+      Infinite Gallery scenery (t-032), owner 2026-12-23: "Generate them". Merged: Conductor
+      #9326 (a ledger subject with a mesh3d block gets a model from its finished picture) and
+      #9327 (the relay writes runtime-v1 itself between jobs), Kind Robots #7827 (Admin steps
+      through every delivered model; one approval records the headset copy; the catalog gives
+      each ledger piece's key), Holodeck #362 (the gallery uses the approved ones, code-made
+      shapes until then). Ledger: projects/holodeck/art/GALLERY-MODELS-ROUND-1.yaml, picture
+      jobs 85093 to 85098, pending. Not yet live: the relay on Ferngrotto and the Kind Robots
+      deploy. Room for scenery from the third Quest 2 test: about 240k triangles and 78 draws
+      beside 36 screens; six full-size models stay under it (149k, 63 draws in the heaviest
+      museum view, counted, not measured). Left: owner approvals, then tuning on the real
+      models; still open here: budget class on the request, paint, review render.
+    updated: '2026-12-24T01:07:08Z'
     owner: worker
-    claimed_by: 2026-12-24T00:05:00Z-t015-ledger-meshes
-    claimed_at: '2026-12-23T23:56:16Z'
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
