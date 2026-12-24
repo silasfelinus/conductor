@@ -35,3 +35,10 @@ delivered original: old code gave byte-identical 47428646…; fixed code gives a
 closed 9,000-triangle mesh (0.06% open edges, 221,316 bytes). It was never
 recorded in Kind Robots. Regenerate to a new output directory and replace the
 unrecorded runtime-v1 folder's two files.
+
+## 2026-12-23: the relay does this itself (t-015)
+
+Between jobs the relay writes `runtime-v1/` into the delivery folder of every
+delivered model that has none, newest first, each tried once per relay start.
+Nothing needs running by hand; the command above is for a single re-made copy.
+The copy is still a candidate: Kind Robots serves it after an admin approves it.

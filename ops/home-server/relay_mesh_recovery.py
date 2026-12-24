@@ -8,9 +8,12 @@ from relay_mesh_delivery import deliver_validated_mesh, read_staged_candidate, _
 from pathlib import Path
 from relay_mesh_executor import MeshExecutor, MeshNativeExit, MeshReconciliationRequired, mesh_payload
 from relay_mesh_transport import MeshTransport
+from prepare_runtime_mesh import prepare as prepare_runtime_copy
 from relay_mesh_validation import BlenderMeshValidator, MeshRejected
 
 RETRY_DELAY_SECONDS = 60
+# Kind Robots looks for the headset copy here, inside the delivery folder (meshRuntime.ts).
+RUNTIME_VERSION = "runtime-v1"
 
 
 class MeshRecovery:
@@ -39,6 +42,41 @@ class MeshRecovery:
         self._progress_job = None
         self._log = log if log is not None else (lambda _message: None)
         self._release_check_at = 0.0
+        self._runtime_queue = None
+
+    def _prepare_next_runtime(self):
+        """Make one delivered model's headset copy (at most 10,000 triangles).
+
+        Runs between jobs, one model a turn, each tried once per relay start, so
+        deliveries from before this step catch up by themselves. The delivered
+        master is only read. A copy that cannot be made is logged and left: the
+        delivery stands without it, and nothing here approves or publishes.
+        """
+        blender = getattr(self.validator, "executable", None)
+        if blender is None or self.delivery_root is None:
+            return
+        try:
+            root = Path(self.delivery_root).resolve(strict=True)
+            if self._runtime_queue is None:
+                self._runtime_queue = sorted(
+                    (item.parent.name for item in root.glob("artjob-*-attempt-*/delivery.json")),
+                    key=lambda name: int(name.split("-")[1]))
+        except (OSError, ValueError):
+            return  # an offline share: look again next turn
+        while self._runtime_queue:
+            attempt = self._runtime_queue.pop()
+            output = root / attempt / RUNTIME_VERSION
+            if output.exists() or output.is_symlink():
+                continue
+            try:
+                receipt, _ = _json(_folder(root / attempt) / "delivery.json")
+                made = prepare_runtime_copy(root / attempt / "model.glb",
+                                            receipt["artifact"]["sha256"], blender, output)
+                self._log(f"mesh {attempt}: headset copy ready, {made['metrics']['triangles']} triangles")
+            except Exception as error:  # never let an optional copy stop the queue
+                self._log(f"mesh {attempt}: no headset copy ({type(error).__name__}: "
+                          f"{error if isinstance(error, ValueError) else 'see host'})")
+            return
 
     def _release_if_terminal(self, lease, attempt):
         """Drop the reservation once the server holds a failure for this attempt.
@@ -159,6 +197,7 @@ class MeshRecovery:
         if reservation is None:
             self.staged = None
             self.delivered = None
+            self._prepare_next_runtime()
             return False
         attempt = reservation["attemptId"]
         if reservation["owner"] != lease.owner or (self.staged == attempt and self.delivery_root is None):
@@ -256,6 +295,8 @@ class MeshRecovery:
         lease.clear_mesh_reservation(attempt, reconciled=True)
         self.staged = None
         self.delivered = None
+        if self._runtime_queue is not None:
+            self._runtime_queue.append(attempt)
 
 
 class MeshSetupMissing(FileNotFoundError):
