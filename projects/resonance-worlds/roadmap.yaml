@@ -20,7 +20,7 @@ milestones:
   - id: m1
     title: "PHASE 1: audit and the shared Resonance Engine"
     weight: 10
-    status: in-progress
+    status: done
   - id: m2
     title: "PHASE 2: shared music player, tablet controls and saved profiles"
     weight: 12
@@ -74,8 +74,7 @@ tasks:
   - id: t-002
     milestone: m1
     title: "The Resonance Engine, with today's skies and pulse moved onto it"
-    status: review
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -94,13 +93,15 @@ tasks:
       Brief sections 3, 9 and 11. Replaces the analyser of holodeck/t-105.
 
       Implementation in holodeck#376, awaiting its checks. 1,190 unit tests, typecheck and build pass locally.
-    updated: '2026-12-24T04:06:00Z'
+
+      Merged as holodeck 5499514 with every check green, the browser check included. Not tested on commercial recordings or a physical headset. Those are handoff notes in docs/resonance-engine.md.
+    updated: '2026-12-24T06:04:12+00:00'
     claimed_by: 2026-12-24T032000Z-resonance-engine-5b7d
     claimed_at: '2026-12-24T02:25:37Z'
   - id: t-003
     milestone: m2
     title: "One shared music player that plays on between rooms"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -117,7 +118,7 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Effect profiles and the world's tablet page"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -166,7 +167,7 @@ tasks:
   - id: t-007
     milestone: m3
     title: "Chromatic color in the worlds: palettes, chords and a song's own look"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
@@ -253,7 +254,7 @@ tasks:
   - id: t-013
     milestone: m5
     title: "Dance and choreography that follow the phrase"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible

@@ -29,3 +29,9 @@ Done in holodeck #348. Squares of 2, 2.5 and 3 m, fitted to the headset's own bo
 Reuse controllerHands and trackedHands, telekinesis (packages/superfamous/loose.ts) for remote grab and the swept collision in packages/cube-world/toyCollision.ts. The shared-room move protocol has no physics and is not the base for this.
 Done in holodeck #348. Grabbing looks through what can be held with an early reject, not a spatial index: a job holds at most about 200 pieces. Volume is on or off for sound and for music. How a throw feels needs a physical headset.
 <!-- note:end t-004 -->
+
+## t-008 — Rubber duck arena and large-scale population on Quest 2
+
+<!-- note:begin t-008 -->
+Done in holodeck #379. Five jobs in a 1974 bathtub, among them one actual duck, with up to 326 ducks besides the wanted ones. The way in is a rubber duck as high as the circus tent at the end of the side street behind it, inside the hub, with a sign on the ring, a tile on the deck and ?visit=what-the-duck. Order changed by Silas, 2026-12-23 PT: "Start the ducks", ahead of the curio shop; t-007 stays open and is next. All five jobs were played to an end in Chromium and the first one in an emulated Quest 3. Not tried on a physical headset: frame rate, throw feel, comfort. Largest job about 300,000 triangles in some 55 draws. The duck counts and the Quest 2 column in brief section 5 are estimates until the duck steps of the gallery speed test have run on a Quest 2.
+<!-- note:end t-008 -->

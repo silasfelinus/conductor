@@ -822,3 +822,38 @@ Planned as three merges: the town with the portal and the games, then the cover 
 Owner 2026-12-23, to the suggestion that the city needed farmland and woods for the haystack and fairy hunts: "Add farm and woods".
 Holodeck #346 merged 2026-12-23. Both lie at the south end, either side of the zoo, where the sewers come out. `outskirts()` in holodeck packages/superfamous/outskirts.ts gives each place's entrance: where a player stands and looks, the way in, and the spots for the poster, medals, best and quick start. Both ways in are nailed shut until their hunt is built, which is Finders Keepers work. The place names and the look are made up there and may be changed by the owner. Not yet tried: a physical headset and the frame rate on a Quest 2.
 <!-- note:end t-151 -->
+
+## t-152 — Superpowers with pictures, on a Powers tab that the tablet opens on
+
+<!-- note:begin t-152 -->
+Owner 2026-12-23 PT: "We need superpowers, with pictures on a dedicated tab on the tablet. Primary tab, on by default for testing"
+Holodeck #364 (the Powers tab, first on the tablet, all twelve powers on) and #384 (two buttons on the page for powers without a keyboard) merged 2026-12-24. Pictures come from media images/holodeck/powers. Tested with unit tests and the emulated headset in CI. Not yet tried: a physical headset, a real iPad, the frame rate on a Quest 2.
+<!-- note:end t-152 -->
+
+## t-153 — The flat page: the headset's tablet beside a clear picture, and a tab to go to any place
+
+<!-- note:begin t-153 -->
+Owner 2026-12-23 PT: "Non-vr users should be given a flat interaction camera where they can teleport to different locations", "We should have access to the real in vr tablet outside, or at least have 1:1 parity", "We need a teleportation tab on the tablet anyway. We should be able to teleport to any main locale".
+Merged with silasfelinus/holodeck#372 (d7a8742), which was built on #369 and #365 and holds all of both. The browser run looked at the page at iPad, phone and computer size with every tab, tapped the floor to walk, and went to places by the tablet on the page and in an emulated Quest. The six place pictures are on the media host. No real iPad, phone or headset yet.
+<!-- note:end t-153 -->
+
+## t-154 — The tablet worked by hand while it is open, with the free hand doing the moving
+
+<!-- note:begin t-154 -->
+Owner 2026-12-23 PT: "Let's change movement options if we have a tablet open. Then we should be able to navigate the tablet with the hand by using motion controls and buttons".
+Merged as silasfelinus/holodeck#372 (d7a8742), which also carries the whole of #369 (t-153) and #365. Emulated Quest 2 and 3: the stick, trigger and X of the hand that holds it, a fingertip of the other, whose stick walks and turns, and hanging over the city; no physical headset, frame rate or real touch yet. The playback timeline cannot be reached by the highlight, only by pointing or touch.
+<!-- note:end t-154 -->
+
+## t-155 — One pair of hands: a drawn mesh hand for controllers and bare hands, and bare hands that work everywhere
+
+<!-- note:begin t-155 -->
+Owner 2026-12-23 PT: "We also need hand tracking. We even sometimes see a hand tracked model before the glove activates that looks better than the glove. Maybe a visual representation of a mesh? I don't know but I'd love it for hand models".
+Merged 2026-12-24 (holodeck#373, kind_robots#7828). One pair of hands for controllers and bare hands: mesh (default), smooth, bones or glove. Bare hands press, hold, walk, teleport, turn and open the tablet. Checked by unit tests and an emulated Quest 3 only; a physical headset, the Quest 2 frame rate and how readily real hands make the gestures are untested.
+<!-- note:end t-155 -->
+
+## t-157 — In a game both thumbsticks clicked together are the tablet, and B and Y open nothing
+
+<!-- note:begin t-157 -->
+Owner 2026-12-23 PT, after a match of WizBattle: "we need to block the x button triggering menu when playing a game.  Maybe we change tablet inside games to toggle  to l and r 3 at same time?" Holodeck branch worker/holodeck-tablet-in-games-8e21.
+Merged as silasfelinus/holodeck#377 (a2c5f3d). Emulated Quest 2 in a WizBattle match, in the couch's flight and on Boot Hill; the city's games, the hunt, the hero stage and the screens by reading only; no physical headset yet.
+<!-- note:end t-157 -->

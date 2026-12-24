@@ -15,3 +15,11 @@ every note and checks it byte-for-byte against what the roadmap recorded.
 First part in holodeck#351: six weapons, superballs, fireballs, mines, turrets, buddies, guard, dash, 34 mutations, caps and owner attribution. Left: tuning from real play and the extreme stacked builds that turns up.
 holodeck#370, after the owner's first match in a headset (2026-12-24): nothing pays only once its owner is out (Volatile removed), sizes that change during a round and move the wearer's own eyes, shots up to 1.7 m wide, ten new powers including the Bowling Gland weapon, 43 mutations, 7 weapons, 18 combos. Each measured against plain bots; everything stacked on eight bots stays in bounds. Not yet seen in a real headset; that belongs to t-015.
 <!-- note:end t-006 -->
+
+## t-008 — Multiplayer transport, lobby and reconnect
+
+<!-- note:begin t-008 -->
+t-003 and t-005 are done. The match runs from plain JSON state and checked inputs at 60 steps a second, ready for the room service; see docs/wizbattle.md in Holodeck.
+Implementation on Holodeck branch worker/wizbattle-t-008-multiplayer: matches between people run by the room service, on the page and in a headset.
+Merged in holodeck#371: a match is opened from the console, everybody else in the room is told, one press joins. The room service runs it; how it works is in Holodeck's docs/wizbattle.md, Among people. Tested by simulated lines, two real sockets and a CI browser with an emulated Quest beside a page. Not tested: two real people, or a real headset among people (t-019, t-015).
+<!-- note:end t-008 -->
