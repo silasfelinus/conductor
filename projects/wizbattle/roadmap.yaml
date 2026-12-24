@@ -277,6 +277,25 @@ tasks:
     depends_on: [t-012, t-013]
     acceptance: >-
       Register 12+ original live achievements, daily/weekly/evergreen quests, cosmetic collection scrapbook with locked entries and discovery/match histories, player customization and persistent settings; shared registries not forks. Award tests, dedup, settings mute/reduced motion/high contrast/text, reset confirmation and cross-device restore. Distinct win/loss/stalemate/endless outcomes.
+  - id: t-017
+    milestone: m2
+    title: "Summons, traps, and which button plants them"
+    status: done
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-008]
+    acceptance: >-
+      Owner's asks after his first match in a headset (2026-12-24): a summon like a gelatinous cube that is slow and
+      low and explodes if shot or touched; traps on a floor or a wall, triggered when somebody moves past; and mines
+      he had in a headset and could not work out how to use. The headset says which button, when it matters.
+    note: >-
+      Merged in holodeck#378. Gelatinous Cube, Mouth Trap, combos Bouncy Castle and Dragon Breath; one button plants
+      whatever has been ready longest; PRESS X on the first of a kind and as the next round begins, a label over the
+      left hand until one is planted, buttons named on the panel. Each measured against plain bots. Not yet seen in a
+      real headset (t-015).
+    updated: '2026-12-24T05:58:19Z'
+    implementation_pr: 'silasfelinus/holodeck#378'
   # The Mutation Mayhem Update (Silas, 2026-12-23 PT). His whole design, word for word, is in
   # MUTATION-MAYHEM.md; the section numbers below are his. P0 to P3 are his priorities.
   - id: t-018
