@@ -1,11 +1,8 @@
-# One master issue per first-tier project. Paused projects can keep theirs.
-# Umbrella issues use conductor:skip to prevent task imports.
-# Daily Dream Workshop members use dream-cycle.
-# Never close one from a single engineering PR; use Refs, not Closes.
-# Keep issue URLs and release gates after playtest.
-# Continuous projects keep a closed issue of record.
-# keep_master_issue_open (project-overrides.yaml) stops playtest sync re-closing a reopen.
-# Conductor owns tasks, dependencies, status and gates.
+# One master issue per first-tier project; paused may keep theirs.
+# Umbrellas: conductor:skip. Dream Workshop members: dream-cycle.
+# Engineering PRs use Refs, not Closes; retain URLs/gates after playtest.
+# Continuous: closed issue of record. keep_master_issue_open prevents re-close.
+# Conductor owns coordination.
 master_issues:
   animation-manager: https://github.com/silasfelinus/kind_robots/issues/4877
   bespoke-abode: https://github.com/silasfelinus/kind_robots/issues/6143
@@ -54,3 +51,5 @@ master_issues:
   zuzu-shifting-lands: https://github.com/silasfelinus/kind_robots/issues/3917
   essentialize: https://github.com/silasfelinus/kind_robots/issues/7626
   wizbattle: https://github.com/silasfelinus/kind_robots/issues/7811
+  second-place: https://github.com/silasfelinus/kind_robots/issues/7825
+
