@@ -256,6 +256,9 @@ tasks:
     depends_on: [t-008, t-012]
     acceptance: >-
       Server-issued validated match receipts and per-ruleset/version records; ranked XR/flat/assists and custom/bot scores separated. Include global and friends boards, win/loss/score stats, anti-cheat sanity checks, replay protection, pagination and privacy; test forged and duplicate results.
+    note: >-
+      The room service has a store for any game's boards since holodeck #390: `apps/room-service/game-records.ts`, one best
+      row per person or pair, only for people who may be in the room, and a name can come off. Finders Keepers uses it.
   - id: t-014
     milestone: m5
     title: "Shared game standard: achievements, quests and scrapbook"
