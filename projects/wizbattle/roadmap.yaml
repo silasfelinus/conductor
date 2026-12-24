@@ -112,7 +112,7 @@ tasks:
   - id: t-004
     milestone: m7
     title: "P0: the whole screen for a battle, touch, gamepad and headset comfort"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -131,7 +131,13 @@ tasks:
       away in a match. Widened on 2026-12-24 to his P0 item; the tutorial moved to the
       Mutation Laboratory (t-020), verification across devices to t-019, mutations worked by
       hand to t-026.
-    updated: '2026-12-24T06:04:10Z'
+
+      holodeck#382 (and #401 for its browser test), 2026-12-24: the whole display on every
+      device, thumbs, controller, settings, wrist display, headset comfort. Already covers of
+      t-019: matches open to everybody, headsets or screens, and a limit on real steps. Never
+      tried on a real phone, tablet, controller or headset.
+    updated: '2026-12-24T09:33:04Z'
+    implementation_pr: 'silasfelinus/holodeck#382'
   - id: t-005
     milestone: m2
     title: "Stacking mutation draft and body transformation engine"
