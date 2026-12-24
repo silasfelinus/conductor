@@ -567,8 +567,8 @@ tasks:
     claimed_at: '2026-12-12T20:07:34.027Z'
   - id: t-027
     title: "Save the Plumber Maker: playable level editor, saves, sharing, ratings, Mario Maker and Geometry Dash parity"
-    status: claimed
-    updated: '2026-12-24T09:59:27Z'
+    status: done
+    updated: '2026-12-24T10:42:17Z'
     stakes: reversible
     passes: 0
     source_issue: "silasfelinus/kind_robots#4347"
@@ -645,10 +645,25 @@ tasks:
       depends_on, so resolve_deps releases this task when t-025 is done. Work in place is
       preserved; resume from the latest paragraph above. If Silas lifts the hold sooner,
       remove t-025 from depends_on and set status ready.
+
+      Closed 2026-12-24 PT. KR #7853 (merged dff0302c, live at kindrobots.org, migration
+      20261224100000_plumber_hosted_courses applied) finishes the four slices: 38 gadgets and
+      course rules, linked-pipe sub-areas, region tools, touch and controller editing, a route
+      and softlock check, and account courses with versions, copies, search, runs, reports,
+      moderation and publishing on a clear the server replays. Public release stays OFF:
+      PLUMBER_COURSES_PUBLIC is unset and turning it on is Silas's own later decision.
+      Evidence: utils/scripts/verifyPlumberMaker.test.ts (editor, runtime, imports, proofs),
+      the requests of cypress/e2e/api/plumber-courses.cy.ts against a local server with the
+      switch off and on, browser checks at 1440, 768 and 390 px with touch and keyboard, and a
+      shared course opened on the live site. Not checked: a physical phone or controller, and
+      an account save on the live site. Parity table: kind_robots docs/save-plumber-maker-
+      capability-audit.md. Optional backlog, nonblocking: builder-wired switches and triggers,
+      clear conditions, saved object groups, multi-stretch auto-scroll, following builders.
     depends_on: []
     owner: worker
     claimed_by: 20261224T0645Z-plumber-t027-maker-k7
     claimed_at: '2026-12-24T09:59:27Z'
+    implementation_pr: 'silasfelinus/kind_robots#7853'
   - id: t-030
     milestone: m2
     title: "Add one water-traversal fixture that runs every heroine and the speed-route pilot through Tidecoat swimming"
