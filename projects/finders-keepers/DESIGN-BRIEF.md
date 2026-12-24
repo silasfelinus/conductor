@@ -182,16 +182,21 @@ The fairy glen might appear to stretch for miles, but every interactive object s
 
 Difficulty changes the nature of the search, not just the timer.
 
-| Difficulty | Targets | Distractors | Time target |
-| --- | --- | --- | --- |
-| Tutorial | 1–3 | 10–20 | Unlimited |
-| Easy | 3–5 | 30–60 | 3 min |
-| Normal | 5–8 | 80–150 | 3 min |
-| Hard | 8–12 | 150–300 | 2–3 min |
-| Expert | 10–15 | 300–500 | 2 min |
-| Unreasonable | 15+ | 500+ | Variable |
+| Difficulty | Targets | Distractors in the design | On Quest 2 (estimate) | Time target |
+| --- | --- | --- | --- | --- |
+| Tutorial | 1–3 | 10–20 | 10–20 | Unlimited |
+| Easy | 3–5 | 30–60 | 30–60 | 3 min |
+| Normal | 5–8 | 80–150 | 80–150 | 3 min |
+| Hard | 8–12 | 150–300 | 150–240 | 2–3 min |
+| Expert | 10–15 | 300–500 | 300–330 | 2 min |
+| Unreasonable | 15+ | 500+ | 500 at most, after a measurement | Variable |
 
 These are initial balancing targets. Actual object counts must be tested on Quest 2.
+
+**Agent note, 2026-12-24.** The Quest 2 column is an estimate and not a measurement: no headset has run it yet. It comes
+from what the largest duck job draws (t-008, holodeck #379): 335 ducks and the bath round them are about 300,000
+triangles in some 55 draws, with copies of one mesh and a plainer mesh for ducks under others. Holodeck's gallery speed
+test now ends with 100, 200, 300, 500 and 900 ducks by themselves. One run on a Quest 2 replaces the column.
 
 Modifiers: similar-looking objects, smaller targets, partial concealment, moving objects, subtle differences in
 patterns, multiple required attributes and increasingly cryptic clues. A duck challenge could go from finding a
@@ -368,7 +373,7 @@ mean hundreds of continuously simulated rigid bodies.
 | Verified scores | Sprint runs, bests and leaderboard in `apps/room-service` | A hunt replay format |
 | Seated and reach options | `packages/cube-world/comfort.ts`, `xrFit.ts` | Play-space size and boundary |
 | Many copies of one mesh | Thin instances in `slimeRoom.ts`, `galleryScreenSheets.ts` | Per-copy color, grab and removal |
-| Speed measurement | The gallery speed test, `packages/gallery-core/speedTest.ts` | Object-count steps |
+| Speed measurement | The gallery speed test, `packages/gallery-core/speedTest.ts`, with duck counts since t-008 | A run on a Quest 2 |
 | Room editor | `packages/room-editor` (draft, undo, validation) | Spawn zones, tags, presets |
 | Asset sources | Approved catalogue on the tablet, Unreal library (holodeck m11), `tools/open-assets.mjs`, house kit, ArtJob mesh lane | Searchable attributes |
 | Saves, quests, achievements | Kind Robots `utils/gameSaves`, `utils/quests`, achievements catalog | Register this game |
@@ -391,7 +396,8 @@ mean hundreds of continuously simulated rigid bodies.
 5. **Room scale.** Holodeck asks for a `local-floor` space and reads no boundary. Play-space calibration is new
    work (t-003).
 6. **Density against speed.** The only Quest 2 figures so far are the gallery's: 81 FPS with 16 screens, 74 with
-   36 screens and 4 videos. That is close to the 72 floor, so object counts are set by measurement (t-008).
+   36 screens and 4 videos. That is close to the 72 floor, so object counts are set by measurement. The
+   speed test has steps for it since t-008; section 5 has an estimate until one is run on a headset.
 7. **Eidoverse is a small source.** Its inventory has 59 CC0 models, mostly vehicles, rubble and sci-fi props,
    each still needing a rights check. Its 31 animations have unverified rights. It does include a parking meter.
 8. **Catalogue window.** The tablet's approved-model list shows 48 entries; 300 objects need paging (t-010).
