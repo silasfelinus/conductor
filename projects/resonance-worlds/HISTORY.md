@@ -18,3 +18,11 @@ Implementation is up as a Holodeck pull request on branch worker/resonance-profi
 
 Merged Holodeck #400 as 9f9fc676b36924ad1b534e684d8dcd227f1ebfb9 after latest-head bootstrap-tests and client-build (including browser smoke) passed. Profiles and account persistence implemented; world-specific controls are enabled when their effects exist. Physical headset testing remains unverified.
 <!-- note:end t-004 -->
+
+## t-007 — Chromatic color in the worlds: palettes, chords and a song's own look
+
+<!-- note:begin t-007 -->
+Built and pushed on holodeck branch worker/resonance-song-colors. Unit suite, typecheck and build pass; the browser check runs on the pull request.
+
+Merged in holodeck pull request 399. Four world palettes with the twelve notes apart in each, chords of up to three notes mixed, low notes deep and broad and high ones bright and fine, and a look for each song (three colors and a twelve-petal flower), compared over fifteen pieces and the same on a replay. Colors cannot pass three flashes a second, by test. Note shapes and the flower carry it for color-blind visitors. Not tested on commercial recordings or a physical headset.
+<!-- note:end t-007 -->
