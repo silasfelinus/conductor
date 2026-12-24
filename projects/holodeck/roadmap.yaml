@@ -2737,7 +2737,7 @@ tasks:
   - id: t-155
     milestone: m9
     title: "One pair of hands: a drawn mesh hand for controllers and bare hands, and bare hands that work everywhere"
-    status: claimed
+    status: done
     claimed_by: 2026-12-24T014232Z-holodeck-hands-9b2e
     claimed_at: '2026-12-24T01:42:32Z'
     passes: 0
@@ -2746,7 +2746,14 @@ tasks:
       Hands are drawn as a rigged hand model with its mesh in light, round a controller and over a bare hand, with smooth, bones and the old glove to pick on the tablet's Fit page; Fit, Hand size and the reflection's arms still work. With the controllers down, a bare hand presses, holds, walks, turns, teleports and opens and puts away the tablet, through the same buttons every room already reads. Physical headset evidence is separate from the emulator.
     note: >-
       Owner 2026-12-23 PT: "We also need hand tracking. We even sometimes see a hand tracked model before the glove activates that looks better than the glove. Maybe a visual representation of a mesh? I don't know but I'd love it for hand models".
-    updated: '2026-12-24T02:20:00Z'
+
+      Merged 2026-12-24 (holodeck#373, kind_robots#7828). One pair of hands for controllers
+      and bare hands: mesh (default), smooth, bones or glove. Bare hands press, hold, walk,
+      teleport, turn and open the tablet. Checked by unit tests and an emulated Quest 3 only;
+      a physical headset, the Quest 2 frame rate and how readily real hands make the gestures
+      are untested.
+    updated: '2026-12-24T05:16:42Z'
+    implementation_pr: 'silasfelinus/holodeck#373'
   - id: t-156
     milestone: m9
     title: "Messages on the tablet, with voice notes that Serendipity or Sabrina answers"
