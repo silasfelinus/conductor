@@ -1141,3 +1141,11 @@ vendor API order fulfillment.
 - Holodeck owns the city, the tablet's tabs and layout, hands and character rigs. Ask for changes there. Every world's way in is in Slime City from its first version.
 - 72 FPS on Quest 2 and at most three flashes a second come before more effects.
 - Reference: projects/resonance-worlds/DESIGN-BRIEF.md. [Master issue kind_robots#7830](https://github.com/silasfelinus/kind_robots/issues/7830).
+
+### alien-midwife  (software)
+**Direction (Silas, 2026-12-23 PT):** An independent game with Holodeck as its VR runtime and a full 2D mode: a surreal, tactile puzzle comedy about a trainee's first shift in an alien maternity ward. One finished, polished, hilarious fifteen-minute delivery comes before anything else. No fail states. Stimulate, pull, tickle and punch are all useful. Pictographs in alien script explain each tool, both parents take part in the puzzles, one instrument is secretly musical, and every instrument solves at least two different types of puzzle.
+**Notes:**
+- Grotesque and cheerful, never cruel. The blender is a normal, nonlethal stage of the life cycle.
+- The game is one package in Holodeck; the Kind Robots 2D page uses a copy of it. Change it in Holodeck first.
+- Holodeck owns the city, the hub, hands and the tablet. Request entrances there; do not edit the city plan beyond this game's door.
+- Reference: projects/alien-midwife/DESIGN-BRIEF.md. [Master issue kind_robots#7832](https://github.com/silasfelinus/kind_robots/issues/7832).
