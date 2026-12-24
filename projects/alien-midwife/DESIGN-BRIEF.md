@@ -13,6 +13,8 @@ are provisional until they are prototyped, as the design itself says.
 - **First milestone:** one finished, polished, hilarious delivery of about fifteen minutes, not a framework showcasing
   ten unfinished ones.
 
+**Sound has a design of its own:** [AUDIO-DESIGN.md](AUDIO-DESIGN.md), with nine passes that come before any playtest.
+
 Sections: [his words](#1-in-silass-words), [pillars](#2-pillars-and-governing-rules), [ward](#3-the-ward),
 [mother](#4-the-mother), [partner](#5-the-other-parent), [instruments](#6-the-instruments), [verbs](#7-the-verbs),
 [language](#8-the-alien-language), [delivery](#9-the-first-delivery), [no failure](#10-no-failure-only-consequences),
@@ -227,6 +229,8 @@ VR is the design authority, but the puzzle state machine, biology, creature AI a
 input method. Seated VR, standing VR and controller locomotion are supported, for people without a large play space.
 
 ## 13. Look and sound
+
+The sound part of this section is replaced by [AUDIO-DESIGN.md](AUDIO-DESIGN.md).
 
 A cross between a municipal hospital, a practical-effects creature workshop and a cosmic appliance showroom. Translucent
 skin and illuminated veins; independently moving eyes and appendages; organic tubes that visibly carry substances; squishy

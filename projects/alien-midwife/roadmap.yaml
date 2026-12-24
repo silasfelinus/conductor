@@ -14,6 +14,12 @@ notes_from_silas: >-
   instrument is strange and oddly formed and solves at least two different types of puzzle. The first milestone is
   one finished delivery, not a framework for ten. The whole design: DESIGN-BRIEF.md. Holodeck owns the city, the
   hub, hands and the tablet; ask it for changes there, do not fork them.
+  2026-12-23 PT, later: "Before any human testing, I need to make sure we've done several passes for music and
+  sound ambiance. So much of body horror and humor comes from the squelches, burbles, gloops, and drips. We need
+  these to be designed and musical. I mean that." The orchestra changes with the scenario, smashing is heard even
+  when nothing in particular breaks, and the outbreak gains a mallet: the babies run amok, are knocked out,
+  vacuumed into a container and blended, "it's part of the miracle of life". The whole sound design:
+  AUDIO-DESIGN.md. No playtest until its nine passes are done.
 milestones:
   - id: m1
     title: "FOUNDATION: registration, shared core, both ways to play"
@@ -21,21 +27,25 @@ milestones:
     status: in-progress
   - id: m2
     title: "THE FIRST DELIVERY: finished, polished and funny"
-    weight: 60
+    weight: 45
+    status: not-started
+  - id: m5
+    title: "THE ORGANIC ORCHESTRA: nine sound passes before any human playtest"
+    weight: 20
     status: not-started
   - id: m3
     title: "MAIN-GAME STANDARD: saves, settings, achievements and art"
-    weight: 17
+    weight: 14
     status: not-started
   - id: m4
     title: "READINESS: whole-game QA and playtest handoff"
-    weight: 8
+    weight: 6
     status: not-started
 tasks:
   - id: t-001
     milestone: m1
     title: "Independent project registration and master issue"
-    status: review
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -137,9 +147,10 @@ tasks:
     depends_on: [t-007]
     acceptance: >-
       The mother's call, played back to her, releases a clutch that hatches all over the room. Babies crawl on
-      walls and ceilings, mimic, hide, climb arms, steal, stack, squeak and play dead badly. They are caught by
-      hand, lured, blown out, called or drawn by music, and dropped into the vessel, which they leave again if
-      it stays open.
+      walls and ceilings, mimic, hide, climb arms, steal, stack, squeak, play dead badly and run amok, with
+      smashing heard from everywhere. The player is given a mallet and knocks them out; they sleep as
+      chrysalises, and are vacuumed up and put in the vessel. Whoever is only caught by hand, lured or drawn by
+      music still counts, and leaves again if the vessel stays open.
   - id: t-009
     milestone: m2
     title: "The Remixer and the great cycle of life"
@@ -172,7 +183,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-008, t-009, t-010]
+    depends_on: [t-008, t-009, t-010, t-022, t-023]
     acceptance: >-
       The finished delivery runs about fifteen minutes the first time, going by a simulated newcomer and by
       whatever Silas reports from playing. Jokes land in both modes, nothing repeats itself to death, haptics
@@ -231,7 +242,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-012, t-013, t-014, t-015]
+    depends_on: [t-012, t-013, t-014, t-015, t-026, t-027]
     acceptance: >-
       Complete deliveries by simulated players in VR (standing and seated), desktop and phone, with frame cost,
       account isolation and accessibility checked. Physical Quest 2 observations are recorded when there are any
@@ -247,3 +258,114 @@ tasks:
     acceptance: >-
       Audit against the main-game standard, move the project to playtest and settle the master issue. Later
       episodes are only opened when Silas asks.
+  - id: t-018
+    milestone: m5
+    title: "Pass 1, sonic concept"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      The palette of AUDIO-DESIGN.md as working sound: tempo, key and chord plan, the ten families with their
+      musical roles, and the themes taken from the puzzle tunes.
+  - id: t-019
+    milestone: m5
+    title: "Pass 2, foley library"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018]
+    acceptance: >-
+      packages/organic-orchestra in Holodeck renders hundreds of tagged organic, mechanical and cartoon
+      variations from recipes, with a manifest of recipe, version, seed, preset and measurements for each. No
+      generated audio is committed.
+  - id: t-020
+    milestone: m5
+    title: "Pass 3, instrument design"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019]
+    acceptance: >-
+      Every tool has a sound of its own that answers speed, force, duration, repetition and setting, the mallet
+      and the Reprocessor included. The Resonator is chromatic and stays clear of everything else.
+  - id: t-021
+    milestone: m5
+    title: "Pass 4, character audio"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019]
+    acceptance: >-
+      Both parents have vocabularies for their moods and call and response. Six kinds of baby voice are told
+      apart by ear, by measurement.
+  - id: t-022
+    milestone: m5
+    title: "Pass 5, adaptive orchestration"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019]
+    acceptance: >-
+      Layers enter, withdraw and change with puzzle state, action and the number and kind of babies loose, at
+      about the seven intensities of the design. Each capture removes that baby's part.
+  - id: t-023
+    milestone: m5
+    title: "Pass 6, comedy timing"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-022]
+    acceptance: >-
+      Authored silences, offscreen crashes that escalate, slide whistles, enormous thuds, inflation squeaks and
+      the hatching buildup, scheduled on the beat and never repeated to death.
+  - id: t-024
+    milestone: m5
+    title: "Pass 7, spatial audio"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019]
+    acceptance: >-
+      Direction, distance, occlusion and a room for each sound in VR, with a cheaper version for 2D and a voice
+      limit that suits Quest 2. Emulated evidence is labelled as emulation.
+  - id: t-025
+    milestone: m5
+    title: "Pass 8, full experience mixing"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020, t-021, t-022, t-023, t-024]
+    acceptance: >-
+      Music, clues, voices, ambience and chaos balanced over a whole recorded shift, with ducking, separate
+      volumes for music and sound, and clues that also show and buzz.
+  - id: t-026
+    milestone: m5
+    title: "Pass 9, automated verification"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-025]
+    acceptance: >-
+      Tests over whole simulated shifts for missing cues, repetition, clipping, voice limits, note clarity and
+      state transitions, in both hosts.
+  - id: t-027
+    milestone: m5
+    title: "Admin audition panel"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019]
+    acceptance: >-
+      An admin page plays any family, variation, layer, scene and combination without replaying the game, and
+      shows the provenance of each sound.
