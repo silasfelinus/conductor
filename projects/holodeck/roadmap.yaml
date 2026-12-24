@@ -2239,7 +2239,7 @@ tasks:
   - id: t-098
     milestone: m12
     title: "Reuse the existing Holodeck Unreal project and establish the room bridge contract"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005, t-073]
@@ -2249,10 +2249,9 @@ tasks:
       Owner direction 2026-12-19 PT: a space for map construction and editing, with 1:1 editing of Holodeck rooms in Unreal; explicitly reuse the existing Holodeck Unreal project. World Builder is an authoring-first milestone separate from m11 asset ingestion. Browser-first remains the shipping baseline; no rewrite, deployment, install or public release authorized. Independent of bulk vault conversion and Playtest 0.
 
       Scoped bridge adapter and read-only preflight implemented on Holodeck branch worker/holodeck-t-098-wegbhc at 5ff94efcbef98ebf745b928cd9cea45afb7815aa. Ten targeted Node 24 fixture tests passed; existing owner project discovery and runtime plugin/Unreal verification remain unexecuted. Partial scope only; dependent editor pull/publish tasks remain waiting.
-    owner: worker
-    claimed_by: 2026-12-21T215331Z-holodeck-t-098-wegbhc
-    claimed_at: '2026-12-21T21:53:31Z'
-    updated: '2026-12-21T21:57:38.327Z'
+
+      Reconciled merged partial holodeck PR #282 (merge abc71ac5523bda7ec3e11a0582d9092d844d2e4c; latest head Holodeck CI completed successfully, run 50909028537). The versioned bridge fixture suite and read-only preflight are on main; actual existing Ferngrotto project discovery and effective Unreal plugin verification remain outstanding. Return ready rather than complete; t-099 onward remain dependency-blocked.
+    updated: '2026-12-24T09:11:40.124Z'
   - id: t-099
     milestone: m12
     title: "Open existing Holodeck rooms as editable Unreal levels"
