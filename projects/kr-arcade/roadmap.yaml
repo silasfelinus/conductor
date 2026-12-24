@@ -3026,11 +3026,8 @@ tasks:
   - id: t-193
     milestone: m14
     title: "Create and display two distinct exterior side panels for every Kind Robots Arcade game"
-    status: review
-    owner: worker
-    claimed_by: 2026-12-24-arcade-t193-ebf8c1b4
-    claimed_at: '2026-12-24T10:48:14.063Z'
-    updated: '2026-12-24T10:52:57.013Z'
+    status: ready
+    updated: '2026-12-24T11:03:23.874Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003]
@@ -3040,3 +3037,5 @@ tasks:
       Add shared optional exterior art slots to the playable cabinet, driven by per-game metadata, not just hall thumbnails. Keep canvas size, input, controls, scores and navigation intact. Show both sides on roomy desktops; use a compact treatment or hide decoration rather than squeezing the play canvas on phones/tablets or obscuring touch/fullscreen play. The narrow top and bottom exterior strips can be plain black: do not commission art for them or cover the marquee title, controls or playfield. Missing art falls back safely but does not count toward completion. Verify game-specific art is visible on the actual desktop Dune Digger Dash play route, compare with a second different game, check desktop and 390px mobile layouts, and verify two different assets (left and right) for every game before closing. t-192 is already complete; it delivered in-game artwork, not cabinet sides.
 
       Partial implementation on worker/kr-arcade-t193-exterior-art-ebf8c1b4 at 0e07faa52a45dff0a44c8841b70d1439ab0c2cd1: exact 39-pair private art registry, admin-authorized read-only API, and native cabinet layout with separate left/right margins. Local Node verification passed all 78 ledger IDs and invalid slugs. Linked/preview surfaces and live image delivery remain unverified; return ready after merge rather than mark done.
+
+      Kind Robots PR #7857 merged (85a823d1160077619a343b44535d810bb62f1a5e); all four latest-head workflows completed successfully and branch removed. Separate authorized left/right cabinet art registry and native cabinet render are on main. Linked/preview surfaces, actual private image delivery and desktop/mobile rendered verification remain outstanding; return ready, not done.
