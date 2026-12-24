@@ -10,3 +10,4 @@
 - Ronin's fifth round: camera flips, six new enemies, new sound, orbs all over the sky
 - Ronin's sixth round: five new assists and evenly matched enemies
 - Ronin's seventh round: the ring grows every other round, no speed limit, full screen
+- Ronin's eighth round: three keys, everything spread out, sky hunters, bigger cards, new font, speed-ups times 1.5
