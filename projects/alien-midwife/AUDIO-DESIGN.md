@@ -25,6 +25,18 @@ Typing slips corrected, nothing else changed.
 > a thing. Then the container is "blended", this is all chrysalis mode, it's part of the miracle of life. But also, fully
 > mapped sounds.
 
+### After the first recording (2026-12-23 PT)
+
+> OK, those alien sounds are too alien. We want more earthlike. More like food. Squishes and squelches. And things that are
+> clearer substitutes for classical instruments/positions, so something is doing bass rumblings on rhythm, something is
+> squishing every 3/4, etc.
+
+> Great yes, the piece, the music, the scene needs to breathe, literally, it should be driven… oh yes! By the breathing of
+> the mother and partner! One calls and the other responds! And you can hear the gurgle and wheeze on rhythm, pieces
+> flatulate and ooze, but intense recurring rhythm is their breathing!
+
+These two win over anything below that says otherwise.
+
 ## 2. The idea
 
 Sound is a foundational gameplay system, not a polish pass where a squelch is assigned to every interaction. The
@@ -143,10 +155,17 @@ Reusable, inside Holodeck, and meant to serve Slime City, the music-responsive w
 
 ## 9. Agent notes: how it is being built
 
-- **The engine makes its library.** `packages/organic-orchestra` in Holodeck holds recipes: small programs that render a
+- **The Breathing Waltz** (after Silas's two notes in section 1). Three beats to a bar. The mother has one bar, Dennis
+  answers in the next, all shift long: hee, hee, hoo in labour, in and out at rest, panting in the riot. Everything else
+  hangs on that: belly bass on one, squishes on two and three, dough for timpani, rice, hot fat, celery for a snare, drops
+  plucked, wine glasses for strings, wind for brass, and saucepans with the tune. Both bodies are seen to breathe in time.
+- **Real recordings lead.** 273 CC0 1.0 clips from freesound.org (found through FSD50K), cut and tuned into one 4 MB kit in
+  Kind Robots' `public/holodeck/sets/kitchen-orchestra`, with titles and makers in its `CREDITS.md` and in the audition
+  panel. Every recording has a stand-in made in code.
+- **The engine makes the rest of its library.** `packages/organic-orchestra` in Holodeck holds recipes: small programs that render a
   bubble, a suck or a dropped tray from a family name, a seed and a pitch. A manifest records the recipe, its version, the
   seed, the preset and the measurements of every variation, so provenance is exact and any sound can be rendered again bit
-  for bit. Holodeck may not commit generated audio, and this way there is none to commit or download.
+  for bit. Holodeck may not commit generated audio, and this way there is none to commit.
 - **The generation pipeline can add to it.** The ACE-Step queue in Kind Robots needs an administrator's approval before it
   makes audio. The engine takes recorded takes under the same tags and manifest, so approved ones slot in beside the rest.
 - **One clock and one key.** A bar grid and a chord plan belong to the conductor of the orchestra. Sounds from hands are
