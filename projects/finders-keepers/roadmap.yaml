@@ -205,7 +205,7 @@ tasks:
   - id: t-020
     milestone: m2
     title: "Cooperative Hunt: two players in one room"
-    status: claimed
+    status: done
     owner: worker
     passes: 0
     stakes: reversible
@@ -216,17 +216,21 @@ tasks:
       button on the page. Both see who holds what, and an object is collected once. Works across Quest 2,
       Quest 3 and desktop, on floors of different sizes, and survives a dropped connection and somebody leaving.
     note: >-
-      Priority set by Silas, 2026-12-23 PT, after playing What the Duck?!: "Great, I love the execution. We want
-      high priority for two player and leaderboards." It was a later addition (m5, behind t-016) and now comes
-      first, before the curio shop. Joining and syncing follow WizBattle's (holodeck#371), not a second system.
+      Done in holodeck #390. From the clerk's board one player asks for a colleague; everybody else in the Holodeck room gets
+      an invitation, a button on a page and a card in a headset. The room service runs the hunt, on the same live
+      line as WizBattle (`live-games.ts`), so there is one system. Later addition moved first by Silas, 2026-12-23 PT:
+      "Great, I love the execution. We want high priority for two player and leaderboards." Tried with two Chromium pages
+      in both worlds and with a page and an emulated Quest 2: handing over, a dropped line, leaving, a service restart.
+      Not tried with two real headsets: hand-over and throw feel, floors of different sizes, frame rate with a
+      colleague in view.
     claimed_by: 2026-12-24T05:05:00Z-fk-together-9d3e
-    claimed_at: '2026-12-24T04:47:03Z'
-    updated: '2026-12-24T04:47:03Z'
+    implementation_pr: 'silasfelinus/holodeck#390'
+    updated: '2026-12-24T06:55:34Z'
   - id: t-016
     milestone: m2
     title: "Employee Performance Records: leaderboards for both worlds"
-    status: waiting
-    owner: null
+    status: done
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-020]
@@ -236,9 +240,15 @@ tasks:
       with VR, desktop and pairs kept apart. Any record's room can be played again from its seed. Being on the
       board is a choice, and one account's results never leak to another.
     note: >-
-      Priority set by Silas, 2026-12-23 PT: "We want high priority for two player and leaderboards." The Urgent
-      Department Memo and friend challenges, which stood here too, are t-024. The store is shared, so that
-      WizBattle can use it for its t-013. No new account system.
+      Done in holodeck #390, with t-020. Three boards for every job with a clock (headset, page, pairs), kept with the room by
+      the room service and seen only by people who may be in it. 200 a find, 10 a second left, 50 off for each thing sent
+      back. A solo run hands in a receipt that the service plays again in the seeded room and holds against its own
+      clock; a page that hides a mistake is not caught. Anybody can take their name off. Kind Robots' arcade boards are
+      public, so nothing goes there. The store (`game-records.ts`) holds boards for any game: WizBattle's t-013 can use it.
+      Priority set by Silas, 2026-12-23 PT. The Urgent Department Memo and friend challenges, which stood here too, are t-024.
+    claimed_by: 2026-12-24T05:05:00Z-fk-together-9d3e
+    implementation_pr: 'silasfelinus/holodeck#390'
+    updated: '2026-12-24T06:55:34Z'
   - id: t-009
     milestone: m3
     title: "Hunt Workshop: the Dimensional Engineering Division"
