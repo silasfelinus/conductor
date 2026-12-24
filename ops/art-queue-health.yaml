@@ -2,6 +2,36 @@
 # end of every Auto Art Generate run. Do not hand-edit: fix the cause (see
 # docs/agents/roles/art-medic.md) and the next run drops the entry.
 failures:
+- source: project-art
+  target: projects/images/alien-midwife-card.webp
+  kind: timeout
+  detail: job 85126 timed out after 300s (still queued/running)
+  first_seen: '2026-12-24'
+- source: project-art
+  target: projects/images/alien-midwife-hero.webp
+  kind: timeout
+  detail: job 85127 timed out after 300s (still queued/running)
+  first_seen: '2026-12-24'
+- source: project-art
+  target: projects/images/alien-midwife-icon.webp
+  kind: timeout
+  detail: job 85125 timed out after 300s (still queued/running)
+  first_seen: '2026-12-24'
+- source: project-art
+  target: projects/images/resonance-worlds-card.webp
+  kind: timeout
+  detail: job 85129 timed out after 300s (still queued/running)
+  first_seen: '2026-12-24'
+- source: project-art
+  target: projects/images/resonance-worlds-hero.webp
+  kind: timeout
+  detail: job 85130 timed out after 300s (still queued/running)
+  first_seen: '2026-12-24'
+- source: project-art
+  target: projects/images/resonance-worlds-icon.webp
+  kind: timeout
+  detail: job 85128 timed out after 300s (still queued/running)
+  first_seen: '2026-12-24'
 - source: kr-failed-jobs
   target: ArtJob 84397
   kind: kr-job-failed
@@ -84,3 +114,9 @@ failures:
   kind: kr-job-failed
   detail: 'engine=COMFY; error=Mesh rejected by validation: degenerate-triangle'
   first_seen: '2026-12-22'
+- source: kr-failed-jobs
+  target: ArtJob 85119
+  kind: kr-job-failed
+  detail: 'engine=COMFY; error=Mesh rejected by validation: over-budget (simplified copy: 239,700 triangles
+    in 1 part)'
+  first_seen: '2026-12-24'
