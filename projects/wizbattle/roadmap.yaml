@@ -5,30 +5,61 @@ goal: >-
   Build WizBattle, the first competitive full game in Cube World, set in the Slime City/Superfamous universe. Fast original maze FPS with multiplayer, bots, VR and flat play; every lost round grants a stacking temporary mutation that changes powers, weapons and player appearance. Earn-only permanent cosmetics, global saves and leaderboards.
 notes_from_silas: >-
   Owner requests fast high-energy matches first to 5, 10, 20 or endless; superball bullets, mines, turrets, support drones and fireballs; stack another upgrade after each death. On 2026-12-23: each round has one final survivor, every person or bot must pick an upgrade from a selection of three, and the winner gets none. Follow-up sets arenas in Slime City, with mutations transforming the player and granting superpowers. All permanent unlocks cosmetic. Holodeck owns runtime; use Kind Robots shared services and Cube World entrance, no duplicate runtime or roadmap. DESIGN-BRIEF.md records proposed implementation choices. Private development only.
+  On 2026-12-23 PT he sent The Mutation Mayhem Update, kept word for word in MUTATION-MAYHEM.md: "a competitive mutation
+  sandbox disguised as a first-person shooter". Three pillars: Mutation Laboratory, Mutation Rumble and Behemoth; "the
+  rest can expand around them indefinitely". Mutations are data that agents can add without overhauling combat.
 milestones:
   - id: m1
     title: "FOUNDATION — shared runtime and launcher"
-    weight: 12
-    status: not-started
+    weight: 6
+    status: in-progress
   - id: m2
     title: "COMBAT — mutation arena and bots"
-    weight: 30
-    status: not-started
+    weight: 14
+    status: in-progress
   - id: m3
     title: "MULTIPLAYER — authoritative sessions and challenges"
-    weight: 18
-    status: not-started
+    weight: 10
+    status: in-progress
   - id: m4
     title: "SLIME CITY — arenas, transformation art and sound"
-    weight: 20
+    weight: 9
     status: not-started
   - id: m5
     title: "PROGRESSION — fair permanent cosmetics and records"
-    weight: 12
+    weight: 7
     status: not-started
   - id: m6
     title: "POLISH — complete QA and playtest"
-    weight: 8
+    weight: 6
+    status: not-started
+  - id: m7
+    title: "MAYHEM P0: the engine, and one match across every device"
+    weight: 10
+    status: not-started
+  - id: m8
+    title: "MAYHEM P1, PILLAR: Mutation Laboratory, for experimenting"
+    weight: 4
+    status: not-started
+  - id: m9
+    title: "MAYHEM P1, PILLAR: Mutation Rumble, for competing"
+    weight: 5
+    status: not-started
+  - id: m10
+    title: "MAYHEM P1, PILLAR: Behemoth, one headset giant against a team"
+    weight: 9
+    status: not-started
+  - id: m11
+    title: "MAYHEM P1: the mutation catalogue"
+    weight: 10
+    status: not-started
+  - id: m12
+    title: "MAYHEM P2: a battlefield that joins in, modifiers and more modes"
+    weight: 6
+    status: not-started
+  - id: m13
+    title: "MAYHEM P3: replays, daily challenge, bot characters, commentary"
+    weight: 4
     status: not-started
 tasks:
   - id: t-001
@@ -79,20 +110,29 @@ tasks:
     updated: '2026-12-23T12:03:25Z'
     implementation_pr: 'silasfelinus/holodeck#351'
   - id: t-004
-    milestone: m2
-    title: "Flat and WebXR controls, comfort and tutorial"
+    milestone: m7
+    title: "P0: the whole screen for a battle, touch, gamepad and headset comfort"
     status: ready
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-003]
     acceptance: >-
-      Implement desktop FPS and XR/controller aiming and movement, seated/standing calibration, snap/smooth turn and comfort options with separately labeled rulesets; no forced view movement. Interactive training covers weapons, maze navigation, death/upgrade and restart. Test simulated XR inputs, physical Quest 2 if available, controller, touch menu and keyboard accessibility.
+      MUTATION-MAYHEM.md section 7. A battle takes over the entire display, with its own presentation and nothing else
+      over it: no messenger button, website navigation, Holodeck tablet or other overlay until it ends or is paused.
+      Desktop: full viewport, pointer lock, keyboard and mouse or gamepad, adjustable field of view, sensitivity and
+      keys, a minimal HUD with crosshair, health, cooldowns and minimap. Tablet and phone: landscape first, responsive
+      touch controls with buttons to place and size, optional gyroscopic aiming, limited aim assistance, gamepad,
+      buttons for mutations apart from firing. Headset: hands and weapon aim independent of the view, health and
+      mutations on the wrist, weapons and gadgets worked by hand, no floating desktop interface. Seated play, snap and
+      smooth turning, reduced camera motion, comfort for bouncing, falling and altered gravity. No forced view movement.
     note: >-
       First part in holodeck#351: page and headset controls, 45 degree turns, calmer effects
-      and a vignette with gentle comfort, emulated Quest smoke. Left: seated height, smooth
-      turning, a tutorial, touch, and a person in a real Quest 2.
-    updated: '2026-12-23T12:03:44Z'
+      and a vignette with gentle comfort, emulated Quest smoke. holodeck#377: the tablet stays
+      away in a match. Widened on 2026-12-24 to his P0 item; the tutorial moved to the
+      Mutation Laboratory (t-020), verification across devices to t-019, mutations worked by
+      hand to t-026.
+    updated: '2026-12-24T04:15:00Z'
   - id: t-005
     milestone: m2
     title: "Stacking mutation draft and body transformation engine"
@@ -207,7 +247,7 @@ tasks:
     stakes: reversible
     depends_on: [t-008]
     acceptance: >-
-      Reuse existing account saves and collectible registry for cosmetic weapon colors, skins, trails and mutation appearance variants, earned transparent-rarity randomized draws, duplicate conversion, no payments, no permanent gameplay advantages. Authoritative idempotent grants; versioned saves, cross-device restore, reset isolation, offline guest fallback and migration.
+      Reuse existing account saves and collectible registry for cosmetic weapon colors, skins, trails and mutation appearance variants, and for the rewards in MUTATION-MAYHEM.md section 8 (mutation skins, projectile designs, weapon components, victory animations, costumes, titles, slime colors, character voices), earned transparent-rarity randomized draws, duplicate conversion, no payments, no permanent gameplay advantages. Authoritative idempotent grants; versioned saves, cross-device restore, reset isolation, offline guest fallback and migration.
   - id: t-013
     milestone: m5
     title: "Leaderboards and ranked integrity"
@@ -228,6 +268,289 @@ tasks:
     depends_on: [t-012, t-013]
     acceptance: >-
       Register 12+ original live achievements, daily/weekly/evergreen quests, cosmetic collection scrapbook with locked entries and discovery/match histories, player customization and persistent settings; shared registries not forks. Award tests, dedup, settings mute/reduced motion/high contrast/text, reset confirmation and cross-device restore. Distinct win/loss/stalemate/endless outcomes.
+  # The Mutation Mayhem Update (Silas, 2026-12-23 PT). His whole design, word for word, is in
+  # MUTATION-MAYHEM.md; the section numbers below are his. P0 to P3 are his priorities.
+  - id: t-018
+    milestone: m7
+    title: "P0: composable mutation and projectile engine, with stacking and visible transformations"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-006]
+    acceptance: >-
+      Sections 4 and 5. A shot is made of parts that combine freely: trajectory (bouncing, spiraling, boomerang,
+      homing, orbiting), multiplication (splitting, shotgun, fragmentation, branching), payload (fire, frost, acid,
+      electricity, gravity, slime), impact (knockback, teleportation, explosions, temporary blindness), persistence
+      (sticky mines, lingering clouds, autonomous projectiles), transformation (missed shots into traps, drones or
+      temporary platforms) and altered physics (growing, miniature black holes, slow bubbles, floating). Ammunition,
+      targeting, effects and movement stay independent of each other. A new mutation is data; combat code stays as
+      it is. All existing powers run on it. Guns grow barrels, growths, antennas, blinking eyes, coils and chambers
+      as they stack, and bodies change too. Explicit limits on projectiles, recursion, spawned entities, physics
+      cost and what is sent over the network, inside a Quest 2 budget, without effects feeling thin. Proved with his
+      four builds: the Pinball Wizard, the Pollinator, the Space Janitor and the Terraformer. Able to carry the
+      P1 movement and reality-bending mutations without another rewrite.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-019
+    milestone: m7
+    title: "P0: bots and people verified across desktop, tablet and headset, and fair between them"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-008, t-018]
+    acceptance: >-
+      Section 7, cross-platform fairness. The same authoritative simulation for every device, abilities balanced by
+      their effect and not by identical inputs, no unlimited headset reach, unnatural speed or other exploit of one
+      device. Matches for mixed devices, for headsets only and for conventional controls only. Third-person and
+      overhead views only in casual modes, with no unintended visibility advantage in competitive ones. Whole
+      matches with bots and with several people on different devices.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-020
+    milestone: m8
+    title: "PILLAR, Mutation Laboratory: every mutation, target dummies, instant resets and build codes"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018]
+    acceptance: >-
+      Section 9. A sandbox room with infinite upgrades, target dummies (still, moving and shooting back) and instant
+      resets, on the page and in a headset, reached from WizBattle's own door without starting a match. Add and take
+      away any mutation at any rank and see gun and body change at once. Build codes: share a mutation combination
+      with friends and load theirs, checked before use. The first-time training from t-004 lives here: weapons, maze
+      navigation, defeat and upgrade, restart.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-021
+    milestone: m9
+    title: "PILLAR, Mutation Rumble: the flagship mode, its drafts and configurable private matches"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-018]
+    acceptance: >-
+      Sections 1 and 8. No hard reset between rounds; the final fight resembles an entirely different game from the
+      opening one. After a defeat: three random mutations, occasionally a rarer one, an existing mutation improved
+      in place of a new one, a clear preview of how each interacts with the build they have, and the transformation
+      of body or weapon shown at once. The round's survivor still gets none (owner, 2026-12-23). Private match rules:
+      starting mutations, mutations per defeat and per round, draft size, allowed categories, duplicate stacking,
+      maximum count, random assignment, global round modifiers, bot difficulty and personality, friendly fire, first
+      to 5, 10, 20 or endless.
+    note: >-
+      Exists already: one of three for everybody but the round's survivor, ranks, no reset between rounds, first to
+      5, 10, 20 or endless, bot difficulty. Modifiers and bot personalities arrive with t-030 and t-035.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-022
+    milestone: m10
+    title: "PILLAR, Behemoth: one headset giant against a team, first playable with bots"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-018, t-024]
+    acceptance: >-
+      Section 2. One enormous VR mutant against tablet, desktop or VR players. The giant swats projectiles out of
+      the air, grabs rooftop machinery and throws it, charges energy blasts between the hands, stomps shockwaves,
+      catches and flings smaller opponents, and wears cars as boxing gloves. The Resistance grapples onto it, sets
+      traps and turrets, targets vulnerable mutation nodes, scouts blind spots with drones, attacks from above by
+      jetpack, uses buildings and tunnels the giant cannot enter, and combines abilities. An arena made for it.
+      1v2 and 1v4, bots in every empty place, the giant's included. Every gesture has a button.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-023
+    milestone: m10
+    title: "Behemoth: visible evolution, both mutation trees, 1v8 and Behemoth Tag"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-022]
+    acceptance: >-
+      Section 2. The giant transforms during the match: more eyes, tentacles, mechanical appendages, up to "a
+      gigantic frog-legged, three-eyed slime creature with mechanical wings and shoulder-mounted bubble cannons".
+      Its own mutation tree and one for the smaller players. 1v8, and a balancing profile for each team size.
+      Behemoth Tag: defeating the giant passes its power to whoever landed the final blow.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-024
+    milestone: m11
+    title: "P1: movement mutations, first five: Rocket Butt, Frog Legs, Burrow, Grapple Tongue, Blink"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018]
+    acceptance: >-
+      Section 3, the five he puts first: jetpack propulsion with exhaust that hurts; charged enormous jumps that
+      bounce off enemies, floors and walls; underground travel with a trail opponents can intercept; a tongue that
+      pulls you to buildings or enemies to you; short teleports that leave an exploding afterimage. On the page, by
+      touch and in a headset with comfort options for bouncing and falling, used by bots, predicted over the
+      network. Named interactions from section 5 that need only these: Living artillery, Aerial bomber, Underground
+      ambush engineer.
+    note: 'Frog Legs exists as one more jump in the air and higher ones (holodeck#351); this makes it the charged, bouncing one.'
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-025
+    milestone: m11
+    title: "P1: Astral Administration, drones, clones, portals and deployment abilities"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018]
+    acceptance: >-
+      Section 3. Astral Administration: leave a motionless, vulnerable body where it stands and work from an
+      overhead view of the whole battlefield, deploying mines, redirecting drones, pinging opponents, detonating
+      traps remotely and placing certain spells within range. Out of Body Experience (possess a drone), Parallel
+      Parking (duplicates that run different ways), Pocket Dimension (two joined portals for people and projectiles)
+      and Puppet Master (an abandoned turret or machine). In a headset the overhead view is a miniature battlefield
+      to work by hand. Named interactions: Remote battlefield commander, Impossible-angle attacks.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-026
+    milestone: m11
+    title: "P1: mutations made physical in a headset"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-018]
+    acceptance: >-
+      Section 7, VR-specific enhancements. Aim two weapons in different directions, catch returning projectiles,
+      toss mines and grenades, raise a magical shield with the off hand, charge certain attacks by bringing the
+      hands together, operate a miniature tactical projection, peer around corners and manipulate things in the
+      arena. Every essential gesture has a button in its place.
+    note: 'He gave this no priority of its own; placed with P1 because Behemoth (t-022) builds on it.'
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-027
+    milestone: m11
+    title: "The other movement mutations, from Ceiling Goblin to a living projectile"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024]
+    acceptance: >-
+      Section 3: Ceiling Goblin, Pogo Skeleton, Liquid Lunch, Personal Gravity, Ricochet Body, Roll Model, Boogie
+      Shoes, Elastic Arms and Afterburner (build up speed, then become a projectile). Comfort options for altered
+      gravity in a headset. Named interactions: Mobile pinball machine, Ceiling-based trap specialist, Living
+      electrified hazard.
+    note: 'The name Afterburner is taken by an exploding dash (holodeck#351); fold that one into his.'
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-028
+    milestone: m11
+    title: "The other reality-bending mutations, and the defensive and bodily ones"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018, t-025]
+    acceptance: >-
+      Section 3. Reality-bending: Identity Theft, Schrödinger's Slime, Time Share, Body Swap, Bad Reception and
+      Personal Black Hole. Defensive and bodily: Big Head Energy, Porcupine, Molting, Revenge Baby, Emergency
+      Balloon, Rubber Bones, Absorbent Personality, Living Landmine, Regeneration Station, Many Hands, Hivemind and
+      Growing Pains. Named interactions: Mobile mutant hospital, Extremely inconvenient enemy relocation, An army of
+      disposable nuisances, Miniature Behemoth.
+    note: >-
+      Tension to design for: Revenge Baby, and cloning with explosive death, pay on defeat. After his first match
+      Silas called Volatile "a nonpick, why waste a power that only fires if I've lost?" Keep both, and make each
+      worth picking while its owner is up as well. Nesting Doll, which gives a second smaller life in the same
+      round, is one that he has not objected to. Growing Pains grows per elimination; Growth Spurt already grows per
+      hit.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-029
+    milestone: m12
+    title: "P2: interactive and destructible Slime City arenas"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-018]
+    acceptance: >-
+      Section 6. Breakable walls that reveal shortcuts, hydrants that launch people, subway tunnels, elevators that
+      become traps, rooftop gardens of hazardous mutant plants, intersections with unpredictable vehicles, sewers as
+      other routes, vending machines with temporary mutations, garbage chutes between floors, teleporting public
+      toilets, giant fans that move airborne players, and windows, billboards and balconies to fire from. Part of
+      the authoritative match, seen the same by everybody, inside the Quest 2 budget.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-030
+    milestone: m12
+    title: "P2: global round modifiers by vote, and named mutation synergies"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018, t-021]
+    acceptance: >-
+      Sections 5 and 6. Occasionally a vote between three changes to the next round: Moon Day, Everybody Is Sticky,
+      Unlicensed Construction, Oops! All Bouncy, Rush Hour, Clone Appreciation Day, Shrinkflation, The Big Stretch,
+      Nobody Can Sit Still, Acid Rain, Oops! All Portals and Kaiju Weather Advisory. Ranked matches restrict the
+      pool, private ones embrace all of it. Every combination in section 5 has its emergent ability and a
+      recognizable name, discovered in play and never offered as a class to pick.
+    note: '20 named combinations exist or are on their way in (holodeck#351, 370, 378). Rush Hour and Kaiju Weather Advisory want t-029 and t-022.'
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-031
+    milestone: m12
+    title: "P2: Patient Zero, Hot Potato Apocalypse, The Floor Is Something and Oops! All Mutations"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021]
+    acceptance: >-
+      Section 1. Patient Zero: one begins infected, eliminated survivors join the mutants, the infection unlocks
+      stranger abilities as it goes. Hot Potato Apocalypse: carrying the artifact scores and mutates you, too long
+      is catastrophic. The Floor Is Something: lava, bouncy gelatin, a rising toxic ocean, a conveyor belt or a
+      sentient organism, another each round. Oops! All Mutations: everybody starts with several at random and more
+      arrive at intervals; the party mode, with no guarantee of balance.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-032
+    milestone: m12
+    title: "P2: God Complex, one player running the battlefield from above"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-025, t-029]
+    acceptance: >-
+      Section 1. One player controls battlefield infrastructure from a strategic overhead view while teammates fight
+      on the ground and the other team tries to destroy their control station. Page, tablet and headset.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-033
+    milestone: m13
+    title: "P3: death replays, post-match awards and Mutant CCTV"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-018]
+    acceptance: >-
+      Section 9. See precisely what ridiculous chain reaction eliminated you; awards for most property damage,
+      longest flight, most embarrassing death and most effective missed shot; watch another match through scattered
+      security cameras.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-034
+    milestone: m13
+    title: "P3: Mad Science Daily and the Hall of Mutants"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013, t-020]
+    acceptance: >-
+      Section 9. A seeded daily challenge with identical randomized starting conditions and its own leaderboard. A
+      hall that saves the creatures you have become in past matches, to walk round and admire.
+    updated: '2026-12-24T04:15:00Z'
+  - id: t-035
+    milestone: m13
+    title: "P3: bot personalities, the public menace meter, and Serendipity and Sabrina commentary"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-018]
+    acceptance: >-
+      Section 9. Bots that are cowards, kamikazes, snipers, trap enthusiasts, chaos goblins and mad scientists. A
+      meter that answers environmental chaos with Slime City's automated security in selected modes. Optional
+      announcers reacting to strange mutations, improbable victories and catastrophic failures.
+    updated: '2026-12-24T04:15:00Z'
   - id: t-015
     milestone: m6
     title: "Full gameplay, balancing and device QA"
@@ -235,7 +558,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-002, t-007, t-009, t-010, t-011, t-014]
+    depends_on: [t-002, t-004, t-007, t-009, t-010, t-011, t-014, t-019, t-020, t-021, t-022]
     acceptance: >-
       Run full matches for each mode and map, humans/bots, stacks and bounds, load/latency, account isolation, anti-cheat, cross-device restore, actual rendered art/audio, keyboard/controller and simulated XR. Verify phone/tablet/desktop layouts and available physical Quest 2 evidence; benchmark frame times, effect/deployable budgets, repeated clean room transitions. Fix critical/high issues; distinguish unavailable live checks.
   - id: t-016
