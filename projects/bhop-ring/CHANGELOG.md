@@ -9,3 +9,4 @@
 - Ronin's fourth round: steady camera, jump orb chains, livelier models
 - Ronin's fifth round: camera flips, six new enemies, new sound, orbs all over the sky
 - Ronin's sixth round: five new assists and evenly matched enemies
+- Ronin's seventh round: the ring grows every other round, no speed limit, full screen

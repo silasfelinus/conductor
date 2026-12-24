@@ -21,7 +21,8 @@ The hook is that every danger in the ring is one you chose.
    of the run.
 
 One hit ends the run. Every round opens at a run, and nothing can hit you in the
-first second. The ring grows from 400 to 700 metres in radius, and the goal in the middle is
+first second. The ring starts at 400 metres in radius and gains 80 after
+every second round, up to 960. The goal in the middle is
 12 metres in radius.
 
 The game is third person: the camera follows behind the runner. Walls never move
@@ -104,5 +105,8 @@ Everything that helps is green.
 - **No eyes** on enemies or assists. Ronin likes the runner as it is.
 - **Jump orbs** are scattered at random in the sky, close enough to chain.
 - **Sound:** soft and layered, not retro.
+- **The ring grows every other round.**
+- **No speed limit.**
+- **Full screen** while playing, with a switch in Settings.
 - **Enemies are about equally hard.** No threat levels.
 - **Enemies already in the run** turn up less often on the cards.
