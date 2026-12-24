@@ -36,3 +36,13 @@ Implementation is up as a Holodeck pull request on branch worker/resonance-music
 
 Merged into Holodeck. One player goes along from room to room, with artwork, favorites, queue, shuffle, repeat, crossfade and even loudness; see docs/music-player.md there. The physical player (t-005) should drive that same player. Every GitHub check passed. Not tried in a physical headset, on commercial recordings or on the real library. Kind Band's Music Manager is not built yet, so nothing is connected to it.
 <!-- note:end t-003 -->
+
+## t-013 — Dance and choreography that follow the phrase
+
+<!-- note:begin t-013 -->
+Uses the rigs of holodeck/t-082 and t-150 and existing animation clips; no second rig.
+
+Dances built in holodeck pull request 402, waiting for its checks.
+
+Merged in holodeck pull request 402. Both sisters dance on their existing rigs from 60 to 180 beats a minute, change with phrases, sections, rises and drops, and idle without a sure tempo. Size follows each person's music effects intensity. Not tried in a headset, in a browser with the real models dancing, or on commercial recordings. How it works is in holodeck docs/sisters-dance.md.
+<!-- note:end t-013 -->
