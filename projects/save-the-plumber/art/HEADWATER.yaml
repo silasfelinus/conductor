@@ -1,0 +1,78 @@
+# t-094: The Headwater (sky-6) and Downstream mode. Water direction, the river's reaches, every room and all collision stay code-owned.
+# The falls sheet is tiled down a clip and slid up or down by code, so it needs even water edge to edge and no foam line.
+# Public game art per existing owner direction; use the established art pipeline.
+round: save-the-plumber-headwater
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 120
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: headwater-backdrop
+  lane: krea2
+  entity: location
+  title: The Headwater cliffs backdrop
+  size: 1344x768
+  seed: 94301
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, creatures, photorealism, fisheye,
+    perspective distortion, foreground platforms, bridges, walkways, ledges, ground plane, letterbox bars
+  prompt_prose: Original painted storybook side-scrolling platformer background, a far-off wall of pale misty cliffs
+    high above the clouds at early morning, many slender distant waterfalls streaking the rock, old brass pipework
+    and mossy stone arches half hidden in the haze, soft peach and pearl sky above. The whole lower third of the
+    picture is open, empty pale mist. Straight side view, soft aqua, pearl, moss and peach tones, low contrast,
+    clean readable shapes, no foreground objects.
+- key: headwater-falls
+  lane: krea2
+  entity: prop
+  title: Rising falls water sheet
+  size: 512x1024
+  seed: 94302
+  negative: text, letters, numbers, logo, watermark, interface, rocks, cliff, sky, plants, foam, splash, pool, horizon,
+    people, creatures, photorealism, border, frame, perspective
+  prompt_prose: A flat sheet of smooth fast running water seen straight on, filling the whole picture edge to edge,
+    long soft vertical ribbons of pale aqua, white and deep teal running from the top edge to the bottom edge, even
+    brightness everywhere, no foam and no splashes. Hand-painted storybook platformer game texture, clean painterly
+    strokes.
+- key: headwater-spring
+  lane: krea2
+  entity: prop
+  title: The source of all upward water
+  size: 1024x512
+  seed: 94303
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, face, eyes, people, animals, water jet, fountain spray
+  prompt_prose: One wide low round spring basin of old brass and mossy pale stone, its rim ringed with small brass
+    valves and rivets, filled to the brim with glowing pale aqua water, flat level base. Strict side elevation, isolated
+    on a flat vivid magenta chroma-key field with generous margins, hand-painted storybook platformer sprite, dark
+    navy outlines. Warm brass, moss and glowing aqua.
+- key: headwater-islet
+  lane: krea2
+  entity: prop
+  title: Floating headwater islet
+  size: 768x512
+  seed: 94304
+  negative: text, letters, numbers, logo, watermark, interface, scenery, cast shadow, gradient background, photorealism,
+    cropped object, perspective, people, animals, trees
+  prompt_prose: One floating islet of pale layered rock with a perfectly flat level mossy top, tapering underneath
+    to hanging roots and one short broken brass pipe. Strict side elevation, isolated on a flat vivid magenta chroma-key
+    field with generous margins, hand-painted storybook platformer sprite, dark navy outlines. Pale stone, moss green
+    and warm brass.
+- key: headwater-downstream-coda
+  lane: krea2
+  entity: location
+  title: The rivers run home (Downstream closing page)
+  size: 1344x768
+  seed: 94305
+  negative: text, letters, numbers, signage, logo, watermark, interface, people, photorealism, fisheye, letterbox bars,
+    robots, weapons
+  prompt_prose: Original painted storybook illustration, a wide morning view from a high cliff down over a whole small
+    kingdom, broad bright rivers winding from the mountains past a garden, a harbour, orchards, a fairground and a
+    lantern-lit town to a glittering sea on the horizon, tall waterfalls pouring down on both sides of the view, warm
+    peach and gold sunrise light, joyful and calm. The bottom quarter of the picture is quiet shaded cliff grass.
