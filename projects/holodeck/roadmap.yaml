@@ -1260,25 +1260,22 @@ tasks:
   - id: t-047
     milestone: m9
     title: "Build Kind Arcade cabinet hall with actual games"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-079]
-    note: >-
+    note: |-
       Owner-directed implementation is now the priority. The existing private game-surface bridge is already shipped (#328/#331); before claiming/merging this cabinet slice, verify the exact 34-cabinet session routing PR holodeck#412 is merged. The remaining wider t-045 coverage is not a prerequisite for the physical arcade cabinet hall and stays independently open. Use the verified Meshy shell receipt on kind_robots#7258 (private Library ID libfile_260bea57ba1c81919f0329d2832a2e52), preserving the authorized asset storage boundary.
-
-      Deliver walkable themed hall, cabinet attract art, actual existing playable arcade sessions with keyboard/touch/controller input, focus handling, pause/exit and existing score rules. Reuse /play/arcade and original cabinet registry; no duplicate leaderboard or static-only screens. Verify multiple actual cabinets with source score contracts and fallback.
-      Integrate the authored Arcade hall and cabinet presentation from t-079; actual game launch, input and score parity remain required.
-
+      Deliver walkable themed hall, cabinet attract art, actual existing playable arcade sessions with keyboard/touch/controller input, focus handling, pause/exit and existing score rules. Reuse /play/arcade and original cabinet registry; no duplicate leaderboard or static-only screens. Verify multiple actual cabinets with source score contracts and fallback. Integrate the authored Arcade hall and cabinet presentation from t-079; actual game launch, input and score parity remain required.
       Owner direction 2026-12-24 PT (Silas): Kind Arcade entries in Holodeck must look and operate like actual upright video arcade cabinets, not generic screens or floating menu panels. Build a reusable walk-up 3D cabinet shell with an inset playable screen, marquee, visible left/right side panels, and a projecting control deck with a physical joystick and arcade buttons. Bind the recently generated game-specific cabinet side artwork from the existing Kind Robots cabinet/art registry to both exposed side faces (use the intended left/right assets where available, preserve aspect/orientation and avoid mirrored lettering); reuse existing marquee art. Unillustrated top/bottom trim can be black. Audit all arcade entries against the registry; report missing or inaccessible artwork instead of inventing URLs or replacing it with generic art. Preserve specialist cabinet controls where a game needs them, such as pinball flippers.
-
       Make the joystick and buttons functional representations of each source game's real controls, not decorative meshes: use a per-entry mapping of supported directional/action/start/pause inputs, visible control labels, press and release states, held directions and simultaneous actions where supported. Route VR controller ray/near interactions, desktop keyboard/mouse, touch and connected gamepad through the existing authorized game-session adapter; animate the same physical controls for every input method. Keep gameplay on the actual cabinet monitor, with source rules, scores, saves and identity intact. Cabinet focus must prevent room locomotion/camera from consuming gameplay input; exit, focus loss and disconnect release all held inputs and restore room controls. Do not duplicate the game engines or leaderboards or bypass source authorization.
-
       Acceptance: inventory the actual Kind Arcade entries and resolved side-art assets; demonstrate multiple distinct real games with their own correct two-sided art and working onscreen gameplay, directional joystick movement, action button press/release and exit/re-entry. Test different control schemes, held and simultaneous inputs, focus cleanup, missing-art fallback, desktop/touch and simulated XR. Document actual headset testing separately; keep the physical cabinet usable at comfortable seated/standing reach and texture/mesh budgets suitable for Quest 2.
+
+      Partial worker/arcade-mesh-pilot-dot: staged private exact Meshy shell loading, authorized distinct Dune cabinet panels, and a playable in-world Dune game monitor with a directional deck, pump and start. Browser fixture and targeted tests passed. No public assets or deployment; full hall and physical headset checks remain. Return ready after any merge.
     owner: worker
     claimed_by: 2026-12-24-arcade-t047-dot-7ac8
     claimed_at: '2026-12-24T21:57:13.947Z'
-    updated: '2026-12-24T21:57:13.947Z'
+    updated: '2026-12-24T22:05:19.726Z'
 
   - id: t-048
     milestone: m9
