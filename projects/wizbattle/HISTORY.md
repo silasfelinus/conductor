@@ -23,3 +23,10 @@ t-003 and t-005 are done. The match runs from plain JSON state and checked input
 Implementation on Holodeck branch worker/wizbattle-t-008-multiplayer: matches between people run by the room service, on the page and in a headset.
 Merged in holodeck#371: a match is opened from the console, everybody else in the room is told, one press joins. The room service runs it; how it works is in Holodeck's docs/wizbattle.md, Among people. Tested by simulated lines, two real sockets and a CI browser with an emulated Quest beside a page. Not tested: two real people, or a real headset among people (t-019, t-015).
 <!-- note:end t-008 -->
+
+## t-004 — P0: the whole screen for a battle, touch, gamepad and headset comfort
+
+<!-- note:begin t-004 -->
+First part in holodeck#351: page and headset controls, 45 degree turns, calmer effects and a vignette with gentle comfort, emulated Quest smoke. holodeck#377: the tablet stays away in a match. Widened on 2026-12-24 to his P0 item; the tutorial moved to the Mutation Laboratory (t-020), verification across devices to t-019, mutations worked by hand to t-026.
+holodeck#382 (and #401 for its browser test), 2026-12-24: the whole display on every device, thumbs, controller, settings, wrist display, headset comfort. Already covers of t-019: matches open to everybody, headsets or screens, and a limit on real steps. Never tried on a real phone, tablet, controller or headset.
+<!-- note:end t-004 -->

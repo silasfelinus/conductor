@@ -1233,21 +1233,20 @@ tasks:
   - id: t-045
     milestone: m9
     title: "Build authorized spatial surface and game session bridge"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
-    note: >-
-      Implement shared allowlisted source surface/session adapter, interactive screen/table input and private flat fallback, authenticated scoped state/actions, route changes, focus, reconnect, privacy and failure behavior. Respect CSP/framing and source authorization, do not proxy credentials or bypass security. Verify real test surface interactions and desktop/XR parity; no second save or game engine.
-      Integrate the fixture-tested bridge core from t-072 against the verified source inventory and actual supported source capabilities; no live source activation or complete bridge claim before t-044 closes.
-
+    note: |-
+      Implement shared allowlisted source surface/session adapter, interactive screen/table input and private flat fallback, authenticated scoped state/actions, route changes, focus, reconnect, privacy and failure behavior. Respect CSP/framing and source authorization, do not proxy credentials or bypass security. Verify real test surface interactions and desktop/XR parity; no second save or game engine. Integrate the fixture-tested bridge core from t-072 against the verified source inventory and actual supported source capabilities; no live source activation or complete bridge claim before t-044 closes.
       Owner direction 2026-12-22 PT (Silas), asking for the Slime City, Space Couch and Superfamous rooms: "The first run is to be able to play the games on a table in a slime city room, this is what is desired." The surface piece is therefore built first and no longer waits on the route inventory (t-044): the real Kind Robots page runs in a hidden browser on the Holodeck PC, in a private context per account, and its picture and sound are streamed to a table or screen (silasfelinus/holodeck docs/game-surfaces.md). It is a list of named games, never an address from a client. Remaining here after that: reach every other game and page of the inventory.
-
       First three games merged 2026-12-23 (holodeck #328, with a fix for where presses land in #331): Slime City, Space Couch and Superfamous can be put on any table or screen. Tried with the live Slime City page in desktop Chromium, as a guest, through a turn against the computer with dragged cards, and with a trigger in an emulated Quest 2. Not tried: a physical headset, Windows Chrome or Edge as the hidden browser, or a signed-in save.
+
+      Partial bridge slice: 34 registered Kind Robots arcade cabinets have individual exact allowlisted query-selected source sessions; game browser prevents navigation to a different cabinet. Two targeted Node tests passed and browser module syntax check passed, no live source or headset test. Physical cabinet rendering and broader bridge coverage remain open; return task to ready after merge.
     owner: worker
     claimed_by: 2026-12-24T100500Z-holodeck-t045-arcade-d555ad
     claimed_at: '2026-12-24T10:06:01.097Z'
-    updated: '2026-12-24T10:06:01.097Z'
+    updated: '2026-12-24T10:08:32.216Z'
 
   - id: t-046
     milestone: m9
