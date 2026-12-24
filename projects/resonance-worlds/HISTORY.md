@@ -104,3 +104,13 @@ Holodeck branch worker/resonance-costumes, head 052bbe9.
 
 Holodeck #419 merged at 3088696219b67e4cfe96c8be2e6b055449cf07e2 after latest head 00dfcaf3 passed both bootstrap-tests and client-build (run 51648528713); browser smoke includes Abyssal booth and emulated Quest interaction. Modular Medusa and Siren outfits, bounded cloth and palette patterns, dressing on entry/restoration on exit, tests for both rigs and documented costume assembly. Dependency t-014 done. Two extra draws and about 4900 triangles; the full scene is over its target budget at finest detail. Actual Quest 2 frame rate not measured; existing performance task t-025 remains open. No live deployment or physical XR proof.
 <!-- note:end t-015 -->
+
+## t-012 — Abyssal: the Leviathan and two more events
+
+<!-- note:begin t-012 -->
+Building the event director, the Leviathan and two more events of the ocean in Holodeck.
+
+The event director, the Leviathan, the great spiral and the coral moon are built and tested on branch worker/abyssal-rare-events in Holodeck; its pull request follows.
+
+Holodeck PR #418 merged at 78d8ca3356364b31250062f98f5ba84199a155e2 after current-head bootstrap-tests, client-build (browser smoke), and GitGuardian completed successfully. The three musical rare events, cooldowns and rarity tests are present; physical Quest performance remains separate.
+<!-- note:end t-012 -->
