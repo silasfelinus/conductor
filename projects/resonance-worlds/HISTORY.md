@@ -54,3 +54,11 @@ The player that stands in a world is built on holodeck branch worker/resonance-w
 
 Merged in Holodeck as 2037978 with every check green, the browser check included: the jukebox in the old hall is the plain body, and the Abyssal seashell console is the second. Clicked on the page, and pressed by trigger and fingertip in an emulated Quest 3. Not tried in a physical headset; that is a handoff note in docs/world-player.md.
 <!-- note:end t-005 -->
+
+## t-009 — The Abyssal Symphony opens: the sanctuary, its way in and its console
+
+<!-- note:begin t-009 -->
+The sanctuary is merged (Holodeck pull request 411, 2026-12-24): scenery, creatures, walking and swimming, five music effects, the six modelled pieces, and the way in. The entrance stands at the end of Slag Causeway in Slime City, not in The Long Drain, and on the Places list and tab. Still open: the seashell console as the working player, on holodeck branch worker/abyssal-console, which waits for t-005. Not tried in a physical headset; no frame time measured on a Quest 2.
+
+Merged in holodeck pull requests 411 (the sanctuary, its creatures, five music effects, the six modelled pieces and the way in) and 413 (the seashell console as the working player). The entrance stands at the end of Slag Causeway in Slime City, and it is on the Places list and tab. Two synthetic songs were played through the console on the page in a private test room: play, next, back and pause by its crystals, and the sea heard their notes. Widest view 66 draws and 284,000 triangles in a software renderer. Not tried in a physical headset, no frame time measured on a Quest 2, and not tried on commercial recordings.
+<!-- note:end t-009 -->
