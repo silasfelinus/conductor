@@ -2685,7 +2685,7 @@ tasks:
   - id: t-152
     milestone: m9
     title: "Superpowers with pictures, on a Powers tab that the tablet opens on"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-148]
@@ -2693,7 +2693,13 @@ tasks:
       The creator tablet opens on a Powers tab that shows every superpower as a picture, grouped by what uses it, with the chosen ones marked. A press chooses a power. Outside the city the tab still chooses, says where powers work and leads there. While testing, every power is switched on for everybody, the hidden one and an always charged big power included, without anything being marked as found. The flat page has the same choice. Physical headset evidence is separate from the emulator.
     note: >-
       Owner 2026-12-23 PT: "We need superpowers, with pictures on a dedicated tab on the tablet. Primary tab, on by default for testing"
-    updated: '2026-12-24T02:34:15Z'
+
+      Holodeck #364 (the Powers tab, first on the tablet, all twelve powers on) and #384 (two
+      buttons on the page for powers without a keyboard) merged 2026-12-24. Pictures come from
+      media images/holodeck/powers. Tested with unit tests and the emulated headset in CI. Not
+      yet tried: a physical headset, a real iPad, the frame rate on a Quest 2.
+    updated: '2026-12-24T05:12:22Z'
+    implementation_pr: 'silasfelinus/holodeck#384'
   - id: t-153
     milestone: m9
     title: "The flat page: the headset's tablet beside a clear picture, and a tab to go to any place"
