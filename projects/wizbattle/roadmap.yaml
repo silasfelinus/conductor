@@ -603,6 +603,26 @@ tasks:
     owner: worker
     claimed_by: 2026-12-24T093600Z-wizbattle-third-person-6e2b
     claimed_at: '2026-12-24T09:35:21Z'
+  - id: t-037
+    milestone: m7
+    title: "WizBattle's own front end in Kind Robots, for play without a headset"
+    status: review
+    owner: worker
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-008, t-018, t-020]
+    acceptance: >-
+      Owner request, 2026-12-23 PT: "We need a wizbattle front end in kind robots, outside of holodeck, for non vr assumed
+      play." A page of its own under Play on a computer, tablet and phone, with bots, people and the Laboratory, first and
+      third person, and nothing of the site over a battle. The same rules and drawing as Holodeck's, copied and never
+      forked. Checked on the live site.
+    note: >-
+      kind_robots `/play/wizbattle`; `scripts/wizbattle/copy.mjs` there brings Holodeck's newest over. Matches among people
+      run in the site's own server, with guests by link. Holodeck rooms and the site are separate halls.
+      Overlaps with t-002, which keeps the scores, collection and review surface.
+    claimed_by: 2026-12-24T093500Z-wizbattle-kind-robots-1c7f
+    claimed_at: '2026-12-24T09:56:57Z'
+    updated: '2026-12-24T09:56:57Z'
   - id: t-015
     milestone: m6
     title: "Full gameplay, balancing and device QA"
