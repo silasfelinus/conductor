@@ -599,7 +599,7 @@ tasks:
   - id: t-037
     milestone: m7
     title: "WizBattle's own front end in Kind Robots, for play without a headset"
-    status: review
+    status: done
     owner: worker
     passes: 0
     stakes: reversible
@@ -613,9 +613,14 @@ tasks:
       kind_robots `/play/wizbattle`; `scripts/wizbattle/copy.mjs` there brings Holodeck's newest over. Matches among people
       run in the site's own server, with guests by link. Holodeck rooms and the site are separate halls.
       Overlaps with t-002, which keeps the scores, collection and review surface.
+
+      Live 2026-12-24 (kind_robots#7852, #7856). Start page seen on the live site at desktop,
+      tablet and phone width; the site's own build plays in a test rig. No real phone or
+      computer has played it yet, and no two accounts have met on the live site.
     claimed_by: 2026-12-24T093500Z-wizbattle-kind-robots-1c7f
     claimed_at: '2026-12-24T09:56:57Z'
-    updated: '2026-12-24T09:56:57Z'
+    updated: '2026-12-24T11:02:34Z'
+    implementation_pr: 'silasfelinus/kind_robots#7852'
   - id: t-015
     milestone: m6
     title: "Full gameplay, balancing and device QA"
