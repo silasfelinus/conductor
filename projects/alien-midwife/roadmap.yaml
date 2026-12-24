@@ -24,15 +24,15 @@ milestones:
   - id: m1
     title: "FOUNDATION: registration, shared core, both ways to play"
     weight: 15
-    status: in-progress
+    status: done
   - id: m2
     title: "THE FIRST DELIVERY: finished, polished and funny"
     weight: 45
-    status: not-started
+    status: in-progress
   - id: m5
     title: "THE ORGANIC ORCHESTRA: nine sound passes before any human playtest"
     weight: 20
-    status: not-started
+    status: in-progress
   - id: m3
     title: "MAIN-GAME STANDARD: saves, settings, achievements and art"
     weight: 14
@@ -58,7 +58,8 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Shared core and both ways to play it"
-    status: ready
+    status: done
+    owner: null
     passes: 0
     stakes: reversible
     depends_on: []
@@ -68,11 +69,12 @@ tasks:
       that any renderer can draw, and synthesized sound. Holodeck draws it in a headset and on its desktop page
       in a zone of its own, entered by a door in Slime City; Kind Robots draws the same package at
       /play/alien-midwife. Entering, leaving, pausing and cleaning up are verified in both.
-    updated: '2026-12-24T06:04:10Z'
+    note: >-
+      Holodeck PR 381 and Kind Robots PR 7834. packages/alien-midwife, drawn by the ward zone in Holodeck and at /play/alien-midwife.
   - id: t-003
     milestone: m2
     title: "The maternity ward"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -82,10 +84,12 @@ tasks:
       cabinets, intercom, employee window and blender, in enamel, membrane and cheerful signage. Almost
       everything reacts when touched. Fits a 2 by 2 metre floor, a seat, or controller walking. At most about 90
       draws and 150,000 triangles an eye.
+    note: >-
+      Holodeck PR 381. Seen in rendered pictures and an emulated headset, not in a physical one.
   - id: t-004
     milestone: m2
     title: "Both parents as characters"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -95,10 +99,12 @@ tasks:
       limbs, skin that dents and wobbles where it is touched, and moods a player can read at once. She
       demonstrates, laughs, points, hands over and takes away instruments, pats, and eats a sheet. The partner
       worries, helps and can be played as a percussion instrument.
+    note: >-
+      Holodeck PR 381.
   - id: t-005
     milestone: m2
     title: "Alien language, instruction sheets and instrument cards"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -108,10 +114,12 @@ tasks:
       marks), checked by tests. A pictograph card for each instrument that shows both of its uses, sheets for
       each stage of the procedure, and one that is a recipe for a snack. No required step without a clue in the
       room.
+    note: >-
+      Holodeck PR 381. Word rules and the clue for every step are checked by tests.
   - id: t-006
     milestone: m2
     title: "Seven instruments under the Two-Use Rule"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -121,10 +129,12 @@ tasks:
       odd in shape, animated, with its own sounds, and each needed or useful for two different kinds of puzzle.
       A test names both. The Resonator plays true pitches over a full scale with sharps and is never announced
       as an instrument.
+    note: >-
+      Holodeck PR 381. The mallet, the Lullaby, came with the outbreak as the eighth tool.
   - id: t-007
     milestone: m2
     title: "The egg, from finding it to hatching"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -134,10 +144,12 @@ tasks:
       dig past unrelated objects; draw the egg out; open the partner's incubator with a scale; mature it; cradle
       it; match its notes and do what the sheet shows until it hatches in an eruption of slime. The baby steals
       an instrument and hides.
+    note: >-
+      Holodeck PR 381.
   - id: t-008
     milestone: m2
     title: "The mass hatching and the round-up"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -148,10 +160,12 @@ tasks:
       smashing heard from everywhere. The player is given a mallet and knocks them out; they sleep as
       chrysalises, and are vacuumed up and put in the vessel. Whoever is only caught by hand, lured or drawn by
       music still counts, and leaves again if the vessel stays open.
+    note: >-
+      Outbreak with the mallet: Holodeck PR 381 and Kind Robots PR 7837.
   - id: t-009
     milestone: m2
     title: "The Remixer and the great cycle of life"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -160,10 +174,12 @@ tasks:
       Bring the machine to life, load it with waving babies, run it with the roar of a kitchen appliance, and
       pour the giggling result back into the mother through a receptacle only the partner can open. Organs
       rearrange, the monitor explains, the family dances, and the trainee gets a sticker and a certificate.
+    note: >-
+      Holodeck PR 381.
   - id: t-010
     milestone: m2
     title: "In-character hints and recovery"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -173,6 +189,8 @@ tasks:
       then acts it out. Lost instruments come back, mechanisms are reversible, and progress survives leaving.
       Tests play thousands of deliveries of random mischief and then finish every one, with hands and with a
       pointer.
+    note: >-
+      Pretend trainees finish every delivery after random mischief, with hands and with a pointer. No person has played it yet.
   - id: t-011
     milestone: m2
     title: "Tune the whole fifteen minutes"
@@ -180,7 +198,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-008, t-009, t-010, t-022, t-023]
+    depends_on: [t-008, t-009, t-010, t-022, t-023, t-025]
     acceptance: >-
       The finished delivery runs about fifteen minutes the first time, going by a simulated newcomer and by
       whatever Silas reports from playing. Jokes land in both modes, nothing repeats itself to death, haptics
@@ -258,7 +276,7 @@ tasks:
   - id: t-018
     milestone: m5
     title: "Pass 1, sonic concept"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -266,10 +284,12 @@ tasks:
     acceptance: >-
       The palette of AUDIO-DESIGN.md as working sound: tempo, key and chord plan, the ten families with their
       musical roles, and the themes taken from the puzzle tunes.
+    note: >-
+      Holodeck PR 381. Recast after Silas's notes on the first recording: a breathing waltz, played by food and bodies in classical seats.
   - id: t-019
     milestone: m5
     title: "Pass 2, foley library"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -278,10 +298,12 @@ tasks:
       packages/organic-orchestra in Holodeck renders hundreds of tagged organic, mechanical and cartoon
       variations from recipes, with a manifest of recipe, version, seed, preset and measurements for each. No
       generated audio is committed.
+    note: >-
+      Holodeck PR 381 and Kind Robots PR 7842. 554 takes cut from 273 CC0 recordings lead; the rest is made in code, and every recording has a stand-in.
   - id: t-020
     milestone: m5
     title: "Pass 3, instrument design"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -289,10 +311,12 @@ tasks:
     acceptance: >-
       Every tool has a sound of its own that answers speed, force, duration, repetition and setting, the mallet
       and the Reprocessor included. The Resonator is chromatic and stays clear of everything else.
+    note: >-
+      Holodeck PR 381.
   - id: t-021
     milestone: m5
     title: "Pass 4, character audio"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -300,10 +324,12 @@ tasks:
     acceptance: >-
       Both parents have vocabularies for their moods and call and response. Six kinds of baby voice are told
       apart by ear, by measurement.
+    note: >-
+      Holodeck PR 381. Both parents breathe, call and answer from real voices. Six baby voices, told apart by measurement and not yet by anyone's ear.
   - id: t-022
     milestone: m5
     title: "Pass 5, adaptive orchestration"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -311,10 +337,12 @@ tasks:
     acceptance: >-
       Layers enter, withdraw and change with puzzle state, action and the number and kind of babies loose, at
       about the seven intensities of the design. Each capture removes that baby's part.
+    note: >-
+      Holodeck PR 381. The parents' breathing drives the bar, and both bodies move with it. A baby put to sleep takes its part with it.
   - id: t-023
     milestone: m5
     title: "Pass 6, comedy timing"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -322,10 +350,12 @@ tasks:
     acceptance: >-
       Authored silences, offscreen crashes that escalate, slide whistles, enormous thuds, inflation squeaks and
       the hatching buildup, scheduled on the beat and never repeated to death.
+    note: >-
+      Holodeck PR 381. 34 offstage mishaps, authored silences, and a riot that stops its band for its biggest crashes.
   - id: t-024
     milestone: m5
     title: "Pass 7, spatial audio"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -333,10 +363,12 @@ tasks:
     acceptance: >-
       Direction, distance, occlusion and a room for each sound in VR, with a cheaper version for 2D and a voice
       limit that suits Quest 2. Emulated evidence is labelled as emulation.
+    note: >-
+      Holodeck PR 381. Direction, distance, muffling and a room; both ears in a headset, panning in 2D. Checked in emulation, not on a Quest 2.
   - id: t-025
     milestone: m5
     title: "Pass 8, full experience mixing"
-    status: waiting
+    status: needs-human
     owner: null
     passes: 0
     stakes: reversible
@@ -344,10 +376,13 @@ tasks:
     acceptance: >-
       Music, clues, voices, ambience and chaos balanced over a whole recorded shift, with ducking, separate
       volumes for music and sound, and clues that also show and buzz.
+    note: >-
+      Silas turned the second recording down on 2026-12-24 PT, except its breathing. Waits for his choices in the
+      squish workshop (t-028); write no new full score before them.
   - id: t-026
     milestone: m5
     title: "Pass 9, automated verification"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -355,10 +390,12 @@ tasks:
     acceptance: >-
       Tests over whole simulated shifts for missing cues, repetition, clipping, voice limits, note clarity and
       state transitions, in both hosts.
+    note: >-
+      Holodeck PR 381. test/organic-orchestra.test.ts and test/alien-midwife-sound.test.ts.
   - id: t-027
     milestone: m5
     title: "Admin audition panel"
-    status: waiting
+    status: done
     owner: null
     passes: 0
     stakes: reversible
@@ -366,3 +403,19 @@ tasks:
     acceptance: >-
       An admin page plays any family, variation, layer, scene and combination without replaying the game, and
       shows the provenance of each sound.
+    note: >-
+      Kind Robots PR 7837 and 7842, /admin/organic-orchestra. Names the maker of each recording.
+  - id: t-028
+    milestone: m5
+    title: "Squish workshop: Silas chooses the band"
+    status: done
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-027]
+    acceptance: >-
+      At least 24 sounds playable on the same chromatic scale, with adjustable settings, preferred or rejected with or
+      without a comment and saved; reachable from the game page by administrators; new sounds can be asked for there.
+    note: >-
+      Kind Robots PR 7854, /admin/organic-orchestra. His choices and requests arrive as Kind Robots issues labelled
+      alien-midwife.
