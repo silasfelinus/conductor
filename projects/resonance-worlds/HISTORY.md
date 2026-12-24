@@ -62,3 +62,11 @@ The sanctuary is merged (Holodeck pull request 411, 2026-12-24): scenery, creatu
 
 Merged in holodeck pull requests 411 (the sanctuary, its creatures, five music effects, the six modelled pieces and the way in) and 413 (the seashell console as the working player). The entrance stands at the end of Slag Causeway in Slime City, and it is on the Places list and tab. Two synthetic songs were played through the console on the page in a private test room: play, next, back and pause by its crystals, and the sea heard their notes. Widest view 66 draws and 284,000 triangles in a software renderer. Not tried in a physical headset, no frame time measured on a Quest 2, and not tried on commercial recordings.
 <!-- note:end t-009 -->
+
+## t-010 — Abyssal: twelve ways the ocean hears the music
+
+<!-- note:begin t-010 -->
+Sixteen effects, three presets and their tests are built and open as a pull request in Holodeck; the browser check is running.
+
+Holodeck PR #417 merged (716a14a2143908d174b91aa5abe149ec2adf48fc); latest-head Holodeck CI 51613566018 passed client-build and bootstrap-tests, branch removed. Sixteen registry effects, ambient/immersive/rave profiles, reduced flashing and silence behavior tested; author reported headless WebGL visual checks. Physical Quest frame rate and deployment remain unverified, not claimed.
+<!-- note:end t-010 -->
