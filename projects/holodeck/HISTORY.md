@@ -863,3 +863,10 @@ Merged as silasfelinus/holodeck#377 (a2c5f3d). Emulated Quest 2 in a WizBattle m
 <!-- note:begin t-158 -->
 Owner 2026-12-23 PT: "Our assets tab needs to start with actual generatable items. These are special ones that have in game abilities. Example. Weapons. Start with superbAll launcher. Optional horde mode to test effects. Each weapon should have leaderboard. Should generate in the hand selected if pertinent, but these are all carryable, droppable objects if held. Lazer guns. Cat bazooka (cats still live). Think toon level effects and specials. A trampoline can be used to get to higher areas, these are what we want to think about." Takes over the superball launcher and the handheld registry of t-042; its fireball hands stay there.
 <!-- note:end t-158 -->
+
+## t-160 — Superpowers reworked: growing that lifts you, a meter you can touch, smoother swing and zip, spare arms and a black hole
+
+<!-- note:begin t-160 -->
+Owner 2026-12-23 PT: "As to powers: beast mode is boring and needs to be replaced. Is there a reason the growing effect looks like the city is shrinking instead of me growing? The cat summoning power is silly but we need something else. The web power and zip powers need finessing. I still have no idea why my left arm pulses but it looks like it should be interactive but isn't."
+Done 2026-12-24 in Holodeck #393 and #396: eyes rise and sink with size over a city that is never scaled, a round button on the left wrist for the big power, swing with catch rings and a reel, leap, ZIP as its own power, spare arms for beast mode and a black hole for the cats. The three pictures are on the media host. Tried in an emulated headset only: a real headset, Quest 2 frame rate and a real iPad are untested. Follow-ups open in Holodeck: #404 (catch pull, momentum) and #405 (web button beside the camera). Known: a toy trampoline does not lift somebody who is carried by the spare arms.
+<!-- note:end t-160 -->

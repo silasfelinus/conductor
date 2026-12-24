@@ -2022,7 +2022,9 @@ tasks:
       Lane D (Character & Environment Engineer), m11 step 5. Feeds t-082 (reusable base rig) and t-010 NPCs; the Mercenary GLB has no skeleton, so it is not a rig source.
 
       First part merged in Holodeck #345. The vault converter now turns skeletal meshes into one GLB each, with skeleton and up to 32 clips that share the skeleton (idle, walk and run first), under the same licence ledger, private delivery and skipped-model rules. "unreal-vault.mjs pack NAME" converts only matching packs, and the report shows animals and clips. The 3D library plays the idle clip and switches clips on the tablet and desktop. Owner approved the plan 2026-12-23, with animals before the held models. The same PR carries the owner's t-089 decision of the same day: models that use textures shipped inside Unreal are allowed in the private library, each marked publicRelease needs-licence-check, and finished packs get one extra visit for them. That licence reading is from a 2023 copy of Epic's EULA. Verified with synthetic rigged files and playback in Chromium. Unreal itself has not run it: the first host proof is Cute Unicorns. Remaining: that proof, finding the kitten pack (probably only in the CinemAI project, which needs a per-folder source and a ledger record), Stylized Fantasy Creatures, morph targets, retargeting onto shared humanoid, quadruped and creature skeletons, and facial and viseme compatibility with the avatar rig contract.
-    updated: '2026-12-23T10:53:00+00:00'
+
+      First host proof, 2026-12-23 PT on Ferngrotto, UE 5.7.4: Cute Unicorns delivered one skinned model with 11 clips to the private library folder, no clip or model skipped, commandlet 0 errors. Not yet seen in the 3D library or a headset. Cats: the Fab vault holds LowPoly Cats (next to convert). CuteKitten and the StylizedCreaturesBundle cat exist only in the CinemAI project and stay held until the owner confirms each in the Fab library with its licence. Remaining: visual check of the unicorn, cats and kitten, Animal Variety Pack, Desert Dragon and Stylized Fantasy Creatures, morph targets, retargeting onto shared humanoid, quadruped and creature skeletons, and facial and viseme compatibility with the avatar rig contract.
+    updated: '2026-12-24T09:38:16+00:00'
   - id: t-092
     milestone: m11
     title: "Character & Environment Engineer: environments, terrain, foliage and audio"
@@ -2815,15 +2817,9 @@ tasks:
     acceptance: >-
       Growing raises the visitor over a city that keeps its size, with a body, hands and steps to match, and shrinking feels like being small. The meter on the left wrist says what it is, which big power it holds and how charged it is, and a touch, a press or X starts and stops that power. Swinging, frog leaping and zipping (the old blink, now a way to move of its own) go where they are aimed, catch without a jerk and land where they said. Beast mode and calling the cats are gone; two new big powers stand in their place with pictures on the Powers tab, and the games and scores of the old two are kept or carried on. All of it works with controllers, bare hands, the keyboard and the page's buttons. Physical headset evidence is separate from the emulator.
     note: >-
-      Owner 2026-12-23 PT: "As to powers: beast mode is boring and needs to be replaced. Is there a reason the growing effect looks like the city is shrinking instead of me growing? The cat summoning power is silly but we need something else. The web power and zip powers need finessing. I still have no idea why my left arm pulses but it looks like it should be interactive but isn't."
+      Owner 2026-12-23 PT: "As to powers: beast mode is boring and needs to be replaced.
 
-      Done 2026-12-24 in Holodeck #393 and #396: eyes rise and sink with size over a city that
-      is never scaled, a round button on the left wrist for the big power, swing with catch
-      rings and a reel, leap, ZIP as its own power, spare arms for beast mode and a black hole
-      for the cats. The three pictures are on the media host. Tried in an emulated headset
-      only: a real headset, Quest 2 frame rate and a real iPad are untested. Follow-ups open
-      in Holodeck: #404 (catch pull, momentum) and #405 (web button beside the camera). Known:
-      a toy trampoline does not lift somebody who is carried by the spare arms.
+      Full history: projects/holodeck/HISTORY.md#t-160
     updated: '2026-12-24T09:34:09Z'
     implementation_pr: 'silasfelinus/holodeck#396'
   - id: t-138
