@@ -700,7 +700,7 @@ tasks:
   - id: t-032
     milestone: m7
     title: "Build Infinite Gallery programmable multimedia rooms and screen layouts"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026, t-028, t-007]
@@ -922,11 +922,19 @@ tasks:
       used. On the flat page it goes with Hide tablet. Tried in an emulated Quest 2 and 3; not
       on a physical Quest 2. Remaining t-032 scope: Phase 6 (shared sessions, asset catalog,
       physical Quest 2 testing).
-    updated: '2026-12-23T23:11:29Z'
-    implementation_pr: 'silasfelinus/holodeck#338'
+
+      2026-12-23 (Pacific): second physical Quest 2 speed test by the owner at 72 Hz (build
+      03feaa1): 16 screens 68.6 fps, 36 screens with 4 videos 69.5, 64 with 8 videos 54, 100
+      with 16 videos 7; places 66 to 69; 10 to 40 scenery pieces 67, 80 pieces 61.
+      holodeck#360 merged: video copies are spread over frames (up to 8 in one frame before,
+      at most 3 now, in an emulated Quest 2), the speed test no longer redraws the tablet
+      while it measures, late frames are counted without jitter and attributed to what the
+      page had just done, three new steps separate pictures from videos. That these two were
+      the cause on the headset is inferred; a third owner run at 72 Hz tells. Remaining t-032
+      scope: that run, sharing, asset catalog, physical headset pass.
+    updated: '2026-12-24T00:02:59Z'
+    implementation_pr: 'silasfelinus/holodeck#360'
     owner: worker
-    claimed_by: 2026-12-23T23:11:28Z-t032-even-frames
-    claimed_at: '2026-12-23T23:11:29Z'
 
   - id: t-033
     milestone: m7
