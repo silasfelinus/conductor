@@ -23,7 +23,7 @@ milestones:
     weight: 12
     status: done
   - id: m2
-    title: "PLAYABLE VERTICAL SLICE: haystack, curio shop and duck arena, polished"
+    title: "PLAYABLE VERTICAL SLICE: haystack, curio shop and duck arena, two players and leaderboards"
     weight: 33
     status: not-started
   - id: m3
@@ -200,6 +200,40 @@ tasks:
     claimed_by: 2026-12-24T01:58:00Z-fk-ducks-4b7a
     implementation_pr: 'silasfelinus/holodeck#379'
     updated: '2026-12-24T03:53:46Z'
+  - id: t-020
+    milestone: m2
+    title: "Cooperative Hunt: two players in one room"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-008]
+    acceptance: >-
+      Two players search the same seeded room together, in the haystack and in the duck bath, with separate
+      lists or one enormous shared one. Joined from inside Holodeck: the clerk's board, a card in a headset, a
+      button on the page. Both see who holds what, and an object is collected once. Works across Quest 2,
+      Quest 3 and desktop, on floors of different sizes, and survives a dropped connection and somebody leaving.
+    note: >-
+      Priority set by Silas, 2026-12-23 PT, after playing What the Duck?!: "Great, I love the execution. We want
+      high priority for two player and leaderboards." It was a later addition (m5, behind t-016) and now comes
+      first, before the curio shop. Joining and syncing follow WizBattle's (holodeck#371), not a second system.
+  - id: t-016
+    milestone: m2
+    title: "Employee Performance Records: leaderboards for both worlds"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020]
+    acceptance: >-
+      Every job against the clock, in the haystack and in the duck bath, has a leaderboard that is seen in the
+      game and lasts between visits. Runs are checked by the server against the seeded room they were played in,
+      with VR, desktop and pairs kept apart. Any record's room can be played again from its seed. Being on the
+      board is a choice, and one account's results never leak to another.
+    note: >-
+      Priority set by Silas, 2026-12-23 PT: "We want high priority for two player and leaderboards." The Urgent
+      Department Memo and friend challenges, which stood here too, are t-024. The store is shared, so that
+      WizBattle can use it for its t-013. No new account system.
   - id: t-009
     milestone: m3
     title: "Hunt Workshop: the Dimensional Engineering Division"
@@ -333,22 +367,21 @@ tasks:
       partial concealment, moving objects, subtle pattern differences, several required attributes and cryptic
       clues, within the object counts t-008 measured. Bronze, silver, gold and platinum medals come from time,
       accuracy and difficulty. Automated play shows each level is harder than the last and still possible.
-  - id: t-016
+  - id: t-024
     milestone: m4
-    title: "Urgent Department Memo, performance records and friend challenges"
+    title: "Urgent Department Memo and friend challenges"
     status: waiting
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-014, t-015]
+    depends_on: [t-014, t-015, t-016]
     acceptance: >-
-      The Daily Hunt gives everyone the same seeded challenge. Employee Performance Records rank seeded runs per
-      world, checked by the server replaying the run, with VR, seated and desktop kept apart. Friends can
-      challenge each other to the same seed in turns, with invites, notifications and rematches. Joining a
-      ranked board is a choice, and one account's results never leak to another.
+      The Daily Hunt gives everyone the same seeded challenge, with a board of its own in the Employee
+      Performance Records. Friends can challenge each other to the same seed in turns, with invites,
+      notifications and rematches.
     note: >-
-      Reuse the Sprint replay, bests and leaderboard pattern in Holodeck apps/room-service and the shared Kind
-      Robots match service. No new account system.
+      Split from t-016 on 2026-12-23 PT, when Silas moved the leaderboards to the front. Reuse the shared Kind
+      Robots match service.
   - id: t-017
     milestone: m4
     title: "Unlocks, Employee Commendations, saves, quests and collection"
@@ -385,7 +418,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-002, t-011, t-012, t-013, t-016, t-023]
+    depends_on: [t-002, t-011, t-012, t-013, t-023, t-024]
     acceptance: >-
       All eight attractions have a physical entrance in the hub city with original poster, medal display, personal
       best and quick start, the constellation hunt has its own way in, and the central launcher in the hub
@@ -394,20 +427,6 @@ tasks:
     note: >-
       The city plan and hub belong to the Holodeck project. Entrances go in through its own work, at the places
       it agrees to.
-  - id: t-020
-    milestone: m5
-    title: "Cooperative Hunt for two headsets (later addition)"
-    status: waiting
-    owner: null
-    passes: 0
-    stakes: reversible
-    playtest_iteration: true
-    depends_on: [t-016]
-    acceptance: >-
-      Two players search the same seeded room together, with separate lists or one enormous shared one. Both see
-      who holds what, and an object is collected once. Works across Quest 2, Quest 3 and desktop, and
-      survives a dropped connection.
-    note: "Silas calls this a later addition, so it does not hold up the first playtest."
   - id: t-021
     milestone: m5
     title: "Department Headquarters as a room (eventually)"
@@ -429,7 +448,7 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-013, t-016, t-017, t-018, t-019, t-023]
+    depends_on: [t-013, t-016, t-017, t-018, t-019, t-020, t-023, t-024]
     acceptance: >-
       Every world and mode is played from start to result in VR emulation and on desktop, with alternate and
       hostile input, lost sessions and missing assets. Every row of docs/agents/main-game-standard.md is
