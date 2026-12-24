@@ -2831,6 +2831,39 @@ tasks:
       Full history: projects/holodeck/HISTORY.md#t-160
     updated: '2026-12-24T09:34:09Z'
     implementation_pr: 'silasfelinus/holodeck#396'
+  - id: t-161
+    milestone: m9
+    title: "One universal Holodeck tablet and optional compact header"
+    status: review
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      One logical tablet navigation, the same tabs and page selection across desktop, touch
+      and XR. The only display states are world alone, tablet alone or both together, with
+      optional header and fullscreen. Auto layout adapts to orientation, resizes the world
+      immediately and permits manual side-by-side or stacked overrides. Every tablet sheet
+      disappears on stow and restores its page on reopen; an action opening a sheet unstows
+      the tablet instead of mounting an independent panel. Preserve existing media, voice,
+      chat, places, gallery, settings and account/authorization behavior. Consolidate
+      navigation rather than removing features. Device-specific input controls can differ,
+      but the logical pages and actions must be available in XR and flat clients. Verify
+      phone, iPad landscape/portrait, desktop and emulated XR; physical headset evidence
+      is separate.
+    note: >-
+      Owner 2026-12-24 PT reports that hiding Tablet leaves Places or Chat & voice visible
+      on the side (build 3451167); tablet is one screen with tabs, same on VR, desktop,
+      mobile, with only screen/tablet and optional header. Existing Holodeck PR #391
+      referenced t-161 before the task was recorded on main. Follow-up head
+      0fc0218d755e7bd3a09f5553cf2b65be322981dd reconciles latest runtime main, makes
+      the entire tablet including sheets stow, restores the previous page on reopen, and
+      adds browser regression coverage. Local typecheck, build and 16 targeted tests
+      passed; bootstrap CI green, browser CI pending. Partial only: remaining native
+      XR parity for desktop-only sheet actions (especially chat and voice) is not delivered.
+      Return ready after merging if those requirements remain; do not close on the layout
+      fix alone. No deployment or physical headset verification.
+    updated: '2026-12-24T10:51:07Z'
+    implementation_pr: 'silasfelinus/holodeck#391'
   - id: t-138
     milestone: m9
     title: "Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around"
