@@ -189,7 +189,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Multiplayer transport, lobby and reconnect"
-    status: review
+    status: done
     owner: worker
     passes: 0
     stakes: reversible
@@ -202,9 +202,16 @@ tasks:
 
       Implementation on Holodeck branch worker/wizbattle-t-008-multiplayer: matches between
       people run by the room service, on the page and in a headset.
-    updated: '2026-12-24T01:40:56Z'
+
+      Merged in holodeck#371: a match is opened from the console, everybody else in the room
+      is told, one press joins. The room service runs it; how it works is in Holodeck's
+      docs/wizbattle.md, Among people. Tested by simulated lines, two real sockets and a CI
+      browser with an emulated Quest beside a page. Not tested: two real people, or a real
+      headset among people (t-019, t-015).
+    updated: '2026-12-24T05:09:44Z'
     claimed_by: 2026-12-24T011600Z-wizbattle-multiplayer-7c3e
     claimed_at: '2026-12-24T01:18:36Z'
+    implementation_pr: 'silasfelinus/holodeck#371'
   - id: t-009
     milestone: m3
     title: "Asynchronous friend challenges"
