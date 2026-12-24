@@ -78,3 +78,13 @@ Holodeck branch worker/resonance-dj-booth, head bfed34e. Booth, console work, wa
 
 Merged in holodeck as 08fb9c0 after the full browser check, which walks to the booth and asks Serendipity down on the page and in an emulated Quest. Not tried in a physical headset; frame time on a Quest 2 is not measured. How the next world dresses a booth is in docs/dj-booth.md there.
 <!-- note:end t-014 -->
+
+## t-006 — Motion emitters: hands, bodies and objects that make magic
+
+<!-- note:begin t-006 -->
+Waits also on Holodeck's hands work (holodeck/t-154 and the hands branch).
+
+Built and pushed on holodeck branch worker/resonance-motion, with Sandbox Mode (t-008) in the same change. Unit suite, typecheck and build pass; the browser check runs on the pull request.
+
+Holodeck PR #414 merged at ce97f71a9f9ac80d63de4ce49ca1b9eb03b3c31b after latest-head 1fc24844 CI run 51631080586 completed bootstrap-tests and client-build successfully. Motion recognizers, registry, hand/page controls and sandbox verified by automated tests; slow-frame regression covered at 8–900 ms. Physical headset and frame rate not verified; per-world Abyssal activation remains t-011.
+<!-- note:end t-006 -->
