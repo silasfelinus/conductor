@@ -32,6 +32,26 @@ bpy.ops.export_scene.gltf(filepath=sys.argv[sys.argv.index('--') + 1],
     export_format='GLB')
 """
 
+# Cubes in a 3D checkerboard: four faces meet at every shared edge, so collapse
+# cannot remove any of them. All in one untextured material.
+STUBBORN = """
+import bpy, bmesh, sys
+from mathutils import Matrix
+bpy.ops.object.select_all(action='SELECT')
+bpy.ops.object.delete(use_global=False)
+shape = bmesh.new()
+for x in range(14):
+    for y in range(14):
+        for z in range(14):
+            if (x + y + z) % 2 == 0:
+                bmesh.ops.create_cube(shape, size=1, matrix=Matrix.Translation((x, y, z)))
+mesh = bpy.data.meshes.new('Stubborn')
+shape.to_mesh(mesh)
+mesh.materials.append(bpy.data.materials.new('Default grey'))
+bpy.context.collection.objects.link(bpy.data.objects.new('Stubborn', mesh))
+bpy.ops.export_scene.gltf(filepath=sys.argv[sys.argv.index('--') + 1], export_format='GLB')
+"""
+
 
 def document(path):
     data = path.read_bytes()
@@ -82,6 +102,23 @@ class MeshMaterialTests(unittest.TestCase):
             self.assertLessEqual(json.loads(report.read_text(encoding="utf-8"))["triangles"], 10000)
             self.assertFalse(document(output).get("materials"))
             self.assertFalse(document(output).get("images"))
+
+    def test_flat_default_material_does_not_stop_simplifying(self):
+        """ComfyUI gives shape-only models one grey material (#85119)."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fixture, source = root / "fixture.py", root / "source.glb"
+            report, output = root / "report.json", root / "optimized.glb"
+            fixture.write_text(STUBBORN, encoding="utf-8")
+            command = [BLENDER, "--background", "--factory-startup", "--disable-autoexec",
+                       "--python-exit-code", "1", "--python"]
+            subprocess.run([*command, str(fixture), "--", str(source)],
+                           check=True, timeout=60, capture_output=True)
+            subprocess.run([*command, str(PROBE), "--", str(source), str(report),
+                            str(output), "10000"], check=True, timeout=90, capture_output=True)
+            metrics = json.loads(report.read_text(encoding="utf-8"))
+            self.assertLessEqual(metrics["triangles"], 10_000)
+            self.assertEqual(len(document(output)["materials"]), 1)
 
 
 if __name__ == "__main__":

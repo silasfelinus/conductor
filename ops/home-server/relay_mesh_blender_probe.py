@@ -258,9 +258,22 @@ def material_profile(objects):
     return sorted(used.values())
 
 
+def carries_artwork(profile):
+    """True when remeshing or pruning would lose authored materials.
+
+    ComfyUI's SaveGLB gives every shape-only model one flat grey material.
+    Treating that as artwork switched off the speck removal and the remesh
+    fallback for all Hunyuan models (#85119 stuck at 239,700 triangles). A
+    single untextured material survives both steps, so only textures or
+    several materials need protecting.
+    """
+    return len(profile) > 1 or any(profile)
+
+
 def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limit=MAX_TRIANGLES):
     # Preserve authored materials and UVs; do not discard small textured parts.
     source_materials = material_profile(objects)
+    artwork = carries_artwork(source_materials)
     # Original bytes remain immutable.
     # glTF import keeps one vertex per face corner wherever normals split, so
     # an unwelded mesh decimates as thousands of loose pieces and tears open
@@ -268,7 +281,7 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
     distance = weld_distance(objects)
     for obj in objects:
         weld(obj.data, distance)
-    if source_materials:
+    if artwork:
         remaining = triangle_count(objects)
     else:
         objects, remaining = drop_floaters(objects, source_triangles)
@@ -287,7 +300,7 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
         if stalled:
             break
     if current > limit:
-        if source_materials:
+        if artwork:
             # Voxel remeshing destroys UVs and material boundaries. Refuse an
             # oversized textured candidate instead of silently stripping it.
             raise Reject("over-budget", {"stage": "simplified", "triangles": current,
