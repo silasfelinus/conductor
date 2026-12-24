@@ -2251,7 +2251,7 @@ tasks:
   - id: t-098
     milestone: m12
     title: "Reuse the existing Holodeck Unreal project and establish the room bridge contract"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-005, t-073]
@@ -2265,10 +2265,9 @@ tasks:
       Reconciled merged partial holodeck PR #282 (merge abc71ac5523bda7ec3e11a0582d9092d844d2e4c; latest head Holodeck CI completed successfully, run 50909028537). The versioned bridge fixture suite and read-only preflight are on main; actual existing Ferngrotto project discovery and effective Unreal plugin verification remain outstanding. Return ready rather than complete; t-099 onward remain dependency-blocked.
 
       Partial host discovery slice on Holodeck worker/holodeck-t-098-worldbuilder-3d87 at 68fb6ca13361da4e73f6f25a2095594576de89dd. Bounded opt-in project discovery prioritizes but never selects candidates, skips generated/content folders and nested links, refuses drive roots, reports incomplete/unavailable searches. Node 24 targeted preflight suite 3/3 passed and syntax check passed. Actual Ferngrotto project identity and effective in-editor plugins remain unverified; return ready after eligible merge.
-    updated: '2026-12-24T09:14:26.323Z'
-    owner: worker
-    claimed_by: 20261224T091233506Z-holodeck-t-098-worldbuilder-3d87
-    claimed_at: '2026-12-24T09:12:33.506Z'
+
+      Holodeck PR #409 merged (c4706954df1432907652b169ba2646905b31edf4); latest-head client-build and bootstrap-tests passed, branch removed. Bounded discovery is on main. Actual Ferngrotto project and effective Unreal plugin verification remain outstanding; keep dependent work waiting.
+    updated: '2026-12-24T10:59:34.585Z'
   - id: t-099
     milestone: m12
     title: "Open existing Holodeck rooms as editable Unreal levels"
