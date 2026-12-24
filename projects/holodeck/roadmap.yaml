@@ -1260,7 +1260,7 @@ tasks:
   - id: t-047
     milestone: m9
     title: "Build Kind Arcade cabinet hall with actual games"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-079]
@@ -1275,6 +1275,10 @@ tasks:
       Make the joystick and buttons functional representations of each source game's real controls, not decorative meshes: use a per-entry mapping of supported directional/action/start/pause inputs, visible control labels, press and release states, held directions and simultaneous actions where supported. Route VR controller ray/near interactions, desktop keyboard/mouse, touch and connected gamepad through the existing authorized game-session adapter; animate the same physical controls for every input method. Keep gameplay on the actual cabinet monitor, with source rules, scores, saves and identity intact. Cabinet focus must prevent room locomotion/camera from consuming gameplay input; exit, focus loss and disconnect release all held inputs and restore room controls. Do not duplicate the game engines or leaderboards or bypass source authorization.
 
       Acceptance: inventory the actual Kind Arcade entries and resolved side-art assets; demonstrate multiple distinct real games with their own correct two-sided art and working onscreen gameplay, directional joystick movement, action button press/release and exit/re-entry. Test different control schemes, held and simultaneous inputs, focus cleanup, missing-art fallback, desktop/touch and simulated XR. Document actual headset testing separately; keep the physical cabinet usable at comfortable seated/standing reach and texture/mesh budgets suitable for Quest 2.
+    owner: worker
+    claimed_by: 2026-12-24-arcade-t047-dot-7ac8
+    claimed_at: '2026-12-24T21:57:13.947Z'
+    updated: '2026-12-24T21:57:13.947Z'
 
   - id: t-048
     milestone: m9
