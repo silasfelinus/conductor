@@ -377,7 +377,8 @@ tasks:
       Music, clues, voices, ambience and chaos balanced over a whole recorded shift, with ducking, separate
       volumes for music and sound, and clues that also show and buzz.
     note: >-
-      Second recording delivered 2026-12-23 PT, a breathing waltz at about -15 LUFS with no clipping. Open until Silas has said which players still sound wrong.
+      Silas turned the second recording down on 2026-12-24 PT, except its breathing. Waits for his choices in the
+      squish workshop (t-028); write no new full score before them.
   - id: t-026
     milestone: m5
     title: "Pass 9, automated verification"
@@ -404,3 +405,17 @@ tasks:
       shows the provenance of each sound.
     note: >-
       Kind Robots PR 7837 and 7842, /admin/organic-orchestra. Names the maker of each recording.
+  - id: t-028
+    milestone: m5
+    title: "Squish workshop: Silas chooses the band"
+    status: done
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-027]
+    acceptance: >-
+      At least 24 sounds playable on the same chromatic scale, with adjustable settings, preferred or rejected with or
+      without a comment and saved; reachable from the game page by administrators; new sounds can be asked for there.
+    note: >-
+      Kind Robots PR 7854, /admin/organic-orchestra. His choices and requests arrive as Kind Robots issues labelled
+      alien-midwife.

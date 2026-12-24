@@ -35,7 +35,17 @@ Typing slips corrected, nothing else changed.
 > the mother and partner! One calls and the other responds! And you can hear the gurgle and wheeze on rhythm, pieces
 > flatulate and ooze, but intense recurring rhythm is their breathing!
 
-These two win over anything below that says otherwise.
+### After the Breathing Waltz (2026-12-24 PT)
+
+> The Darth Vader breathing sound is something, but the entire soundscape is too scratchy, too electronic, too glitchy. I
+> think I need an admin panel for this. Give me sounds. I want at least 24. They should be playable in the same chromatic
+> scale. I should be able to adjust settings, pitch, frequency, then set as preferred or reject, with or without comments.
+> Accessible via admin link on front end. I want to figure out why sometimes sounds work and others don't. Still not
+> feeling like you are giving me music instruments replicated in food squishy body horror. Also, the same page should let
+> me request a sound effect, to be added to the collection.
+
+These win over anything below that says otherwise. **No new full score until Silas has chosen the band** in the squish
+workshop (section 9).
 
 ## 2. The idea
 
@@ -155,7 +165,15 @@ Reusable, inside Holodeck, and meant to serve Slime City, the music-responsive w
 
 ## 9. Agent notes: how it is being built
 
-- **The Breathing Waltz** (after Silas's two notes in section 1). Three beats to a bar. The mother has one bar, Dennis
+- **The squish workshop** (Kind Robots, `/admin/organic-orchestra`, linked from the game page for administrators). 29
+  instruments on one chromatic keyboard, C2 to C6, each with its seat, what it is made of, dials, and prefer or reject with
+  a comment. Choices and requests are saved to the account; requests, and the choices when Silas sends them, arrive as Kind
+  Robots issues labelled `alien-midwife`. A requested sound is made by hand and added in a pull request.
+- **Why the waltz was scratchy** (measured, not heard): about 19 notes a second, three quarters of them under 0.3 s; more
+  than a third on hissing players; bass and breath were noise forced through narrow filters; short gurgles looped with hard
+  seams. So the workshop's sounds are whole notes from real players, voices and food, with the wet part on a channel of its
+  own: no loops, no filtered noise, no chopping, and at most two half steps of shifting.
+- **The Breathing Waltz** (turned down, except its breathing; made after Silas's first two notes in section 1). Three beats to a bar. The mother has one bar, Dennis
   answers in the next, all shift long: hee, hee, hoo in labour, in and out at rest, panting in the riot. Everything else
   hangs on that: belly bass on one, squishes on two and three, dough for timpani, rice, hot fat, celery for a snare, drops
   plucked, wine glasses for strings, wind for brass, and saucepans with the tune. Both bodies are seen to breathe in time.

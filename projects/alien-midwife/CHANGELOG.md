@@ -9,4 +9,6 @@
   (t-018 to t-026), and the audition panel at /admin/organic-orchestra (t-027)
 - Silas found the first score too alien. It was recast as the Breathing Waltz: real food and body recordings in classical
   seats, driven by the parents' breathing, one calling and the other answering (AUDIO-DESIGN.md, sections 1 and 9)
-- t-025, the mix, stays open until Silas has said which players still sound wrong. No playtest before that
+- Silas found the waltz too scratchy, too electronic and too glitchy, though the breathing "is something". The squish
+  workshop lets him choose the band himself: 29 instruments on one keyboard, kept or rejected (t-028)
+- t-025, the mix, stays open until Silas has chosen. No new full score and no playtest before that
