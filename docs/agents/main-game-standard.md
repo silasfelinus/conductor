@@ -41,6 +41,7 @@ Silas, 2026-11-11 PT, in session:
 - Bhop Ring (`bhop-ring`)
 - Finders Keepers (`finders-keepers`; played inside Holodeck, in a headset and on desktop)
 - WizBattle (`wizbattle`; Slime City competitive mutation arena in Cube World, XR and flat)
+- Alien Midwife (`alien-midwife`; VR and 2D puzzle comedy, one fifteen-minute delivery first)
 - Kind Tarot (the public `tarot-studio` reader at `/play/tarot`; Silas, 2026-11-27 PT. The admin studio stays a non-game tool.)
 
 A new full-length game joins this list when it's created. Paused or finished main games

@@ -1,0 +1,246 @@
+# Owner-directed independent game project, 2026-12-23 PT. Holodeck is the VR runtime. Master issue kind_robots#7832.
+project: alien-midwife
+kind: software
+goal: >-
+  A surreal, tactile puzzle comedy about a trainee's first shift in an extraterrestrial maternity ward, for VR in
+  Holodeck and for 2D: one finished, polished, hilarious delivery of about fifteen minutes.
+notes_from_silas: >-
+  2026-12-23 PT: "This one might get real legs, so buckle up: alien midwife. (2d version also available)." Comical
+  zaniness and body horror; the player is a new trainee; pictographs with alien script explain each tool;
+  "stimulate", "pull", "tickle" and "punch" are all useful at times; no fail states; dig out an egg with a speculum
+  and work out how to break it; many babies are captured, remixed in something that looks and sounds like a blender
+  and poured back into the mother. Then: a partner who is interactive and sometimes the solution, including an
+  incubator; one tool is secretly a musical instrument that can play a scale and solves several puzzles; each
+  instrument is strange and oddly formed and solves at least two different types of puzzle. The first milestone is
+  one finished delivery, not a framework for ten. The whole design: DESIGN-BRIEF.md. Holodeck owns the city, the
+  hub, hands and the tablet; ask it for changes there, do not fork them.
+milestones:
+  - id: m1
+    title: "FOUNDATION: registration, shared core, both ways to play"
+    weight: 15
+    status: in-progress
+  - id: m2
+    title: "THE FIRST DELIVERY: finished, polished and funny"
+    weight: 60
+    status: not-started
+  - id: m3
+    title: "MAIN-GAME STANDARD: saves, settings, achievements and art"
+    weight: 17
+    status: not-started
+  - id: m4
+    title: "READINESS: whole-game QA and playtest handoff"
+    weight: 8
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Independent project registration and master issue"
+    status: review
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Project folder, whole design in DESIGN-BRIEF.md, finite roadmap, registry entries, art prompts and one
+      master issue.
+    note: >-
+      Master issue https://github.com/silasfelinus/kind_robots/issues/7832.
+  - id: t-002
+    milestone: m1
+    title: "Shared core and both ways to play it"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      packages/alien-midwife in silasfelinus/holodeck holds the game with no Babylon, Vue or page of its own:
+      seeded state as plain JSON, one input vocabulary (hands with positions, or a pointer), a scene description
+      that any renderer can draw, and synthesized sound. Holodeck draws it in a headset and on its desktop page
+      in a zone of its own, entered by a door in Slime City; Kind Robots draws the same package at
+      /play/alien-midwife. Entering, leaving, pausing and cleaning up are verified in both.
+  - id: t-003
+    milestone: m2
+    title: "The maternity ward"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      The examination chair, instrument wall, laminated sheets, examination monitor, processing station,
+      cabinets, intercom, employee window and blender, in enamel, membrane and cheerful signage. Almost
+      everything reacts when touched. Fits a 2 by 2 metre floor, a seat, or controller walking. At most about 90
+      draws and 150,000 triangles an eye.
+  - id: t-004
+    milestone: m2
+    title: "Both parents as characters"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      The mother and the partner are original creatures of different builds with independently moving eyes and
+      limbs, skin that dents and wobbles where it is touched, and moods a player can read at once. She
+      demonstrates, laughs, points, hands over and takes away instruments, pats, and eats a sheet. The partner
+      worries, helps and can be played as a percussion instrument.
+  - id: t-005
+    milestone: m2
+    title: "Alien language, instruction sheets and instrument cards"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      About thirty words with rules that hold everywhere (opposites are mirror images, repeats and numbers are
+      marks), checked by tests. A pictograph card for each instrument that shows both of its uses, sheets for
+      each stage of the procedure, and one that is a recipe for a snack. No required step without a clue in the
+      room.
+  - id: t-006
+    milestone: m2
+    title: "Seven instruments under the Two-Use Rule"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Speculator, Stimulator, Tickle Stick, Percussive Encourager, Grabulator, Extractoplasm and Resonator, each
+      odd in shape, animated, with its own sounds, and each needed or useful for two different kinds of puzzle.
+      A test names both. The Resonator plays true pitches over a full scale with sharps and is never announced
+      as an instrument.
+  - id: t-007
+    milestone: m2
+    title: "The egg, from finding it to hatching"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004, t-005, t-006]
+    acceptance: >-
+      Work the mother's anatomy with tickling, punching, stimulating and pulling; open her with the Speculator;
+      dig past unrelated objects; draw the egg out; open the partner's incubator with a scale; mature it; cradle
+      it; match its notes and do what the sheet shows until it hatches in an eruption of slime. The baby steals
+      an instrument and hides.
+  - id: t-008
+    milestone: m2
+    title: "The mass hatching and the round-up"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      The mother's call, played back to her, releases a clutch that hatches all over the room. Babies crawl on
+      walls and ceilings, mimic, hide, climb arms, steal, stack, squeak and play dead badly. They are caught by
+      hand, lured, blown out, called or drawn by music, and dropped into the vessel, which they leave again if
+      it stays open.
+  - id: t-009
+    milestone: m2
+    title: "The Remixer and the great cycle of life"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      Bring the machine to life, load it with waving babies, run it with the roar of a kitchen appliance, and
+      pour the giggling result back into the mother through a receptacle only the partner can open. Organs
+      rearrange, the monitor explains, the family dances, and the trainee gets a sticker and a certificate.
+  - id: t-010
+    milestone: m2
+    title: "In-character hints and recovery"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      When nothing has moved on for a while the mother looks at what matters, then points, then hands it over,
+      then acts it out. Lost instruments come back, mechanisms are reversible, and progress survives leaving.
+      Tests play thousands of deliveries of random mischief and then finish every one, with hands and with a
+      pointer.
+  - id: t-011
+    milestone: m2
+    title: "Tune the whole fifteen minutes"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-009, t-010]
+    acceptance: >-
+      The finished delivery runs about fifteen minutes the first time, going by a simulated newcomer and by
+      whatever Silas reports from playing. Jokes land in both modes, nothing repeats itself to death, haptics
+      and sound answer every major touch, and the hidden discoveries in the brief are in. Emulated evidence is
+      labelled as emulation.
+  - id: t-012
+    milestone: m3
+    title: "Title, settings and saves"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011]
+    acceptance: >-
+      Title screen, settings (music, sound, text size, reduced motion, high contrast, height, seated, turning),
+      saving that carries on exactly where the player stopped, account saves through the shared Kind Robots
+      service, and a reset with a confirmation.
+  - id: t-013
+    milestone: m3
+    title: "Achievements, scrapbook and reasons to come back"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011]
+    acceptance: >-
+      At least twelve achievements as live records, a scrapbook of discoveries, creatures and learned words with
+      locked entries, and replay hooks: temperaments from incubation, hidden discoveries and qualifications.
+      Shared registries, no forks.
+  - id: t-014
+    milestone: m3
+    title: "Original art for the page around the game"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011]
+    acceptance: >-
+      Splash, card, icons, badges and certificate art through the existing art pipeline, with verified delivery.
+      Nothing generated is committed to Holodeck.
+  - id: t-015
+    milestone: m3
+    title: "Kind Robots project record, navigation and review surface"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011]
+    acceptance: >-
+      One project record, Play navigation, and the owner's review surface for content with comments that become
+      deduplicated Todos.
+  - id: t-016
+    milestone: m4
+    title: "Full play-through QA in every mode"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012, t-013, t-014, t-015]
+    acceptance: >-
+      Complete deliveries by simulated players in VR (standing and seated), desktop and phone, with frame cost,
+      account isolation and accessibility checked. Physical Quest 2 observations are recorded when there are any
+      and are never claimed otherwise.
+  - id: t-017
+    milestone: m4
+    title: "Verified playtest handoff"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-016]
+    acceptance: >-
+      Audit against the main-game standard, move the project to playtest and settle the master issue. Later
+      episodes are only opened when Silas asks.
