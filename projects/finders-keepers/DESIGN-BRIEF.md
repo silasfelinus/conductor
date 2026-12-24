@@ -218,8 +218,9 @@ blue duck to finding a blue duck wearing a monocle that is facing the wrong dire
 | Cooperative Hunt | Two players search the same environment together. |
 | **Dimensional Contraband** | Find objects that clearly do not belong in their current reality. |
 
-Cooperative play is a later addition, for the household's Quest headsets. Each player could have a different
-list, or both share one enormous scavenger hunt.
+Cooperative play is for the household's Quest headsets. Each player could have a different list, or both share
+one enormous scavenger hunt. It began as a later addition; on 2026-12-23 PT Silas put it first, with the
+leaderboards: "We want high priority for two player and leaderboards."
 
 ### Dimensional Contraband
 
