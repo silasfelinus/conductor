@@ -94,3 +94,13 @@ Holodeck PR #414 merged at ce97f71a9f9ac80d63de4ce49ca1b9eb03b3c31b after latest
 <!-- note:begin t-008 -->
 Prerequisites t-006 and t-007 verified done. Holodeck #414 delivered Motion sandbox preset, configurable emitter switches, color, size, trail, symmetry and inner timing in shared profiles, with page and tablet controls. Latest head 1fc24844 passed CI 51631080586 including browser smoke selecting the sandbox; merged ce97f71a9f9ac80d63de4ce49ca1b9eb03b3c31b. Available where world lists motion support; individual world integration is tracked separately. Physical XR not verified.
 <!-- note:end t-008 -->
+
+## t-015 — Themed costumes for the first world, and how to add more
+
+<!-- note:begin t-015 -->
+Looks: projects/holodeck/CHARACTER-FOUNDRY.md.
+
+Holodeck branch worker/resonance-costumes, head 052bbe9.
+
+Holodeck #419 merged at 3088696219b67e4cfe96c8be2e6b055449cf07e2 after latest head 00dfcaf3 passed both bootstrap-tests and client-build (run 51648528713); browser smoke includes Abyssal booth and emulated Quest interaction. Modular Medusa and Siren outfits, bounded cloth and palette patterns, dressing on entry/restoration on exit, tests for both rigs and documented costume assembly. Dependency t-014 done. Two extra draws and about 4900 triangles; the full scene is over its target budget at finest detail. Actual Quest 2 frame rate not measured; existing performance task t-025 remains open. No live deployment or physical XR proof.
+<!-- note:end t-015 -->
