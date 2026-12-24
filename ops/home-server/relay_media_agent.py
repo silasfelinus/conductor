@@ -52,6 +52,8 @@ COMFY_RECOVERY_SECONDS = float(os.environ.get("COMFY_RECOVERY_SECONDS", "45"))
 COMFY_COMPLETION_GRACE_SECONDS = float(
     os.environ.get("COMFY_COMPLETION_GRACE_SECONDS", "60")
 )
+# How long a render may go without one answered progress check.
+COMFY_SILENCE_SECONDS = float(os.environ.get("COMFY_SILENCE_SECONDS", "900"))
 ORIGINAL_PROCESS = relay.process
 
 
@@ -381,12 +383,31 @@ def run_comfy_with_recovery(payload):
     soft_timeout = generation_timeout_seconds(payload)
     deadline = time.time() + soft_timeout
     absent_since = None
+    silent_since = None
 
     while True:
         time.sleep(2)
-        status, history = relay.http_json(
-            "GET", f"{relay.COMFY_URL}/history/{prompt_id}"
-        )
+        try:
+            status, history = relay.http_json(
+                "GET", f"{relay.COMFY_URL}/history/{prompt_id}"
+            )
+            silent_since = None
+        except Exception as error:  # noqa: BLE001 - only a stall is survivable
+            # ComfyUI can stop answering for a minute while it swaps video
+            # models. The render is still running, so one slow poll must not
+            # fail the job. A refused connection is a dead engine: still fail.
+            if relay.classify_probe_failure(error) != relay.ENGINE_BUSY:
+                raise
+            now = time.time()
+            if silent_since is None:
+                silent_since = now
+                relay.log(f"ComfyUI stopped answering during {prompt_id}; still watching")
+            if now - silent_since >= COMFY_SILENCE_SECONDS:
+                raise RuntimeError(
+                    f"ComfyUI did not answer for {COMFY_SILENCE_SECONDS:.0f}s "
+                    f"while rendering prompt {prompt_id}"
+                ) from error
+            continue
         if status == 200 and history:
             entry = history.get(prompt_id)
             if entry:

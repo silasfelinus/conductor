@@ -1,6 +1,9 @@
 import importlib.util
 import sys
+import urllib.error
 from pathlib import Path
+
+import pytest
 
 
 def load_relay_media_module(monkeypatch):
@@ -97,3 +100,52 @@ def test_active_prompt_continues_past_soft_timeout(monkeypatch):
 
     assert relay_media.run_comfy_with_recovery(payload) == sentinel
     assert history_calls == 2
+
+
+def poll_with(monkeypatch, answers, clock=None):
+    """Run one render whose /history polls give these answers in turn."""
+    relay_media = load_relay_media_module(monkeypatch)
+    answers = iter(answers)
+
+    def fake_http_json(method, url, *args, **kwargs):
+        if method == "POST" and url.endswith("/prompt"):
+            return 200, {"prompt_id": "p1"}
+        answer = next(answers)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(relay_media.time, "sleep", lambda _seconds: None)
+    if clock is not None:
+        ticks = iter(clock)
+        monkeypatch.setattr(relay_media.time, "time", lambda: next(ticks))
+    monkeypatch.setattr(relay_media.relay, "http_json", fake_http_json)
+    monkeypatch.setattr(relay_media.relay, "upload_comfy_input_images", lambda _payload: None)
+    monkeypatch.setattr(relay_media.relay, "align_workflow_asset_names", lambda _workflow: [])
+    monkeypatch.setattr(relay_media.relay, "extract_comfy_output", lambda *_a, **_k: "clip")
+    return relay_media.run_comfy_with_recovery({
+        "workflow": {"1": {"class_type": "TestNode", "inputs": {}}},
+        "media": "video",
+        "_relayClientId": "test-client",
+    })
+
+
+FINISHED = (200, {"p1": {"outputs": {}, "status": {"status_str": "success"}}})
+
+
+def test_one_slow_progress_check_does_not_fail_the_render(monkeypatch):
+    # ArtJobs 84397-84510 failed as a bare "timed out" this way.
+    stall = urllib.error.URLError(TimeoutError("timed out"))
+    assert poll_with(monkeypatch, [TimeoutError("timed out"), stall, FINISHED]) == "clip"
+
+
+def test_a_long_silence_still_fails_the_render(monkeypatch):
+    stall = TimeoutError("timed out")
+    with pytest.raises(RuntimeError, match="did not answer for 900s"):
+        poll_with(monkeypatch, [stall, stall], clock=[0.0, 60.0, 960.0])
+
+
+def test_a_dead_engine_still_fails_at_once(monkeypatch):
+    refused = urllib.error.URLError(ConnectionRefusedError("refused"))
+    with pytest.raises(urllib.error.URLError):
+        poll_with(monkeypatch, [refused])
