@@ -35,3 +35,15 @@ Done in holodeck #348. Grabbing looks through what can be held with an early rej
 <!-- note:begin t-008 -->
 Done in holodeck #379. Five jobs in a 1974 bathtub, among them one actual duck, with up to 326 ducks besides the wanted ones. The way in is a rubber duck as high as the circus tent at the end of the side street behind it, inside the hub, with a sign on the ring, a tile on the deck and ?visit=what-the-duck. Order changed by Silas, 2026-12-23 PT: "Start the ducks", ahead of the curio shop; t-007 stays open and is next. All five jobs were played to an end in Chromium and the first one in an emulated Quest 3. Not tried on a physical headset: frame rate, throw feel, comfort. Largest job about 300,000 triangles in some 55 draws. The duck counts and the Quest 2 column in brief section 5 are estimates until the duck steps of the gallery speed test have run on a Quest 2.
 <!-- note:end t-008 -->
+
+## t-020 — Cooperative Hunt: two players in one room
+
+<!-- note:begin t-020 -->
+Done in holodeck #390. From the clerk's board one player asks for a colleague; everybody else in the Holodeck room gets an invitation, a button on a page and a card in a headset. The room service runs the hunt, on the same live line as WizBattle (`live-games.ts`), so there is one system. Later addition moved first by Silas, 2026-12-23 PT: "Great, I love the execution. We want high priority for two player and leaderboards." Tried with two Chromium pages in both worlds and with a page and an emulated Quest 2: handing over, a dropped line, leaving, a service restart. Not tried with two real headsets: hand-over and throw feel, floors of different sizes, frame rate with a colleague in view.
+<!-- note:end t-020 -->
+
+## t-016 — Employee Performance Records: leaderboards for both worlds
+
+<!-- note:begin t-016 -->
+Done in holodeck #390, with t-020. Three boards for every job with a clock (headset, page, pairs), kept with the room by the room service and seen only by people who may be in it. 200 a find, 10 a second left, 50 off for each thing sent back. A solo run hands in a receipt that the service plays again in the seeded room and holds against its own clock; a page that hides a mistake is not caught. Anybody can take their name off. Kind Robots' arcade boards are public, so nothing goes there. The store (`game-records.ts`) holds boards for any game: WizBattle's t-013 can use it. Priority set by Silas, 2026-12-23 PT. The Urgent Department Memo and friend challenges, which stood here too, are t-024.
+<!-- note:end t-016 -->

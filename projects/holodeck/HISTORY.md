@@ -857,3 +857,9 @@ Merged 2026-12-24 (holodeck#373, kind_robots#7828). One pair of hands for contro
 Owner 2026-12-23 PT, after a match of WizBattle: "we need to block the x button triggering menu when playing a game.  Maybe we change tablet inside games to toggle  to l and r 3 at same time?" Holodeck branch worker/holodeck-tablet-in-games-8e21.
 Merged as silasfelinus/holodeck#377 (a2c5f3d). Emulated Quest 2 in a WizBattle match, in the couch's flight and on Boot Hill; the city's games, the hunt, the hero stage and the screens by reading only; no physical headset yet.
 <!-- note:end t-157 -->
+
+## t-158 — Items that do something, first in the assets tab: superball launcher, laser gun, cat bazooka, trampoline
+
+<!-- note:begin t-158 -->
+Owner 2026-12-23 PT: "Our assets tab needs to start with actual generatable items. These are special ones that have in game abilities. Example. Weapons. Start with superbAll launcher. Optional horde mode to test effects. Each weapon should have leaderboard. Should generate in the hand selected if pertinent, but these are all carryable, droppable objects if held. Lazer guns. Cat bazooka (cats still live). Think toon level effects and specials. A trampoline can be used to get to higher areas, these are what we want to think about." Takes over the superball launcher and the handheld registry of t-042; its fireball hands stay there.
+<!-- note:end t-158 -->

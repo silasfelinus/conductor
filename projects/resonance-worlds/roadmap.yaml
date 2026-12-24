@@ -120,7 +120,7 @@ tasks:
   - id: t-004
     milestone: m2
     title: "Effect profiles and the world's tablet page"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
@@ -132,10 +132,11 @@ tasks:
       screen, reduced flashing, reset. Profiles are saved to the account, with undo, like the Infinite
       Gallery's setups, one current profile for each world. All of it fits two tablet pages at most,
       with the same controls on the flat page.
-    note: >-
-      The tablet's tabs and layout belong to the Holodeck project (t-152 to t-154). Owner on the gallery
-      tablet: "15 pages is so unwieldy."
-    updated: '2026-12-24T06:56:06Z'
+    note: |-
+      The tablet's tabs and layout belong to the Holodeck project (t-152 to t-154). Owner on the gallery tablet: "15 pages is so unwieldy."
+
+      Implementation is up as a Holodeck pull request on branch worker/resonance-profiles, awaiting its checks. 1,332 unit tests, 39 room service tests, typecheck and build pass locally. Not tried in a physical headset.
+    updated: '2026-12-24T07:10:10+00:00'
     claimed_by: 2026-12-24T065606Z-resonance-profiles-4e7a
     claimed_at: '2026-12-24T06:56:06Z'
   - id: t-005
@@ -171,7 +172,7 @@ tasks:
   - id: t-007
     milestone: m3
     title: "Chromatic color in the worlds: palettes, chords and a song's own look"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
@@ -182,9 +183,10 @@ tasks:
       each time it is played and different from another song's. Shown with at least ten different
       pieces. Color never changes fast enough to flash, and shapes carry the meaning too, for
       color-blind visitors.
-    updated: '2026-12-24T06:57:06Z'
+    updated: '2026-12-24T07:10:10+00:00'
     claimed_by: 2026-12-24T070800Z-resonance-colors-3f9a
     claimed_at: '2026-12-24T06:57:06Z'
+    note: 'Built and pushed on holodeck branch worker/resonance-song-colors. Unit suite, typecheck and build pass; the browser check runs on the pull request.'
   - id: t-008
     milestone: m3
     title: "Sandbox Mode"
