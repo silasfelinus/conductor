@@ -46,3 +46,11 @@ Dances built in holodeck pull request 402, waiting for its checks.
 
 Merged in holodeck pull request 402. Both sisters dance on their existing rigs from 60 to 180 beats a minute, change with phrases, sections, rises and drops, and idle without a sure tempo. Size follows each person's music effects intensity. Not tried in a headset, in a browser with the real models dancing, or on commercial recordings. How it works is in holodeck docs/sisters-dance.md.
 <!-- note:end t-013 -->
+
+## t-005 — The physical music player every world builds on
+
+<!-- note:begin t-005 -->
+The player that stands in a world is built on holodeck branch worker/resonance-world-player, with the jukebox in the old hall as its plain body. Waiting for its checks.
+
+Merged in Holodeck as 2037978 with every check green, the browser check included: the jukebox in the old hall is the plain body, and the Abyssal seashell console is the second. Clicked on the page, and pressed by trigger and fingertip in an emulated Quest 3. Not tried in a physical headset; that is a handoff note in docs/world-player.md.
+<!-- note:end t-005 -->
