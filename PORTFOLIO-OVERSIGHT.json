@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23T23:12:52.742930+00:00",
+  "generated_at": "2026-12-24T06:22:06.115699+00:00",
   "summary": {
-    "status": "action-needed",
-    "roadmap_errors": 2,
-    "roadmap_warnings": 19,
+    "status": "semantic-review-due",
+    "roadmap_errors": 0,
+    "roadmap_warnings": 20,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
     "project_unresolved": null,
@@ -15,7 +15,7 @@
   "openai_scheduled_agent": {
     "overdue": true,
     "last_activity": "2026-12-06T10:01:07+00:00",
-    "hours_since": 421.2,
+    "hours_since": 428.35,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
@@ -24,8 +24,8 @@
     "due": true,
     "upcoming": false,
     "last_report": "INTENT-AUDIT-2026-12-16.md",
-    "days_since": 7,
-    "days_until_due": -4.0,
+    "days_since": 8,
+    "days_until_due": -5.0,
     "stale_days": 3.0,
     "failed_attempt": null
   },
@@ -35,38 +35,23 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-23T23:12:52.742939+00:00",
+    "generated_at": "2026-12-24T06:22:06.115705+00:00",
     "summary": {
-      "roadmaps": 112,
-      "active_projects": 8,
+      "roadmaps": 115,
+      "active_projects": 11,
       "continuous_projects": 14,
       "playtest_projects": 23,
-      "tasks": 3972,
-      "ready": 188,
-      "waiting": 205,
+      "tasks": 4062,
+      "ready": 199,
+      "waiting": 266,
       "needs_human": 29,
-      "in_progress": 12,
-      "done": 3337,
-      "errors": 2,
-      "warnings": 19,
+      "in_progress": 15,
+      "done": 3352,
+      "errors": 0,
+      "warnings": 20,
       "info": 139
     },
-    "errors": [
-      {
-        "severity": "error",
-        "code": "WAITING_WITH_SATISFIED_DEPS",
-        "project": "finders-keepers",
-        "task": "t-007",
-        "message": "All dependencies are satisfied; resolver should promote this task to ready."
-      },
-      {
-        "severity": "error",
-        "code": "WAITING_WITH_SATISFIED_DEPS",
-        "project": "save-the-plumber",
-        "task": "t-094",
-        "message": "All dependencies are satisfied; resolver should promote this task to ready."
-      }
-    ],
+    "errors": [],
     "warnings": [
       {
         "severity": "warning",
@@ -74,6 +59,13 @@
         "project": "comic-film",
         "task": "t-009",
         "message": "Reversible software task is human-gated without an obvious hard-gate reason in its note."
+      },
+      {
+        "severity": "warning",
+        "code": "STALE_IN_PROGRESS",
+        "project": "holodeck",
+        "task": "t-014",
+        "message": "Task has remained review for 3 days."
       },
       {
         "severity": "warning",
@@ -87,7 +79,7 @@
         "code": "STALE_IN_PROGRESS",
         "project": "holodeck",
         "task": "t-039",
-        "message": "Task has remained review for 3 days."
+        "message": "Task has remained review for 4 days."
       },
       {
         "severity": "warning",
