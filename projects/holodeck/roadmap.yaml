@@ -2697,7 +2697,7 @@ tasks:
   - id: t-153
     milestone: m9
     title: "The flat page: the headset's tablet beside a clear picture, and a tab to go to any place"
-    status: waiting
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-152]
@@ -2705,7 +2705,14 @@ tasks:
       On the page nothing lies on the picture. The headset's own tablet stands beside it in landscape and below it upright, with one list of tabs for both, and Hide tablet hides only the tablet. Lesser panels share one menu, joining a room is one open line, Enter VR is in the top row and Arrange room is gone. Without a headset a drag looks and a tap on the ground goes there. A Places tab, in the headset and on the page, goes to any main place with a picture for each; a place that cannot be entered never closes the app. Physical headset, iPad and phone evidence is separate from the browser checks.
     note: >-
       Owner 2026-12-23 PT: "Non-vr users should be given a flat interaction camera where they can teleport to different locations", "We should have access to the real in vr tablet outside, or at least have 1:1 parity", "We need a teleportation tab on the tablet anyway. We should be able to teleport to any main locale".
-    updated: '2026-12-24T02:34:15Z'
+
+      Merged with silasfelinus/holodeck#372 (d7a8742), which was built on #369 and #365 and
+      holds all of both. The browser run looked at the page at iPad, phone and computer size
+      with every tab, tapped the floor to walk, and went to places by the tablet on the page
+      and in an emulated Quest. The six place pictures are on the media host. No real iPad,
+      phone or headset yet.
+    updated: '2026-12-24T04:30:43Z'
+    implementation_pr: 'silasfelinus/holodeck#372'
   - id: t-154
     milestone: m9
     title: "The tablet worked by hand while it is open, with the free hand doing the moving"
