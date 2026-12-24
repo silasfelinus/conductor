@@ -2,6 +2,8 @@
 
 Owner direction, 2026-12-22 PT. An original competitive first-person magical mutation shooter in the shared Slime City / Superfamous universe, Cube World's first full game. Holodeck is the XR and flat runtime; Kind Robots owns account services and presentation; Conductor owns this roadmap. Master issue: kind_robots#7811.
 
+**Direction since 2026-12-23 PT: [The Mutation Mayhem Update](MUTATION-MAYHEM.md)**, Silas's own design, with three pillars: Mutation Laboratory, Mutation Rumble and Behemoth. Where it and this brief differ, his design holds.
+
 ## Fantasy and loop
 A colorful, televised superpowered sporting spectacle staged in the neon, weird, gooey neighborhoods of Slime City. The contestants are living slime-powered mutants in a hazardous magical sport, not real-world soldiers. A match is a series of rounds, and each round goes on until one contestant is left standing (owner, 2026-12-23). The survivor wins the round and gets no upgrade; everybody else, person or bot, must choose one of three server-seeded eligible mutations, stack it on the existing build, and go in again. The next round starts once all of them have chosen. Never wipe a player's build on a death; reset temporary powers for the next match. Among people, a lobby may set a patience after which a sensible default is taken for whoever walked away. The first to win 5, 10 or 20 rounds wins; endless is a casual session with voluntary exit and rolling scores. Proposed initial formats: 1v1, free-for-all and mixed humans/bots; team matches after the core modes work. Match results summarize the build, scores and highlights. No permanent statistical advantage, paid draws or purchased power.
 
