@@ -298,6 +298,11 @@ tasks:
   note: >-
     Split 2026-12-25 PT. It used to wait for twelve service tasks at once, so no service could become a
     chat tool until all of them had. Confirmed actions moved to t-072.
+
+    First slice merged in Kind Robots #7872 (server/utils/serendipityTools.ts): thirteen read-only tools
+    over the merged adapters, used by the notebook (t-068), with the role checked again at each run and
+    honest unconfigured, refused and unavailable states. Chat and voice do not call the registry yet,
+    and no tool has been seen against a live service. Return ready.
 - id: t-069
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
