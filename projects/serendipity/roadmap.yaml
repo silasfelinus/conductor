@@ -86,8 +86,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: ready
-  updated: '2026-12-22T10:21:14Z'
+  status: claimed
+  updated: '2026-12-25T20:21:12Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -124,6 +124,9 @@ tasks:
     Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): asking Serendipity got no answer, and the timing line read Resumed turn. Cause: the scheduler runs text only between pictures (median render 12m44s in the owner's screenshot) while a turn expired after 120 s, and the page's own pause button paused the art queue, which holds text too. kind_robots #7768 (1f1cb6c): turns last 45 minutes, the page follows them, says what they wait for, restores them after a reload and can cancel them; the button now holds new art without pausing the queue (QueueControl row 5, one hour at most, Protect art wins). Live latency is still unmeasured.
 
     Owner test 2026-12-22 PT: first live reply arrived, but it was the model's reasoning (Worker 5678 ms, Text 22531 ms). Ollama's library tag qwen3:4b is the thinking-only 2507 build (id 359d7dd4bcda, the installed one), so it ignores think:false and writes untagged notes until num_predict. kind_robots #7780 (efd3c2263) moves chat, texting, calls and memory to qwen3:8b when it is registered and removes any leftover reasoning before a reply is shown, spoken or saved. Not yet confirmed with a real 8B reply; other text jobs that default to qwen3:4b in text format still have this problem.
+  owner: worker
+  claimed_by: 2026-12-25T2030Z-serendipity-t024-reliable-replies-c41e
+  claimed_at: '2026-12-25T20:21:12Z'
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
