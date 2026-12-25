@@ -12,3 +12,7 @@
 - Silas found the waltz too scratchy, too electronic and too glitchy, though the breathing "is something". The squish
   workshop lets him choose the band himself: 29 instruments on one keyboard, kept or rejected (t-028)
 - t-025, the mix, stays open until Silas has chosen. No new full score and no playtest before that
+
+## 2026-12-25
+- Silas turned the first workshop's sounds down: squishes over an actual horn. 32 new ones have no instrument in them, only
+  breath, guts, mouths, water, food and slime that already carry a note (t-028, Kind Robots PR 7873)
