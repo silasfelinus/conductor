@@ -2888,3 +2888,18 @@ an account save on the live site. Parity table: kind_robots docs/save-plumber-ma
 capability-audit.md. Optional backlog, nonblocking: builder-wired switches and triggers,
 clear conditions, saved object groups, multi-stretch auto-scroll, following builders.
 <!-- note:end t-027 -->
+
+## t-095 — Gen-2 Upstream Sky: world integration and acceptance
+
+<!-- note:begin t-095 -->
+Verify every Upstream Sky course task and the full connected map; verify all authored paths, persistent clears, collectibles and revisits, map art, motion, secret routes and world travel. Verify all five upspouts and both bidirectional downspouts, expert chain, Headwater unlock, Downstream persistence and hidden coda. Record actual full-world timing, deterministic replays, phone/tablet/desktop captures and art delivery receipts; no human approval gate.
+
+2026-12-25: CLOSED. All six sky courses, the map around them and Downstream mode were played end to end on Kind Robots main by a script that sends the same presses a player does, at 60 ticks a second. These are expert-route floors, not a human first clear.
+Connected run: 2-h's secret exit (85.98 s) opens the sky, then sky-1 247.10 s, sky-2 74.15, sky-3 114.27, sky-4 98.78, sky-5 114.63, sky-6 128.20, 777.13 s in all, 0 deaths, with the page reloaded from its save after every course. The replay is identical for all eight heroines. Each course stays shut until the one before it is cleared, sky-6's clear turns Downstream on, and clears, Gears, Pearls and Downstream survive the reload.
+Spouts: all five upspouts were earned by playing their secret exits (2-h 85.98 s, 3-3 22.48, 5-2 121.10, 6-h 91.27, 7-3 162.27) and walked up and back. Both downspouts were walked both ways and the course at the foot was played: sky-2 to World 6 (26.25 s) and sky-4 to World 8 (49.67 s). All 87 map roads walk in both directions.
+Collectibles, on return visits: sky-2 93.02 s, sky-3 136.48, sky-4 116.78, sky-5 122.33 for the Gear and 106.90 for the Pearl, sky-6 189.88, all kept after a reload; sky-1's pair is covered by the Lamplight Rapids replay.
+Coda: the hidden-valves page follows the credits when the Headwater came first, and shows straight after the Headwater on a file that has already finished. It does not repeat, and a finale without the Headwater is the ordinary one.
+Two faults found and fixed. kind_robots#7868: after some secrets a map stop had two roads for one press, which cut off Worlds 1 and 2 from 2-4 and the main road out of 3-3 once the sky-2 spout was open. kind_robots#7869: the save dropped or misfiled Gears and Pearls of seven rebuilt courses, so 100% could not be reached (details under t-013).
+Captures (headless Chromium in kind_robots Actions run 51843565306, live art, no console or page errors): the first and open sky map, all six courses, the Downstream sky and World 5 to 8 maps, four Downstream courses and both closing pages at 375x812, 768x1024, 844x390 (emulated touch) and 1440x900. Everything fits the screen, map art and motion load, and the game runs at 60 frames a second.
+Art receipts: installs 51409446108 (sky-1), 50725268173, 50917291620, 50917304611, 50917317841 (sky-2 to sky-5) and 51565949778 (sky-6 and Downstream). Not checked: a human first clear, and physical phones, tablets, controllers or headsets.
+<!-- note:end t-095 -->
