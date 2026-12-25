@@ -45,3 +45,10 @@ kind_robots `/play/wizbattle`; `scripts/wizbattle/copy.mjs` there brings Holodec
 
 Kind Robots #7852 (merge 1c6cc36b2839dcac40b37df9c9d5ec4884b2d3dc) and #7856 (merge 80555e12d8a9c36b01b51871cbbc7db513b85f5d) both merged with all four PR workflows successful. Author tested the game's code through a round, mutation, third person, pause, Laboratory and leaving, including two clients (one guest) in a match through built Nitro; live page checked at 1440, 844, 768 and 500 px, built game exercised in a software rendering rig, and live socket guest-link access and rejection of invalid sessions verified. No actual phone/computer or two live accounts played; retain device/game QA in t-015. Supersedes the bookkeeping-only conflict in Conductor #9375 without overwriting adjacent t-038.
 <!-- note:end t-037 -->
+
+## t-024 — P1: movement mutations, first five: Rocket Butt, Frog Legs, Burrow, Grapple Tongue, Blink
+
+<!-- note:begin t-024 -->
+Frog Legs exists as one more jump in the air and higher ones (holodeck#351); this makes it the charged, bouncing one.
+Merged 2026-12-25 (holodeck#436, copied to Kind Robots in kind_robots#7874). Docs: Holodeck docs/wizbattle.md, Getting about. A test browser and an emulated Quest have used it; no real headset, phone or controller has, and how a leap or a jet feels in first person in a headset is for Silas to say.
+<!-- note:end t-024 -->
