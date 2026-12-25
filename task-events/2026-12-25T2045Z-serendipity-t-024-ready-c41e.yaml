@@ -1,0 +1,11 @@
+version: 1
+project: serendipity
+task: t-024
+operation: ready
+session: 2026-12-25T2030Z-serendipity-t024-reliable-replies-c41e
+note: |-
+  Reply reliability pass, 2026-12-25. Merged conductor #9384 (ad12e29f), conductor #9385 (c1c790cf) and kind_robots #7871 (90da96f2), all checks green.
+  Fixed: a finished reply was thrown away if the site was unreachable for one heartbeat or delivery (the relay now keeps the lease and retries delivery for up to 4 minutes); a reply got one try (now 3, retried at once; call turns 2); Messenger texts, which also carry typed Serendipity messages, ranked below the chat threshold and waited about 20 minutes or expired under steady art; background text could go ahead of chat; two relays could run at once; a hung relay loop was never restarted (30 minute guard); the health check could start extra PM2 daemons (its reads now cannot, and it does not restart anything when PM2 is unreadable). Messenger and calls now say why a reply is late.
+  Proven on a scratch database with the real worker route and relay code: site outage mid-reply, failed first try, relay restart mid-reply. Proven with PM2 7.1.4 on Linux: old health check grew daemons, new one did not.
+  Not verified: anything on Ferngrotto, Windows PowerShell 5.1, or PM2 refused by an administrator window. That the health check caused the 60 daemons is inferred.
+  Remaining: owner pulls and restarts the relay, sends a message, and pastes ops/home-server/Check-ChatReadiness.ps1 output; 20 warm and 5 cold turns; first audible sample. A chat still waits for the picture being drawn. The CPU route for that (KR_TEXT_CPU_WHILE_DRAWING, ops/home-server/cpu_text_lane.py) is built, off, and unmeasured. Return ready.
