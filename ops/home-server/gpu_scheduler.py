@@ -131,6 +131,7 @@ class Summary:
     paused: bool
     groups: tuple
     conversation: tuple | None = None
+    min_priority_claims: bool = False
 
 
 @dataclass(frozen=True)
@@ -185,7 +186,8 @@ def parse_summary(data, inventory):
                     conversation = (model, expiry)
             except (TypeError, ValueError, OverflowError):
                 pass
-    return Summary(data["paused"], tuple(groups), conversation)
+    return Summary(data["paused"], tuple(groups), conversation,
+                   data.get("minPriorityClaims") is True)
 
 
 def _order(group):
@@ -207,10 +209,12 @@ def decide(summary, *, art_paused, art_idle, art_jobs_since_text, policy, now):
     urgent = [g for g in groups if g.earliest_deadline is not None
               and (g.earliest_deadline - now).total_seconds() <= policy.escalate_s]
     interactive = [g for g in groups if g.max_priority >= policy.interactive_priority]
-    if urgent:
-        pick, reason = urgent[0], "deadline escalation"
-    elif interactive:
+    if interactive:
+        # Someone is waiting for this answer and it is short, so it goes before
+        # background text, even text that is due.
         pick, reason = interactive[0], "interactive priority"
+    elif urgent:
+        pick, reason = urgent[0], "deadline escalation"
     elif art_idle:
         pick, reason = groups[0], "art idle"
     else:
@@ -244,6 +248,9 @@ class TextScheduler:
                  quarantine_path, log, clock=time.monotonic, sleep=time.sleep,
                  now=lambda: datetime.now(timezone.utc), dream_tick=None, telemetry_post=None, conversation_request=None):
         self.dream_tick = dream_tick
+        self.cpu_lane = None
+        self.min_priority_claims = False
+        self.progress = lambda: None  # the relay's proof that its loop moves
         self.telemetry_post = telemetry_post
         self.telemetry_thread = None
         self.conversation_request = conversation_request
@@ -390,6 +397,10 @@ class TextScheduler:
                 self._set_gpu("art", "art lane owns GPU lease")
             yield held
 
+    def drawing(self):
+        """Around one render: chat may be answered on the CPU meanwhile."""
+        return self.cpu_lane.drawing() if self.cpu_lane is not None else nullcontext()
+
     def note_art_job(self):
         self.art_jobs_since_text += 1
 
@@ -409,9 +420,34 @@ class TextScheduler:
         if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
             raise ValueError("summary not confirmed")
         summary = parse_summary(response.get("data"), inventory)
+        self.min_priority_claims = summary.min_priority_claims
         if not summary.paused:
             self.server_conversation = summary.conversation
         return summary
+
+    def _twice(self, read):
+        """One missed answer at a boundary would hand the GPU to a picture that
+        can take over ten minutes, so ask once more before giving it away."""
+        try:
+            return read()
+        except Exception:
+            self.sleep(1)
+            return read()
+
+    def _chat_waits_elsewhere(self, model):
+        """Between background jobs: is someone waiting on a different model?"""
+        try:
+            summary = self._read_summary(self.inventory)
+        except Exception:
+            return False
+        if summary.paused:
+            return False
+        waiting = {g.model for g in summary.groups
+                   if g.max_priority >= self.policy.interactive_priority}
+        call = self.requested_conversation()
+        if call is not None:
+            waiting.add(call)
+        return bool(waiting) and model not in waiting
 
     def requested_conversation(self):
         now = self.now()
@@ -455,7 +491,8 @@ class TextScheduler:
             return "art"
         self.next_poll = self.clock() + self.policy.poll_s
         try:
-            inventory = [m for m in self.executor.installed() if isinstance(m, str) and m][:50]
+            inventory = [m for m in self._twice(self.executor.installed)
+                         if isinstance(m, str) and m][:50]
         except Exception:
             inventory = []
         self.inventory = inventory
@@ -471,7 +508,7 @@ class TextScheduler:
             except Exception:
                 self.log("gpu scheduler: Dream pitch reconciliation unavailable")
         try:
-            summary = self._read_summary(inventory)
+            summary = self._twice(lambda: self._read_summary(inventory))
         except Exception:
             summary = None
         dedicated = self.requested_conversation()
@@ -512,6 +549,8 @@ class TextScheduler:
             self.sleep(2)
 
     def run_batch(self, decision, dedicated=False):
+        if self.cpu_lane is not None and self.cpu_lane.busy():
+            return self._hold("finishing a chat reply on the CPU")
         with self.lease.hold(f"text batch {decision.model}") as held:
             if not held:
                 return self._hold("GPU lease held by another consumer")
@@ -544,14 +583,29 @@ class TextScheduler:
                     self._set_gpu("text", "conversation model ready", decision.model)
                     self._report()
                 while True:
+                    self.progress()
                     if dedicated:
                         # Between claims only: summary may reap an abandoned
                         # lease; never call it during active generation.
                         # Before the bounds, so a long load or reply never
                         # judges the call by a hint that expired meanwhile.
-                        refreshed = self._read_summary(self.inventory)
-                        if (refreshed.paused or self.requested_conversation() != decision.model
-                                or bool((self.host.queue_state() or {}).get("paused"))):
+                        known = self.server_conversation
+                        try:
+                            refreshed = self._read_summary(self.inventory)
+                            stop = refreshed.paused or bool(
+                                (self.host.queue_state() or {}).get("paused"))
+                        except Exception:
+                            # The site restarts itself after merges. Keep the
+                            # model only as long as the call it last confirmed.
+                            self.server_conversation = known
+                            limit = (max(self.policy.call_max_s, decision.max_s)
+                                     if self.call_live(decision.model) else decision.max_s)
+                            if (self.requested_conversation() != decision.model
+                                    or self.clock() - started >= limit):
+                                break
+                            self.sleep(self.policy.poll_s)
+                            continue
+                        if stop or self.requested_conversation() != decision.model:
                             break
                     # The job and time bounds exist to give art its turn. During
                     # a live site call art is held anyway, and closing the batch
@@ -567,7 +621,7 @@ class TextScheduler:
                         enabled=True, admission=lambda: nullcontext(True), post=self.post,
                         execute=self.executor, worker_id=self.worker_id,
                         models={PROVIDER: [decision.model]}, now=self.now,
-                        clock=self.clock, log=self.log)
+                        clock=self.clock, log=self.log, sleep=self.sleep)
                     if outcome == "empty" and dedicated:
                         # The keep-alive stays short, so a crashed relay's model
                         # still leaves on its own; a quiet call renews it.
@@ -584,6 +638,9 @@ class TextScheduler:
                     outcomes[outcome] = outcomes.get(outcome, 0) + 1
                     if self.executor.batch_model is None:
                         break  # executor ended the batch after a failure
+                    if not dedicated and self._chat_waits_elsewhere(decision.model):
+                        self.log("gpu scheduler: batch steps aside for a waiting chat")
+                        break
             except UnsafeEngineState as error:
                 self._quarantine(str(error))
                 return "hold"
@@ -627,7 +684,7 @@ def build_from_env(*, agent_id, base_url, token, log, env=None):
     from text_benchmark_harness import LiveHost
 
     worker_id = str(env.get("KR_TEXT_WORKER_ID", "")).strip() or f"{agent_id}-text"[:80]
-    return TextScheduler(
+    scheduler = TextScheduler(
         worker_id=worker_id,
         post=make_worker_post(base_url, token),
         telemetry_post=make_worker_post(base_url, token),
@@ -642,3 +699,10 @@ def build_from_env(*, agent_id, base_url, token, log, env=None):
         if str(env.get("KR_DREAM_LOCAL_PITCH_ENABLED", "")).strip() == "1"
         else None,
     )
+    import cpu_text_lane
+    scheduler.cpu_lane = cpu_text_lane.build_from_env(
+        worker_id=worker_id, post=make_worker_post(base_url, token),
+        inventory=lambda: scheduler.inventory,
+        supported=lambda: scheduler.min_priority_claims,
+        host=scheduler.host, policy=scheduler.policy, log=log, env=env)
+    return scheduler

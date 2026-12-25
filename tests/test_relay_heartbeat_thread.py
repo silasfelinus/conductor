@@ -116,7 +116,7 @@ def test_main_starts_the_heartbeat_thread_independently_of_the_poll_loop():
     call sitting inline in the while-loop is exactly the bug this replaces."""
     import inspect
 
-    source = inspect.getsource(relay.main)
+    source = inspect.getsource(relay.run_relay)
     assert "start_heartbeat_thread()" in source
     # The old inline cadence check must be gone, not just supplemented.
     assert "last_heartbeat" not in source

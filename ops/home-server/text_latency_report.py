@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 import re
 import statistics
+import sys
 
 EVENT = re.compile(
     r"text latency: job=([1-9][0-9]{0,15}) attempt=([1-9][0-9]{0,9}) "
@@ -74,11 +75,14 @@ def summarize(lines):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("log", type=Path)
+    parser.add_argument("log", type=Path, help="log file, or - for standard input")
     args = parser.parse_args()
     try:
-        with args.log.open(encoding="utf-8", errors="replace") as stream:
-            report = summarize(stream)
+        if str(args.log) == "-":
+            report = summarize(sys.stdin)
+        else:
+            with args.log.open(encoding="utf-8", errors="replace") as stream:
+                report = summarize(stream)
     except (OSError, ValueError):
         parser.exit(2, "Cannot read or aggregate timing receipts safely.\n")
     print(json.dumps(report, indent=2))

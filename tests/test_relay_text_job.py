@@ -162,10 +162,13 @@ def test_unconfirmed_completion_never_logs_done():
         if body["operation"] == "complete":
             return 503, {}
         return post(body)
+    t = [0.0]
     with pytest.raises(worker.LeaseLost):
-        rig.run(log=logs.append, post=uncertain)
-    assert len(logs) == 2 and "phase=claim" in logs[0]
+        rig.run(log=logs.append, post=uncertain, clock=lambda: t[0],
+                sleep=lambda s: t.__setitem__(0, t[0] + s))
+    assert len(logs) == 3 and "phase=claim" in logs[0]
     assert logs[1] == "text first heartbeat: job=7 http=200 lease_expiry=valid remaining_ms=300000"
+    assert logs[2] == "text delivery: job=7 waiting for the site to come back"
 
 
 def test_diagnostic_writer_failure_does_not_change_job():
@@ -214,3 +217,94 @@ def test_first_heartbeat_reports_failed_receipt_without_private_values(response,
     assert f"text first heartbeat: job=7 {expected}" in lines
     assert all(TOKEN not in line for line in lines)
     assert rig.executions == 0
+
+
+class Flaky(Rig):
+    """The site drops `failures` calls of one operation, then recovers."""
+
+    def __init__(self, operation, failures, how="raise", lands=False):
+        super().__init__()
+        self.operation, self.failures, self.how, self.lands = operation, failures, how, lands
+        self.t = 0.0
+        self.completed = 0
+
+    def sleep(self, seconds):
+        self.t += seconds
+
+    def post(self, body):
+        if body["operation"] == "complete" and self.completed:
+            self.calls.append(body)
+            return 409, {}  # the lease ended with the first completion
+        if body["operation"] == self.operation and self.failures:
+            self.failures -= 1
+            self.calls.append(body)
+            if self.lands:
+                self.completed += 1
+            if self.how == "raise":
+                raise OSError("connection refused")
+            return self.how, {}
+        result = super().post(body)
+        if body["operation"] == "complete":
+            self.completed += 1
+        return result
+
+    def run(self, **overrides):
+        return super().run(sleep=self.sleep, clock=lambda: self.t, **overrides)
+
+
+@pytest.mark.parametrize("how", ["raise", 502, 503])
+def test_site_restart_during_generation_does_not_lose_the_reply(how):
+    rig = Flaky("heartbeat", 0, how)
+    rig.job = {**JOB, "leaseExpiresAt": "2026-12-12T00:05:00Z"}
+
+    def execute(job, checkpoint):
+        rig.failures = 2
+        checkpoint(preview="half a rep")
+        checkpoint()
+        return RESULT
+
+    assert rig.run(execute=execute) == "done"
+    assert rig.ops()[-1] == "complete"
+
+
+@pytest.mark.parametrize("how", ["raise", 502])
+def test_finished_reply_is_delivered_after_the_site_comes_back(how):
+    rig = Flaky("complete", 4, how)
+    assert rig.run() == "done"
+    assert rig.ops().count("complete") == 5
+    assert rig.executions == 1
+
+
+def test_uncertain_completion_never_claims_success_or_generates_twice():
+    rig = Flaky("complete", 1, lands=True)
+    with pytest.raises(worker.LeaseLost):
+        rig.run()
+    assert rig.executions == 1 and "fail" not in rig.ops()
+
+
+def test_delivery_stops_retrying_when_the_lease_would_be_gone():
+    rig = Flaky("complete", 10_000)
+    with pytest.raises(worker.LeaseLost):
+        rig.run()
+    assert 0 < rig.t <= 300
+
+
+def test_heartbeat_outage_past_the_lease_still_stops():
+    rig = Flaky("heartbeat", 10_000)
+    instant = [NOW]
+
+    def execute(job, checkpoint):
+        raise AssertionError("must not generate without any confirmed lease")
+
+    with pytest.raises(worker.LeaseLost):
+        rig.run(execute=execute)
+    late = Flaky("heartbeat", 0)
+
+    def slow(job, checkpoint):
+        late.failures = 10_000
+        instant[0] = datetime(2026, 12, 12, 0, 4, 45, tzinfo=timezone.utc)
+        checkpoint()
+        raise AssertionError("lease is about to end")
+
+    with pytest.raises(worker.LeaseLost):
+        late.run(execute=slow, now=lambda: instant[0])

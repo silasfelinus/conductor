@@ -197,6 +197,9 @@ module.exports = {
         KR_TEXT_POLL_SECONDS: process.env.KR_TEXT_POLL_SECONDS || '1',
         KR_TEXT_CONVERSATION_WARM_SECONDS: process.env.KR_TEXT_CONVERSATION_WARM_SECONDS || '90',
         KR_TEXT_INTERACTIVE_PRIORITY: process.env.KR_TEXT_INTERACTIVE_PRIORITY || '80',
+        // Answer chat on the CPU while a picture is drawn. Off until measured.
+        KR_TEXT_CPU_WHILE_DRAWING: process.env.KR_TEXT_CPU_WHILE_DRAWING || '',
+        KR_TEXT_CPU_MIN_FREE_RAM_MIB: process.env.KR_TEXT_CPU_MIN_FREE_RAM_MIB || '',
         KR_DREAM_LOCAL_PITCH_ENABLED: process.env.KR_DREAM_LOCAL_PITCH_ENABLED || '',
         // Reuse the running ComfyUI's input directory: no second worker,
         // API token, or daemon is required for VACE motion pilots.

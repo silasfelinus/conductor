@@ -21,6 +21,8 @@ GENERATION_TIMEOUT = 600
 # budget: the median cold 8B load on Ferngrotto is 17.4 s, past IO_TIMEOUT, and
 # a load from disk instead of the file cache runs longer (t-021 receipt).
 LOAD_TIMEOUT = 180
+# Without the GPU, reading a long prompt can pass a minute before the first word.
+CPU_FIRST_WORD_TIMEOUT = 180
 # Warm-batch residency (t-017): long enough to bridge two claims of the same
 # model inside one bounded batch, short enough that a crashed scheduler's
 # model leaves on its own. end_batch() still unloads explicitly and verifies.
@@ -29,6 +31,10 @@ BATCH_KEEP_ALIVE = "2m"
 
 class UnsafeEngineState(RuntimeError):
     """The scheduler must quarantine ownership, not resume art."""
+
+
+class GpuUsed(UnsafeEngineState):
+    """A CPU-only answer was about to use the GPU without holding its lease."""
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -115,7 +121,10 @@ class OllamaExecutor:
     exception inside a batch ends it with an immediate verified release.
     """
 
-    def __init__(self, opener=None, clock=time.monotonic, sleep=time.sleep, log=None):
+    def __init__(self, opener=None, clock=time.monotonic, sleep=time.sleep, log=None,
+                 cpu_threads=None):
+        # cpu_threads set: this executor never touches the GPU, and proves it.
+        self.cpu_threads = cpu_threads
         self.client = opener or _opener()
         self.clock = clock
         self.sleep = sleep
@@ -191,6 +200,20 @@ class OllamaExecutor:
             raise ValueError("Invalid Ollama residency receipt")
         return models
 
+    def _engine_options(self):
+        if self.cpu_threads is None:
+            return {}
+        return {"num_gpu": 0, "num_thread": self.cpu_threads}
+
+    def _refuse_gpu_use(self, model):
+        """A CPU load that took any GPU memory is unloaded before it answers."""
+        if self.cpu_threads is None:
+            return
+        rows = [m for m in self._models() if isinstance(m, dict)
+                and _model_matches(model, m.get("name") or m.get("model"))]
+        if not rows or any(m.get("size_vram") != 0 for m in rows):
+            raise GpuUsed("CPU answer would use the GPU")
+
     def _load(self, model):
         """Load the model with an explicit budget before streaming.
 
@@ -199,6 +222,8 @@ class OllamaExecutor:
         stream timeout, failing every cold 8B attempt (t-021 Ferngrotto run).
         """
         body = {"model": model, "keep_alive": self.batch_keep_alive, "stream": False}
+        if self.cpu_threads is not None:
+            body["options"] = {"num_ctx": 4096, **self._engine_options()}
         with self.client.open(_request(OLLAMA + "/api/generate", body), timeout=LOAD_TIMEOUT) as response:
             receipt = _read_json(response)
         if receipt.get("done") is not True:
@@ -249,7 +274,7 @@ class OllamaExecutor:
 
         residency = "warm" if resident else "cold"
         checkpoint()
-        options = {"num_ctx": 4096, "num_predict": max_tokens}
+        options = {"num_ctx": 4096, "num_predict": max_tokens, **self._engine_options()}
         if temperature is not None:
             options["temperature"] = temperature
         body = {"model": model, "messages": messages, "stream": True, "think": False,
@@ -262,12 +287,13 @@ class OllamaExecutor:
             if not resident:
                 load_started = self.clock()
                 self._load(model)
+                self._refuse_gpu_use(model)
                 emit_text_latency(self.log, job, "cold_load", self.clock() - load_started, residency)
                 checkpoint()
             result = self._generate(model, body, checkpoint, job, execution_started, residency)
             emit_text_latency(self.log, job, "generation_complete", self.clock() - execution_started, residency)
             ok = True
-        except (Cancelled, DeadlineExpired, LeaseLost):
+        except (Cancelled, DeadlineExpired, LeaseLost, GpuUsed):
             raise
         except Exception:
             raise ExecutionFailed("Ollama generation failed") from None
@@ -290,7 +316,8 @@ class OllamaExecutor:
         count = 0
         total_bytes = 0
         terminal = None
-        with self.client.open(_request(OLLAMA + "/api/chat", body), timeout=IO_TIMEOUT) as response:
+        wait = IO_TIMEOUT if self.cpu_threads is None else CPU_FIRST_WORD_TIMEOUT
+        with self.client.open(_request(OLLAMA + "/api/chat", body), timeout=wait) as response:
             while True:
                 now = self.clock()
                 if now - started >= GENERATION_TIMEOUT:

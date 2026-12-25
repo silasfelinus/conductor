@@ -826,3 +826,105 @@ def test_call_warm_ceiling_config_bounds():
     assert gs.Policy().call_max_s == 1800
     assert gs.Policy.from_env({"KR_TEXT_CALL_WARM_MAX_SECONDS": "99999"}).call_max_s == 7200
     assert gs.Policy.from_env({"KR_TEXT_CALL_WARM_MAX_SECONDS": "1"}).call_max_s == 15
+
+
+# ------------------------------------------------- chat never waits behind other text
+
+def test_waiting_chat_goes_before_background_text_that_is_due():
+    chat = group("chat", priority=100, deadline=40)
+    due = group("digest", deadline=5)
+    assert decide([due, chat]).model == "chat"
+    assert decide([due]).reason == "deadline escalation"
+    spoken = group("call", priority=100, deadline=2)
+    assert decide([chat, spoken]).model == "call"
+
+
+def test_background_batch_steps_aside_for_chat_on_another_model(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(5, "qwen3:4b"))
+
+    class ChatArrives(Executor):
+        def __call__(self, job, checkpoint):
+            if job["id"] == 2:
+                api.jobs.append({"id": 50, "model": "qwen3:8b", "priority": 100})
+            return super().__call__(job, checkpoint)
+
+    sched.executor = ChatArrives()
+    assert sched.turn(art_idle=True) == "text"
+    assert [e[1] for e in sched.executor.events if e[0] == "run"] == [1, 2]
+    sched.next_poll = 0
+    assert sched.turn(art_idle=False) == "text"
+    assert [e[1] for e in sched.executor.events if e[0] == "run"] == [1, 2, 50]
+
+
+def test_batch_check_failure_does_not_end_the_batch(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(3))
+    summaries = []
+
+    def post(body):
+        if body["operation"] == "summary":
+            summaries.append(1)
+            if len(summaries) > 2:
+                raise OSError("site restarting")
+        return api(body)
+
+    sched.post = post
+    assert sched.turn(art_idle=True) == "text"
+    assert api.calls.count("complete") == 3
+
+
+def test_one_missed_model_list_does_not_give_the_boundary_to_a_long_picture(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(1, priority=100))
+    real, answers = sched.executor.installed, [TimeoutError(), None]
+
+    def installed():
+        problem = answers.pop(0) if answers else None
+        if problem:
+            raise problem
+        return real()
+
+    sched.executor.installed = installed
+    assert sched.turn(art_idle=False) == "text"
+
+
+def test_one_missed_summary_does_not_give_the_boundary_to_a_long_picture(tmp_path):
+    sched, api, _, _ = make(tmp_path, jobs(1, priority=100))
+    failures = [1]
+
+    def post(body):
+        if body["operation"] == "summary" and failures:
+            failures.pop()
+            raise OSError("site restarting")
+        return api(body)
+
+    sched.post = post
+    assert sched.turn(art_idle=False) == "text"
+
+
+def test_site_restart_during_a_call_keeps_the_model_loaded(tmp_path):
+    scheduler, api, clock, _ = call_scheduler(tmp_path, call_s=200, arrivals=(5, 160))
+    inner = scheduler.post
+
+    def post(body):
+        if 120 <= clock.t - 1000 < 140:
+            raise OSError("site restarting")
+        return inner(body)
+
+    scheduler.post = post
+    assert scheduler.turn(False) == "text"
+    assert loads(scheduler) == (1, 1)
+    assert api.calls.count("complete") == 2
+
+
+def test_site_gone_during_a_call_still_gives_the_gpu_back(tmp_path):
+    scheduler, api, clock, _ = call_scheduler(tmp_path, call_s=10_000)
+    inner = scheduler.post
+
+    def post(body):
+        if clock.t - 1000 >= 40:
+            raise OSError("site gone")
+        return inner(body)
+
+    scheduler.post = post
+    assert scheduler.turn(False) == "text"
+    assert clock.t - 1000 <= 40 + gs.SERVER_CONVERSATION_TTL_S + 1
+    assert not scheduler.executor.resident and not scheduler.lease.held
