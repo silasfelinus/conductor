@@ -152,3 +152,9 @@ Holodeck branch worker/resonance-faerie-alive rebuilds the glen in code (sixteen
 
 Merged in Holodeck main as fce01ab (PR 437). The glen is rebuilt in code, with sixteen effects, runes and crystals on the altar, three presets and the way in from Overflow Wood. The full browser regression passed on 40ec1ca (run 51857165626); after joining three later changes on main, 1,522 unit tests, typecheck and build pass. Not tried on a physical headset or with commercial recordings.
 <!-- note:end t-016 -->
+
+## t-017 — Faerie: hands, the Fairy Gathering, costumes and booth
+
+<!-- note:begin t-017 -->
+Built and merged together with t-016 in Holodeck main fce01ab (PR 437). Seven interactions, three events (the Fairy Gathering, the lantern migration and one more), the booth with both costumes (The bellflower and The autumn queen), and theatre screens as an option. Full browser regression passed on 40ec1ca (run 51857165626), with the hands tried in the emulated headset. Not tried on a physical headset; its speed on a Quest is unmeasured.
+<!-- note:end t-017 -->
