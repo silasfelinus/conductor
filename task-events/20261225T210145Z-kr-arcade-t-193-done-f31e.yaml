@@ -1,0 +1,21 @@
+version: 1
+project: kr-arcade
+task: t-193
+operation: done
+session: 2026-12-25T004600Z-kr-arcade-t193-public-dot-c47a
+updated: '2026-12-25T21:01:45Z'
+note: >-
+  Completed the finite 39-cabinet exterior art rollout. Kind Robots #7857/#7861
+  and Holodeck #431 are merged; Holodeck release a2416b30 is verified on public and
+  tailnet with room healthy and fast checks plus exact full browser regression
+  https://github.com/silasfelinus/holodeck/actions/runs/51839481405 green.
+  Audited 39 canonical entries and 78 distinct valid public WebP hashes on both
+  Kind Robots and the live Holodeck proxy with sequential requests. On real guest
+  Chromium, Dune Digger Dash and Kind Pinball each decoded two different side
+  panels at 1440x900; the 390px Dune view hid decoration without squeezing the
+  344px play area. The public Holodeck arcade showed Dune's real shell and two
+  panels, started the actual standalone game same-tab, and Back restored the
+  cabinet position with no hosted guest session POST. Both linked games and
+  labeled previews use the fixed catalog; no private assets or account access
+  were published. All three Soundscape doors remained functional. Physical
+  headset playtest is a separate handoff, not an asserted result.
