@@ -138,3 +138,17 @@ Checked line by line against section 10 of the design; the table and the list fo
 
 Merged: the hands (silasfelinus/holodeck#440) and the headset card with the written check (silasfelinus/holodeck#441). The full browser regression passed on the head of each. The line-by-line table and seven things only a person in a headset can settle are in Holodeck docs/abyssal-finished-world.md. No physical headset has been tried; measured speed is t-025.
 <!-- note:end t-019 -->
+
+## t-016 — The Faerie Frequency opens: the glen, its way in, its altar and its music
+
+<!-- note:begin t-016 -->
+Proposed entrance: Overflow Wood, shared with Finders Keepers. Start from the gallery's Bioluminescence pieces.
+
+Holodeck branch worker/resonance-worlds-t016-faerie-dot at b5694fe1 adds Overflow Wood access, an altar for authorized existing playback, twelve visual responses and three presets. 57 targeted tests, typecheck, build and signed-out Chromium rendering passed. Full browser CI, physical Quest performance and real authorized track playback remain unverified.
+
+Reviewed on Holodeck main a2416b3 after PR 427 merged. The way in, the altar's player, twelve channels, three presets and the return work, and the full browser regression passed on 7e811c9. Rendered, the first version stands in for what the acceptance names: the flowers are a ring of sixteen solids that grow by 7 percent, the canopy is one flat hoop, the trees stretch by 3 percent, and the altar has no runes. Returned to ready so that the same session can finish the glen together with t-017.
+
+Holodeck branch worker/resonance-faerie-alive rebuilds the glen in code (sixteen effects, runes and crystals on the altar, three presets) and adds t-017 (seven interactions, the Fairy Gathering and two more events, booth, both costumes, theatre screens). 1,668 unit tests, typecheck and build pass; the full browser regression is running on the branch. Not tried on a physical headset.
+
+Merged in Holodeck main as fce01ab (PR 437). The glen is rebuilt in code, with sixteen effects, runes and crystals on the altar, three presets and the way in from Overflow Wood. The full browser regression passed on 40ec1ca (run 51857165626); after joining three later changes on main, 1,522 unit tests, typecheck and build pass. Not tried on a physical headset or with commercial recordings.
+<!-- note:end t-016 -->
