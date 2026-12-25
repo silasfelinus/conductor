@@ -130,3 +130,11 @@ silasfelinus/holodeck#420 is open and waits for its browser check. Theatre scree
 
 Merged as silasfelinus/holodeck#420 on 2026-12-24. Screens hang in the Abyssal Symphony; a world gets them by naming its places (docs/theatre-screens.md). The browser run on #420 itself stopped at an old count in the media grid, corrected in #430; the full regression run 51748340011, which includes both, passed on 2026-12-25, with the tablet, film, next video and emulated Quest steps. Not tried in a physical headset, and frame rate on a Quest 2 is not measured.
 <!-- note:end t-020 -->
+
+## t-019 — The Abyssal Symphony meets the finished-world list
+
+<!-- note:begin t-019 -->
+Checked line by line against section 10 of the design; the table and the list for somebody with a headset are in Holodeck docs/abyssal-finished-world.md. The hand effects were plain stand-ins and are made properly now, the Motion sandbox preset can be chosen, the console's sheet comes down for whoever sits or is small, and the headset card explains swimming. Two Holodeck branches wait on the full browser regression.
+
+Merged: the hands (silasfelinus/holodeck#440) and the headset card with the written check (silasfelinus/holodeck#441). The full browser regression passed on the head of each. The line-by-line table and seven things only a person in a headset can settle are in Holodeck docs/abyssal-finished-world.md. No physical headset has been tried; measured speed is t-025.
+<!-- note:end t-019 -->
