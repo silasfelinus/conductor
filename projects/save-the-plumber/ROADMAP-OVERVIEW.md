@@ -1,5 +1,7 @@
 # Save the Plumber
 
+**Status (2026-12-25 PT): complete, in human playtest.** Start and evidence: [playtest handoff](PLAYTEST-HANDOFF-2026-12-25.md). Every build task below is done; release and the creative verdict stay separate.
+
 **Goal:** Original long-form 2D platforming adventure: a customizable young adult heroine rescues her plumber boyfriend. Eight worlds, 32+ substantial authored stages, eight bosses, secret routes, persistent map and saves, kinetic traversal, distinct abilities, art/animation/audio, cinematic opening and multiple endings. SMB3/SMW/Wonder are depth benchmarks, not assets or layouts to copy.
 
 ## Finish line

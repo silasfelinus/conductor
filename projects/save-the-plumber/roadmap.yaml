@@ -74,7 +74,7 @@ milestones:
   - id: m5
     title: "BALANCE — complete QA, secrets, responsiveness and approval"
     weight: 10
-    status: not-started
+    status: done
   - id: m6
     title: "GEN 2 — SMB3/SMW depth: world maps, memory, layered levels, N64-bar animation"
     weight: 35
@@ -293,9 +293,9 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Verified production playtest handoff (public release separate)"
-    status: waiting
+    status: done
     depends_on: [t-013]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -305,6 +305,12 @@ tasks:
       the master issue. Human creative feedback and any new public Play registration, Arcade
       placement or publication are separate post-roadmap decisions; no deployment or publication
       is authorized. Prior gate wording is preserved in Git history; no approval is inferred.
+
+      Full history: projects/save-the-plumber/HISTORY.md#t-014
+    updated: '2026-12-25T20:51:37Z'
+    claimed_by: 20261225T2010Z-plumber-last-four
+    claimed_at: '2026-12-25T20:03:31Z'
+    implementation_pr: 'silasfelinus/kind_robots#7869'
 
   - id: t-015
     milestone: m2
