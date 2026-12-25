@@ -86,8 +86,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: claimed
-  updated: '2026-12-25T20:21:12Z'
+  status: ready
+  updated: '2026-12-25T20:34:10+00:00'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -124,14 +124,17 @@ tasks:
     Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): asking Serendipity got no answer, and the timing line read Resumed turn. Cause: the scheduler runs text only between pictures (median render 12m44s in the owner's screenshot) while a turn expired after 120 s, and the page's own pause button paused the art queue, which holds text too. kind_robots #7768 (1f1cb6c): turns last 45 minutes, the page follows them, says what they wait for, restores them after a reload and can cancel them; the button now holds new art without pausing the queue (QueueControl row 5, one hour at most, Protect art wins). Live latency is still unmeasured.
 
     Owner test 2026-12-22 PT: first live reply arrived, but it was the model's reasoning (Worker 5678 ms, Text 22531 ms). Ollama's library tag qwen3:4b is the thinking-only 2507 build (id 359d7dd4bcda, the installed one), so it ignores think:false and writes untagged notes until num_predict. kind_robots #7780 (efd3c2263) moves chat, texting, calls and memory to qwen3:8b when it is registered and removes any leftover reasoning before a reply is shown, spoken or saved. Not yet confirmed with a real 8B reply; other text jobs that default to qwen3:4b in text format still have this problem.
-  owner: worker
-  claimed_by: 2026-12-25T2030Z-serendipity-t024-reliable-replies-c41e
-  claimed_at: '2026-12-25T20:21:12Z'
+
+    Reply reliability pass, 2026-12-25. Merged conductor #9384 (ad12e29f), conductor #9385 (c1c790cf) and kind_robots #7871 (90da96f2), all checks green.
+    Fixed: a finished reply was thrown away if the site was unreachable for one heartbeat or delivery (the relay now keeps the lease and retries delivery for up to 4 minutes); a reply got one try (now 3, retried at once; call turns 2); Messenger texts, which also carry typed Serendipity messages, ranked below the chat threshold and waited about 20 minutes or expired under steady art; background text could go ahead of chat; two relays could run at once; a hung relay loop was never restarted (30 minute guard); the health check could start extra PM2 daemons (its reads now cannot, and it does not restart anything when PM2 is unreadable). Messenger and calls now say why a reply is late.
+    Proven on a scratch database with the real worker route and relay code: site outage mid-reply, failed first try, relay restart mid-reply. Proven with PM2 7.1.4 on Linux: old health check grew daemons, new one did not.
+    Not verified: anything on Ferngrotto, Windows PowerShell 5.1, or PM2 refused by an administrator window. That the health check caused the 60 daemons is inferred.
+    Remaining: owner pulls and restarts the relay, sends a message, and pastes ops/home-server/Check-ChatReadiness.ps1 output; 20 warm and 5 cold turns; first audible sample. A chat still waits for the picture being drawn. The CPU route for that (KR_TEXT_CPU_WHILE_DRAWING, ops/home-server/cpu_text_lane.py) is built, off, and unmeasured. Return ready.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
   status: ready
-  updated: '2026-12-22T03:50:31Z'
+  updated: '2026-12-25T20:34:10+00:00'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -215,6 +218,8 @@ tasks:
     Owner live test 2026-12-21 22:57 PT: art held for chat, no ArtJob running, and "hello" was still never claimed. The relay had not polled for work for about an hour. Two defects shown by the code: relay_agent.main skipped the text lane whenever the model share or ComfyUI gate was closed, though chat runs on Ollama and needs neither; and the page could not say the home computer was not taking work. Branch worker/chat-without-art-gates-7733 lets text run while an art gate is closed, and the Kind Robots companion change shows the reason. Which gate or stop caused that hour is unconfirmed until the relay log is read. Render-time answering above remains.
 
     Owner-approved follow-up (Silas, 2026-12-22 01:05 PT, chat-friend calls task): keep the chat model loaded for the length of a voice call. Branch worker/chat-call-keep-warm: while the site reports a live call, gpu_scheduler.run_batch no longer closes at 90 s or 8 replies (each close cost the caller a cold load although the call already held art); it renews the engine's short keep-alive in quiet stretches, ends within one poll of hanging up and is capped by KR_TEXT_CALL_WARM_MAX_SECONDS (default 1800). Synthetic tests only; no Ferngrotto measurement yet.
+
+    From the 2026-12-25 reply reliability pass (see t-024). The call art hold already runs through the shared scheduler (#9188, #9231), and chat now goes ahead of background text at every safe boundary (conductor #9385). Answering while a picture is drawn is built as an opt-in processor route, KR_TEXT_CPU_WHILE_DRAWING, which takes chat only, leaves the graphics card and Protect art alone, and is off until it is measured on Ferngrotto. Still open: that measurement, native app conversation mode, and the physical microphone and latency check. No status change.
 
 - id: t-065
   milestone: m10

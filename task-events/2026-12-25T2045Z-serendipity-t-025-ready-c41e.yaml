@@ -1,6 +1,0 @@
-version: 1
-project: serendipity
-task: t-025
-operation: ready
-note: |-
-  From the 2026-12-25 reply reliability pass (see t-024). The call art hold already runs through the shared scheduler (#9188, #9231), and chat now goes ahead of background text at every safe boundary (conductor #9385). Answering while a picture is drawn is built as an opt-in processor route, KR_TEXT_CPU_WHILE_DRAWING, which takes chat only, leaves the graphics card and Protect art alone, and is off until it is measured on Ferngrotto. Still open: that measurement, native app conversation mode, and the physical microphone and latency check. No status change.
