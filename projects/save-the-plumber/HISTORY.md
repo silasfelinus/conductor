@@ -2932,3 +2932,12 @@ Saves: version 3 files, old codes and reloads after every course keep every clea
 Known and left alone: the no-deaths achievement for a world counts only within one sitting, so a reload between courses starts its count again; there is no Leave course choice inside a course, though refreshing the page returns to the map.
 Not checked: a human first clear; physical phones, tablets, controllers or headsets; a signed-in time trial or an account save of a made course on the live site.
 <!-- note:end t-013 -->
+
+## t-014 — Verified production playtest handoff (public release separate)
+
+<!-- note:begin t-014 -->
+Present the verified full private playthrough, world map, secrets, final fight, art/controls/device evidence, score and full-campaign timing. Once t-013 and every finite build/art/QA scope are verified, follow CONTROL.md for playtest/normal and flag and close the master issue. Human creative feedback and any new public Play registration, Arcade placement or publication are separate post-roadmap decisions; no deployment or publication is authorized. Prior gate wording is preserved in Git history; no approval is inferred.
+
+2026-12-25: CLOSED. The finished game is handed over for human playtest: PLAYTEST-HANDOFF-2026-12-25.md has how to start, what is in it, the measured runs, what was fixed, what to look at first and what is known and left alone. The project moves to playtest/normal and master issue kind_robots#4873 is flagged for human testing and closed. The live site at kindrobots.org runs kind_robots 8864e03e, which holds both fixes from the final checks; there, signed out, a new file reached the map, came back after a reload, and Pip ran and jumped in 1-1.
+Nothing was published: players' courses stay hidden, and public Play registration, Arcade placement, publication and creative signoff remain Silas's own separate decisions.
+<!-- note:end t-014 -->

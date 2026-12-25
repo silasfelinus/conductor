@@ -107,6 +107,11 @@ def test_lead_projects_are_the_ones_silas_named():
     it leaves the focus tier; Save the Plumber keeps leading and every band behind it moves
     up one slot unchanged.
 
+    Updated 2026-12-25 PT on Silas's named direction to finish Save the Plumber's last four
+    roadmap tasks, the fourth being its playtest handoff (2026-12-24: "Run all four in
+    order"): it leaves the focus tier, which is now empty. The four-project band he named on
+    2026-10-07 leads again and every band behind it moves up one slot unchanged.
+
     The point of this test is unchanged: an agent tidying priority.yaml must not quietly
     reorder the top, and changing it means editing this test with a named human decision
     in the docstring.
@@ -114,17 +119,14 @@ def test_lead_projects_are_the_ones_silas_named():
     data = yaml.safe_load(PRIORITY.read_text(encoding="utf-8")) or {}
     order = data.get("order") or []
 
-    focus = [
-        "save-the-plumber",
-    ]
     # 2026-11-19 PT: slime-city (rank 1 from 2026-11-09) graduated to playtest; the
-    # named tier that sat behind it leads again, unchanged. 2026-11-22 PT:
-    # emperor-of-dust graduated the same way, and 2026-11-28 PT rainbow did too.
+    # named tier that sat behind it led again, unchanged. 2026-11-22 PT:
+    # emperor-of-dust graduated the same way, 2026-11-28 PT rainbow did too, and
+    # 2026-12-25 PT save-the-plumber, the last of the tier.
     assert len(order) >= 12
-    assert order[:1] == focus
-    assert order[1:5] == ["kind-pinball", "zuzu-lair", "kr-arcade", "zuzu-showdown"]
-    assert order[5] == "memory-dungeon"
-    assert order[6:8] == ["cthulhuquarium", "kind-economy"]
+    assert order[:4] == ["kind-pinball", "zuzu-lair", "kr-arcade", "zuzu-showdown"]
+    assert order[4] == "memory-dungeon"
+    assert order[5:7] == ["cthulhuquarium", "kind-economy"]
     assert order.index("shifting-desks") > order.index("zuzu-shifting-lands")
     assert order.index("weird-humboldt") > order.index("shifting-desks")
     assert order.index("slime-city") > order.index("weird-humboldt")
@@ -204,7 +206,22 @@ def test_rainbow_space_princess_graduated_to_playtest_normal():
     assert overrides["rainbow-bullet-hell-space-princess"]["priority"] == "normal"
 
 
-def test_remaining_creative_focus_projects_are_active_and_high_priority():
+def test_save_the_plumber_graduated_to_playtest_normal():
+    """Silas 2026-10-21 put Save the Plumber in the creative focus tier; on 2026-12-24 he directed
+    its last four roadmap tasks, ending in the playtest handoff ("Run all four in order"). The
+    finite roadmap is verified complete (projects/save-the-plumber/PLAYTEST-HANDOFF-2026-12-25.md)."""
+    priority = yaml.safe_load(PRIORITY.read_text(encoding="utf-8")) or {}
+    order = priority.get("order") or []
+    assert order.count("save-the-plumber") == 1
+    assert order.index("save-the-plumber") > order.index("rainbow-bullet-hell-space-princess")
+
+    raw = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8")) or {}
+    overrides = {item["slug"]: item for item in raw.get("overrides", [])}
+    assert overrides["save-the-plumber"]["status"] == "playtest"
+    assert overrides["save-the-plumber"]["priority"] == "normal"
+
+
+def test_creative_focus_projects_all_graduated_to_playtest():
     """2026-10-21: do not let creative focus silently become a label-only promise.
 
     2026-11-14 PT: zuzu-shifting-lands left the tier for playtest on Silas's
@@ -221,18 +238,21 @@ def test_remaining_creative_focus_projects_are_active_and_high_priority():
     normal 'playtest' priority"). The remaining two stay and lead.
     2026-11-28 PT: Rainbow Bullet Hell Space Princess joins playtest on Silas's direction
     ("close rainbow ... and be ready for human playtests"). Save the Plumber stays and leads.
+    2026-12-25 PT: Save the Plumber joins playtest on Silas's direction ("Run all four in
+    order", the last of the four being its handoff). The tier is empty; none may return to
+    high-priority development without a new named decision.
     """
-    focus = {
-        "save-the-plumber",
-    }
-    data = yaml.safe_load(PRIORITY.read_text(encoding="utf-8")) or {}
-    # 2026-11-19 PT: slime-city no longer sits ahead of the tier (playtest handoff).
-    assert set(data["order"][0:1]) == focus
     raw = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8")) or {}
     overrides = {row["slug"]: row for row in raw.get("overrides", [])}
-    for slug in focus:
-        assert overrides[slug]["status"] == "active", slug
-        assert overrides[slug]["priority"] == "high", slug
+    for slug in (
+        "emperor-of-dust",
+        "rainbow-bullet-hell-space-princess",
+        "save-the-plumber",
+        "zuzu-gamebook",
+        "zuzu-shifting-lands",
+    ):
+        assert overrides[slug]["status"] == "playtest", slug
+        assert overrides[slug]["priority"] == "normal", slug
     # 2026-12-10 PT: owner-directed reconciliation reopened the outstanding original scope;
     # the same day the verified t-048 finish-line audit handed it back to playtest.
     assert overrides["shifting-desks"]["status"] == "playtest"
