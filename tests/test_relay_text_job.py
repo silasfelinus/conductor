@@ -148,6 +148,7 @@ def test_latency_correlates_confirmed_attempt_without_private_data():
     assert rig.run(log=logs.append, clock=clock) == "done"
     assert logs == [
         "text latency: job=7 attempt=1 phase=claim ms=0 residency=unknown",
+        "text first heartbeat: job=7 http=200 lease_expiry=valid remaining_ms=300000",
         "text latency: job=7 attempt=1 phase=durable_done ms=2000 residency=unknown",
     ]
     assert TOKEN not in str(logs) and "private" not in str(logs)
@@ -163,7 +164,8 @@ def test_unconfirmed_completion_never_logs_done():
         return post(body)
     with pytest.raises(worker.LeaseLost):
         rig.run(log=logs.append, post=uncertain)
-    assert len(logs) == 1 and "phase=claim" in logs[0]
+    assert len(logs) == 2 and "phase=claim" in logs[0]
+    assert logs[1] == "text first heartbeat: job=7 http=200 lease_expiry=valid remaining_ms=300000"
 
 
 def test_diagnostic_writer_failure_does_not_change_job():
@@ -178,3 +180,37 @@ def test_latency_ignores_invalid_attempt_identity_and_phase():
     worker.emit_text_latency(logs.append, {**JOB, "attempt": TOKEN}, "claim", 0)
     worker.emit_text_latency(logs.append, JOB, TOKEN, 0)
     assert not logs
+
+
+def test_first_heartbeat_logs_only_status_and_expiry_once():
+    logs = []
+    rig = Rig()
+    assert rig.run(log=logs.append) == "done"
+    seen = [line for line in logs if line.startswith("text first heartbeat:")]
+    assert seen == ["text first heartbeat: job=7 http=200 lease_expiry=valid remaining_ms=300000"]
+    assert all(TOKEN not in line and RESULT["text"] not in line for line in seen)
+
+
+@pytest.mark.parametrize(("response", "expected"), [
+    (None, "http=none lease_expiry=missing"),
+    ((409, {"message": TOKEN}), "http=409 lease_expiry=missing"),
+    ((200, {"success": True, "data": {"leaseExpiresAt": TOKEN}}), "http=200 lease_expiry=invalid"),
+    ((200, {"success": True, "data": {"leaseExpiresAt": "2026-12-11T23:59:59Z"}}),
+     "http=200 lease_expiry=expired remaining_ms=-1000"),
+])
+def test_first_heartbeat_reports_failed_receipt_without_private_values(response, expected):
+    rig = Rig()
+    lines = []
+
+    def post(body):
+        if body["operation"] != "heartbeat":
+            return rig.post(body)
+        if response is None:
+            raise OSError(TOKEN)
+        return response
+
+    with pytest.raises(worker.LeaseLost):
+        rig.run(post=post, log=lines.append)
+    assert f"text first heartbeat: job=7 {expected}" in lines
+    assert all(TOKEN not in line for line in lines)
+    assert rig.executions == 0

@@ -30,19 +30,47 @@ TOKEN = re.compile(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f
 WORKER = re.compile(r"[A-Za-z0-9._-]{1,80}")
 
 
-def _call(post, body):
+def _call(post, body, observe=None):
     # Transport is injected; it must use the trusted worker endpoint and
     # bounded request timeout. Never propagate an upstream body into logs.
     try:
         status, response = post(body)
     except Exception:
+        if observe is not None:
+            observe(None, None)
         raise LeaseLost("TextJob API transport unavailable") from None
+    if observe is not None:
+        observe(status, response)
     if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
         raise LeaseLost("TextJob API did not confirm operation")
     data = response.get("data")
     if not isinstance(data, dict):
         raise LeaseLost("TextJob API response invalid")
     return data
+
+
+def log_first_heartbeat(log, job_id, status, response, now):
+    # Do not emit the response, lease token, URL, exception, or job content.
+    if log is None:
+        return
+    try:
+        http = status if type(status) is int and 100 <= status <= 599 else "none"
+        data = response.get("data") if isinstance(response, dict) and response.get("success") is True else None
+        expiry = data.get("leaseExpiresAt") if isinstance(data, dict) else None
+        remaining = None
+        verdict = "missing" if expiry is None else "invalid"
+        if isinstance(expiry, str):
+            try:
+                end = datetime.fromisoformat(expiry.replace("Z", "+00:00"))
+                if end.tzinfo is not None:
+                    remaining = int((end - now()).total_seconds() * 1000)
+                    verdict = "valid" if remaining > 0 else "expired"
+            except (ValueError, TypeError, OverflowError):
+                pass
+        suffix = f" remaining_ms={remaining}" if remaining is not None else ""
+        log(f"text first heartbeat: job={job_id} http={http} lease_expiry={verdict}{suffix}")
+    except Exception:
+        pass  # diagnostics must not change the job outcome
 
 
 LATENCY_PHASES = frozenset({
@@ -119,9 +147,17 @@ def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
         def operation(name, **fields):
             return _call(post, {"operation": name, **identity, **fields})
 
+        first_heartbeat = True
+
         def checkpoint(*, preview=None):
+            nonlocal first_heartbeat
             progress = {"preview": preview} if preview is not None else {}
-            receipt = operation("heartbeat", **progress)
+            if first_heartbeat:
+                first_heartbeat = False
+                receipt = _call(post, {"operation": "heartbeat", **identity, **progress},
+                                lambda status, response: log_first_heartbeat(log, job_id, status, response, now))
+            else:
+                receipt = operation("heartbeat", **progress)
             if receipt.get("cancelRequested") is True:
                 raise Cancelled("TextJob cancelled")
             if receipt.get("cancelRequested") is not False:
