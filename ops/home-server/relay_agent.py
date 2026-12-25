@@ -1948,13 +1948,24 @@ def is_mesh_job(job):
 
 
 def main():
-    global _in_flight_job_id, _in_flight_mesh
     if not KR_RELAY_TOKEN or not KR_RELAY_USER_ID:
         log("KR_RELAY_TOKEN and KR_RELAY_USER_ID are required - exiting")
         sys.exit(1)
 
     log_build_identity()
     install_shutdown_handler()
+    from relay_guard import LoopWatch, sole_relay
+    alone = sole_relay(AGENT_ID, log)
+    try:
+        run_relay(LoopWatch(log))
+    finally:
+        if alone is not None:
+            alone.release()
+
+
+def run_relay(watch):
+    global _in_flight_job_id, _in_flight_mesh
+    watch.start()
     _checkpoint_inventory_refresh["requested_at"] = time.time()
     _checkpoint_inventory_refresh["thread"] = warm_object_info_async()
     start_heartbeat_thread()
@@ -1987,6 +1998,8 @@ def main():
     # KR_TEXT_JOBS_ENABLED=1; with None every line below behaves exactly as
     # the art-only relay did. Unsetting the flag and restarting is the rollback.
     scheduler = build_text_scheduler()
+    if scheduler is not None:
+        scheduler.progress = watch.beat
     # Art-only is a scheduling policy, not permission to bypass the shared
     # physical GPU lock. In particular, a restarted relay with text disabled
     # must still respect a durable mesh reservation left by its predecessor.
@@ -1997,6 +2010,7 @@ def main():
     art_idle = False
     while True:
         job = None
+        watch.beat()
         try:
             # A missing mesh folder (an offline share at startup) must not
             # switch 3D off until the next manual restart: look again.
@@ -2007,7 +2021,9 @@ def main():
             # share or ComfyUI. Fresh generation still passes both gates.
             if mesh_recovery is not None:
                 lease = scheduler.lease if scheduler is not None else art_only_lease
-                if mesh_recovery.recover(lease, staged_only=True):
+                with watch.working():
+                    recovered = mesh_recovery.recover(lease, staged_only=True)
+                if recovered:
                     time.sleep(POLL_SECONDS)
                     continue
 
@@ -2032,7 +2048,9 @@ def main():
             # attempt before text scheduler startup/unload or a new art claim.
             if mesh_recovery is not None:
                 lease = scheduler.lease if scheduler is not None else art_only_lease
-                if mesh_recovery.recover(lease):
+                with watch.working():
+                    recovered = mesh_recovery.recover(lease)
+                if recovered:
                     time.sleep(POLL_SECONDS)
                     continue
 
@@ -2062,7 +2080,9 @@ def main():
                             mesh_recovery.reserve_claim(job, lease)
                             log(f"mesh job {job['id']}: reserved for dedicated recovery")
                         else:
-                            process(job)
+                            answering = getattr(scheduler, "drawing", contextlib.nullcontext)
+                            with watch.working(), answering():
+                                process(job)
                     finally:
                         _in_flight_job_id = None
                         _in_flight_mesh = False

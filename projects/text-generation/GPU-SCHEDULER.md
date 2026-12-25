@@ -39,6 +39,7 @@ at job boundaries: a running art or text job is never interrupted.
 3. **`decide()`** picks the first rule that matches:
    - No summary, lane paused, or no work: **art**. Text never blocks art.
    - Art queue paused by its owner (LoRA trainer, benchmark window or human): **hold**. Text yields too.
+   - A group holds interactive work (priority at or above `KR_TEXT_INTERACTIVE_PRIORITY`): **text**, that group first. Someone is waiting and the answer is short, so it goes ahead of background text that is due.
    - A group's earliest deadline is within `KR_TEXT_ESCALATE_SECONDS`: **text**, earliest deadline first. This is deadline escalation.
    - The last art claim came back empty (art idle): **text**, in order of deadline, then priority, then age.
    - The oldest text job is at least `KR_TEXT_STARVATION_SECONDS` old, and art has had `KR_TEXT_ART_QUANTUM_JOBS` jobs since the last text batch: **text**. This is fairness both ways.
@@ -51,6 +52,7 @@ at job boundaries: a running art or text job is never interrupted.
    - `begin_batch(model)` requires Ollama to be empty.
    - Claims name only that model, up to `KR_TEXT_BATCH_MAX_JOBS` jobs or `KR_TEXT_BATCH_MAX_SECONDS`.
    - Any job failure ends the batch with an immediate verified unload.
+   - Between background jobs the batch steps aside when chat waits on another model.
 6. **Return the GPU.**
    - `end_batch()` unloads and verifies that Ollama is empty.
    - Used VRAM must return to within `KR_TEXT_VRAM_TOLERANCE_MIB` of the pre-load baseline.
@@ -219,7 +221,7 @@ per delivery is not a controlled overlap baseline.
 An explicit renewable conversation intent can now warm its model before the
 first request at the next safe boundary. Ordinary TextJobs with priority at
 or above KR_TEXT_INTERACTIVE_PRIORITY (default 80) are eligible at a boundary
-even without an imminent deadline; imminent deadlines still win. No running
+even without an imminent deadline, and go ahead of due background text. No running
 art is interrupted. A longer reservation trades art throughput for latency;
 the reservation ends at expiry, pause, job/window bound, or verified release.
 It does not reserve VRAM for 15 minutes after disconnect.
@@ -269,7 +271,51 @@ claim empty during a call, so ending the window gave art nothing and made the
 caller wait for another cold load. The engine's own keep-alive stays at the
 short window and is renewed while the call is quiet, so a crashed relay still
 frees the GPU by itself. The window ends within one poll of hanging up, on a
-pause or a failed summary read, or after KR_TEXT_CALL_WARM_MAX_SECONDS (default
+pause, when the site stays silent past the call's last confirmed expiry (45
+seconds at most), or after KR_TEXT_CALL_WARM_MAX_SECONDS (default
 1800, range 15-7200), when the usual verified release and art boundary run and
 the call may be admitted again. Local request files do not hold art, so they
 keep the shorter bound above. Not yet measured on Ferngrotto.
+
+
+### Replies that survive interruptions (2026-12-25)
+
+The site replaces itself after every merge, so a worker request can get no
+answer for a minute or more. No answer (a dropped connection, 5xx, 408 or 429)
+is not a refusal. While the last confirmed lease has more than 30 seconds left,
+a missed heartbeat no longer stops the reply, and a finished reply is offered
+again for up to four minutes. A 4xx refusal still stops at once. The server takes
+one completion per lease, so repeating cannot deliver twice.
+
+At a boundary, one missed model list or summary is asked for again before a
+picture gets the GPU.
+
+`relay_guard.py` holds two guards for the relay process. Only one relay per
+agent works at a time (`~/.kind-robots/relay-<agent>.lock`): two copies share a
+worker id, so each poll by one ends the other's leases. A second copy waits and
+says so. If the loop does not move for `KR_RELAY_STALL_SECONDS` (default and
+minimum 1800, 0 turns it off) outside a render, the relay exits and PM2 starts a
+fresh one. A render or mesh recovery is never cut off by this.
+
+
+### Chat on the CPU while a picture is drawn (off until measured)
+
+`KR_TEXT_CPU_WHILE_DRAWING=1` lets `cpu_text_lane.py` answer chat during a
+render instead of after it. It uses no GPU, so it neither takes nor bypasses the
+GPU lease, and it proves that: the model loads with `num_gpu: 0`, and if Ollama
+reports any `size_vram` it is unloaded before it answers and the lane turns off.
+
+- Only while `process(job)` runs, only priority at or above `KR_TEXT_INTERACTIVE_PRIORITY`, one reply at a time, under its own worker id (`<worker>-cpu`).
+- Only when the site says it filters claims by priority (`minPriorityClaims` in the summary).
+- Only with `KR_TEXT_CPU_MIN_FREE_RAM_MIB` free (default 10240, minimum 8192), checked before every claim.
+- After the picture it finishes the reply in hand. A GPU text batch waits for that; the next picture does not.
+- One failed answer rests the lane until the next picture and two turn it off, so a job keeps tries for the GPU.
+
+Not measured on Ferngrotto: reply time, memory use, and the effect on render
+time. Compare a few renders with and without it before leaving it on.
+
+
+### Checking the computer
+
+`ops/home-server/Check-ChatReadiness.ps1` prints whether chat can be answered
+right now. It is read-only and runs no pm2 command.
