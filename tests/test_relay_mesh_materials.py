@@ -3,6 +3,7 @@
 No GPU, licensed assets or network; CI without Blender skips this host test.
 """
 import json
+import math
 import shutil
 import struct
 import subprocess
@@ -51,6 +52,43 @@ mesh.materials.append(bpy.data.materials.new('Default grey'))
 bpy.context.collection.objects.link(bpy.data.objects.new('Stubborn', mesh))
 bpy.ops.export_scene.gltf(filepath=sys.argv[sys.argv.index('--') + 1], export_format='GLB')
 """
+
+# The same blocks above a wide sheet thinner than a budget-sized voxel. Cut into
+# squares so it counts as a part, not a speck.
+THIN_BRIM = STUBBORN.replace("mesh = bpy.data.meshes.new", """sheet = bmesh.ops.create_cube(shape, size=1,
+    matrix=Matrix.Translation((6.5, 6.5, -3)) @ Matrix.Diagonal((40, 40, 0.6, 1)))
+edges = list({edge for vert in sheet['verts'] for edge in vert.link_edges})
+bmesh.ops.subdivide_edges(shape, edges=edges, cuts=9, use_grid_fill=True)
+mesh = bpy.data.meshes.new""")
+
+
+def area_below(path, height):
+    """Area of the first primitive's triangles that lie under a height (Y up)."""
+    data = path.read_bytes()
+    size = struct.unpack_from("<I", data, 12)[0]
+    gltf, blob = json.loads(data[20:20 + size]), data[28 + size:]
+    primitive = gltf["meshes"][0]["primitives"][0]
+
+    def read(index, kinds):
+        accessor = gltf["accessors"][index]
+        view = gltf["bufferViews"][accessor["bufferView"]]
+        start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        width = {"SCALAR": 1, "VEC3": 3}[accessor["type"]]
+        kind = kinds[accessor["componentType"]]
+        flat = struct.unpack_from(f"<{accessor['count'] * width}{kind}", blob, start)
+        return [flat[i:i + width] for i in range(0, len(flat), width)]
+
+    points = read(primitive["attributes"]["POSITION"], {5126: "f"})
+    corners = [row[0] for row in read(primitive["indices"], {5121: "B", 5123: "H", 5125: "I"})]
+    total = 0.0
+    for a, b, c in zip(*[iter(corners)] * 3):
+        if max(points[a][1], points[b][1], points[c][1]) > height:
+            continue
+        u = [points[b][i] - points[a][i] for i in range(3)]
+        v = [points[c][i] - points[a][i] for i in range(3)]
+        total += math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2],
+                            u[0] * v[1] - u[1] * v[0]) / 2
+    return total
 
 
 def document(path):
@@ -119,6 +157,23 @@ class MeshMaterialTests(unittest.TestCase):
             metrics = json.loads(report.read_text(encoding="utf-8"))
             self.assertLessEqual(metrics["triangles"], 10_000)
             self.assertEqual(len(document(output)["materials"]), 1)
+
+    def test_rebuilding_keeps_thin_parts(self):
+        """Budget-sized voxels tore hat brims to rags (#85194, #85195)."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            fixture, source = root / "fixture.py", root / "source.glb"
+            report, output = root / "report.json", root / "optimized.glb"
+            fixture.write_text(THIN_BRIM, encoding="utf-8")
+            command = [BLENDER, "--background", "--factory-startup", "--disable-autoexec",
+                       "--python-exit-code", "1", "--python"]
+            subprocess.run([*command, str(fixture), "--", str(source)],
+                           check=True, timeout=60, capture_output=True)
+            subprocess.run([*command, str(PROBE), "--", str(source), str(report),
+                            str(output), "10000"], check=True, timeout=90, capture_output=True)
+            self.assertLessEqual(json.loads(report.read_text(encoding="utf-8"))["triangles"], 10_000)
+            # The sheet's two faces are 3,200 together; a torn one loses most of that.
+            self.assertGreater(area_below(output, -2), 3_000)
 
 
 if __name__ == "__main__":

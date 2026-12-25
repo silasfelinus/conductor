@@ -14,6 +14,10 @@ MAX_SOURCE_TRIANGLES = 2_000_000
 FLOATER_SHARE = 0.01
 COLLAPSE_PASSES = 4
 REMESH_HEADROOM = 1.5
+# The rebuild starts with voxels this small against the longest side, then lets
+# collapse do the shrinking. Voxels sized for the budget itself melted chests
+# and tore thin hat brims (#85159, #85177, #85194, #85195 at 10,000).
+REMESH_DETAIL = 160
 # Faces this small against the object's own size are slivers that round to
 # zero area once the GLB stores float32 positions.
 SLIVER_SHARE = 1e-5
@@ -170,8 +174,24 @@ def apply_modifier(objects, kind, **settings):
             raise Reject("simplify-failed")
 
 
-def remesh(objects, target):
-    """Voxel-rebuild each object so the whole model lands near the target."""
+def collapse(objects, target):
+    """Collapse towards the target until it is met or stops shrinking."""
+    current = triangle_count(objects)
+    for _ in range(COLLAPSE_PASSES):
+        if current <= target:
+            break
+        apply_modifier(objects, "DECIMATE", decimate_type="COLLAPSE",
+                       ratio=min(1.0, target / current), use_collapse_triangulate=True)
+        after = triangle_count(objects)
+        stalled = after > current * 0.95
+        current = after
+        if stalled:
+            break
+    return current
+
+
+def remesh(objects, target, limit):
+    """Voxel-rebuild each object, finely first, then collapse to the target."""
     areas = []
     for obj in objects:
         # Work in world units so one voxel size means the same everywhere.
@@ -181,16 +201,23 @@ def remesh(objects, target):
     total = sum(areas)
     if not math.isfinite(total) or total <= 0:
         raise Reject("simplify-failed")
-    # A voxel quad is two triangles; aim a little above the target and let
-    # one collapse pass on the now-clean surface finish the job.
-    voxel = math.sqrt(2 * total / (REMESH_HEADROOM * target))
-    apply_modifier(objects, "REMESH", mode="VOXEL", voxel_size=voxel, adaptivity=0.0)
-    for obj in [obj for obj in objects if not obj.data.polygons]:
-        objects.remove(obj)
-        bpy.data.objects.remove(obj, do_unlink=True)
-    if not objects:
-        raise Reject("simplify-failed")
-    return triangle_count(objects)
+    # A voxel quad is two triangles; this size lands a little above the target
+    # and is the coarsest worth using. Start finer and only grow towards it.
+    coarsest = math.sqrt(2 * total / (REMESH_HEADROOM * target))
+    corners = [vertex.co for obj in objects for vertex in obj.data.vertices]
+    longest = max(max(co[i] for co in corners) - min(co[i] for co in corners) for i in range(3))
+    voxel = min(coarsest, longest / REMESH_DETAIL)
+    while True:
+        apply_modifier(objects, "REMESH", mode="VOXEL", voxel_size=voxel, adaptivity=0.0)
+        for obj in [obj for obj in objects if not obj.data.polygons]:
+            objects.remove(obj)
+            bpy.data.objects.remove(obj, do_unlink=True)
+        if not objects:
+            raise Reject("simplify-failed")
+        current = collapse(objects, target)
+        if current <= limit or voxel >= coarsest:
+            return current
+        voxel = min(coarsest, voxel * 1.5)
 
 
 def local_diagonal(mesh):
@@ -286,31 +313,25 @@ def simplify(objects, source_triangles, output, *, target=TARGET_TRIANGLES, limi
     else:
         objects, remaining = drop_floaters(objects, source_triangles)
     source_open = open_edge_fraction(objects, distance)
-    current = remaining
     # Collapse can stall on a raw surface-net decode: #84875 stopped at
     # 324,724 of a 90,000 target in one pass. Repeat while it still shrinks.
-    for _ in range(COLLAPSE_PASSES):
-        if current <= target:
-            break
-        apply_modifier(objects, "DECIMATE", decimate_type="COLLAPSE",
-                       ratio=min(1.0, target / current), use_collapse_triangulate=True)
-        after = triangle_count(objects)
-        stalled = after > current * 0.95
-        current = after
-        if stalled:
-            break
-    if current > limit:
+    # A stalled collapse has already mangled the surface, so keep the shape as
+    # it was for the rebuild to start from.
+    untouched = [obj.data.copy() for obj in objects] if remaining > target and not artwork else []
+    current = collapse(objects, target)
+    # A collapse that stalls short of its target leaves creases even when the
+    # count squeaks under the limit (#85192 at 29,052 of 27,000).
+    if current > (limit if artwork else target * 1.02):
         if artwork:
             # Voxel remeshing destroys UVs and material boundaries. Refuse an
             # oversized textured candidate instead of silently stripping it.
             raise Reject("over-budget", {"stage": "simplified", "triangles": current,
                                          "meshObjects": len(objects)})
-        # Still blocked: rebuild the surface on a voxel grid sized for the
-        # budget, which drops the tangled topology collapse cannot pass.
-        current = remesh(objects, target)
-        if current > target:
-            apply_modifier(objects, "DECIMATE", decimate_type="COLLAPSE",
-                           ratio=target / current, use_collapse_triangulate=True)
+        # Still blocked: rebuild the original surface on a clean voxel grid,
+        # which drops the tangled topology collapse cannot pass.
+        for obj, mesh in zip(objects, untouched):
+            obj.data = mesh
+        current = remesh(objects, target, limit)
     drop_slivers(objects)
     for obj in objects:
         obj.data.shade_smooth()
