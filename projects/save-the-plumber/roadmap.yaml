@@ -272,9 +272,9 @@ tasks:
   - id: t-013
     milestone: m5
     title: "Whole-campaign playtests, fairness and device verification"
-    status: waiting
+    status: done
     depends_on: [t-005, t-010, t-011, t-012, t-021, t-022, t-023, t-024, t-025, t-026, t-027, t-028, t-029, t-030, t-107, t-108]
-    owner: null
+    owner: worker
     passes: 0
     stakes: reversible
     note: >-
@@ -284,6 +284,12 @@ tasks:
       jumps, checkpoints, 375/768/1440 visual captures, frame
       budget and loading. Report actual first-clear completion
       time and difficulty, not assumed Mario parity.
+
+      Full history: projects/save-the-plumber/HISTORY.md#t-013
+    updated: '2026-12-25T20:41:52Z'
+    claimed_by: 20261225T2010Z-plumber-last-four
+    claimed_at: '2026-12-25T20:03:31Z'
+    implementation_pr: 'silasfelinus/kind_robots#7869'
   - id: t-014
     milestone: m5
     title: "Verified production playtest handoff (public release separate)"
