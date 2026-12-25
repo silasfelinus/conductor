@@ -39,14 +39,17 @@ function Write-Advisory([hashtable]$Record) {
     ($Record | ConvertTo-Json -Compress) | Add-Content -LiteralPath $AdvisoryLogPath -Encoding UTF8
 }
 
-$helper = Join-Path $PSScriptRoot 'pm2-jlist-snapshot.js'
+$helper = Join-Path $PSScriptRoot 'pm2-read.js'
 if (-not (Test-Path -LiteralPath $helper)) {
-    throw "PM2 snapshot helper not found: $helper"
+    throw "PM2 reader not found: $helper"
 }
 
-# pm2 can print warnings around its JSON. The existing helper owns extraction and
-# normalization so this check consumes the same restart_time semantics as healthcheck.ps1.
-$snapshotJson = (& pm2 jlist 2>$null | & node $helper)
+# Never `pm2 jlist` here: it starts another PM2 daemon when it cannot reach the
+# running one, and this runs every five minutes. The reader uses the same
+# pm2-jlist-snapshot.js projection as healthcheck.ps1.
+$pm2Path = (Get-Command pm2.cmd, pm2 -CommandType Application -ErrorAction SilentlyContinue |
+    Select-Object -First 1).Source
+$snapshotJson = (& node $helper $pm2Path 2>$null)
 if ($LASTEXITCODE -ne 0 -or -not $snapshotJson) {
     throw 'Unable to obtain normalized PM2 process snapshot.'
 }

@@ -175,6 +175,17 @@ A line reading `tick as <you> - pm2 apps: comfyui, ...` means it still sees the
 daemon. `pm2 apps: NONE VISIBLE` means it does not, and the popup fix has
 silently cost you the watchdog.
 
+**The watchdog never runs `pm2 jlist` (2026-12-25).** Every pm2 command starts a
+new PM2 daemon when it cannot reach the running one, and a daemon started from
+an administrator window refuses this task (`EPERM`). Each 5-minute tick could
+then leave another daemon behind; about 60 had piled up on 2026-12-22. Reproduced
+with PM2 7.1.4: two ticks of the old script against an unreachable daemon went
+from one daemon to three, and the new script stayed at one. `pm2-read.js` talks
+to the existing daemon's socket, prints the same safe projection, and exits 3 (no
+daemon), 4 (refused) or 5 (no answer) without starting anything. Any script that
+runs by itself must use it, and must not run another pm2 command after it fails.
+Refused connections on Windows itself were not reproduced here.
+
 ComfyUI can miss both HTTP probes while processing work. If PM2's own
 process still owns the port and its CPU or read/write counters advance during
 the probes, the watchdog logs `BUSY` and leaves it alone. A listening process
@@ -1895,8 +1906,8 @@ single hang stops the watchdog completely, for days, while Task Scheduler goes
 on reporting a healthy `NextRunTime` and the log stays empty because the tick
 line is never reached.
 
-`pm2 jlist` against an unresponsive per-user pm2 daemon is the likeliest place
-to hang, which is why that call is now bounded by `$pm2TimeoutSeconds` (60s).
+Reading an unresponsive per-user pm2 daemon is the likeliest place
+to hang, which is why that call is bounded by `$pm2TimeoutSeconds` (60s).
 Restarting pm2 clears the wedge and the watchdog resumes on the next trigger,
 as it did at 16:46 on 2026-09-02.
 

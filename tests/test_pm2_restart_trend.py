@@ -33,7 +33,7 @@ def test_restart_trend_check_is_advisory_only() -> None:
 
 def test_restart_trend_uses_normalized_restart_time_and_slow_window() -> None:
     source = _source()
-    assert "pm2-jlist-snapshot.js" in source
+    assert "pm2-read.js" in source and "pm2 jlist" not in _code()
     assert "$process.pm2_env.restart_time" in _code()
     assert "[int]$WindowHours = 168" in source
     assert "[int]$WindowRestartDelta = 10" in source
