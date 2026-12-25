@@ -122,3 +122,11 @@ Six local visual gestures; 26 focused tests, client typecheck/build and actual C
 
 Holodeck #425 reached main as 57820157 with all GitHub checks green including the browser suite. Six underwater gestures passed focused tests and the actual desktop school current regression. Physical Quest comfort, frame rate and production rollout were not verified.
 <!-- note:end t-011 -->
+
+## t-020 — Theatre screens for any world
+
+<!-- note:begin t-020 -->
+silasfelinus/holodeck#420 is open and waits for its browser check. Theatre screens hang in the Abyssal Symphony, one, three or all round, set from the tablet and the page. Tried in Chromium with software rendering, not in a physical headset.
+
+Merged as silasfelinus/holodeck#420 on 2026-12-24. Screens hang in the Abyssal Symphony; a world gets them by naming its places (docs/theatre-screens.md). The browser run on #420 itself stopped at an old count in the media grid, corrected in #430; the full regression run 51748340011, which includes both, passed on 2026-12-25, with the tablet, film, next video and emulated Quest steps. Not tried in a physical headset, and frame rate on a Quest 2 is not measured.
+<!-- note:end t-020 -->
