@@ -2882,6 +2882,24 @@ tasks:
       yet. Not tried on a real iPad, phone or headset.
     updated: '2026-12-25T20:08:34Z'
     implementation_pr: 'silasfelinus/holodeck#391'
+  - id: t-162
+    milestone: m9
+    title: "Controls: any key or gamepad button can be given another job"
+    status: done
+    passes: 0
+    stakes: reversible
+    depends_on: [t-159]
+    acceptance: >-
+      On the Controls page a key or a gamepad's button is given another job by choosing what to change and pressing the new one, or tapping it on the picture. Nothing is ever on two keys or on none, the maps show what is changed, it is kept in the browser, and one place or all of them can be put back to the standard ones. Physical gamepads and headsets are separate from the emulator.
+    note: >-
+      Owner 2026-12-24 PT, asked whether to add changing which button does what beyond
+      WizBattle's own key settings: "Yes".
+
+      Merged as holodeck#435. A headset's buttons, the mouse's and the keys of a game on a
+      screen stay as they are, and WizBattle's keys stay in its own settings. Not tried on a
+      real gamepad, headset, Steam Deck or iPad.
+    updated: '2026-12-25T23:05:00Z'
+    implementation_pr: 'silasfelinus/holodeck#435'
   - id: t-138
     milestone: m9
     title: "Space Couch: secret armrest, liftoff, and a mini solar system to fly the couch around"
