@@ -2903,3 +2903,15 @@ Two faults found and fixed. kind_robots#7868: after some secrets a map stop had 
 Captures (headless Chromium in kind_robots Actions run 51843565306, live art, no console or page errors): the first and open sky map, all six courses, the Downstream sky and World 5 to 8 maps, four Downstream courses and both closing pages at 375x812, 768x1024, 844x390 (emulated touch) and 1440x900. Everything fits the screen, map art and motion load, and the game runs at 60 frames a second.
 Art receipts: installs 51409446108 (sky-1), 50725268173, 50917291620, 50917304611, 50917317841 (sky-2 to sky-5) and 51565949778 (sky-6 and Downstream). Not checked: a human first clear, and physical phones, tablets, controllers or headsets.
 <!-- note:end t-095 -->
+
+## t-023 — Gen-2 Worlds 5–8 and Upstream Sky: campaign segment acceptance
+
+<!-- note:begin t-023 -->
+Former umbrella delivery scope is delegated to individual course and world acceptance tasks below; retain this stable checkpoint for the connected late campaign, special-zone and Downstream verification. Original directive is preserved in Git history. Do not duplicate course authoring.
+
+2026-12-25: CLOSED. Worlds 5 to 8, the sky segment and Downstream mode were played as one connected campaign on Kind Robots main, with the page reloaded from its save after every course. The player is a script sending real presses at 60 ticks a second, so these are expert-route floors, not a human first clear.
+Normal road from the start of World 5: 27 courses in 4,126.04 s (68 min 46 s), 0 deaths. World 5 1,062.86 s, World 6 1,197.82, World 7 1,070.38, World 8 794.98, each with its castle, its world-clear scene and the opening of the next world, then the finale and credits.
+Sky route: 5-2's secret exit, sky-3 to sky-6, back down the spout, then Worlds 5 to 8 with Downstream switched on. 32 courses in 4,720.60 s (78 min 41 s), 0 deaths, then the finale, the credits and the hidden-valves page. Downstream stays on through every reload, and locked boss arenas keep their real enemies.
+World 5's Gear count was wrong after its courses were rebuilt, so its Gear achievement could not be earned; kind_robots#7869 fixes it and carries old saves over. No course was changed.
+World evidence stays with t-064, t-073, t-081, t-088 and t-095. Not checked: a human first clear and physical devices.
+<!-- note:end t-023 -->
