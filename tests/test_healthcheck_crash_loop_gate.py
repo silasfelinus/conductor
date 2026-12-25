@@ -185,11 +185,7 @@ class HealthcheckScriptTests(unittest.TestCase):
         )
         self.assertNotIn("Start-Job", code, "only the explanatory comment may mention it")
         self.assertIn(
-            "Invoke-HiddenProcess $pm2Command.Source @('jlist') $pm2TimeoutSeconds $null",
-            self.source,
-        )
-        self.assertIn(
-            "Invoke-HiddenProcess $nodeCommand.Source @($snapshotHelper) $pm2TimeoutSeconds $pm2Raw",
+            "Invoke-HiddenProcess $nodeCommand.Source @($pm2Reader, $pm2Command.Source) $pm2TimeoutSeconds $null",
             self.source,
         )
 

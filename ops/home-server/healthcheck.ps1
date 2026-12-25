@@ -720,60 +720,42 @@ if (-not $pm2Command) {
 if (-not $pm2Command) {
     $pm2Error = 'pm2 executable is not visible to the scheduled task'
 } else {
-    # Bounded, because an unbounded call here can wedge the whole watchdog.
-    # 'pm2 jlist' talks to the per-user pm2 daemon over a local socket and will
-    # sit there indefinitely if that daemon is unresponsive, or has to be
-    # spawned for an account that has none.
+    # Read through pm2-read.js, never `pm2 jlist`. Any pm2 command starts a new
+    # PM2 daemon when it cannot reach the running one, and a PM2 started as
+    # administrator refuses this task's account. Every tick then left one more
+    # daemon behind; about 60 had piled up on 2026-12-22. The reader connects to
+    # the existing daemon or reports why it could not, and never starts one.
     #
+    # Bounded, because an unbounded call here can wedge the whole watchdog.
     # This task runs with MultipleInstances=IgnoreNew and a 72-hour
-    # ExecutionTimeLimit (verified on Silas-PC 2026-09-02), which is the worst
-    # possible combination for a hang here: the stuck run is not killed for
-    # three days, and every 5-minute trigger in the meantime is silently
-    # SKIPPED rather than started. One hang therefore stops the watchdog
-    # completely - not for one tick, for days - while Task Scheduler keeps
-    # reporting a healthy NextRunTime and the log says nothing at all, because
-    # the tick line below is never reached. A bounded call is what keeps a bad
-    # minute from becoming a bad weekend.
-    $pm2Invoke = Invoke-HiddenProcess $pm2Command.Source @('jlist') $pm2TimeoutSeconds $null
-    if ($pm2Invoke.TimedOut) {
-        $pm2ExitCode = -1
-        $pm2Raw = "pm2 jlist did not respond within $pm2TimeoutSeconds seconds"
-    } else {
-        $pm2Raw = [string]$pm2Invoke.Output
-        $pm2ExitCode = [int]$pm2Invoke.ExitCode
+    # ExecutionTimeLimit (verified on Silas-PC 2026-09-02): a stuck run is not
+    # killed for three days, and every 5-minute trigger in the meantime is
+    # silently SKIPPED. A bounded call is what keeps a bad minute from becoming
+    # a bad weekend.
+    $pm2Reader = Join-Path $PSScriptRoot 'pm2-read.js'
+    $nodeCommand = Get-Command 'node.exe' -CommandType Application -ErrorAction SilentlyContinue |
+        Select-Object -First 1
+    if (-not $nodeCommand) {
+        $nodeCommand = Get-Command 'node' -CommandType Application -ErrorAction SilentlyContinue |
+            Select-Object -First 1
     }
 
-    if ($pm2ExitCode -ne 0) {
-        $pm2Error = "pm2 jlist exited $pm2ExitCode`: $($pm2Raw.Trim())"
-    } elseif ([string]::IsNullOrWhiteSpace($pm2Raw)) {
-        $pm2Error = 'pm2 jlist returned no output'
+    if (-not $nodeCommand) {
+        $pm2Error = 'node executable is not visible to the scheduled task'
+    } elseif (-not (Test-Path -LiteralPath $pm2Reader)) {
+        $pm2Error = "pm2 reader is missing: $pm2Reader"
     } else {
-        $snapshotHelper = Join-Path $PSScriptRoot 'pm2-jlist-snapshot.js'
-        $nodeCommand = Get-Command 'node.exe' -CommandType Application -ErrorAction SilentlyContinue |
-            Select-Object -First 1
-        if (-not $nodeCommand) {
-            $nodeCommand = Get-Command 'node' -CommandType Application -ErrorAction SilentlyContinue |
-                Select-Object -First 1
-        }
-
-        if (-not $nodeCommand) {
-            $pm2Error = 'node executable is not visible to the scheduled task'
-        } elseif (-not (Test-Path -LiteralPath $snapshotHelper)) {
-            $pm2Error = "pm2 snapshot helper is missing: $snapshotHelper"
+        $pm2Invoke = Invoke-HiddenProcess $nodeCommand.Source @($pm2Reader, $pm2Command.Source) $pm2TimeoutSeconds $null
+        $pm2Snapshot = [string]$pm2Invoke.Output
+        if ($pm2Invoke.TimedOut) {
+            $pm2Error = "the pm2 reader did not respond within $pm2TimeoutSeconds seconds"
+        } elseif ([int]$pm2Invoke.ExitCode -ne 0) {
+            $pm2Error = "pm2 could not be read ($([int]$pm2Invoke.ExitCode)): $($pm2Snapshot.Trim())"
         } else {
-            $snapshotInvoke = Invoke-HiddenProcess $nodeCommand.Source @($snapshotHelper) $pm2TimeoutSeconds $pm2Raw
-            $pm2Snapshot = [string]$snapshotInvoke.Output
-            $snapshotExitCode = [int]$snapshotInvoke.ExitCode
-            if ($snapshotInvoke.TimedOut) {
-                $pm2Error = "pm2 jlist snapshot did not respond within $pm2TimeoutSeconds seconds"
-            } elseif ($snapshotExitCode -ne 0) {
-                $pm2Error = "pm2 jlist snapshot failed ($snapshotExitCode): $($pm2Snapshot.Trim())"
-            } else {
-                try {
-                    $pm2List = $pm2Snapshot | ConvertFrom-Json
-                } catch {
-                    $pm2Error = "safe pm2 snapshot could not be decoded: $($_.Exception.Message)"
-                }
+            try {
+                $pm2List = $pm2Snapshot | ConvertFrom-Json
+            } catch {
+                $pm2Error = "safe pm2 snapshot could not be decoded: $($_.Exception.Message)"
             }
         }
     }
@@ -923,14 +905,18 @@ if ($shareProbePath) {
     }
 
     if ($shareOk) {
-        if ($sharePrev -eq 'down') {
+        if ($sharePrev -eq 'down' -and -not $pm2Visible) {
+            # A pm2 command now would start a second PM2 instead of restarting
+            # anything. Stay 'down' so the first tick that can see pm2 does it.
+            Write-Log "share watchdog: share is back, but pm2 cannot be read - leaving the comfyui restart to a later tick"
+        } elseif ($sharePrev -eq 'down') {
             Write-Log "share watchdog: share is back - restarting comfyui to rebuild folder_paths"
             Restart-Supervised 'comfyui'
             $comfyuiJustRestarted = $true
             Send-Alert "RECOVERED: model share is back on $hostName - comfyui restarted" `
                 "The model share $shareProbePath was unreadable and is now answering again as of $shareStamp on $hostName. comfyui has been restarted so folder_paths rebuilds its cached filename lists - without that it would keep failing reads against the names it cached while the share was down. Renders should resume on the next claim. No action needed unless this repeats."
         }
-        $alertState['share_state'] = 'ok'
+        if ($sharePrev -ne 'down' -or $pm2Visible) { $alertState['share_state'] = 'ok' }
         Save-AlertState $alertState
     } else {
         $alertState['share_state'] = 'down'
@@ -1478,6 +1464,8 @@ if (-not $krToken) {
                     Write-Log "render watchdog: comfyui restart suppressed (pm2 status is 'stopped' - deliberate, leaving it alone)"
                 } elseif (-not $shareOk) {
                     Write-Log "render watchdog: comfyui restart suppressed (model share is down - see share watchdog)"
+                } elseif (-not $pm2Visible) {
+                    Write-Log "render watchdog: comfyui restart suppressed (pm2 cannot be read, and a pm2 command would start a second one)"
                 } elseif (-not $comfyAnsweredThisTick) {
                     Write-Log "render watchdog: comfyui restart suppressed (liveness not confirmed this tick; liveness watchdog owns recovery)"
                 } elseif (Test-AlertDue $alertState 'render-watchdog-restart') {

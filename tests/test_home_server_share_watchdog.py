@@ -86,8 +86,9 @@ class HealthcheckScriptTests(unittest.TestCase):
         # 2026-09-21 (conductor/t-177) because that job's backing process
         # popped a console window every tick. Still exactly one read per
         # tick, which is what this test is actually about.
-        calls = code.count("Invoke-HiddenProcess $pm2Command.Source @('jlist')")
+        calls = code.count("Invoke-HiddenProcess $nodeCommand.Source @($pm2Reader, $pm2Command.Source)")
         self.assertEqual(calls, 1, "pm2 must be read once per tick")
+        self.assertNotIn("'jlist'", code, "pm2 jlist can start a second PM2 daemon")
         self.assertNotIn(
             "pm2 jlist 2>&1 | Out-String) | ConvertFrom-Json",
             code,

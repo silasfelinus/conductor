@@ -320,7 +320,10 @@ if ($failed.Count) { Write-Log "still broken: $($failed -join ', ')" }
 if ($credentialFailures.Count) { Write-Log "missing stored credential: $($credentialFailures -join ', ')" }
 
 if ($restored.Count -and -not $Check) {
-    $jlist = (& pm2 jlist 2>&1) -join ''
+    # Runs at logon, when PM2 may not be up yet: `pm2 jlist` would start one.
+    $pm2Path = (Get-Command pm2.cmd, pm2 -CommandType Application -ErrorAction SilentlyContinue |
+        Select-Object -First 1).Source
+    $jlist = (& node (Join-Path $PSScriptRoot 'pm2-read.js') $pm2Path 2>$null) -join ''
     if ($jlist -match '"name"\s*:\s*"comfyui"') {
         # conductor/t-185: routed through the shared Restart-Supervised handoff
         # (stop pm2, reap only positively-identified old-engine pids, verify
