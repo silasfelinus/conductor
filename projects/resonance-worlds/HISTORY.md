@@ -218,3 +218,11 @@ silasfelinus/holodeck PR 455 is in main (f4fe5bc); the four pictures are silasfe
 <!-- note:begin t-030 -->
 In Holodeck's main: the shared sky show, louder reactions and lights to send up (PR 452), the Abyssal Symphony (PRs 456 and 458), the Faerie Frequency (PR 454), Neon Neko Underground (PR 457) and the Dream Theatre (PR 459, 4e1856c). The full browser check of main at 4e1856c passed (Actions run 51947499961), 98 of 98, with new things of each world used by trigger and by hand in an emulated Quest; unit tests and types pass there too. Before and after pictures of each world were looked at. The glen and the theatre are heavier to draw than before. Not tried in a real headset; frame rates there belong to the speed test (t-025). docs/sky-show.md.
 <!-- note:end t-030 -->
+
+## t-031 — Party items: sparklers, rainbows painted in the air, and more to hold on a dance floor
+
+<!-- note:begin t-031 -->
+Holodeck PR 461 (worker/party-items). Six party items on a second shelf of the Assets tab: sparkler, rainbow brush, fire poi, confetti cannon, bubble fish, pocket disco. Unit tests and Holodeck CI green; the full browser check is running. Not tried in a physical headset.
+
+Holodeck PR 461 merged as a1aff87 after its own green full browser check. Six party items on a Party shelf of the Assets tab: sparkler, rainbow brush, fire poi, confetti cannon, bubble fish, pocket disco. Not tried in a physical headset or with commercial recordings; others in a room do not see them yet.
+<!-- note:end t-031 -->
