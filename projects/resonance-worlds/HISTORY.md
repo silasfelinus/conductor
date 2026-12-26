@@ -186,3 +186,9 @@ Holodeck #439 merged at d30f4b57. Exact integrated browser regression 5187224989
 <!-- note:begin t-022 -->
 Dependencies t-015, t-018 and t-020 are done. Six club interactions, three rare events including the Cat God, both sisters' costumes, the working booth and two optional screen placements are already in d30f4b57 via Holodeck #439 (superseding #438). Verified on exact combined browser regression 51872249891 including Lucky Cat and asking the resident DJ down in emulated Quest. Focused unit tests cover the special events, costume geometry and screen sight lines. This does not verify a physical headset or deployment.
 <!-- note:end t-022 -->
+
+## t-025 — Speed on Quest 2 and desktop, measured
+
+<!-- note:begin t-025 -->
+silasfelinus/holodeck PR 445 is in main (c501940). One press on the tablet goes through all four music worlds at every preset and names what to turn down; docs/music-speed-test.md. The full browser check (Actions run 51883903437) passed on the same tree. The Quest 2 defaults that the acceptance asks for are NOT set: they need one run on the owner's Quest 2 and Quest 3, and no number was made up. After that, `node tools/speed-results.mjs` on his PC prints the rows for DEVICE_STARTS in packages/resonance/worldStart.ts. Nothing in t-026 waits on those numbers.
+<!-- note:end t-025 -->
