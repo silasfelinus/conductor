@@ -226,3 +226,11 @@ Holodeck PR 461 (worker/party-items). Six party items on a second shelf of the A
 
 Holodeck PR 461 merged as a1aff87 after its own green full browser check. Six party items on a Party shelf of the Assets tab: sparkler, rainbow brush, fire poi, confetti cannon, bubble fish, pocket disco. Not tried in a physical headset or with commercial recordings; others in a room do not see them yet.
 <!-- note:end t-031 -->
+
+## t-028 — The tablet: a double tap opens it, a Media tab, the room's effects up front
+
+<!-- note:begin t-028 -->
+Built and in its last full browser check, Holodeck PR 453 (worker/tablet-media). The double tap is in main by Holodeck PR 450.
+
+Two clicks of a stick open the tablet in that hand (Holodeck PR 450). A Media tab starts and runs music, films and slideshows with the strength of the place's effects and its screen beside them, an Effects tab has the rest, and the player stays with whoever leaves a music world (Holodeck PR 453, ed6a071). Two full browser checks green on the branch; the version joined with PRs 461 and 462 passed the ordinary checks and the tablet's headset steps by hand. Not tried in a real headset.
+<!-- note:end t-028 -->
