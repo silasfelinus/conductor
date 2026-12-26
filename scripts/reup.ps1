@@ -99,6 +99,18 @@ function Stop-AdminPm2 {
     return $true
 }
 
+# pm2 restart can leave the old relay alive, and PM2 starts another one when it
+# finally exits, so two ran at once (Ferngrotto, 2026-12-25). Call this only
+# while PM2 has kr-relay stopped.
+function Stop-LeftoverRelays {
+    $left = @(Get-CimInstance Win32_Process -Filter "Name='python.exe'" |
+        Where-Object { $_.CommandLine -match 'relay_(media_)?agent\.py' })
+    foreach ($process in $left) {
+        Write-Host "Stopping a relay PM2 left running (PID $($process.ProcessId))."
+        Stop-Process -Id $process.ProcessId -Force -ErrorAction SilentlyContinue
+    }
+}
+
 foreach ($program in @('git', 'node', 'pm2')) {
     if (-not (Get-Command $program -ErrorAction SilentlyContinue)) {
         throw "Required command not found: $program"
@@ -200,6 +212,8 @@ if ($Preview) {
         Write-Warning 'Could not establish relay process state. No restart attempted.'
         $failed += 'Relay status'
     } elseif ($numeric[0] -eq '0' -or $RestartIdleRelay) {
+        & pm2 stop kr-relay | Out-Host
+        if ($LASTEXITCODE -eq 0) { Stop-LeftoverRelays }
         # Never pass --update-env: retain the registered PM2 environment.
         & pm2 restart kr-relay
         if ($LASTEXITCODE -ne 0) {
