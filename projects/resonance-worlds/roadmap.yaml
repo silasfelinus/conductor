@@ -48,7 +48,7 @@ milestones:
   - id: m8
     title: "PHASE 8: theatre screens and the Dream Theatre"
     weight: 7
-    status: not-started
+    status: done
   - id: m9
     title: "PHASE 9: rare events, shared visits and performance"
     weight: 6
@@ -382,7 +382,7 @@ tasks:
   - id: t-018
     milestone: m7
     title: "Neon Neko Underground opens: the club, its way in, its decks and its music"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-010, t-011, t-012, t-014]
@@ -392,16 +392,11 @@ tasks:
       frequency displays, a floor that pulses underfoot, holographic cats and dancers that follow
       phrases, and lasers and particle formations on drops. Flash limits hold at the highest setting.
       Three presets, within the Quest 2 budget.
-    note: |-
+    note: >-
       Proposed entrance: Chimera Heights, the Gene Riot Catgirls' turf.
 
-      Holodeck worker/resonance-worlds-t018-neon-dot at 03c32473 implements the Chimera Heights doorway, shared DJ decks, three presets and twelve bounded effects. 86 focused tests, Vite build/typecheck and local signed-out Chrome entry, return and Places passed. Full CI, authorized-library playback from the deck and physical Quest 2 remain unverified.
-
-      Reviewed on Holodeck main a2416b3 after PR 428 merged. The doorway, the way back, the decks as the shared player, twelve bounded channels, three presets and the flash limit hold, and the full browser regression passed on 7e811c9. Rendered, two things the acceptance names are only stood in for. A drop makes no particle formation (24 loose cubes rise by 0.8 m), and the holographic dancers are six boxes each that slide sideways. The buildings answer with a few flat bars. Returned to ready so that one session can finish the club together with t-022, on one branch.
-
-      What the first version lacked is built on Holodeck branch worker/resonance-neon-cat-god (PR 438), together with t-022: dancers and cats in place of boxes, pixels and beams that form pictures on drops, a skyline of fifteen band towers, three presets. All unit tests pass; the full Holodeck Browser Regression runs on the head, and on it joined with the Faerie Frequency (PR 437), before merge. Session 2026-12-25T202000Z-neon-cat-god-6b1d.
-    updated: '2026-12-25T20:43:38+00:00'
-    owner: worker
+      Full history: projects/resonance-worlds/HISTORY.md#t-018
+    updated: '2026-12-26T02:22:04Z'
     claimed_by: 2026-12-25T202000Z-neon-cat-god-6b1d
     claimed_at: '2026-12-25T20:09:17Z'
   - id: t-019
@@ -444,22 +439,24 @@ tasks:
   - id: t-021
     milestone: m8
     title: "The Dream Theatre"
-    status: review
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-020]
     acceptance: >-
       The optional fourth world: a seat, floating screens, reactive scenery and the retro-futuristic
       hi-fi as its player, with its entrance in Slime City.
-    updated: '2026-12-25T20:43:38+00:00'
+    updated: '2026-12-26T02:22:04Z'
     claimed_by: 2026-12-25T200513Z-dream-theatre-
     claimed_at: '2026-12-25T20:05:17Z'
-    note: 'The Dream Theatre is built on Holodeck branch worker/dream-theatre (packages/dream-theatre, five seats, screens on from the first visit, seventeen music effects, the hi-fi as the world player, its front on Fuse Street). Unit tests pass, an emulated Quest sits down and walks out in a local browser; the full Holodeck Browser Regression is running on the head before merge. Session 2026-12-25T200513Z-dream-theatre-.'
+    note: >-
+      The Dream Theatre is built on Holodeck branch worker/dream-theatre (packages/dream-theatre, five seats, screens on from the first visit, seventeen music effects, the hi-fi as the world player, its front on Fuse Street).
+
+      Full history: projects/resonance-worlds/HISTORY.md#t-021
   - id: t-022
     milestone: m7
     title: "Neon Neko: hands, the Neon Cat God, costumes and booth"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible

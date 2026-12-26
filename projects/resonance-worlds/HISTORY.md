@@ -158,3 +158,25 @@ Merged in Holodeck main as fce01ab (PR 437). The glen is rebuilt in code, with s
 <!-- note:begin t-017 -->
 Built and merged together with t-016 in Holodeck main fce01ab (PR 437). Seven interactions, three events (the Fairy Gathering, the lantern migration and one more), the booth with both costumes (The bellflower and The autumn queen), and theatre screens as an option. Full browser regression passed on 40ec1ca (run 51857165626), with the hands tried in the emulated headset. Not tried on a physical headset; its speed on a Quest is unmeasured.
 <!-- note:end t-017 -->
+
+## t-018 — Neon Neko Underground opens: the club, its way in, its decks and its music
+
+<!-- note:begin t-018 -->
+Proposed entrance: Chimera Heights, the Gene Riot Catgirls' turf.
+
+Holodeck worker/resonance-worlds-t018-neon-dot at 03c32473 implements the Chimera Heights doorway, shared DJ decks, three presets and twelve bounded effects. 86 focused tests, Vite build/typecheck and local signed-out Chrome entry, return and Places passed. Full CI, authorized-library playback from the deck and physical Quest 2 remain unverified.
+
+Reviewed on Holodeck main a2416b3 after PR 428 merged. The doorway, the way back, the decks as the shared player, twelve bounded channels, three presets and the flash limit hold, and the full browser regression passed on 7e811c9. Rendered, two things the acceptance names are only stood in for. A drop makes no particle formation (24 loose cubes rise by 0.8 m), and the holographic dancers are six boxes each that slide sideways. The buildings answer with a few flat bars. Returned to ready so that one session can finish the club together with t-022, on one branch.
+
+What the first version lacked is built on Holodeck branch worker/resonance-neon-cat-god (PR 438), together with t-022: dancers and cats in place of boxes, pixels and beams that form pictures on drops, a skyline of fifteen band towers, three presets. All unit tests pass; the full Holodeck Browser Regression runs on the head, and on it joined with the Faerie Frequency (PR 437), before merge. Session 2026-12-25T202000Z-neon-cat-god-6b1d.
+
+Neon Neko code from Holodeck #438 is fully present in merged #439, d30f4b57, with no remaining diff from the reconciled branch. Integrated desktop and Quest-emulated browser regression 51872249891 passed the club, dressed DJ, cat trigger and exits. Unit tests cover effects, presets and flash limits. Physical headset performance and rollout are separate.
+<!-- note:end t-018 -->
+
+## t-021 — The Dream Theatre
+
+<!-- note:begin t-021 -->
+The Dream Theatre is built on Holodeck branch worker/dream-theatre (packages/dream-theatre, five seats, screens on from the first visit, seventeen music effects, the hi-fi as the world player, its front on Fuse Street). Unit tests pass, an emulated Quest sits down and walks out in a local browser; the full Holodeck Browser Regression is running on the head before merge. Session 2026-12-25T200513Z-dream-theatre-.
+
+Holodeck #439 merged at d30f4b57. Exact integrated browser regression 51872249891 verified the hi-fi, desktop sofa, entry and Fuse Street re-entry, and an emulated Quest using a seat and exiting. Combined build and unit checks passed. Physical headset and rollout were not verified.
+<!-- note:end t-021 -->
