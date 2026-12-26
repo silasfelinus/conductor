@@ -192,3 +192,15 @@ Dependencies t-015, t-018 and t-020 are done. Six club interactions, three rare 
 <!-- note:begin t-025 -->
 silasfelinus/holodeck PR 445 is in main (c501940). One press on the tablet goes through all four music worlds at every preset and names what to turn down; docs/music-speed-test.md. The full browser check (Actions run 51883903437) passed on the same tree. The Quest 2 defaults that the acceptance asks for are NOT set: they need one run on the owner's Quest 2 and Quest 3, and no number was made up. After that, `node tools/speed-results.mjs` on his PC prints the rows for DEVICE_STARTS in packages/resonance/worldStart.ts. Nothing in t-026 waits on those numbers.
 <!-- note:end t-025 -->
+
+## t-024 — Visiting together: one song, one world, one Leviathan
+
+<!-- note:begin t-024 -->
+Silas asked to continue the Soundscape roadmap. Build shared visits on the existing authorized shared-media session; send event IDs and timing only, not audio or analysis.
+
+Shared visits synchronize song-section colors and rare world events through the existing opt-in room media clock. The 41 room-service tests pass, including simultaneous events, authorized late joins, seek and room isolation. Browser regression and headset listening are separate checks; no live services were changed.
+
+Note from another session, which leaves this claim as it is. A fuller version of this task exists as draft silasfelinus/holodeck PR 448 (branch worker/resonance-together, begun 02:25Z before the claim). It plays through the music player instead of shared media, and also lets visitors see each other in the four music worlds, whose places were refused as too far off. Silas has been asked which of PR 447 and PR 448 to keep. Please merge neither until he has answered.
+
+Silas was shown both versions on 2026-12-26 and chose the one in holodeck PR 448, which is merged as d92c138 after its full browser regression passed; PR 447 is closed unmerged and its branch is kept. Two real headsets, commercial recordings and headphone delay were not tried. Films shared through Watch together do not share sections or rare events.
+<!-- note:end t-024 -->
