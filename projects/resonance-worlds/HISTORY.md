@@ -180,3 +180,9 @@ The Dream Theatre is built on Holodeck branch worker/dream-theatre (packages/dre
 
 Holodeck #439 merged at d30f4b57. Exact integrated browser regression 51872249891 verified the hi-fi, desktop sofa, entry and Fuse Street re-entry, and an emulated Quest using a seat and exiting. Combined build and unit checks passed. Physical headset and rollout were not verified.
 <!-- note:end t-021 -->
+
+## t-022 — Neon Neko: hands, the Neon Cat God, costumes and booth
+
+<!-- note:begin t-022 -->
+Dependencies t-015, t-018 and t-020 are done. Six club interactions, three rare events including the Cat God, both sisters' costumes, the working booth and two optional screen placements are already in d30f4b57 via Holodeck #439 (superseding #438). Verified on exact combined browser regression 51872249891 including Lucky Cat and asking the resident DJ down in emulated Quest. Focused unit tests cover the special events, costume geometry and screen sight lines. This does not verify a physical headset or deployment.
+<!-- note:end t-022 -->
