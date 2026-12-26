@@ -204,3 +204,11 @@ Note from another session, which leaves this claim as it is. A fuller version of
 
 Silas was shown both versions on 2026-12-26 and chose the one in holodeck PR 448, which is merged as d92c138 after its full browser regression passed; PR 447 is closed unmerged and its branch is kept. Two real headsets, commercial recordings and headphone delay were not tried. Films shared through Watch together do not share sections or rare events.
 <!-- note:end t-024 -->
+
+## t-029 — Find your way: picture links, a map with the player on it, screens you cannot miss
+
+<!-- note:begin t-029 -->
+Guide boards with picture links and a map, a mark over each music player, a sign and a bar for each theatre screen, and the four worlds with pictures on the tablet's Places tab. Holodeck branch worker/resonance-wayfinding; the pictures are Kind Robots PR 7877, merged.
+
+silasfelinus/holodeck PR 455 is in main (f4fe5bc); the four pictures are silasfelinus/kind_robots PR 7877, live. Each music world has a guide board with a picture link to each other one and a map, a mark over its music player, a sign where its theatre screen opens and a bar of controls under it; all four are on the first Places page with pictures. The full browser check (Actions run 51901825197) passed on e8c0191; with the refreshed worlds merged in after it, the headset test of every world and the unit suite passed. Not tried in a real headset. docs/finding-your-way.md.
+<!-- note:end t-029 -->
