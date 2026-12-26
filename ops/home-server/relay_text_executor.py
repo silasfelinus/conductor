@@ -10,7 +10,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from relay_text_job import Cancelled, DeadlineExpired, ExecutionFailed, LeaseLost, emit_text_latency
+from relay_text_job import (
+    Cancelled, DeadlineExpired, ExecutionFailed, LeaseLost, UnsafeEngineState, emit_text_latency,
+)
 
 OLLAMA = "http://127.0.0.1:11434"
 MAX_BODY = 4 * 1024 * 1024
@@ -27,10 +29,6 @@ CPU_FIRST_WORD_TIMEOUT = 180
 # model inside one bounded batch, short enough that a crashed scheduler's
 # model leaves on its own. end_batch() still unloads explicitly and verifies.
 BATCH_KEEP_ALIVE = "2m"
-
-
-class UnsafeEngineState(RuntimeError):
-    """The scheduler must quarantine ownership, not resume art."""
 
 
 class GpuUsed(UnsafeEngineState):
