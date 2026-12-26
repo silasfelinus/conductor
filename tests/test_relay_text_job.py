@@ -107,7 +107,7 @@ def test_cancel_before_execution():
 def test_lease_loss_does_not_publish():
     rig = Rig()
     rig.lose = True
-    with pytest.raises(worker.LeaseLost):
+    with pytest.raises(worker.LeaseLost, match="refused heartbeat with HTTP 409"):
         rig.run()
     assert rig.ops() == ["claim", "heartbeat"]
 
@@ -131,7 +131,31 @@ def test_uncertain_cleanup_is_not_reported_as_safe():
 
     with pytest.raises(RuntimeError, match="cleanup uncertain"):
         rig.run(execute=fail)
-    assert rig.ops() == ["claim", "heartbeat"]
+    assert rig.ops() == ["claim", "heartbeat", "fail"]
+    assert rig.calls[-1]["retryable"] is True
+    assert "cleanup uncertain" not in str(rig.calls)
+
+
+def test_stuck_engine_hands_the_reply_back_with_its_reason():
+    rig = Rig()
+
+    def fail(job, checkpoint):
+        raise worker.UnsafeEngineState("Ollama release not verified")
+
+    with pytest.raises(worker.UnsafeEngineState):
+        rig.run(execute=fail)
+    assert rig.calls[-1]["error"] == "Home engine problem: Ollama release not verified"
+
+
+def test_stuck_engine_still_reaches_the_scheduler_when_the_site_refuses():
+    rig = Rig()
+
+    def fail(job, checkpoint):
+        rig.post = lambda body: (409, {})
+        raise worker.UnsafeEngineState("Ollama release not verified")
+
+    with pytest.raises(worker.UnsafeEngineState):
+        rig.run(execute=fail, post=lambda body: rig.post(body))
 
 
 def test_deadline_stops_before_engine():

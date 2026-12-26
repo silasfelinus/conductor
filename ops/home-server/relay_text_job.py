@@ -33,6 +33,10 @@ class ExecutionFailed(RuntimeError):
     """An executor may raise this after safe cleanup."""
 
 
+class UnsafeEngineState(RuntimeError):
+    """The scheduler must quarantine ownership, not resume art."""
+
+
 TOKEN = re.compile(r"[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}")
 WORKER = re.compile(r"[A-Za-z0-9._-]{1,80}")
 
@@ -51,7 +55,8 @@ def _call(post, body, observe=None):
     if type(status) is int and (status >= 500 or status in (408, 429)):
         raise SiteUnavailable("TextJob API temporarily unavailable")
     if status != 200 or not isinstance(response, dict) or response.get("success") is not True:
-        raise LeaseLost("TextJob API did not confirm operation")
+        code = status if type(status) is int else "none"
+        raise LeaseLost(f"the site refused {body.get('operation')} with HTTP {code}")
     data = response.get("data")
     if not isinstance(data, dict):
         raise LeaseLost("TextJob API response invalid")
@@ -129,7 +134,8 @@ def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
     checkpoint) must call checkpoint during bounded polling (at least every
     30 seconds), stop on any exception, and return/raise only after verified
     engine cleanup. An uncertain engine cleanup must escape as an exception
-    other than ExecutionFailed, so the scheduler can quarantine GPU ownership.
+    other than ExecutionFailed, so the scheduler can quarantine GPU ownership;
+    the job is handed back with that reason first, for a later attempt.
     The caller must not enable this seam until t-017 provides those guarantees.
     """
     if enabled is not True:
@@ -261,6 +267,18 @@ def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
             operation("fail", retryable=True, error="Local text generation failed")
             timing("failed_attempt")
             return "failed"
+        except LeaseLost:
+            raise
+        except Exception as error:
+            # The caller still quarantines the engine. Without this the job sat
+            # on a lease nobody held, and its only trace was "lease expired".
+            reason = str(error) if isinstance(error, UnsafeEngineState) else type(error).__name__
+            try:
+                operation("fail", retryable=True, error=f"Home engine problem: {reason}")
+                timing("failed_attempt")
+            except LeaseLost:
+                pass
+            raise
         receipt = deliver(result)
         if receipt.get("id") != job_id or receipt.get("status") != "DONE":
             raise LeaseLost("TextJob completion not confirmed")

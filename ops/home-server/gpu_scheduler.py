@@ -644,8 +644,8 @@ class TextScheduler:
             except UnsafeEngineState as error:
                 self._quarantine(str(error))
                 return "hold"
-            except LeaseLost:
-                self.log("gpu scheduler: TextJob lease or API lost; ending batch")
+            except LeaseLost as error:
+                self.log(f"gpu scheduler: TextJob lease or API lost ({error}); ending batch")
             except Exception as error:  # noqa: BLE001 - must reach verified release
                 self.log(f"gpu scheduler: batch error {type(error).__name__}; ending batch")
             try:
