@@ -212,3 +212,9 @@ Guide boards with picture links and a map, a mark over each music player, a sign
 
 silasfelinus/holodeck PR 455 is in main (f4fe5bc); the four pictures are silasfelinus/kind_robots PR 7877, live. Each music world has a guide board with a picture link to each other one and a map, a mark over its music player, a sign where its theatre screen opens and a bar of controls under it; all four are on the first Places page with pictures. The full browser check (Actions run 51901825197) passed on e8c0191; with the refreshed worlds merged in after it, the headset test of every world and the unit suite passed. Not tried in a real headset. docs/finding-your-way.md.
 <!-- note:end t-029 -->
+
+## t-030 — Livelier, lusher worlds: a sky that answers, stronger reactions, more to play with
+
+<!-- note:begin t-030 -->
+In Holodeck's main: the shared sky show, louder reactions and lights to send up (PR 452), the Abyssal Symphony (PRs 456 and 458), the Faerie Frequency (PR 454), Neon Neko Underground (PR 457) and the Dream Theatre (PR 459, 4e1856c). The full browser check of main at 4e1856c passed (Actions run 51947499961), 98 of 98, with new things of each world used by trigger and by hand in an emulated Quest; unit tests and types pass there too. Before and after pictures of each world were looked at. The glen and the theatre are heavier to draw than before. Not tried in a real headset; frame rates there belong to the speed test (t-025). docs/sky-show.md.
+<!-- note:end t-030 -->
