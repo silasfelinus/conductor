@@ -16,3 +16,5 @@
 ## 2026-12-25
 - Silas turned the first workshop's sounds down: squishes over an actual horn. 32 new ones have no instrument in them, only
   breath, guts, mouths, water, food and slime that already carry a note (t-028, Kind Robots PR 7873)
+- Silas approved all 32. The Squish Waltz is written for them, with the parents' breathing as its beat, and replaces the
+  Breathing Waltz in 2D (Kind Robots PR 7876) and in the headset ward (Holodeck PR 446). A recording is with Silas

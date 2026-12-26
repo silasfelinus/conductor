@@ -181,11 +181,19 @@ Reusable, inside Holodeck, and meant to serve Slime City, the music-responsive w
 - **Why the waltz was scratchy** (measured, not heard): about 19 notes a second, three quarters of them under 0.3 s; more
   than a third on hissing players; bass and breath were noise forced through narrow filters; short gurgles looped with hard
   seams. The first workshop cured that with real orchestra notes under the squish, which Silas turned down.
-- **The Breathing Waltz** (turned down, except its breathing; made after Silas's first two notes in section 1). Three beats to a bar. The mother has one bar, Dennis
+- **The Squish Waltz** (the score now; Silas approved all 32 workshop sounds on 2026-12-25 PT, and has yet to say what he
+  makes of the score). Three beats to a bar, played by those 32 and nobody else. The parents' breathing is the beat: the
+  mother's breath is the bass note of one bar, Dennis answers in the next, and in labour two and three are hee, hee. Each
+  act has its own few players; at the start of a shift they come in one at a time. Notes are whole recordings left to
+  finish: about 9 a second over a shift, 3% of them under 0.3 s. A listening model chose who carries a tune and in which
+  octave: near the middle of its reach a sound stays itself, and moved far it measures as a synthesizer.
+- **The band's recordings** are one 4 MB kit in Kind Robots' `public/holodeck/sets/squish-band`, all CC0 1.0, with titles
+  and makers in its `CREDITS.md`. It also holds plain breaths, the nursery and the ward's knocks and splashes.
+- **The Breathing Waltz** (replaced; turned down, except its breathing; made after Silas's first two notes in section 1). Three beats to a bar. The mother has one bar, Dennis
   answers in the next, all shift long: hee, hee, hoo in labour, in and out at rest, panting in the riot. Everything else
   hangs on that: belly bass on one, squishes on two and three, dough for timpani, rice, hot fat, celery for a snare, drops
   plucked, wine glasses for strings, wind for brass, and saucepans with the tune. Both bodies are seen to breathe in time.
-- **Real recordings lead.** 273 CC0 1.0 clips from freesound.org (found through FSD50K), cut and tuned into one 4 MB kit in
+- **The waltz's recordings** (replaced by the squish band). 273 CC0 1.0 clips from freesound.org (found through FSD50K), cut and tuned into one 4 MB kit in
   Kind Robots' `public/holodeck/sets/kitchen-orchestra`, with titles and makers in its `CREDITS.md` and in the audition
   panel. Every recording has a stand-in made in code.
 - **The engine makes the rest of its library.** `packages/organic-orchestra` in Holodeck holds recipes: small programs that render a
