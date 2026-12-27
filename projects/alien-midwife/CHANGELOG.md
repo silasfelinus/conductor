@@ -22,4 +22,4 @@
 ## 2026-12-27
 - Silas on the Squish Waltz: "It sounds right". The final mix follows (t-025, Holodeck PR 467, Kind Robots PR 7896): crashes and
   voices were buried under the music in the outbreak, so the music leans back for them, and everything does for a clue
-- The nine sound passes are done, which was Silas's condition for a human playtest. t-011 is open
+- The nine sound passes are done, which was Silas's condition for a human playtest. t-011 waits for his first play
