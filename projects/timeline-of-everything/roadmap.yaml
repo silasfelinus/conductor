@@ -1,0 +1,157 @@
+# Owner-directed independent educational atlas, 2026-12-26 PT. Master issue kind_robots#7890.
+project: timeline-of-everything
+kind: software
+goal: >-
+  A responsive single-screen illustrated global atlas from the Big Bang to today, with accurate time-specific geography,
+  original factual dry wit, sourced events, bookmarking, feedback, adaptive time exploration and reproducible playback.
+notes_from_silas: >-
+  Owner direction on 2026-12-26 PT: map of Earth with early Big Bang, planet, water and Moon coverage; step from eons or
+  millennia toward centuries, years, and possibly months/days. Major plate tectonics and continent formation, natural
+  disasters and international conflicts, migrations, evolution chains, countries and states, notable births and discoveries.
+  Not American/European focused. One phrase or 1-2 original witty sentences, picture and more-info link per event.
+  Entire front end on one screen with no scrolling; menus/settings, bookmark and missing/flag reports with optional
+  comments. Accurate, non-north-centric/non-Eurocentric map with other projection and regional options. Scroll beginning
+  of time to today, autoplay, eventual YouTube video. First outline and register the project; design and measured pilot
+  precede expansion. See DESIGN-BRIEF.md. No spend or public release implied.
+milestones:
+  - id: m1
+    title: "FOUNDATION: feasibility, design and provenance"
+    weight: 20
+    status: not-started
+  - id: m2
+    title: "ATLAS: adaptive time, geography and deep history"
+    weight: 25
+    status: not-started
+  - id: m3
+    title: "CONTENT: inclusive, reviewed world history corpus"
+    weight: 30
+    status: not-started
+  - id: m4
+    title: "EXPLORATION: search, bookmarks and moderated feedback"
+    weight: 10
+    status: not-started
+  - id: m5
+    title: "PLAYBACK AND QA: deterministic tour and private handoff"
+    weight: 15
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Source, chronology, geography and cost feasibility"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Produce a concise feasibility memo with verified source and license candidates across cosmic, geological and human history, time precision and date conversion, historical geometry limitations, spatial/temporal schema and ingestion plan; trial at least 20 diverse sourced events, estimate metadata/geometry/media storage, review labor and cost from measured samples; explicitly report gaps and no paid spend.
+  - id: t-002
+    milestone: m1
+    title: "Designed front-end atlas and original project artwork"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Produce a distinctive one-viewport atlas visual design and real, original icon/card/hero assets from queued prompts; prototype layout for desktop/tablet/phone including map or cosmic scene, timeline, compact event overlay and menus. Validate images are delivered and registered; no placeholder wall of text or fabricated map geography.
+  - id: t-003
+    milestone: m1
+    title: "Event schema, content validation and versioned fixtures"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Implement tested event/geometry schemas, stable IDs, signed temporal ranges and precision, BCE/CE and deep-time sorting, source/media/rights metadata, uncertainty, regional/type tags, validation, dedupe and deterministic import/export. Seed representative verified records with genuine image attribution and more-info links.
+  - id: t-004
+    milestone: m2
+    title: "Map, timeline and cosmic-to-earth vertical slice"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003]
+    acceptance: >-
+      Implement Kind Robots project/front-end registration and single-viewport experience with real events and map layers, accurate equal-area default with adjustable centering, north/south-up, globe or alternate projections, regional focus, map zoom, no modern borders prehistory. Timeline scrub and independent zoom, adaptive step and event jump, start/end, play/pause/speed, date/era jump, events selectable on phone/tablet/desktop. Pre-Earth spatial view transitions into Earth.
+  - id: t-005
+    milestone: m2
+    title: "Deep-time atlas content and geotemporal rendering"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004]
+    acceptance: >-
+      Build source-backed timeline of cosmic origins/Earth/Moon/water, plate movement and continents, major climate/disaster episodes, evolution/ecologies/branches and extinctions; date/versioned geometry samples with explicit interpolation/uncertainty; no modern coastline masquerading as ancient geography. Use appropriate source imagery and reviewed captions.
+  - id: t-006
+    milestone: m3
+    title: "Migration, civilization, states and historical territories"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004]
+    acceptance: >-
+      Curate source-backed globally distributed migration routes, societies/civilizations, state formations and dissolutions, supported historical regions and trade routes across eras. Include Indigenous and non-state histories and contested borders; mark ranges and geometry uncertainty.
+  - id: t-007
+    milestone: m3
+    title: "Disasters, international conflicts, people and discoveries"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004]
+    acceptance: >-
+      Curate globally distributed significant natural disasters and international conflicts, notable births, discoveries and scientific/cultural events, mapped where evidence permits. Original one-phrase/one–two sentence factual dry-wit captions, never at victims' expense; include image rights and source links for all records.
+  - id: t-008
+    milestone: m3
+    title: "Starter-corpus editorial and coverage audit"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-006, t-007]
+    acceptance: >-
+      Deliver approximately 300–500 validated events spanning all major eras and regions, with reviewed neutral factual summaries, short original wit, image/credit/alt/license, source support, confidence and stable IDs. Publish internal era-by-region/type gap report; perform source, date, duplicate and geography validation; document the known omissions and measured review throughput before expansion.
+  - id: t-009
+    milestone: m4
+    title: "Layers, search and personal bookmarks"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      Implement category/region/time filters, search people/places/events/eras, stable deep links, bookmark/unbookmark and collection playback, guest local persistence and authenticated user state using existing safe patterns. Keyboard and touch controls, clear empty states, settings and one viewport at all supported sizes.
+  - id: t-010
+    milestone: m4
+    title: "Missing-event and event-flag moderation"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004]
+    acceptance: >-
+      Implement missing-event report and event flag with optional comment, privacy and rate limiting, receipt and authenticated reviewer moderation queue; accept/reject/revise workflow, audit trail, no direct public mutation. Test spam/auth boundaries.
+  - id: t-011
+    milestone: m5
+    title: "Autoplay and reproducible private video export"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-009]
+    acceptance: >-
+      Implement deterministic full-history playlist with configurable pacing, chapter breaks, captions and camera cues, skip/seek/pause, reduced motion, no stalling on missing images; private sample video/export rehearsal with legible credits and captions, evidence that start-to-today playback completes. Do not post to YouTube or publicly publish.
+  - id: t-012
+    milestone: m5
+    title: "Whole-atlas performance, accessibility and private handoff"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-009, t-010, t-011]
+    acceptance: >-
+      Benchmark 300–500 and synthetic 2,000–5,000 event loads with compressed buckets, geometry simplification, visible clustering, lazy images, memory/network latency and low-end mobile. Verify full-range timeline, uncertainty, projection/region switches, source navigation, moderation, bookmark persistence, keyboard, reduced motion and phone/tablet/desktop screenshots. Record actual limits, cost and recommended expansion. Private handoff; do not infer public deployment approval.

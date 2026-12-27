@@ -1153,3 +1153,7 @@ vendor API order fulfillment.
 - The game is one package in Holodeck; the Kind Robots 2D page uses a copy of it. Change it in Holodeck first.
 - Holodeck owns the city, the hub, hands and the tablet. Request entrances there; do not edit the city plan beyond this game's door.
 - Reference: projects/alien-midwife/DESIGN-BRIEF.md. [Master issue kind_robots#7832](https://github.com/silasfelinus/kind_robots/issues/7832).
+
+### timeline-of-everything  (software)
+**Direction (Silas, 2026-12-26 PT):** An illustrated, geographically grounded, non-Eurocentric atlas from the Big Bang to today. Entire front end is a single screen; adaptive time stepping from eons toward centuries/years and optionally months/days. Cosmic origins, Earth and Moon formation, water, plate movements, evolution, migrations, disasters/conflicts, states, notable births/discoveries. Every event gets a concise original dry-wit caption, image, and more-info link with verifiable sources. Accurate alternative projections/orientations and regional focus, bookmarks, missing/flag reports with optional comments, full autoplay, eventual video export. First plan and measure a representative corpus before scaling; no paid spend, publication or deployment implied.
+- Reference: projects/timeline-of-everything/DESIGN-BRIEF.md. [Master issue kind_robots#7890](https://github.com/silasfelinus/kind_robots/issues/7890).
