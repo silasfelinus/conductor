@@ -3,7 +3,7 @@ date: 2026-11-10
 project-target: cthulhuquarium
 expansion-kind: front door: link preview
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 A shared public tank link now unfurls as the owner tank card with hero art, built safely from the route, while the live title keeps the tab.
@@ -17,3 +17,6 @@ Merge: 08afc1156d68e957e29d958d98a4a0684fbc0de2
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (08afc1156d68e957e29d958d98a4a0684fbc0de2); original evidence retained. No duplicate implementation or rollback requested.

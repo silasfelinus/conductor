@@ -3,7 +3,7 @@ date: 2026-11-27
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 /account described "tune privacy and consent"; it now says choose your privacy settings, pick which newsletter emails you get, and that a free sign-in opens it.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-105
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (406f4b812320f33b2db86b2f0ad904c2097aab66); original evidence retained. No duplicate implementation or rollback requested.

@@ -3,7 +3,7 @@ date: 2026-10-14
 project-target: shifting-desks
 expansion-kind: gameplay UI
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 An Art button with current-style thumbnail opens the picture picker mid-game and repaints every card immediately. From tablet width the card description sits above the choices; phones keep it on the card.
@@ -17,3 +17,6 @@ Merge: f0501ce3bddb2941ddb7a63c7361fa72a78eb206
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (f0501ce3bddb2941ddb7a63c7361fa72a78eb206); original evidence retained. No duplicate implementation or rollback requested.

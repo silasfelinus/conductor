@@ -1,7 +1,7 @@
 # Pitch: Department of Posthumous Affairs
 date: 2026-11-14 PT
 project-target: shifting-desks
-status: awaiting-silas
+status: archived
 
 ## The idea
 
@@ -52,3 +52,6 @@ medium, **if approved**: three authored scenes with branching outcomes and persi
 ## Suggested first task
 
 After explicit creative approval, write an isolated route contract and three complete encounter scripts, including the precise entry flag, successor-cost propagation, save migration behavior and ending-gallery distinctions. Validate the route contract and simulate the three outcomes before commissioning any new art or modifying the live game.
+
+## Backlog disposition (2026-12-27 PT)
+Tabled as an optional medium-scope expansion. Preserve this creative brief for a future explicit request; no new roadmap task, art request or implementation is authorized. Existing eleven endings remain unchanged.

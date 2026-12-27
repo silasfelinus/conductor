@@ -61,6 +61,7 @@ EFFORTS = ("small", "medium", "large")
 REQUIRED = ("slug", "title", "hook", "llm_at_runtime", "effort", "art_plan", "first_slice")
 ARCADE_PROJECT = "kr-arcade"
 MAX_TARGETED = 2  # legacy pre-cutover arcade caps only
+LEGACY_LAST_DATE = "2026-11-30"  # Owner retired the Daily Dream queue.
 EXPANSION_START = "2026-10-13"  # first fresh PT docket after Silas changed policy 2026-10-12
 EXPANSION_KINDS = ("level", "character", "scenario", "card-set", "follower-set", "power-up", "encounter", "act", "other")
 SLUG_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -236,6 +237,8 @@ def pitch_markdown(date: str, pitch: dict[str, Any]) -> str:
 
 def materialize(date: str) -> list[Path]:
     """Write pitches/<date>-<slug>.md for each docket pitch; never overwrite (status is the decision)."""
+    if date > LEGACY_LAST_DATE:
+        raise ValueError("Daily Dream pitch generation is retired")
     written = []
     for pitch in (load_docket(date) or {}).get("pitches", []):
         path = pitch_file(date, pitch["slug"])
@@ -271,6 +274,9 @@ def payload(date: str) -> dict[str, Any] | None:
 
 def cmd_brief() -> int:
     today = pacific_today()
+    if today > LEGACY_LAST_DATE:
+        print("Daily Dream pitch generation is retired; no new dockets or review cards.")
+        return 0
     if today >= "2026-10-13":
         print("Daily pitch authoring is retired. BUILD FIVE ACTUAL UPGRADES instead.")
         print("Run python scripts/daily_project_deliveries.py --brief.")
@@ -309,6 +315,9 @@ def cmd_brief() -> int:
 
 
 def cmd_check(date: str) -> int:
+    if date > LEGACY_LAST_DATE:
+        print("Daily Dream pitch generation is retired; no docket required.")
+        return 0
     if date >= '2026-10-13':
         import daily_project_deliveries as deliveries
         docket = deliveries.load(date)
@@ -345,6 +354,9 @@ def cmd_check(date: str) -> int:
 
 
 def cmd_materialize(date: str) -> int:
+    if date > LEGACY_LAST_DATE:
+        print("Daily Dream pitch generation is retired", file=sys.stderr)
+        return 1
     code = 0
     docket = load_docket(date)
     if docket is None:

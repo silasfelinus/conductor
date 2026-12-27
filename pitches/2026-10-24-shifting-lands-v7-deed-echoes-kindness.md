@@ -3,7 +3,7 @@ date: 2026-10-24
 project-target: zuzu-shifting-lands
 expansion-kind: world echoes
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Three presentation-only world echoes remember a yielded place, a burned debt and a fed deserter, shown on arrival in Dustwater or the canyon.
@@ -17,3 +17,6 @@ Merge: 706533f2b6de685abd020ed8e383aa686778fa12
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (706533f2b6de685abd020ed8e383aa686778fa12); original evidence retained. No duplicate implementation or rollback requested.

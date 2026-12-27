@@ -3,7 +3,7 @@ date: 2026-10-15
 project-target: kr-arcade
 expansion-kind: arcade co-op mode
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Butterfly Blaster now supports two to four players flying together, with a shared team lasso mechanic.
@@ -17,3 +17,6 @@ Merge: 3204971ec66b13239e6b88e96d33735de79cabdf
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (3204971ec66b13239e6b88e96d33735de79cabdf); original evidence retained. No duplicate implementation or rollback requested.

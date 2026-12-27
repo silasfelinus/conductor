@@ -3,7 +3,7 @@ date: 2026-10-16
 project-target: zuzu-gamebook
 expansion-kind: layout improvement
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The Zuzu Gamebook keeps a single solid toolbar and fits each story section, its plate and its choices on one screen on every tablet size, with phones stacking the story pane.
@@ -18,3 +18,6 @@ Playable preview: https://kindrobots.org/play/zuzu-gamebook
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (b0c6b7aeebbaa4990e289367a7999cd5c44406ae); original evidence retained. No duplicate implementation or rollback requested.

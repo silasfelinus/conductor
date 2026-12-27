@@ -3,7 +3,7 @@ date: 2026-11-18
 project-target: dead-air
 expansion-kind: quality
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The film mixer's limiter auto-level pushed every limited peak back to 0 dBFS; it now leaves about two decibels of headroom through the MP3 and AAC encodes.
@@ -18,3 +18,6 @@ Canonical roadmap: projects/dead-air/roadmap.yaml task t-004
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (dceb70022938a06cc4b51ebc5734641430d99b98); original evidence retained. No duplicate implementation or rollback requested.

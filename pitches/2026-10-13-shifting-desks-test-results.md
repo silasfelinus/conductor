@@ -3,7 +3,7 @@ date: 2026-10-13
 project-target: shifting-desks
 expansion-kind: gameplay rules
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Choices now accumulate four hidden grades, department reviews reveal them gradually, and earned grades unlock distinct review routes. Personnel File verdicts and v3 save migration preserve the results.
@@ -17,3 +17,6 @@ Merge: b398273bedbdfcded4b16558dea1fd55eabb5451
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (b398273bedbdfcded4b16558dea1fd55eabb5451); original evidence retained. No duplicate implementation or rollback requested.

@@ -3,7 +3,7 @@ date: 2026-10-21
 project-target: kr-arcade
 expansion-kind: multiplayer mode
 delivery-status: in-progress
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Pure rules for two to four cables, shared-battery Team Tangle, sparks-based Tangle Race and harmless plug-against-plug bumps.
@@ -18,3 +18,6 @@ Next step: Seat 2-4 cables in the single-body cableCrawler.ts, read the players 
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Current `utils/arcade/games/cableCrawler.ts` seats players via `startTangle`/`TangleMatch`, exposes mode selection and renders the Tangle match/HUD; `utils/arcade/games.ts` exposes both modes. The originally missing cabinet integration is present.

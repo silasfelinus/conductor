@@ -3,7 +3,7 @@ date: 2026-10-24
 project-target: emperor-of-dust
 expansion-kind: encounter
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Adds hidden-wanderer talk tarn-2 with two costly choices, each leaving its own flag and a remembered epilogue variant.
@@ -17,3 +17,6 @@ Merge: 28822875a9ff7ee4633624841ef25b35699387bd
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (28822875a9ff7ee4633624841ef25b35699387bd); original evidence retained. No duplicate implementation or rollback requested.

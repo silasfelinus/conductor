@@ -3,7 +3,7 @@ date: 2026-11-21
 project-target: memory-dungeon
 expansion-kind: share
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Memory Dungeon links shared a 643 KB full-size backdrop that chat apps skip; they now share a 1200px 205 KB card of the same title art, also used on the front-door directory.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/memory-dungeon/roadmap.yaml task t-068
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (d142dd965e7e0244814746ed49f072dbbc9232b3); original evidence retained. No duplicate implementation or rollback requested.

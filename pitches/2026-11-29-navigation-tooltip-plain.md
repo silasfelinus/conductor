@@ -3,7 +3,7 @@ date: 2026-11-29
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 /navigation header tooltip read "You can't get lost if you enjoy the journey"; it now says every game, story and studio is on one map, all free to play.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-151
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (43614229531abe38397e660f487d4be0d42cf009); original evidence retained. No duplicate implementation or rollback requested.

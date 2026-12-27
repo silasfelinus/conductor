@@ -3,7 +3,7 @@ date: 2026-10-20
 project-target: emperor-of-dust
 expansion-kind: ending
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 After Day 50 an art-led epilogue tells what became of followers, factions, places and Komodo, chosen from the flags the run left behind.
@@ -17,3 +17,6 @@ Merge: 93190f58f6d1bf870ee5883b073c15129b180500
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (93190f58f6d1bf870ee5883b073c15129b180500); original evidence retained. No duplicate implementation or rollback requested.

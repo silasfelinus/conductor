@@ -3,7 +3,7 @@ date: 2026-10-20
 project-target: emperor-of-dust
 expansion-kind: follower
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Sixty-three barracks conversations across all twenty followers, six declinable romance arcs, and talk-revealed allegiances for Teodor, Isolde and Sable.
@@ -17,3 +17,6 @@ Merge: 9bbd2574bfae23eb8cc1b7ed50fb648bd0ad8d21
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (9bbd2574bfae23eb8cc1b7ed50fb648bd0ad8d21); original evidence retained. No duplicate implementation or rollback requested.

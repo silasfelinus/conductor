@@ -3,7 +3,7 @@ date: 2026-11-25
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The /rewards page described "prompts that twist the rules of our AI storytelling worlds"; it now says community-made items, powers and story twists that change a story.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-145
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (7bf856576937e6fd62194bac3fe8bfad1e482c4c); original evidence retained. No duplicate implementation or rollback requested.

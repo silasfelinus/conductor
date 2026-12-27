@@ -3,7 +3,7 @@ date: 2026-10-16
 project-target: shifting-desks
 expansion-kind: new level encounter
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Wellness & Testing gains a third Papers, Please shift at the Mutation Suite: Kevin from Tank Nine, Doris signing in her sleep and Marguerite mapping the ducts, stamped CONSENT or VOID.
@@ -19,3 +19,6 @@ Art URL: https://media.acrocatranch.com/images/shifting-desks/window/kevin-from-
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (a19a533dd4a3741cdb642e537917acb66d7c716e); original evidence retained. No duplicate implementation or rollback requested.

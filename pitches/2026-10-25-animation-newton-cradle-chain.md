@@ -3,7 +3,7 @@ date: 2026-10-25
 project-target: animation-manager
 expansion-kind: animation
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Adds the Newton Cradle Chain canvas screensaver and its animation catalog entry.
@@ -17,3 +17,6 @@ Merge: b45f62dbd24a2e0b242eafa39441b421e8b2ddb4
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (b45f62dbd24a2e0b242eafa39441b421e8b2ddb4); original evidence retained. No duplicate implementation or rollback requested.

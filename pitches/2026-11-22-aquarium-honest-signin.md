@@ -3,7 +3,7 @@ date: 2026-11-22
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Cthulhuquarium links promised a coin-dropping aquarium without saying a tank needs an account; they now say browsing players' tanks is free and raising your own needs a free sign-in.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-151
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (de1be6c6e1fff72cf66394bc4ef370b37eb31080); original evidence retained. No duplicate implementation or rollback requested.

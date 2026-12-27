@@ -3,7 +3,7 @@ date: 2026-10-24
 project-target: animation-manager
 expansion-kind: animation
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Six kites drift on closed-form thermals with bowed strings and ribbon tails, with hover glow, click lift and reduced-motion support.
@@ -17,3 +17,6 @@ Merge: ad044d6ad04ca1e1ec6cf91eeb281414b59783ee
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (ad044d6ad04ca1e1ec6cf91eeb281414b59783ee); original evidence retained. No duplicate implementation or rollback requested.

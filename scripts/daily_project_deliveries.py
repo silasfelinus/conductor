@@ -12,6 +12,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "projects/dream-cycle/daily-deliveries"
 CUTOVER = "2026-10-13"
+LEGACY_LAST_DATE = "2026-11-30"  # Owner retired the Daily Dream queue.
 ROADMAP_CLOSEOUT_CUTOVER = "2026-11-15"
 PR = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/pull/[1-9]\d*")
 RUN = re.compile(r"https://github\.com/[\w.-]+/[\w.-]+/actions/runs/[1-9]\d*")
@@ -188,6 +189,8 @@ def record_text(date, row):
 
 
 def materialize(date, docket):
+    if date > LEGACY_LAST_DATE:
+        raise ValueError("Daily Dream delivery review cards are retired")
     written = []
     for row in docket["entries"]:
         path = record_path(date, row["slug"])
@@ -253,6 +256,13 @@ def main():
     for name in ("brief", "check", "materialize", "payload", "feedback"):
         actions.add_argument("--" + name, action="store_true")
     args = parser.parse_args()
+    if args.date > LEGACY_LAST_DATE:
+        if args.materialize:
+            print("Daily Dream delivery review cards are retired")
+            return 1
+        if args.brief or args.check:
+            print("Daily Dream delivery review cards are retired; no docket required.")
+            return 0
     if args.brief:
         print(f"Write projects/dream-cycle/daily-deliveries/{args.date}.yaml with date and five entries.")
         print("Implement before recording: claim work; open PRs, verify actual CI; merge safe reversible "

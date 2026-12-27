@@ -3,7 +3,7 @@ date: 2026-11-16
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The homepage line Free games, no ads, helping fund mosquito nets was cut off mid-word at phone width and now wraps so first visitors read the whole mission.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-143
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (88b21a1b3703bfd4a46ba1886f65cef6f6633bd7); original evidence retained. No duplicate implementation or rollback requested.

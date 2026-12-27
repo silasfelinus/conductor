@@ -3,7 +3,7 @@ date: 2026-10-14
 project-target: kr-arcade
 expansion-kind: viewport fit
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Arcade cabinet gains a contained mode that sizes the screen to the measured pane so marquee, screen and Start controls are never clipped. The responsive audit now fails on clipped cabinets at three widths.
@@ -17,3 +17,6 @@ Merge: 98fa6e1b1302a81d1d3db0c0c9561635342d1204
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (98fa6e1b1302a81d1d3db0c0c9561635342d1204); original evidence retained. No duplicate implementation or rollback requested.
