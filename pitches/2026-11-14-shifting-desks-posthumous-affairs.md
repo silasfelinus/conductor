@@ -1,7 +1,7 @@
 # Pitch: Department of Posthumous Affairs
 date: 2026-11-14 PT
 project-target: shifting-desks
-status: archived
+status: approved
 
 ## The idea
 
@@ -55,3 +55,6 @@ After explicit creative approval, write an isolated route contract and three com
 
 ## Backlog disposition (2026-12-27 PT)
 Tabled as an optional medium-scope expansion. Preserve this creative brief for a future explicit request; no new roadmap task, art request or implementation is authorized. Existing eleven endings remain unchanged.
+
+## Explicit owner decision (2026-12-27 PT)
+Silas approved processing this expansion for Downward Mobility. The existing secret ending of the same name stays intact; approved scope is the optional playable continuation after an ordinary Position Eliminated receipt. Scoped implementation lives in the existing shifting-desks playtest roadmap t-061–t-064; authored source and contract: projects/shifting-desks/POSTHUMOUS-AFFAIRS.md. This is not publication approval or a new Daily Dream pitch.
