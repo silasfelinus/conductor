@@ -582,10 +582,7 @@ tasks:
   - id: t-027
     milestone: m10
     title: "Custom effects and new worlds without code"
-    status: review
-    owner: worker
-    claimed_by: 20261227T120702Z-resonance-worlds-t-027-5xp6n0ny
-    claimed_at: '2026-12-27T12:07:02Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-026]
@@ -593,8 +590,11 @@ tasks:
       A new effect is made in the Studio from existing shapes, movements, particles and signals, saved,
       reused in any world and shared with the household. A small new world is put together that way as
       the proof, and the steps are written down.
-    updated: '2026-12-27T12:16:53Z'
-    note: 'Review bounded no-code effect composer, web and tablet editing, portable recipes, rack renderer and 66 passing focused tests. Standalone proof-world integration remains after this PR; browser and headset verification are not claimed.'
+    updated: '2026-12-27T12:20:53Z'
+    note: |-
+      Review bounded no-code effect composer, web and tablet editing, portable recipes, rack renderer and 66 passing focused tests. Standalone proof-world integration remains after this PR; browser and headset verification are not claimed.
+
+      Holodeck #468 merged at eef1b1c5e003cf5ac3fa3a4c7372893c08398af8 on actual green latest-head client-build, bootstrap-tests, and GitGuardian; 66 focused tests passed. Composer, profile reuse and portable household recipe transfer implemented. Remaining scope: discoverable Studio proof world assembled using the recipe and verification of its entry, profile defaults and reset.
   - id: t-030
     milestone: m9
     title: "Livelier, lusher worlds: a sky that answers, stronger reactions, more to play with"
