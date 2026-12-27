@@ -1034,6 +1034,10 @@ def main(argv=None):
                 print(f"    REJECTED by the prompt contract {rules}: --live will skip this cell")
         return 0
 
+    if any(is_waiting(subject) for subject, _ in cells):
+        # The sweep submits before it refreshes, so without this a finished still would only be
+        # noticed at the end of one run and its next step submitted a whole run (6 hours) later.
+        refresh_status(args.ledger, header, ledger)
     submitted, failures = submit(args.ledger, header, ledger, cells)
     print(f"{submitted} submitted, {failures} failed")
     return 1 if failures else 0
