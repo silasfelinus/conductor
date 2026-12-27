@@ -582,7 +582,7 @@ tasks:
   - id: t-027
     milestone: m10
     title: "Custom effects and new worlds without code"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261227T122153Z-resonance-worlds-t-027-ynacbx7c
     claimed_at: '2026-12-27T12:21:53Z'
@@ -593,11 +593,13 @@ tasks:
       A new effect is made in the Studio from existing shapes, movements, particles and signals, saved,
       reused in any world and shared with the household. A small new world is put together that way as
       the proof, and the steps are written down.
-    updated: '2026-12-27T12:21:53Z'
+    updated: '2026-12-27T12:23:08Z'
     note: |-
       Review bounded no-code effect composer, web and tablet editing, portable recipes, rack renderer and 66 passing focused tests. Standalone proof-world integration remains after this PR; browser and headset verification are not claimed.
 
       Holodeck #468 merged at eef1b1c5e003cf5ac3fa3a4c7372893c08398af8 on actual green latest-head client-build, bootstrap-tests, and GitGuardian; 66 focused tests passed. Composer, profile reuse and portable household recipe transfer implemented. Remaining scope: discoverable Studio proof world assembled using the recipe and verification of its entry, profile defaults and reset.
+
+      Follow-up review for Constellation Garden as a new visitable world using the same Garden recipe, with entry from Places, isolated defaults/reset, a bounded reusable stage and instructions. 39 focused composer, profile, Studio and space-layout tests passed, including the existing four music worlds' zone isolation. Full CI and browser/headset verification remain separate.
   - id: t-030
     milestone: m9
     title: "Livelier, lusher worlds: a sky that answers, stronger reactions, more to play with"
