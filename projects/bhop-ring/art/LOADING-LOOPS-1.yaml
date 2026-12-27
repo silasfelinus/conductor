@@ -1,0 +1,158 @@
+# Bhop Ring loading loops (three scenes), 2026-12-27 PT. Each scene is a still (A), a Kontext edit of it (B) and two
+# WAN clips (A to B, B to A), chained with source_from / last_from so each step submits once the one before is DONE.
+# Silas, 2026-12-27 PT: "I want three loops queued for anyone that doesn't have them. In general our loops have been a
+# bit complicated. Things like time and mood changes are great." So only light, weather or time of day changes.
+round: bhop-ring-loading-loops-1
+project_slug: bhop-ring
+designer: Bhop Ring loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Bhop Ring: clean minimal low-poly 3D game art, wide white tiled ground, simple flat shapes with soft
+    shading, huge open sky, lots of empty space, square composition with one continuous full-bleed scene, eye-level
+    camera held still. Surfaces, signs and props carry plain unlettered faces.'
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry
+subjects:
+- key: bhop-ring-loading-ring-dusk-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The ring at nightfall'
+  size: 1024x1024
+  seed: 99501
+  prompt_prose: A vast flat white tiled circular plain under a clear bright blue sky at midday, one tall slender
+    orange pillar of light standing far away in the exact middle of the horizon, a few pale tile lines leading toward
+    it, crisp short shadows.
+- key: bhop-ring-loading-ring-dusk-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The ring at nightfall'
+  size: 1024x1024
+  seed: 99521
+  source_from: bhop-ring-loading-ring-dusk-a
+  prompt_prose: 'Change only the time of day: a deep navy night sky full of small stars over the same white plain,
+    the ground now a soft moonlit blue, and the distant orange pillar shining brightly with a long warm reflection
+    on the tiles. Keep every object, the layout, the camera, the framing and the art style exactly as they are.'
+- key: bhop-ring-loading-ring-dusk-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The ring at nightfall'
+  size: 640x640
+  seed: 99541
+  source_from: bhop-ring-loading-ring-dusk-a
+  last_from: bhop-ring-loading-ring-dusk-b
+  duration: 2
+  prompt_prose: The blue sky deepens smoothly through violet into starry navy night, the white ground cools to moonlit
+    blue and the distant orange pillar grows brighter, its warm reflection stretching over the tiles. The camera
+    does not move. Clean minimal low-poly animation.
+- key: bhop-ring-loading-ring-dusk-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The ring at nightfall'
+  size: 640x640
+  seed: 99561
+  source_from: bhop-ring-loading-ring-dusk-b
+  last_from: bhop-ring-loading-ring-dusk-a
+  duration: 2
+  prompt_prose: The stars fade and the navy sky brightens smoothly back to clear midday blue, the ground returns
+    to white and the orange pillar softens in the daylight. The camera does not move. Clean minimal low-poly animation.
+- key: bhop-ring-loading-jump-pads-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Jump pads light up'
+  size: 1024x1024
+  seed: 99502
+  prompt_prose: Three round green jump pads of different sizes float in a gentle rising curve above a white tiled
+    plain, pale and unlit, a clear blue sky behind them and three soft round shadows on the ground below.
+- key: bhop-ring-loading-jump-pads-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Jump pads light up'
+  size: 1024x1024
+  seed: 99522
+  source_from: bhop-ring-loading-jump-pads-a
+  prompt_prose: 'Change only the light: the sky is now a warm coral and gold sunset, all three pads glow vivid green
+    with a soft halo, and green light pools on the white tiles beneath each one. Keep every object, the layout,
+    the camera, the framing and the art style exactly as they are.'
+- key: bhop-ring-loading-jump-pads-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Jump pads light up'
+  size: 640x640
+  seed: 99542
+  source_from: bhop-ring-loading-jump-pads-a
+  last_from: bhop-ring-loading-jump-pads-b
+  duration: 2
+  prompt_prose: The sky warms smoothly from blue to coral and gold as the three pads light up green one after another
+    from the lowest to the highest, each bobbing very slightly in the air. The camera does not move. Clean minimal
+    low-poly animation.
+- key: bhop-ring-loading-jump-pads-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Jump pads light up'
+  size: 640x640
+  seed: 99562
+  source_from: bhop-ring-loading-jump-pads-b
+  last_from: bhop-ring-loading-jump-pads-a
+  duration: 2
+  prompt_prose: The pads dim one after another from the highest to the lowest, bobbing very slightly, while the
+    coral and gold sky cools smoothly back to clear blue. The camera does not move. Clean minimal low-poly animation.
+- key: bhop-ring-loading-storm-ring-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Storm over the ring'
+  size: 1024x1024
+  seed: 99503
+  prompt_prose: A wide white tiled plain with one low smooth green ramp in the middle under a pale calm sky with
+    a few flat simple clouds, soft even daylight and a thin orange line of light on the far horizon.
+- key: bhop-ring-loading-storm-ring-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Storm over the ring'
+  size: 1024x1024
+  seed: 99523
+  source_from: bhop-ring-loading-storm-ring-a
+  prompt_prose: 'Change only the weather: large simple dark blue storm clouds now cover the sky over the same plain,
+    light rain falls, the tiles are wet and mirror the clouds, and the orange line on the horizon glows strongly.
+    Keep every object, the layout, the camera, the framing and the art style exactly as they are.'
+- key: bhop-ring-loading-storm-ring-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Storm over the ring'
+  size: 640x640
+  seed: 99543
+  source_from: bhop-ring-loading-storm-ring-a
+  last_from: bhop-ring-loading-storm-ring-b
+  duration: 2
+  prompt_prose: Simple dark blue clouds slide in and join across the sky, light rain begins, the white tiles turn
+    wet and mirror the clouds and the orange line on the horizon grows brighter. The camera does not move. Clean
+    minimal low-poly animation.
+- key: bhop-ring-loading-storm-ring-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Storm over the ring'
+  size: 640x640
+  seed: 99563
+  source_from: bhop-ring-loading-storm-ring-b
+  last_from: bhop-ring-loading-storm-ring-a
+  duration: 2
+  prompt_prose: The rain eases, the dark clouds slide apart into a few flat pale ones, the wet tiles dry to white
+    and calm daylight returns. The camera does not move. Clean minimal low-poly animation.
