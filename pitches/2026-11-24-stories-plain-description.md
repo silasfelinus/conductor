@@ -3,7 +3,7 @@ date: 2026-11-24
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The /stories page linked from the home page read 'A surreal odyssey powered by ChatGPT'; it now says you pick a story scenario and turn it into an illustrated Storybook story.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-151
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (98ef87d1aa86f08a89ea32e8ea9b4f1c4967dba7); original evidence retained. No duplicate implementation or rollback requested.

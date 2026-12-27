@@ -3,7 +3,7 @@ date: 2026-11-28
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 /characters header tooltip promised only "the characters behind the chaos"; it now says pick a character to chat with or cast in a story.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-105
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (0a513b39a9a0bcfd6581ef474bd1f0d18645f63e); original evidence retained. No duplicate implementation or rollback requested.

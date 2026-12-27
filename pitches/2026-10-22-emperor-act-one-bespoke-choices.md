@@ -3,7 +3,7 @@ date: 2026-10-22
 project-target: emperor-of-dust
 expansion-kind: encounter
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Twenty-six Act I chance events each get two distinct options with specific aftermaths and remembered flags instead of repeated collect-or-care answers.
@@ -17,3 +17,6 @@ Merge: 6ddf9a4228bd15ccf416d9a2dd901011e845806f
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (6ddf9a4228bd15ccf416d9a2dd901011e845806f); original evidence retained. No duplicate implementation or rollback requested.

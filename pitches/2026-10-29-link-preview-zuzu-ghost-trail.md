@@ -3,7 +3,7 @@ date: 2026-10-29
 project-target: kr-arcade
 expansion-kind: front door link preview
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Shared links to the Ghost Trail cabinet now unfurl with a title, description and haunted lantern image.
@@ -17,3 +17,6 @@ Merge: aeb58c1a87a3a0ef68dc73bfeece7dbdefffe3a6
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (aeb58c1a87a3a0ef68dc73bfeece7dbdefffe3a6); original evidence retained. No duplicate implementation or rollback requested.

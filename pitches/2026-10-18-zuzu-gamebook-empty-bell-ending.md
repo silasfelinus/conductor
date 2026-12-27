@@ -3,7 +3,7 @@ date: 2026-10-18
 project-target: zuzu-gamebook
 expansion-kind: gamebook branch
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 A bittersweet Act IX ending opens from the bell tower once the children are freed, with a scripted test for the locked and open choice.
@@ -17,3 +17,6 @@ Merge: ac72a8dbbbbf515f67f4893cd07f92e668acc37b
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (ac72a8dbbbbf515f67f4893cd07f92e668acc37b); original evidence retained. No duplicate implementation or rollback requested.

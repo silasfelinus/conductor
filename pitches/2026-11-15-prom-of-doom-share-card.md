@@ -3,7 +3,7 @@ date: 2026-11-15
 project-target: comet-city-academy
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Shared Prom of Doom links now unfurl with a designed titled card over the Comet City rooftop art instead of an untitled splash image.
@@ -20,3 +20,6 @@ Canonical roadmap: projects/comet-city-academy/roadmap.yaml task t-034
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (c24cef2ba52ed83a79c02f7f6e72500f7fbcfa90); original evidence retained. No duplicate implementation or rollback requested.

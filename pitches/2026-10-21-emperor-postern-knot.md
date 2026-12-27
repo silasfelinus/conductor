@@ -3,7 +3,7 @@ date: 2026-10-21
 project-target: emperor-of-dust
 expansion-kind: encounter
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 A new Day 19 audience callbacks the Day 16 informant with a probe beat and three paths that move Watch, Yard and Pack standing.
@@ -17,3 +17,6 @@ Merge: 55165473aa54449e250d14eca6e38bafabcf068f
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (55165473aa54449e250d14eca6e38bafabcf068f); original evidence retained. No duplicate implementation or rollback requested.

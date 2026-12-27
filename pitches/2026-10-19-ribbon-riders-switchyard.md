@@ -3,7 +3,7 @@ date: 2026-10-19
 project-target: kr-arcade
 expansion-kind: arcade stage
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 A new violet-floor arena, mirrored across x, with pillar walls, a beat gate and a turn pad, facing a pacer, copycat and cutter crew.
@@ -17,3 +17,6 @@ Merge: 47480b4af6adbbbbacac0394e89d45af71fc2e10
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (47480b4af6adbbbbacac0394e89d45af71fc2e10); original evidence retained. No duplicate implementation or rollback requested.

@@ -3,7 +3,7 @@ date: 2026-11-11
 project-target: interface-vision
 expansion-kind: front door: link preview
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Shared Music Mentor links now unfurl with a designed card showing a waveform with pitch, timing and dynamics feedback chips instead of the generic site icon.
@@ -18,3 +18,6 @@ Art URL: https://github.com/silasfelinus/kind_robots/blob/e8c086791176cfee298849
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (e8c086791176cfee29884928d1f5223d634328a4); original evidence retained. No duplicate implementation or rollback requested.

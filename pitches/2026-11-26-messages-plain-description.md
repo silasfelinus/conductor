@@ -3,7 +3,7 @@ date: 2026-11-26
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 /messages promised "consent-aware messaging"; it now says you can choose whether anyone, only friends or no one can message you, and sign in free.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-151
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (2c4d1405eca0b3480d4fdec5b862b898f4840aba); original evidence retained. No duplicate implementation or rollback requested.

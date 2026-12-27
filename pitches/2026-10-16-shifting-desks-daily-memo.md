@@ -3,7 +3,7 @@ date: 2026-10-16
 project-target: shifting-desks
 expansion-kind: daily challenge mode
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 A Daily Memo button deals one seeded Wellness Weekend per Pacific day, the same files for every player, with a Daily Memo stamp and a shareable one-line result on the Personnel File.
@@ -18,3 +18,6 @@ Playable preview: https://kindrobots.org/play/shifting-desks
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (75725860d1dd41005d997863322d4872e5498788); original evidence retained. No duplicate implementation or rollback requested.

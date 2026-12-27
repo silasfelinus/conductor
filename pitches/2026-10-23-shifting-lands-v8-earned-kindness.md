@@ -3,7 +3,7 @@ date: 2026-10-23
 project-target: zuzu-shifting-lands
 expansion-kind: balance and odds update
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 New V8 Witness, Solidarity and Scout trial targets, exact 2d6 odds on every trial button, and a version-isolated save ledger with replay validation.
@@ -17,3 +17,6 @@ Merge: 58359c64c713864d2e51e34318166cf11a38ddd0
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (58359c64c713864d2e51e34318166cf11a38ddd0); original evidence retained. No duplicate implementation or rollback requested.

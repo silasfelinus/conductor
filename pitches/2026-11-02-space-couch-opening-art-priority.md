@@ -3,7 +3,7 @@ date: 2026-11-02
 project-target: game-of-captains
 expansion-kind: first-time player art gap
 delivery-status: in-progress
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 A priority-950 auto-submit ledger commissions red-couch repaints of the three opening missions (whose only paintings predate the redesign, so the first stage shows filler), twelve constellation plates and the trolley question with its three answers.
@@ -18,3 +18,6 @@ Next step: Once the ArtJobs render, add each DONE ArtImage id to kind_robots onb
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Current `utils/gameOfCaptains/onboardingArt.ts` and `voyagePaintings.ts` register all 19 DONE ArtImage IDs for the three opening calls, twelve constellation reveals, trolley and three answers (wired 2026-11-12). No new art request is needed; public URL/runtime rendering was not re-tested.

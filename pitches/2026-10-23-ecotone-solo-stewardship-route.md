@@ -3,7 +3,7 @@ date: 2026-10-23
 project-target: weird-humboldt
 expansion-kind: gamebook branch
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The solo ecotopia ending gains an earned stewardship alternative so a lone player has a second, distinct way to reach a hopeful outcome.
@@ -17,3 +17,6 @@ Merge: e12ba035924b2484df3937db911937af9d19fe75
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (e12ba035924b2484df3937db911937af9d19fe75); original evidence retained. No duplicate implementation or rollback requested.

@@ -3,7 +3,7 @@ date: 2026-10-14
 project-target: animation-manager
 expansion-kind: screensaver animation
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Eighteen deterministic paper lanterns rise and sway in a 60-second exact loop, brighten on hover and lift on click. Reduced motion shows one static frame.
@@ -17,3 +17,6 @@ Merge: 081bbae03c1b1e8cee4f875d09e60167c64afa82
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (081bbae03c1b1e8cee4f875d09e60167c64afa82); original evidence retained. No duplicate implementation or rollback requested.

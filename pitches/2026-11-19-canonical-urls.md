@@ -3,7 +3,7 @@ date: 2026-11-19
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Live pages carried og:url but no canonical link, so /play aliases and ?game= deep links could be indexed separately; every page now declares its query-free canonical URL.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-151
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (78cb32a14a141b26691782f4e582a21904524e9c); original evidence retained. No duplicate implementation or rollback requested.
