@@ -314,6 +314,12 @@ reports any `size_vram` it is unloaded before it answers and the lane turns off.
 Not measured on Ferngrotto: reply time, memory use, and the effect on render
 time. Compare a few renders with and without it before leaving it on.
 
+`python ops/home-server/reply_check.py` takes those numbers by hand without
+switching the lane on: during a real picture it writes a made-up reply through
+the same processor-only path, then compares that picture with earlier ones of
+the same kind. It first leaves exactly one relay running, and touches none when
+there is already one.
+
 
 ### Checking the computer
 
