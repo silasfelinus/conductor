@@ -989,30 +989,34 @@ tasks:
     source_pitch: pitches/2026-11-14-shifting-desks-posthumous-affairs.md
     milestone: m5
     title: "Implement the optional Posthumous Affairs route reducer and receipt contract"
-    status: review
+    status: done
     playtest_iteration: true
     passes: 0
     stakes: reversible
     depends_on: []
-    updated: '2026-12-27T21:11:49+00:00'
-    note: |-
-      Owner-approved 2026-12-27 PT; source_pitch: pitches/2026-11-14-shifting-desks-posthumous-affairs.md. Authored design and card data: projects/shifting-desks/POSTHUMOUS-AFFAIRS.md and posthumous-affairs/route.json (contract simulation 1,152 paths). Mirror authored route data into Kind Robots; implement/test pure three-scene reducer, stable source receipt and pinned flags/aid context, harmful state/lasting burdens, deterministic outcomes and sidecar validation. No change to eleven existing base endings or dead-badge secret. Tests cover all choices, locked aids, malformed/stale/double choices, terminal replay and no mutation of the main RunState. No production route or UI advertising in this slice.
+    updated: '2026-12-27T21:45:36+00:00'
+    note: >-
+      Owner-approved 2026-12-27 PT; source_pitch: pitches/2026-11-14-shifting-desks-posthumous-affairs.md.
 
-      Kind Robots #7904 implements the authored route reducer and separate receipt and sidecar contract. Strict TypeScript and exhaustive 1,152 legal paths pass locally; hosted CI pending. No runtime UI, art, or deployment.
-    owner: worker
+      Full history: projects/shifting-desks/HISTORY.md#t-061
     claimed_by: 20261227T2109Z-posthumous-dot-29b6
     claimed_at: '2026-12-27T21:09:09Z'
   - id: t-062
     milestone: m5
     title: "Deliver original illustrations for the Posthumous Affairs scenes and outcomes"
-    status: ready
+    status: claimed
     playtest_iteration: true
     passes: 0
     stakes: reversible
     depends_on: []
-    updated: '2026-12-27T12:12:27Z'
-    note: >-
+    updated: '2026-12-27T21:45:36+00:00'
+    note: |-
       Source: projects/shifting-desks/POSTHUMOUS-AFFAIRS.md and posthumous-affairs/route.json. Audit actual existing secret ending art (ArtImage 270388 is a candidate, not verified delivery) and catalog for reuse; retain original secret. Commission only missing 3 scene / 3 outcome slots using existing approved art lane, artwork linked with job/image IDs and verified URLs, style match, visual curation. All roles illustrated; no speculative duplicates or permanent placeholders.
+
+      Audit existing standalone illustration slots, then queue only the missing authored scenes and outcomes.
+    owner: worker
+    claimed_by: 20261227T2141Z-posthumous-art-54ef
+    claimed_at: '2026-12-27T21:45:36+00:00'
   - id: t-063
     milestone: m5
     title: "Integrate Posthumous Files archive entry, choices and persistent saves"

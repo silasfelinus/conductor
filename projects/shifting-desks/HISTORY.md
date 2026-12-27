@@ -839,3 +839,13 @@ medallions and ending badges (#7095, phone fix #7098), shared save + quests (#70
 verdicts are post-gate human playtest; t-021 remains Silas's optional creative pitch
 gate.
 <!-- note:end t-048 -->
+
+## t-061 — Implement the optional Posthumous Affairs route reducer and receipt contract
+
+<!-- note:begin t-061 -->
+Owner-approved 2026-12-27 PT; source_pitch: pitches/2026-11-14-shifting-desks-posthumous-affairs.md. Authored design and card data: projects/shifting-desks/POSTHUMOUS-AFFAIRS.md and posthumous-affairs/route.json (contract simulation 1,152 paths). Mirror authored route data into Kind Robots; implement/test pure three-scene reducer, stable source receipt and pinned flags/aid context, harmful state/lasting burdens, deterministic outcomes and sidecar validation. No change to eleven existing base endings or dead-badge secret. Tests cover all choices, locked aids, malformed/stale/double choices, terminal replay and no mutation of the main RunState. No production route or UI advertising in this slice.
+
+Kind Robots #7904 implements the authored route reducer and separate receipt and sidecar contract. Strict TypeScript and exhaustive 1,152 legal paths pass locally; hosted CI pending. No runtime UI, art, or deployment.
+
+Reducer and isolated receipt contract merged as 0c8cdf95f347fdc708560beef3df0482a8184684. All four hosted checks, strict local type-check, and exhaustive traversal of 1,152 legal paths passed. Separate artwork and integration tasks remain.
+<!-- note:end t-061 -->
