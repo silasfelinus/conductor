@@ -74,13 +74,14 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Event schema, content validation and versioned fixtures"
-    status: waiting
-    owner: null
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
       Implement tested event/geometry schemas, stable IDs, signed temporal ranges and precision, BCE/CE and deep-time sorting, source/media/rights metadata, uncertainty, regional/type tags, validation, dedupe and deterministic import/export. Seed representative verified records with genuine image attribution and more-info links.
+    updated: '2026-12-27T10:17:15.067Z'
+    note: 'Dependency audit: t-001 is done (Conductor #9411/#9413 merged). Promote t-003 from waiting to ready; no implementation claim is being made by this transition.'
   - id: t-004
     milestone: m2
     title: "Map, timeline and cosmic-to-earth vertical slice"
