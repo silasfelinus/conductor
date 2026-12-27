@@ -234,3 +234,13 @@ Built and in its last full browser check, Holodeck PR 453 (worker/tablet-media).
 
 Two clicks of a stick open the tablet in that hand (Holodeck PR 450). A Media tab starts and runs music, films and slideshows with the strength of the place's effects and its screen beside them, an Effects tab has the rest, and the player stays with whoever leaves a music world (Holodeck PR 453, ed6a071). Two full browser checks green on the branch; the version joined with PRs 461 and 462 passed the ordinary checks and the tablet's headset steps by hand. Not tried in a real headset.
 <!-- note:end t-028 -->
+
+## t-026 — Resonance Studio: see what the engine hears, and tune it
+
+<!-- note:begin t-026 -->
+Holodeck branch worker/resonance-worlds-t-026-92zb7604 at de43a32abdb9dffdefa6db2a062efc159db3b799: multiple independently editable bindings, world-specific channels, bounded maximum swing, enhanced live meter and targeted reset. Six focused Node tests passed. Browser fixture extended but not run; separate Kind Robots admin entry and dedicated visual/device verification remain.
+
+Holodeck PR 466 merged at 8cd62ac15bda18f758f8d29ba4f18b1666a98904; all current PR checks green and 61 focused regression tests passed locally. Companion Kind Robots PR 7895 adds the ADMIN-only entry to the same live workbench and remains open for CI. Keep t-026 in review until the companion is merged. Physical headset and full browser regression not verified; no deployment performed.
+
+Studio implementation complete: Holodeck #463 and #466 (8cd62ac15bda18f758f8d29ba4f18b1666a98904), plus Kind Robots #7895 (3733d4cafa5cf426dcdc0debcddff0b7197da0a5). Both companion PRs merged on verified latest-head green CI; 61 focused resonance/profile/sky/layout tests passed and both branches cleaned up. Admin entry opens the existing authorized live workbench rather than a second engine; tablet and browser use one profile with independently bounded bindings, palette, undo and named saved versions. Original flash and resource caps are unchanged. Implementation acceptance is complete; deployment, broad browser regression and physical headset playtest are separate verification, and have not been claimed as completed.
+<!-- note:end t-026 -->
