@@ -18,3 +18,8 @@
   breath, guts, mouths, water, food and slime that already carry a note (t-028, Kind Robots PR 7873)
 - Silas approved all 32. The Squish Waltz is written for them, with the parents' breathing as its beat, and replaces the
   Breathing Waltz in 2D (Kind Robots PR 7876) and in the headset ward (Holodeck PR 446). A recording is with Silas
+
+## 2026-12-27
+- Silas on the Squish Waltz: "It sounds right". The final mix follows (t-025, Holodeck PR 467, Kind Robots PR 7896): crashes and
+  voices were buried under the music in the outbreak, so the music leans back for them, and everything does for a clue
+- The nine sound passes are done, which was Silas's condition for a human playtest. t-011 waits for his first play

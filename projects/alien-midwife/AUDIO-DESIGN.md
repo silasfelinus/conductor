@@ -181,8 +181,7 @@ Reusable, inside Holodeck, and meant to serve Slime City, the music-responsive w
 - **Why the waltz was scratchy** (measured, not heard): about 19 notes a second, three quarters of them under 0.3 s; more
   than a third on hissing players; bass and breath were noise forced through narrow filters; short gurgles looped with hard
   seams. The first workshop cured that with real orchestra notes under the squish, which Silas turned down.
-- **The Squish Waltz** (the score now; Silas approved all 32 workshop sounds on 2026-12-25 PT, and has yet to say what he
-  makes of the score). Three beats to a bar, played by those 32 and nobody else. The parents' breathing is the beat: the
+- **The Squish Waltz** (the score; Silas approved all 32 workshop sounds on 2026-12-25 PT and the score on 2026-12-27 PT). Three beats to a bar, played by those 32 and nobody else. The parents' breathing is the beat: the
   mother's breath is the bass note of one bar, Dennis answers in the next, and in labour two and three are hee, hee. Each
   act has its own few players; at the start of a shift they come in one at a time. Notes are whole recordings left to
   finish: about 9 a second over a shift, 3% of them under 0.3 s. A listening model chose who carries a tune and in which
