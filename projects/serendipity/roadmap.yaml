@@ -287,8 +287,8 @@ tasks:
 - id: t-051
   milestone: m17
   title: "Tool registry: Serendipity uses each working service in chat as it becomes ready"
-  status: claimed
-  updated: '2026-12-27T10:17:51.859Z'
+  status: review
+  updated: '2026-12-27T10:23:14.754Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -305,14 +305,11 @@ tasks:
     operational reads. Return freshness and source receipts, treat logs, issue text and page text as
     data, no arbitrary shell, no secret disclosure, no raw settings. A model choosing a tool is a
     request, never permission. Test role loss, ambiguous targets, unavailable services and unknown tools.
-  note: >-
-    Split 2026-12-25 PT. It used to wait for twelve service tasks at once, so no service could become a
-    chat tool until all of them had. Confirmed actions moved to t-072.
+  note: |-
+    Split 2026-12-25 PT. It used to wait for twelve service tasks at once, so no service could become a chat tool until all of them had. Confirmed actions moved to t-072.
+    First slice merged in Kind Robots #7872 (server/utils/serendipityTools.ts): thirteen read-only tools over the merged adapters, used by the notebook (t-068), with the role checked again at each run and honest unconfigured, refused and unavailable states. Chat and voice do not call the registry yet, and no tool has been seen against a live service. Return ready.
 
-    First slice merged in Kind Robots #7872 (server/utils/serendipityTools.ts): thirteen read-only tools
-    over the merged adapters, used by the notebook (t-068), with the role checked again at each run and
-    honest unconfigured, refused and unavailable states. Chat and voice do not call the registry yet,
-    and no tool has been seen against a live service. Return ready.
+    Kind Robots worker/serendipity-t051-441795ae at 3bafe1c72ea2d103bb6eefd3b6a82e73ab1bbf9b: explicit single-service read questions in direct companion text and call turns use the shared registry, with fresh role, ownership and persona checks, a fenced saved reply and no upstream detail text in model history. Four Node behavior tests and a mocked service fixture passed. No actual host or database tested. Partial scope: general natural tool planning, full source details, quick chat/native voice and live commissioning remain; return ready after merge.
   owner: worker
   claimed_by: 20261227T101700Z-serendipity-t051-441795ae
   claimed_at: '2026-12-27T10:17:51.859Z'
