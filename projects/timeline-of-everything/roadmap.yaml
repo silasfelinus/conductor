@@ -74,14 +74,17 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Event schema, content validation and versioned fixtures"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
       Implement tested event/geometry schemas, stable IDs, signed temporal ranges and precision, BCE/CE and deep-time sorting, source/media/rights metadata, uncertainty, regional/type tags, validation, dedupe and deterministic import/export. Seed representative verified records with genuine image attribution and more-info links.
-    updated: '2026-12-27T10:18:00.331Z'
-    note: 'Dependency audit: t-001 is done (Conductor #9411/#9413 merged). Promote t-003 from waiting to ready; no implementation claim is being made by this transition.'
+    updated: '2026-12-27T10:22:42.202Z'
+    note: |-
+      Dependency audit: t-001 is done (Conductor #9411/#9413 merged). Promote t-003 from waiting to ready; no implementation claim is being made by this transition.
+
+      Implemented versioned private pilot fixture (33 events), runtime JSON/geometry validation, deterministic import/export, duplicate checks and Gregorian date tests on kind_robots branch worker/timeline-of-everything-t-003-92cf, head db214e8dadcd11240a0761ac8d3455f1d5589d4f. Five local behavioral tests passed. Thirteen source-checked image-ready candidates remain eligible for internal editorial preview; no release approval. The illustrated prototype stays in place pending t-004 integration. Reviewed work will be PR-backed.
     owner: worker
     claimed_by: 20261227T101800331Z-toe-schema-92cf
     claimed_at: '2026-12-27T10:18:00.331Z'
