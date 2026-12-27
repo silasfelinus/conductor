@@ -642,7 +642,10 @@ tasks:
   - id: t-032
     milestone: m9
     title: "Fix shared listening after the host returns to a permitted track"
-    status: ready
+    status: claimed
+    owner: worker
+    claimed_by: 20261227T205537Z-resonance-worlds-t-032-en2rrtnr
+    claimed_at: '2026-12-27T20:55:37Z'
     passes: 0
     stakes: reversible
     depends_on: [t-024, t-027]
@@ -653,7 +656,7 @@ tasks:
       Isolate and measure the real media-start failure; a focused equivalent reproducer and full official
       browser regression pass on the exact fix, including the new Garden navigation. Merge eligible green
       work; document the evidence and leave physical headset testing as a separate playtest handoff.
-    updated: '2026-12-27T20:37:38Z'
+    updated: '2026-12-27T20:55:37Z'
     note: >-
       Evidenced defect in Holodeck draft #465: official browser regression run 52096503481 failed again at
       together.mjs:120. The room stayed connected, but the listener reported audio slow to start and was
