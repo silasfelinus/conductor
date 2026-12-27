@@ -223,8 +223,8 @@ tasks:
 - id: t-065
   milestone: m10
   title: Give Serendipity real texting receipts, streaming and a bounded partner picker
-  status: review
-  updated: '2026-12-22T02:23:27.062Z'
+  status: ready
+  updated: '2026-12-27T20:36:27.278Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -243,9 +243,8 @@ tasks:
     Code slices merged after exact CI: Kind Robots #7749 at 35239d319d6761d365180377406fef9f6e10b102 and Conductor #9205 at 589b47302b5aa65178e261015ecac2d7129edc19. Real Vue component fixtures passed at 390, 768 and 1440 px; real Pinia stores tested with synthetic receipts, search races and account switches; TextJob/security contracts and 37 relay tests passed. No relay install, live deployment or signed-in physical phone/Quest verification was performed. Return to ready for a separately approved relay rollout and actual private local-worker and phone acceptance.
 
     Kind Robots branch worker/serendipity-t065-messenger-719c at 735937836d34d83a9bd4394f17bf19fe74fa13a7 shares the bounded Serendipity partner picker with Messenger, preserves presets and existing thread features, adds independent named threads and older conversations, and fences stale account responses. Two pure behavior tests passed in Node using local TypeScript imports; full CI and live device acceptance pending.
-  owner: worker
-  claimed_by: 2026-12-22T0220Z-serendipity-t065-dock-719c
-  claimed_at: '2026-12-22T02:18:36.043Z'
+
+    Kind Robots #7767 merged 82dbba69f17280ef76574e07b7e2b4fcdefd1e44 at checked head 49ea5dd55fdd47a04bbc019692b9bc2f98d400a6. TypeScript, contract tests, schema parity and changed-file formatting all completed successfully; branch janitor succeeded. Shared Messenger improvements on main. Return ready for physical-phone and live worker streaming acceptance, no deployment or live verification inferred.
 - id: t-068
   milestone: m17
   title: "Actionable notebook: freeform notes become tracked actions"
@@ -517,7 +516,7 @@ tasks:
 - id: t-066
   milestone: m17
   title: "Serendipity command center with direct conversations and separate work lanes"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -535,7 +534,7 @@ tasks:
     canonical workflows. No new queue, permission or fabricated data. Verify
     desktop/mobile entry and account/role isolation; existing Operations remains
     optional and its host controls are not moved.
-  updated: '2026-12-25T02:58:02Z'
+  updated: '2026-12-27T20:36:33.923Z'
   note: |-
     Kind Robots worker/serendipity-t066-command-center-66ea at 2b73b0800af8648122caa75050cbd1cf10eb7749 makes the existing Serendipity front page a command center with directly openable owned Chat Friend threads, canonical projected projects, separate owner-scoped AGENT and HONEYDO queues, and deep links to the existing human-task editor. Explicit no-kind Todo reads still mean AGENT. No fake assignment/project-thread association or scheduling. Three focused tests and strict helper types, Vue compilation, 390px touch and 1440px browser UI with synthetic accounts, and actual H3 mock-auth/Prisma category-isolation smoke passed. No live writes or deployment tested.
 
@@ -552,9 +551,8 @@ tasks:
     Kind Robots #7766 exact d67a37ae98b71f83a291256e87e2cd4005b3fbea merged 1b780ba21db4d794805dd28f27c3953ddb1b3147 after TypeScript, format, schema, contract and GitGuardian. Companion Conductor #9218 exact 759b635f50deab06c54d4368963a55e5c2444692 merged 7cbf4667942ea5db9692aa360ccef477f77d1f3e after all 18 CI checks, including Python and CodeQL. Private exact-order Worker reports distinguish queued, started, failed, stale without automatic rerun, Worker-finished and manual completion. Synthetic H3 locking/fencing fixtures and actual browser UI at 390/768/1440 passed. Earlier project-linked conversations and work-panel code are served by the live site, verified from the actual page bundle, but signed-in production data was not accessed. No production deployment, migration or opt-in was performed. Ready not done: deploy additive app release, update all participating Workers, drain legacy selections, explicitly enable optional tracking and verify one authorized real order. Local execution and human assignment remain outside this change.
 
     Kind Robots worker/serendipity-t066-portrait-dot at dba4131e8e51e0fd2935ab22d2a4c1493350b728: owner-approved portrait-first chat with existing account-scoped saved threads, quiet offline voice, one Workspace menu and right-side settings on landscape. Original admin/work-role routes, live speech/relay permission and saved history unchanged. Three selection tests, Vue template/style compilation and a four-width local Chromium layout fixture passed. The broader legacy verification reached canonical routing then failed a stale formatting assertion in the unchanged voice catalog. Hosted CI, signed-in live functionality and physical iPad/Quest are unverified; no deployment.
-  owner: worker
-  claimed_by: 20261225T025125Z-serendipity-t066-portrait-dot-f81c
-  claimed_at: '2026-12-25T02:51:25Z'
+
+    Kind Robots #7864 merged aed181f9a9dbe4cd4d02a96fd1327fc49c0fd721 at checked head 891f1feb6f369a00d210250d289a9a0d7e8f04f2. TypeScript, contract tests, schema parity and changed-file formatting all completed successfully; branch janitor succeeded. Portrait-first chat on main. Return ready for signed-in device commissioning and the outstanding work-routing acceptance; no deployment or live verification inferred.
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"
