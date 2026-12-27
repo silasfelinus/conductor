@@ -13,6 +13,10 @@ notes_from_silas: >-
   comments. Accurate, non-north-centric/non-Eurocentric map with other projection and regional options. Scroll beginning
   of time to today, autoplay, eventual YouTube video. First outline and register the project; design and measured pilot
   precede expansion. See DESIGN-BRIEF.md. No spend or public release implied.
+  Owner direction on 2026-12-27 PT: the owner will not check facts, so agents make every assessment themselves.
+  Wikipedia is the single source of truth. Current controversies such as active border disputes are acknowledged, never
+  decided. Expect many more than 500 events: formation of each current country, border changes, famous people, animal
+  species, wars and natural disasters.
 milestones:
   - id: m1
     title: "FOUNDATION: feasibility, design and provenance"
@@ -23,7 +27,7 @@ milestones:
     weight: 25
     status: not-started
   - id: m3
-    title: "CONTENT: inclusive, reviewed world history corpus"
+    title: "CONTENT: inclusive, Wikipedia-checked world history corpus"
     weight: 30
     status: not-started
   - id: m4
@@ -112,7 +116,7 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
-      Build source-backed timeline of cosmic origins/Earth/Moon/water, plate movement and continents, major climate/disaster episodes, evolution/ecologies/branches and extinctions; date/versioned geometry samples with explicit interpolation/uncertainty; no modern coastline masquerading as ancient geography. Use appropriate source imagery and reviewed captions.
+      Build source-backed timeline of cosmic origins/Earth/Moon/water, plate movement and continents, major climate/disaster episodes, evolution/ecologies/branches and extinctions; date/versioned geometry samples with explicit interpolation/uncertainty; no modern coastline masquerading as ancient geography. Use appropriate source imagery and checked captions. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
     note: |-
       Partial delivery: 29 source-backed deep-time records, 62 canonical + two retained prototype drafts, three migrated illustrated records, dated map samples and explicit no-interpolation caveat. Twenty focused tests passed. Branch worker/timeline-of-everything-t-005-4f8c at b88a283df7253f31652f6ebec4e0e83531facb25. Remaining: individual licensed picture delivery and review, exact upstream rotation revision, pre-540 Ma reconstruction and better chronology-specific geometry where evidence exists. Return to ready after merge rather than claiming full acceptance.
 
@@ -126,17 +130,17 @@ tasks:
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
-      Curate source-backed globally distributed migration routes, societies/civilizations, state formations and dissolutions, supported historical regions and trade routes across eras. Include Indigenous and non-state histories and contested borders; mark ranges and geometry uncertainty.
+      Curate globally distributed migration routes, societies/civilizations, supported historical regions and trade routes across eras. Cover the formation of every current country, the start of each named Cliopatria territory, and major border changes. Include Indigenous and non-state histories; mark ranges and geometry uncertainty. Active territorial disputes carry a dispute line and no verdict. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
   - id: t-007
     milestone: m3
-    title: "Disasters, international conflicts, people and discoveries"
+    title: "Disasters, wars and discoveries"
     status: ready
     owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
-      Curate globally distributed significant natural disasters and international conflicts, notable births, discoveries and scientific/cultural events, mapped where evidence permits. Original one-phrase/one–two sentence factual dry-wit captions, never at victims' expense; include image rights and source links for all records.
+      Curate globally distributed significant natural disasters and wars, discoveries and scientific/cultural events, mapped where evidence permits. Original one-phrase/one–two sentence factual dry-wit captions, never at victims' expense; include image rights and source links for all records. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
   - id: t-008
     milestone: m3
     title: "Starter-corpus editorial and coverage audit"
@@ -144,9 +148,9 @@ tasks:
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-005, t-006, t-007]
+    depends_on: [t-005, t-006, t-007, t-013, t-014]
     acceptance: >-
-      Deliver approximately 300–500 validated events spanning all major eras and regions, with reviewed neutral factual summaries, short original wit, image/credit/alt/license, source support, confidence and stable IDs. Publish internal era-by-region/type gap report; perform source, date, duplicate and geography validation; document the known omissions and measured review throughput before expansion.
+      Deliver the first full set, about 5,000 validated events (stage 1 in FEASIBILITY.md, a working size and not a cap) spanning all major eras and regions, with agent-checked neutral factual summaries, short original wit, image/credit/alt/license, a Wikipedia article and revision, dispute lines where needed, confidence and stable IDs. No record waits on a human reviewer. Publish internal era-by-region/type gap report; perform source, date, duplicate and geography validation; document the known omissions and measured checking throughput before expansion.
   - id: t-009
     milestone: m4
     title: "Layers, search and personal bookmarks"
@@ -189,4 +193,24 @@ tasks:
     stakes: reversible
     depends_on: [t-008, t-009, t-010, t-011]
     acceptance: >-
-      Benchmark 300–500 and synthetic 2,000–5,000 event loads with compressed buckets, geometry simplification, visible clustering, lazy images, memory/network latency and low-end mobile. Verify full-range timeline, uncertainty, projection/region switches, source navigation, moderation, bookmark persistence, keyboard, reduced motion and phone/tablet/desktop screenshots. Record actual limits, cost and recommended expansion. Private handoff; do not infer public deployment approval.
+      Benchmark the full stage 1 set and a synthetic 20,000 event load with compressed buckets, geometry simplification, visible clustering, lazy images, memory/network latency and low-end mobile. Verify full-range timeline, uncertainty, projection/region switches, source navigation, moderation, bookmark persistence, keyboard, reduced motion and phone/tablet/desktop screenshots. Record actual limits, cost and recommended expansion. Private handoff; do not infer public deployment approval.
+  - id: t-013
+    milestone: m3
+    title: "Notable people across eras and regions"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004]
+    acceptance: >-
+      Add births, or the event a person is known for, starting from Wikipedia's level 4 people list (1,812 on 2026-12-27) and balanced by region and era rather than taken in list order. One or two original dry sentences each, never at a victim's expense, with place, date, image rights and article revision. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
+  - id: t-014
+    milestone: m3
+    title: "Animal species, origins and extinctions"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-004]
+    acceptance: >-
+      Add notable species and groups across deep time and the present, domestications and recorded extinctions, with fossil ranges stated as ranges and evolution shown as branches, not a ladder. Place, date, image rights and article revision for each. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
