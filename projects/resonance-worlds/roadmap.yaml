@@ -52,7 +52,7 @@ milestones:
   - id: m9
     title: "PHASE 9: rare events, shared visits and performance"
     weight: 6
-    status: done
+    status: in-progress
   - id: m10
     title: "PHASE 10: Resonance Studio and custom effects"
     weight: 5
@@ -642,3 +642,24 @@ tasks:
       Holodeck PR 461 (worker/party-items).
 
       Full history: projects/resonance-worlds/HISTORY.md#t-031
+  - id: t-032
+    milestone: m9
+    title: "Fix shared listening after the host returns to a permitted track"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024, t-027]
+    acceptance: >-
+      In the actual two-account desktop/emulated-headset fixture, a listener who has opted into room music
+      resumes the next authorized track after the host plays a private track, automatically and in step,
+      without revealing private media metadata, weakening permission checks, or requiring a new Play press.
+      Isolate and measure the real media-start failure; a focused equivalent reproducer and full official
+      browser regression pass on the exact fix, including the new Garden navigation. Merge eligible green
+      work; document the evidence and leave physical headset testing as a separate playtest handoff.
+    updated: '2026-12-27T20:37:38Z'
+    note: >-
+      Evidenced defect in Holodeck draft #465: official browser regression run 52096503481 failed again at
+      together.mjs:120. The room stayed connected, but the listener reported audio slow to start and was
+      about 88 seconds behind after returning from private to authorized media. The single fresh-grant retry
+      is not sufficient in the full scenario. Diagnostic details posted on #465. Do not merge draft or
+      weaken the fixture. Existing feature roadmap t-027 is independently implemented and green.
