@@ -2,3 +2,4 @@
 
 - 2026-12-26 PT: Owner-directed independent project onboarding, design brief, finite roadmap, and master issue kind_robots#7890. No software deployed.
 - 2026-12-26 PT: t-001 research pilot. Added FEASIBILITY.md and 33 sourced trial events in research/trial-events.json. No spend, no release, not yet reviewed by a historian.
+- 2026-12-27 PT: Owner decisions: Wikipedia is the single source of truth, agents do all checking, live disputes are acknowledged and not decided, many more than 500 events. All 64 atlas events rechecked (kind_robots#7907). Plan, sizes and tasks t-005 to t-008 and t-012 updated, t-013 and t-014 added.

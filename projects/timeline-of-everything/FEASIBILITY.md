@@ -4,6 +4,54 @@ Task t-001, 2026-12-27. Trial records: [research/trial-events.json](research/tri
 Everything marked *measured* was counted in this pilot. Everything marked *estimate* is a judgement.
 No money was spent, nothing was published, and no software was built.
 
+## Update, 2026-12-27: Wikipedia, agent checking, thousands of events
+
+The owner decided after reading this memo: Wikipedia is the single source, agents do every check, live disputes are shown and not decided, and the atlas needs many more than 500 events. This section replaces the review plan, the 300 to 500 size and the open decision below.
+
+**Tested on all 64 atlas events** (*measured*, kind_robots#7907)
+
+| Result | Events |
+| --- | --- |
+| Already agreed with the article | 22 |
+| Corrected to match it | 42 |
+| Carry a "Not settled" line | 24 |
+| Left for a person | 0 |
+
+- Reading the articles and correcting 64 records took about 10 minutes of agent time. At that rate 5,000 events is about 13 hours of agent time and 20,000 about 52 (*estimate*), split across as many sessions as wanted.
+- Most corrections were dates where the earlier source and Wikipedia differ, not mistakes in the earlier source.
+- Wikipedia has its own errors. One article's map position puts fossils from Yunnan in the Pacific. Two articles disagree about the date of Ulugh Beg's star catalogue. Check coordinates against the named country, and show conflicts between articles as "Not settled".
+
+**How many events**
+
+Wikipedia keeps ranked lists of its most important articles, so it can also set the order of work. Counts read on 2026-12-27:
+
+| Pool | Core list (level 4) | Longer list (level 5) |
+| --- | --- | --- |
+| People | 1,812 | 12,093 |
+| History | 622 | 2,576 |
+| Biology and health | 1,364 | 4,198 |
+
+Cliopatria adds 1,644 named territories with start and end dates, and 12,869 dated border records.
+
+| Stage | Contents | Events (*estimate*) | Data, compressed (*estimate*) | Pictures at 87 KB each (*estimate*) |
+| --- | --- | --- | --- | --- |
+| 1 | Core people and history, every current country, the start of each named territory, main species, wars and disasters | about 5,000 | 2 MB | 435 MB |
+| 2 | Longer lists, ends of territories, main border changes | about 20,000 | 8 MB | 1.7 GB |
+
+Pictures load one at a time, so nobody downloads the set. These stages are the pilot's proposal, not an owner requirement.
+
+**Things to get right**
+
+- **Balance.** Wikipedia's lists lean toward Europe and North America. Fill the grid of eras and regions first, then follow the ranking inside each cell.
+- **Border changes** come from Cliopatria shapes. The event, its date and any dispute come from Wikipedia. Its list of territorial disputes is the check for active ones.
+- **Text.** Use the facts and write the words fresh. Copied Wikipedia text carries its share-alike license.
+- **Access.** Ask Wikipedia for up to 20 article openings at a time. Wikidata's query service refused this pilot's browser. A larger import should use Wikimedia's official downloads or a properly identified client.
+- **Pictures** still need to be looked at one by one. That is the slowest step left, and an agent can do it.
+
+---
+
+The original pilot memo follows, unchanged.
+
 ## Findings
 
 1. **A 300 to 500 event start is realistic.** Data and pictures are small. Checking them is the slow part.
