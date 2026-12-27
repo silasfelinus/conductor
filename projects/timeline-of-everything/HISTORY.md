@@ -18,3 +18,11 @@ Implemented versioned private pilot fixture (33 events), runtime JSON/geometry v
 
 Kind Robots #7893 merged at 87f71f1deae6ea1fc34a76f2bd7ff7fdce27dee4 with latest head 9b2101c875d9865a14c7231b607de59e474ea422. All required CI checks completed successfully, and five behavioral tests reran green after the formatter; fixture semantic equality verified. Versioned 33-record baseline, validation and import/export delivered. No release or deployment verification implied; t-004 owns the canonical atlas integration.
 <!-- note:end t-003 -->
+
+## t-004 — Map, timeline and cosmic-to-earth vertical slice
+
+<!-- note:begin t-004 -->
+Canonical pilot atlas and time navigation implemented on worker/timeline-of-everything-t-004-e2a7 at a0a483a3cef5777ec3c6927d247d4c54ca7c8c52; 18 focused local tests passed; map assets verified in GitHub. CI and PR review pending; private preview only, deployed browser verification unavailable.
+
+Merged #7898 at 1774e49cf8dffd86e765c0d21399e83cc3f0d2f1 after all latest required checks succeeded; formatter diff reviewed and branch deleted. 38 provisional records, independent timeline/map controls, adaptive navigation, regional focus and cosmic scenes. Browser/device and full corpus verification remain t-012 and subsequent content tasks; no public release.
+<!-- note:end t-004 -->
