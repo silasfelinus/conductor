@@ -68,3 +68,25 @@ def test_a_misspelled_source_is_an_error_not_an_endless_wait():
     ledger["subjects"][1]["source_from"] = "aa"
     with pytest.raises(ValueError, match="unknown subject"):
         enq.link_chain(ledger)
+
+
+def test_a_live_run_notices_a_finished_source_and_submits_the_next_step_at_once(tmp_path, monkeypatch):
+    ledger = _ledger()
+    ledger["subjects"][0]["jobs"] = {"still": 7}
+    path = tmp_path / "CHAIN.yaml"
+    path.write_text(yaml.safe_dump(ledger, sort_keys=False))
+    posted = []
+
+    def http_json(method, url, body=None, timeout=60):
+        if method == "POST":
+            posted.append(body)
+            return 200, {"data": {"jobId": 8}}
+        return 200, {"data": {"job": {"status": "DONE", "artImageId": 11}}}
+
+    monkeypatch.setattr(enq.core, "KR_API_TOKEN", "token")
+    monkeypatch.setattr(enq.core, "http_json", http_json)
+    monkeypatch.setattr(enq, "fetch_source_image", lambda image_id: f"data:image/png;base64,{image_id}")
+    monkeypatch.setattr(enq, "contract_rules", lambda cells, live=None: [[] for _ in cells])
+
+    assert enq.main([str(path), "--live"]) == 0
+    assert [body["engine"] for body in posted] == ["kontext"]
