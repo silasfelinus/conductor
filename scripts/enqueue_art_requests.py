@@ -31,6 +31,10 @@ figure like the left one (the ImageStitch trick of Kind Robots' kontext/kombine 
 A ``wan`` or ``ltx`` lane makes image-to-video clips: ``source_image_id`` is the first frame,
 ``last_image_id`` (optional) the last, and the subject sets ``duration`` (seconds), ``loop`` and
 ``negative``; the lane sets ``fps`` and ``output_format`` (animated ``webp`` by default).
+``source_from: <subject key>`` and ``last_from: <subject key>`` name another subject of the same
+ledger instead of an image id, so a chain (still, Kontext edit, clips) can be written in one go.
+The cell waits, without failing the run, until that subject's render is DONE; its ArtImage id is
+then written into ``source_image_id`` / ``last_image_id`` and the cell submits as usual.
 ``mask_box: [l, t, r, b]`` (fractions of the composed source) makes the edit masked: only that box may
 change, and the job goes to ``/api/comfy/kontext/enqueue`` with a generated mask (white = change).
 ``entity_art: {type: facet, id: N}`` (optional ``field``, default ``imagePath``) sends the enqueue
@@ -401,6 +405,36 @@ def iter_cells(ledger, lane_filter=None, subject_filter=None):
             yield subject, lane
 
 
+CHAIN_FIELDS = (("source_from", "source_image_id"), ("last_from", "last_image_id"))
+
+
+def link_chain(ledger):
+    """Fill image ids from the finished renders that ``source_from`` / ``last_from`` name.
+
+    Returns how many ids were filled. An unknown key raises, because that cell could never submit.
+    """
+    subjects = {s.get("key"): s for s in ledger.get("subjects") or [] if isinstance(s, dict)}
+    filled = 0
+    for subject in subjects.values():
+        for name_field, id_field in CHAIN_FIELDS:
+            name = subject.get(name_field)
+            if not name or subject.get(id_field):
+                continue
+            if name not in subjects:
+                raise ValueError(f"{subject.get('key')}: {name_field} names unknown subject {name!r}")
+            for art in (subjects[name].get("art") or {}).values():
+                if str((art or {}).get("status") or "").upper() == "DONE" and art.get("art_image_id"):
+                    subject[id_field] = art["art_image_id"]
+                    filled += 1
+                    break
+    return filled
+
+
+def is_waiting(subject):
+    """True while a render this subject starts from or ends on is not finished yet."""
+    return any(subject.get(name) and not subject.get(image_id) for name, image_id in CHAIN_FIELDS)
+
+
 def split_header(text):
     """Leading comment block, kept verbatim when the ledger is rewritten."""
     lines = text.splitlines(keepends=True)
@@ -767,7 +801,13 @@ def submit(path, header, ledger, cells, post=None, fetch_source=None, live=None)
     """POST every cell that has no job id yet; write the id back after each one."""
     post = post or (lambda body: core.http_json("POST", request_url(body), body))
     fetch_source = fetch_source or fetch_source_image
+    if link_chain(ledger):
+        save_ledger(path, header, ledger)
     cells = [(subject, lane) for subject, lane in cells if not job_id_of(subject, lane["key"])]
+    waiting = sum(1 for subject, _ in cells if is_waiting(subject))
+    if waiting:
+        print(f"  {waiting} cell(s) wait for an earlier render in this ledger")
+        cells = [(subject, lane) for subject, lane in cells if not is_waiting(subject)]
     broken = contract_rules(cells, live)
     # A template-filled ledger passes the contract sentence by sentence and still describes
     # nothing: 2026-11-02, 192 Slime City cards (#6951) rendered as interchangeable faction
