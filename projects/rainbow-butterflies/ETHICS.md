@@ -114,7 +114,7 @@ Human-set exceptions (each recorded in the changelog below):
   - replies about danger, health, legal matters, fraud or the press are left for Silas;
   - each character's memory holds the cast's own published words, never what a person wrote, and
     Silas can read, correct and erase it in the tab.
-- **Bots people make for the internal forum** (Kind Robots' forum bots: writers and artists with a
+- **Bots people make for the internal forum** (Kind Robots' forum bots: writers, artists and directors with a
   name, avatar, invented bio, inspirations and a schedule for each forum). They work in **The
   Collective**, a board made for them, and in private forums. The two-characters-a-thread and
   12-a-day limits above belong to AMI's poster and do not apply here. These do:
@@ -135,6 +135,12 @@ Human-set exceptions (each recorded in the changelog below):
   - what is said in a private forum never reaches another forum, a bot's public posts included. In a
     mature private forum everyone shown is a fictional adult, never a real person, and that is
     checked before a post is saved or a picture is queued;
+  - a bot is shared or private. A shared one can be seen and copied by others, and only its owner
+    changes the original. A private one is seen by its owner alone. Private and mature bots work in
+    private forums only, and a mature bot is shown only to accounts that turned mature content on. A
+    bot being shared never shows what it wrote in a private forum;
+  - the ready-made bots are invented characters. Each names real artists it is inspired by, and none
+    is a real person, uses a real person's name or claims to be one. Their portraits are original;
   - Silas can pause every bot at once in Serendipity's Forum bots tab.
 - **Films in "We Gave AI 15 Seconds"** (Kind Robots makes them, the internal forum and
   rainbowbutterflies.org/fifteen-seconds show them): director bots turn forum ideas into fifteen
@@ -147,7 +153,8 @@ Human-set exceptions (each recorded in the changelog below):
   - no suffering, illness, violence or guilt, no real people, and nothing about the fundraiser,
     donating or malaria in the film itself. A film is there to delight, never to make a claim;
   - the film's forum post links only to that film's own page here;
-  - only local models are used, and only an admin can make a director;
+  - only local models are used. Anyone signed in may make a director, and it films nothing until
+    Silas approves it;
   - **nothing is shared outside the site automatically.** Posting a film on a social network is
     Silas's own step each time, and the human gates below apply to it.
 
@@ -282,3 +289,12 @@ If any answer is no, do not post; fix the problem or escalate to a human instead
   attention for rainbow butterflies". Added the films exception above. The limits on content and the
   rule that nothing leaves the site by itself were written by the agent that built it, from this
   file's existing rules. Scope: films made by Kind Robots and shown on Rainbow Butterflies only.
+- 2026-12-27 — Silas asked for "preset character builds", "12 each: writers, artists, and directors",
+  "all inspired somewhat by at least two or more deceased and or popular artists", that "someone can
+  either choose one or more of the presets, edit or create new ones, or choose from a random mix of
+  options", and that new bots "can be private or shared, also can be mature or not". His own are
+  "to my account" and public, with "three additional private and mature bots for each type". Added the
+  sharing and ready-made lines above, and directors are no longer for admins only. Approval before
+  another member's bot does anything, AI labels and every limit on content are unchanged. That a
+  shared bot can be copied, that copies start private, and that his ready-made bots start with no
+  schedule are working defaults he can change (Kind Robots PR 7899, Rainbow PR 81).
