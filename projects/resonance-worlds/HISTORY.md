@@ -244,3 +244,15 @@ Holodeck PR 466 merged at 8cd62ac15bda18f758f8d29ba4f18b1666a98904; all current 
 
 Studio implementation complete: Holodeck #463 and #466 (8cd62ac15bda18f758f8d29ba4f18b1666a98904), plus Kind Robots #7895 (3733d4cafa5cf426dcdc0debcddff0b7197da0a5). Both companion PRs merged on verified latest-head green CI; 61 focused resonance/profile/sky/layout tests passed and both branches cleaned up. Admin entry opens the existing authorized live workbench rather than a second engine; tablet and browser use one profile with independently bounded bindings, palette, undo and named saved versions. Original flash and resource caps are unchanged. Implementation acceptance is complete; deployment, broad browser regression and physical headset playtest are separate verification, and have not been claimed as completed.
 <!-- note:end t-026 -->
+
+## t-027 — Custom effects and new worlds without code
+
+<!-- note:begin t-027 -->
+Review bounded no-code effect composer, web and tablet editing, portable recipes, rack renderer and 66 passing focused tests. Standalone proof-world integration remains after this PR; browser and headset verification are not claimed.
+
+Holodeck #468 merged at eef1b1c5e003cf5ac3fa3a4c7372893c08398af8 on actual green latest-head client-build, bootstrap-tests, and GitGuardian; 66 focused tests passed. Composer, profile reuse and portable household recipe transfer implemented. Remaining scope: discoverable Studio proof world assembled using the recipe and verification of its entry, profile defaults and reset.
+
+Follow-up review for Constellation Garden as a new visitable world using the same Garden recipe, with entry from Places, isolated defaults/reset, a bounded reusable stage and instructions. 39 focused composer, profile, Studio and space-layout tests passed, including the existing four music worlds' zone isolation. Full CI and browser/headset verification remain separate.
+
+Holodeck #468 (eef1b1c5e003cf5ac3fa3a4c7372893c08398af8) and #469 (5d0dedfb3bb51e3a06649ffe3bc736321e812670) merged on verified green latest-head client-build, bootstrap-tests and GitGuardian. Constellation Garden is a separate visitable Studio-composed proof world, with desktop/tablet Places entry, reusable account recipe/default/reset and portable household transfer for authorized Studio users. The new stage is registered in the real world speed benchmark. 94 local focused tests passed; official CI 52167342686 passed 1849 tests (9 skipped, zero failures), plus 43 Python checks. Source in main and branch cleanup verified. Documentation explains creating, saving, transferring and visiting the proof world. This is a predefined configurable stage rather than a freeform world-layout editor. Browser regression covering the new Garden and physical headset testing have not been run; deployment was not performed here. Separate draft #465 remains blocked by the shared-listening private-to-authorized transition browser regression (52096503481); it is not represented as fixed or merged by this task. Actual regression is now tracked separately as t-032; this event may be applied without falsely retiring the active project.
+<!-- note:end t-027 -->
