@@ -499,12 +499,16 @@ tasks:
     Kind Robots worker/serendipity-t049-health-8b321c at a8980bd440b3325926d3a0eafd02dd3d1366d80d adds a transport-independent bounded Alexandria metrics snapshot normalizer covering CPU, memory, storage pools, container state/restarts/health, uptime and alarms, with explicit unknown, partial, stale and unavailable states. Drops unrecognized fields, rejects invalid timestamps, duplicate names and oversized collections. Fixture assertions wired into Command Center contract. CI pending; installed monitoring source and authorized private transport, server route and UI remain. No live host calls. Return ready after merge.
 
     Kind Robots #7605 merged c872d2ccc41a90552d1bd3e3b316cbec52c70e34 at head fa28587a9646e5eeea0a10fee5e8948d3a3d339d; 5 latest-head checks passed, one skipped. Bounded Alexandria health snapshot normalizer and fixtures on main. Installed monitoring source audit, authorized private transport, server route and UI remain; no live host calls yet. Return ready.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. Alexandria: Working, but that check covers host load and memory
+    only. Containers, storage pools and alarms still need a private source.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Implement bounded read-only adapter contracts with
     fixture CPU, memory, disk, container and outage cases. Report unavailable fields
     rather than filling zeros; installed host and credentials remain distinct from
     implementation.
-  updated: '2026-12-19T06:30:00Z'
+  updated: '2026-12-28T12:11:24Z'
 
 - id: t-050
   milestone: m13
