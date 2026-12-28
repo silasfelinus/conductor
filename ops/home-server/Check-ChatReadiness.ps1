@@ -128,6 +128,10 @@ if (-not (Test-Path -LiteralPath $LogPath)) {
         Say 'LOOK' 'reply times could not be read'
     } else {
         Say 'INFO' "replies in this log: $($timing.terminal.durable_done) delivered, $($timing.terminal.failed_attempt) failed tries, $($timing.incomplete_attempts) unfinished"
+        $queue = $timing.interactive_first_claim_wait
+        if ($queue -and $queue.samples -gt 0) {
+            Write-Host ('      interactive first claim: queue median {0} ms, p95 {1} ms ({2} samples)' -f $queue.median_ms, $queue.p95_ms, $queue.samples)
+        }
         foreach ($mode in 'cold', 'warm') {
             $row = $timing.residency.$mode
             Write-Host ('      {0} model: first word {1} ms, whole reply {2} ms (median of {3})' -f $mode, $row.executor_first_content.median_ms, $row.durable_done.median_ms, $row.durable_done.samples)

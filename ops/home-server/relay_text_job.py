@@ -102,7 +102,7 @@ def log_first_heartbeat(log, job_id, status, response, now):
 
 
 LATENCY_PHASES = frozenset({
-    "claim", "cold_load", "stream_first_content", "executor_first_content",
+    "claim", "queue_wait", "cold_load", "stream_first_content", "executor_first_content",
     "generation_complete", "durable_done", "failed_attempt", "cancelled", "expired",
 })
 
@@ -122,6 +122,17 @@ def emit_text_latency(log, job, phase, elapsed_s, residency="unknown"):
         log(f"text latency: job={job_id} attempt={attempt} phase={phase} ms={ms} residency={residency}")
     except Exception:
         pass  # diagnostic failures must not change a durable job outcome
+
+
+QUEUE_WAIT_MAX_MS = 30 * 24 * 60 * 60 * 1000
+
+
+def emit_first_claim_queue_wait(log, job):
+    """Use only the optional server-clock queue receipt, never executor time."""
+    attempt, ms = job.get("attempt"), job.get("queueWaitMs")
+    if (type(attempt) is int and attempt == 1
+            and type(ms) is int and 0 <= ms <= QUEUE_WAIT_MAX_MS):
+        emit_text_latency(log, job, "queue_wait", ms / 1000)
 
 
 def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
@@ -173,6 +184,7 @@ def run_one_text_job(*, enabled, admission, post, execute, worker_id, models,
         identity = {"id": job_id, "leaseToken": token}
         claim_received = clock()
         emit_text_latency(log, job, "claim", 0)
+        emit_first_claim_queue_wait(log, job)
 
         def timing(phase):
             emit_text_latency(log, job, phase, clock() - claim_received)
