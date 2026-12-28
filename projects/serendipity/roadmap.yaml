@@ -335,8 +335,8 @@ tasks:
 - id: t-069
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
-  status: waiting
-  updated: '2026-12-25T20:30:00Z'
+  status: ready
+  updated: '2026-12-28T03:00:51Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -350,6 +350,17 @@ tasks:
     the host confirms. An optional companion restriction can only narrow the account baseline. No new
     credential entry in the browser. Test missing, failing, slow and recovered services, role loss and
     phone, tablet and desktop layouts.
+  note: >-
+    Kind Robots #7922 merged 508fce56b0b3e6a37fa260a176e32cd067d20152, all required checks
+    green. Workspace > Connections (/admin/serendipity?panel=connections): one card per
+    service, checked for real when it opens, with the missing setting named, steps to add
+    it, last worked, and Copy results. Additive table ServiceCheck keeps the last look
+    across restarts. Tested through the real routes on a scratch database with stand-in
+    services, including refused key, nothing listening, missing settings, family and
+    ordinary accounts. Left: see it at phone, tablet and desktop width, and the owner's own
+    look at the live results. Folder scopes (t-067) show as nothing shared. Do not rebuild
+    the page or add a second list.
+  implementation_pr: 'silasfelinus/kind_robots#7922'
 - id: t-067
   milestone: m17
   title: "Authorize Serendipity folders and named repo work by account and host"
