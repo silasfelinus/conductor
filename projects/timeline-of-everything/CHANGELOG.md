@@ -7,3 +7,4 @@
 - 2026-12-27 PT: 374 famous people added to the private atlas (kind_robots#7924), 744 events in all, 48 of the people with a dispute line. t-013 stays open for the rest of Wikipedia's level 4 list and for pictures.
 - 2026-12-28 PT: 233 animal events added to the private atlas (kind_robots#7939), 977 events in all, 37 of the animals with a dispute line. t-014 stays open for pictures and more species.
 - 2026-12-28 PT: 209 wars and 168 natural disasters added to the private atlas (kind_robots#7952), 1,354 events in all, 78 of the new ones with a dispute line, with a Wars layer beside Disasters. t-007 stays open for discoveries, scientific and cultural events, and pictures.
+- 2026-12-28 PT: 275 discoveries and inventions added to the private atlas (kind_robots#7958), 1,629 events in all, 34 of the new ones with a dispute line. t-007 stays open for scientific and cultural events, and pictures.
