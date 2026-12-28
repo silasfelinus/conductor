@@ -1,7 +1,0 @@
-version: 1
-project: serendipity
-task: t-024
-operation: review
-session: 2026-12-28T121020Z-serendipity-t024-queue-timing-dot-86aa
-note: >-
-  Paired opt-in-independent instrumentation. Kind Robots e79e9c4e47bd766662e7e41bceaf8c08ed029e71 adds optional numeric queueWaitMs to won first interactive unscheduled claims from server time, excluding retries, scheduled waits and invalid clocks. Does not persist, change CAS or affect providers. Twelve focused tests plus actual isolated claim function against fake DB passed. Conductor 1d57098d437617b7c94ce407d4daa5bc9d9de9ee accepts that optional field and reports distinct first-claim wait median/p95/sample count, with old hosts omitted and no prompts, results, or auth; 61 fake relay/scheduler/report tests and PowerShell parser passed. No live wake, inference, restart or settings change. After both green merges return ready for live proof; not a pickup-speed fix itself.

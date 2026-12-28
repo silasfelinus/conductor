@@ -85,8 +85,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: claimed
-  updated: '2026-12-28T12:09:14+00:00'
+  status: review
+  updated: '2026-12-28T12:11:59+00:00'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -141,6 +141,8 @@ tasks:
     Kind Robots #7937 merged bce48f6d6a62c120321f6bfd9d58bf0ff504a28c after all required current-head checks and review clearance. Serendipity now stops waiting when the server says an unclaimed reply has missed its deadline; Text Queue labels the same state before durable worker cleanup. No lease, retry, queue policy, model settings or scheduler changes. Nine focused regressions, actual Pinia send/poll with stubbed receipts, and Vue compile passed. Normal production rollout not verified. The test reaped near art completion with zero attempts; host reply admission and actual user-facing end-to-end latency remain the next priority, so this task returns ready rather than done.
 
     Carry server-measured queue age into the existing local timing report, without changing claim eligibility, GPU policy or live services.
+
+    Paired opt-in-independent instrumentation. Kind Robots e79e9c4e47bd766662e7e41bceaf8c08ed029e71 adds optional numeric queueWaitMs to won first interactive unscheduled claims from server time, excluding retries, scheduled waits and invalid clocks. Does not persist, change CAS or affect providers. Twelve focused tests plus actual isolated claim function against fake DB passed. Conductor 1d57098d437617b7c94ce407d4daa5bc9d9de9ee accepts that optional field and reports distinct first-claim wait median/p95/sample count, with old hosts omitted and no prompts, results, or auth; 61 fake relay/scheduler/report tests and PowerShell parser passed. No live wake, inference, restart or settings change. After both green merges return ready for live proof; not a pickup-speed fix itself.
   owner: worker
   claimed_by: 2026-12-28T121020Z-serendipity-t024-queue-timing-dot-86aa
   claimed_at: '2026-12-28T12:09:14+00:00'
