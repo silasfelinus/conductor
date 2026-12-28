@@ -1,0 +1,15 @@
+version: 1
+project: holodeck
+task: t-015
+operation: needs-human
+soft_gate: true
+note: >-
+  Coloured meshes are built and merged: Kind Robots #7919 (trellis2 jobs go only to a relay that says it can
+  make them), Holodeck #473 (the TRELLIS.2 graph and tools/mesh-colour-run.mjs) and Conductor #9441 (the
+  private engine, setup and our outer-skin node). Tested on a machine with no graphics card: one rubber duck,
+  9,500 triangles, 2.6 MB, one closed piece, accepted by the Blender probe. That run was cut to 768 and 4
+  steps, and its yellow came out dark and its pupils pale, so colour quality is unproven. Not run on the
+  RTX 3060 12 GB, so whether it fits is unknown. Waits on the owner running
+  ops/home-server/mesh_colour_setup.py on Ferngrotto until it prints COLOR READY, then
+  tools/mesh-colour-run.mjs for the five-prop comparison with Meshy. Review image, catalogue approval and the
+  one-click path stay open.
