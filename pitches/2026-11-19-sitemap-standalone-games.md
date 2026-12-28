@@ -3,7 +3,7 @@ date: 2026-11-19
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Two public arcade games with their own pages and link previews were missing from sitemap.xml, so search engines were never told they exist; both are now listed.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-144
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (78cb32a14a141b26691782f4e582a21904524e9c); original evidence retained. No duplicate implementation or rollback requested.

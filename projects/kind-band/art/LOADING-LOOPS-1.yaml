@@ -1,0 +1,208 @@
+# Kind Band loading loops (three scenes), 2026-12-27 PT. Each scene is a still (A), a Kontext edit of it (B) and two
+# WAN clips (A to B, B to A), chained with source_from / last_from so each step submits once the one before is DONE.
+# Silas, 2026-12-27 PT: "I want three loops queued for anyone that doesn't have them. In general our loops have been a
+# bit complicated. Things like time and mood changes are great." So only light, weather or time of day changes.
+round: kind-band-loading-loops-1
+project_slug: kind-band
+designer: Kind Band loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Kind Band: glossy joyful cartoon concert art, rich violet, magenta, gold and teal stage light, clean
+    rounded shapes, soft bloom, square composition with one continuous full-bleed scene, eye-level camera held still.
+    Surfaces, signs and props carry plain unlettered faces.'
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry
+subjects:
+- key: kind-band-loading-empty-stage-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: House lights to showtime'
+  size: 1024x1024
+  seed: 99101
+  prompt_prose: An empty round concert stage seen straight on before a show, its wooden boards worn smooth, a single
+    polished steel triangle hanging still on a cord above the middle, heavy violet velvet curtains gathered on both
+    sides, plain warm house lights low overhead and rows of empty seats in shadow at the front.
+  jobs:
+    krea2-frames: 85336
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291505
+- key: kind-band-loading-empty-stage-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: House lights to showtime'
+  size: 1024x1024
+  seed: 99121
+  source_from: kind-band-loading-empty-stage-a
+  prompt_prose: 'Change only the lighting: the house lights are dark and the same stage glows with deep violet and
+    magenta spotlights from above, soft teal haze drifts across the boards, and the hanging steel triangle shines
+    with a bright golden rim. Keep every object, the layout, the camera, the framing and the art style exactly as
+    they are.'
+  source_image_id: 291505
+  jobs:
+    kontext-frames: 85355
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: kind-band-loading-empty-stage-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: House lights to showtime'
+  size: 640x640
+  seed: 99141
+  source_from: kind-band-loading-empty-stage-a
+  last_from: kind-band-loading-empty-stage-b
+  duration: 2
+  prompt_prose: The warm house lights fade down as violet and magenta spotlights slowly bloom from above, teal haze
+    drifts low across the boards and a golden gleam slides along the hanging triangle, which sways very slightly.
+    The camera does not move. Glossy cartoon concert animation.
+  source_image_id: 291505
+- key: kind-band-loading-empty-stage-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: House lights to showtime'
+  size: 640x640
+  seed: 99161
+  source_from: kind-band-loading-empty-stage-b
+  last_from: kind-band-loading-empty-stage-a
+  duration: 2
+  prompt_prose: The violet and magenta spotlights slowly fade, the haze thins away and warm house lights ease back
+    up over the empty stage while the triangle settles. The camera does not move. Glossy cartoon concert animation.
+  last_image_id: 291505
+- key: kind-band-loading-porch-cowbell-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Porch at sundown'
+  size: 1024x1024
+  seed: 99102
+  prompt_prose: A golden cowbell hangs from a beam on a quiet wooden farmhouse porch in late afternoon, an old wicker
+    chair with a guitar leaning on it, tall summer grass and rolling hills beyond the railing under a wide peach
+    sky, long warm shadows across the boards.
+  jobs:
+    krea2-frames: 85337
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291506
+- key: kind-band-loading-porch-cowbell-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Porch at sundown'
+  size: 1024x1024
+  seed: 99122
+  source_from: kind-band-loading-porch-cowbell-a
+  prompt_prose: 'Change only the time of day: deep blue night with a big soft moon over the same hills, fireflies
+    glowing in the grass, and one string of small amber bulbs lit along the porch beam above the golden cowbell.
+    Keep every object, the layout, the camera, the framing and the art style exactly as they are.'
+  source_image_id: 291506
+  jobs:
+    kontext-frames: 85356
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: kind-band-loading-porch-cowbell-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Porch at sundown'
+  size: 640x640
+  seed: 99142
+  source_from: kind-band-loading-porch-cowbell-a
+  last_from: kind-band-loading-porch-cowbell-b
+  duration: 2
+  prompt_prose: The peach sky deepens smoothly into blue night, the moon brightens over the hills, fireflies wake
+    in the grass and the amber bulbs along the beam glow on one after another while the cowbell sways gently. The
+    camera does not move. Glossy cartoon concert animation.
+  source_image_id: 291506
+- key: kind-band-loading-porch-cowbell-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Porch at sundown'
+  size: 640x640
+  seed: 99162
+  source_from: kind-band-loading-porch-cowbell-b
+  last_from: kind-band-loading-porch-cowbell-a
+  duration: 2
+  prompt_prose: The night sky warms smoothly back to peach late afternoon, the fireflies and bulbs fade out and
+    long golden shadows return across the porch boards while the cowbell sways gently. The camera does not move.
+    Glossy cartoon concert animation.
+  last_image_id: 291506
+- key: kind-band-loading-rehearsal-window-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Rehearsal room weather'
+  size: 1024x1024
+  seed: 99103
+  prompt_prose: A small cosy music rehearsal room with a tall window in the middle of the wall, rain running down
+    the glass and grey light over a drum kit, a pair of maracas on a stool, a tambourine on a hook and a worn patterned
+    rug, one small lamp glowing in the corner.
+  jobs:
+    krea2-frames: 85338
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291507
+- key: kind-band-loading-rehearsal-window-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Rehearsal room weather'
+  size: 1024x1024
+  seed: 99123
+  source_from: kind-band-loading-rehearsal-window-a
+  prompt_prose: 'Change only the weather and light: bright morning sunshine now pours through the same tall window,
+    a soft rainbow crosses the blue sky outside, the last drops sparkle on the glass and warm sunbeams fall over
+    the drum kit and rug. Keep every object, the layout, the camera, the framing and the art style exactly as they
+    are.'
+  source_image_id: 291507
+  jobs:
+    kontext-frames: 85357
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: kind-band-loading-rehearsal-window-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Rehearsal room weather'
+  size: 640x640
+  seed: 99143
+  source_from: kind-band-loading-rehearsal-window-a
+  last_from: kind-band-loading-rehearsal-window-b
+  duration: 2
+  prompt_prose: The rain on the window slows and stops, grey light warms into golden sunshine, sunbeams slide across
+    the drum kit and rug and a soft rainbow fades in outside the glass. The camera does not move. Glossy cartoon
+    concert animation.
+  source_image_id: 291507
+- key: kind-band-loading-rehearsal-window-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Rehearsal room weather'
+  size: 640x640
+  seed: 99163
+  source_from: kind-band-loading-rehearsal-window-b
+  last_from: kind-band-loading-rehearsal-window-a
+  duration: 2
+  prompt_prose: Clouds drift over the sun, the rainbow fades, the sunbeams dim to soft grey and rain begins to run
+    down the window again while the corner lamp glows. The camera does not move. Glossy cartoon concert animation.
+  last_image_id: 291507

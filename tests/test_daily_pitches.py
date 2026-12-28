@@ -332,3 +332,16 @@ def test_expansion_kind_is_required_and_rejects_unknown_kind(repo):
     pitches[1].pop("expansion_kind")
     write(repo, date, pitches)
     assert sum("expansion_kind must" in e for e in dp.validate(date, dp.load_docket(date))) == 2
+
+
+def test_retired_daily_pitch_queue_cannot_materialize_new_date(repo, capsys, monkeypatch):
+    date = "2026-12-27"
+    monkeypatch.setattr(dp, "pacific_today", lambda: date)
+    write(repo, date, GOOD)
+    assert dp.cmd_brief() == 0
+    assert "retired" in capsys.readouterr().out
+    assert dp.cmd_check(date) == 0
+    assert dp.cmd_materialize(date) == 1
+    with pytest.raises(ValueError, match="retired"):
+        dp.materialize(date)
+    assert not dp.pitch_file(date, "idea-0").exists()

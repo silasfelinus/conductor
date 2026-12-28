@@ -3,7 +3,7 @@ date: 2026-10-13
 project-target: shifting-desks
 expansion-kind: playable content
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Toy Division now descends into the Vault with Nutrition Studies, Cognitive Testing and the Mutation Suite, twelve encounters and seven final-exam routes. Retests, fourth-grade reveals, society orders and new memos extend the run.
@@ -19,3 +19,6 @@ Merge: 5a1c181e2085ea3db093801b26f99301ae57f8b8
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (5a1c181e2085ea3db093801b26f99301ae57f8b8); original evidence retained. No duplicate implementation or rollback requested.

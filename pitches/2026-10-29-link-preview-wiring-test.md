@@ -3,7 +3,7 @@ date: 2026-10-29
 project-target: interface-vision
 expansion-kind: test hardening
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Adds an optional path to previews plus a test failing when a previewed page does not call its preview meta.
@@ -17,3 +17,6 @@ Merge: aeb58c1a87a3a0ef68dc73bfeece7dbdefffe3a6
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (aeb58c1a87a3a0ef68dc73bfeece7dbdefffe3a6); original evidence retained. No duplicate implementation or rollback requested.

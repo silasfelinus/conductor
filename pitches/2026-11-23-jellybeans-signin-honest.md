@@ -3,7 +3,7 @@ date: 2026-11-23
 project-target: kr-arcade
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The signed-in Jellybeans page described a delightful quest; it now says to find hidden jellybeans, earn three per game, and sign in free to track them.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/kr-arcade/roadmap.yaml task t-156
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (77bb91d155562e81213e1177ed01168a64483c29); original evidence retained. No duplicate implementation or rollback requested.

@@ -3,7 +3,7 @@ date: 2026-11-12
 project-target: interface-vision
 expansion-kind: front door: link preview
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Shared Art Archive links now unfurl with a designed card showing a gallery wall of framed pictures with a star rating instead of the generic site icon.
@@ -18,3 +18,6 @@ Art URL: https://github.com/silasfelinus/kind_robots/blob/f78eb291f3c53b63fe26fa
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (f78eb291f3c53b63fe26fa3e9b2911bbffeb8fe6); original evidence retained. No duplicate implementation or rollback requested.

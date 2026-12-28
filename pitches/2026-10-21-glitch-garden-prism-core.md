@@ -3,7 +3,7 @@ date: 2026-10-21
 project-target: kr-arcade
 expansion-kind: arcade mechanic
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Blooms carry a colour and lend beams pink split, gold pierce, cyan freeze or violet homing, with a x1 to x5 patch multiplier shown in the HUD.
@@ -17,3 +17,6 @@ Merge: 878dd1c58032a82707361695d03bfd05e0dcc89e
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (878dd1c58032a82707361695d03bfd05e0dcc89e); original evidence retained. No duplicate implementation or rollback requested.

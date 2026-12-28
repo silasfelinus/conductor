@@ -3,7 +3,7 @@ date: 2026-10-16
 project-target: shifting-desks
 expansion-kind: new level encounter
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Toy Division gains its own Papers, Please shift at the Proving Grounds: a holiday Product Safety Memo, four toys to stamp SAFE or RECALL, and new epilogue variants that remember them.
@@ -19,3 +19,6 @@ Art URL: https://media.acrocatranch.com/images/shifting-desks/window/recall-desk
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (65cc9685e8015840358711259eaefcb93fdedf15); original evidence retained. No duplicate implementation or rollback requested.

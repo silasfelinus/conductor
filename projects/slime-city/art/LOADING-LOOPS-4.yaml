@@ -1,0 +1,95 @@
+# Slime City loading loops (one scene), 2026-12-27 PT. Each scene is a still (A), a Kontext edit of it (B) and two
+# WAN clips (A to B, B to A), chained with source_from / last_from so each step submits once the one before is DONE.
+# Silas, 2026-12-27 PT: "I want three loops queued for anyone that doesn't have them. In general our loops have been a
+# bit complicated. Things like time and mood changes are great." So only light, weather or time of day changes.
+# Same message: the Slime rising scene "would have been excellent if it just had a steaming grate, but a cartoon slime
+# cat ruined it." This is that street with steam and light only.
+round: slime-city-loading-loops-4
+project_slug: slime-city
+designer: Slime City loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Slime City: grimy neon-punk comic illustration, rain-slick city at night, toxic green slime accents,
+    bold inks, dramatic rim light, square framing with one continuous full-bleed scene, eye-level camera held still.
+    Surfaces, signs and props carry plain unlettered faces.'
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry, creature, face, eyes, cat, animal, character
+subjects:
+- key: slime-city-loading-steaming-grate-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The steaming grate'
+  size: 1024x1024
+  seed: 99701
+  prompt_prose: A round iron street grate set in a rain-slick asphalt street at night, thin white steam curling
+    up from its slots, wet cobbles and a curb around it, magenta and cyan neon from shut shop fronts reflected on
+    the wet ground, an empty quiet street.
+  jobs:
+    krea2-frames: 85342
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291511
+- key: slime-city-loading-steaming-grate-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The steaming grate'
+  size: 1024x1024
+  seed: 99721
+  source_from: slime-city-loading-steaming-grate-a
+  prompt_prose: 'Change only the light and steam: thick soft steam now billows from the same iron grate, lit toxic
+    green from far below, green light shines up through the slots onto the wet asphalt, and the magenta and cyan
+    neon behind has dimmed to a low glow. Keep every object, the layout, the camera, the framing and the art style
+    exactly as they are.'
+  source_image_id: 291511
+  jobs:
+    kontext-frames: 85361
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: slime-city-loading-steaming-grate-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The steaming grate'
+  size: 640x640
+  seed: 99741
+  source_from: slime-city-loading-steaming-grate-a
+  last_from: slime-city-loading-steaming-grate-b
+  duration: 2
+  prompt_prose: The thin steam slowly thickens and billows upward as a toxic green glow rises from deep below the
+    iron grate and spreads over the wet asphalt, while the neon behind dims. The camera does not move. Inked neon-punk
+    comic animation.
+  source_image_id: 291511
+- key: slime-city-loading-steaming-grate-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The steaming grate'
+  size: 640x640
+  seed: 99761
+  source_from: slime-city-loading-steaming-grate-b
+  last_from: slime-city-loading-steaming-grate-a
+  duration: 2
+  prompt_prose: The green glow sinks away below the iron grate, the billowing steam thins to a few white curls and
+    the magenta and cyan neon brightens again on the wet street. The camera does not move. Inked neon-punk comic
+    animation.
+  last_image_id: 291511

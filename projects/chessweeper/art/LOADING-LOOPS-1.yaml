@@ -1,0 +1,206 @@
+# Chessweeper loading loops (three scenes), 2026-12-27 PT. Each scene is a still (A), a Kontext edit of it (B) and two
+# WAN clips (A to B, B to A), chained with source_from / last_from so each step submits once the one before is DONE.
+# Silas, 2026-12-27 PT: "I want three loops queued for anyone that doesn't have them. In general our loops have been a
+# bit complicated. Things like time and mood changes are great." So only light, weather or time of day changes.
+round: chessweeper-loading-loops-1
+project_slug: chessweeper
+designer: Chessweeper loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Chessweeper: lavish glossy fantasy game art, jewel-bright glow, polished chess pieces, crisp sculpted
+    detail, square composition with one continuous full-bleed scene, eye-level camera held still. Surfaces, signs
+    and props carry plain unlettered faces.'
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry
+subjects:
+- key: chessweeper-loading-sugarbomb-night-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Sugarbomb Kingdom, day to night'
+  size: 1024x1024
+  seed: 99401
+  prompt_prose: A pink candy castle on fluffy cotton-candy clouds in bright daylight, swirled lollipop trees on
+    either side, a path of smooth pastel chessboard tiles leading to its closed doors, a pale rainbow in a soft
+    blue sky.
+  jobs:
+    krea2-frames: 85333
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291502
+- key: chessweeper-loading-sugarbomb-night-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Sugarbomb Kingdom, day to night'
+  size: 1024x1024
+  seed: 99421
+  source_from: chessweeper-loading-sugarbomb-night-a
+  prompt_prose: 'Change only the time of day: a deep magenta and indigo starry night over the same candy castle,
+    every window glowing warm pink, the lollipop trees lit like lanterns and the pastel tiles shimmering with fine
+    sparkles. Keep every object, the layout, the camera, the framing and the art style exactly as they are.'
+  source_image_id: 291502
+  jobs:
+    kontext-frames: 85352
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: chessweeper-loading-sugarbomb-night-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Sugarbomb Kingdom, day to night'
+  size: 640x640
+  seed: 99441
+  source_from: chessweeper-loading-sugarbomb-night-a
+  last_from: chessweeper-loading-sugarbomb-night-b
+  duration: 2
+  prompt_prose: The blue sky melts smoothly into magenta and indigo night, stars fade in, the castle windows light
+    up warm pink one after another and the lollipop trees begin to glow like lanterns. The camera does not move.
+    Glossy fantasy game animation.
+  source_image_id: 291502
+- key: chessweeper-loading-sugarbomb-night-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Sugarbomb Kingdom, day to night'
+  size: 640x640
+  seed: 99461
+  source_from: chessweeper-loading-sugarbomb-night-b
+  last_from: chessweeper-loading-sugarbomb-night-a
+  duration: 2
+  prompt_prose: The stars fade, the night sky brightens smoothly to soft blue day, the windows and lollipop trees
+    stop glowing and the pale rainbow returns over the clouds. The camera does not move. Glossy fantasy game animation.
+  last_image_id: 291502
+- key: chessweeper-loading-ashen-embers-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Ashen Checkmate, embers'
+  size: 1024x1024
+  seed: 99402
+  prompt_prose: A single black iron chess king stands on a cracked stone chessboard inside a ruined gothic cathedral,
+    cold grey light through a tall broken window behind it, drifting ash, a cold fire bowl on each side, everything
+    ash grey and charcoal.
+  jobs:
+    krea2-frames: 85334
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291503
+- key: chessweeper-loading-ashen-embers-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Ashen Checkmate, embers'
+  size: 1024x1024
+  seed: 99422
+  source_from: chessweeper-loading-ashen-embers-a
+  prompt_prose: 'Change only the light: both fire bowls now burn with low orange flame, glowing embers float through
+    the air, the cracks in the stone board shine molten orange and the black iron king has a hot orange rim of light.
+    Keep every object, the layout, the camera, the framing and the art style exactly as they are.'
+  source_image_id: 291503
+  jobs:
+    kontext-frames: 85353
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: chessweeper-loading-ashen-embers-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Ashen Checkmate, embers'
+  size: 640x640
+  seed: 99442
+  source_from: chessweeper-loading-ashen-embers-a
+  last_from: chessweeper-loading-ashen-embers-b
+  duration: 2
+  prompt_prose: Low orange flames catch in the two fire bowls, molten light creeps along the cracks in the stone
+    board, embers drift upward and a warm orange rim grows along the edge of the black iron king. The camera does
+    not move. Glossy fantasy game animation.
+  source_image_id: 291503
+- key: chessweeper-loading-ashen-embers-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Ashen Checkmate, embers'
+  size: 640x640
+  seed: 99462
+  source_from: chessweeper-loading-ashen-embers-b
+  last_from: chessweeper-loading-ashen-embers-a
+  duration: 2
+  prompt_prose: The flames sink and go out, the molten light drains from the cracks, the embers fade into drifting
+    grey ash and cold light from the window settles over the king. The camera does not move. Glossy fantasy game
+    animation.
+  last_image_id: 291503
+- key: chessweeper-loading-jackpot-lights-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Jackpot Apocalypse, lights up'
+  size: 1024x1024
+  seed: 99403
+  prompt_prose: A chrome chess knight stands in the centre of a dark casino floor on a black glass chessboard, tall
+    curved arches of round bulbs behind it all switched off, faint violet light on the chrome and soft reflections
+    in the glass.
+  jobs:
+    krea2-frames: 85335
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291504
+- key: chessweeper-loading-jackpot-lights-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Jackpot Apocalypse, lights up'
+  size: 1024x1024
+  seed: 99423
+  source_from: chessweeper-loading-jackpot-lights-a
+  prompt_prose: 'Change only the lighting: every round bulb on the arches is lit gold and hot pink, bright neon
+    violet fills the room, and the chrome knight and the glass board carry brilliant reflections of the lights.
+    Keep every object, the layout, the camera, the framing and the art style exactly as they are.'
+  source_image_id: 291504
+  jobs:
+    kontext-frames: 85354
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: chessweeper-loading-jackpot-lights-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Jackpot Apocalypse, lights up'
+  size: 640x640
+  seed: 99443
+  source_from: chessweeper-loading-jackpot-lights-a
+  last_from: chessweeper-loading-jackpot-lights-b
+  duration: 2
+  prompt_prose: The bulbs on the arches light up in a smooth wave from the bottom to the top, gold and hot pink,
+    and bright reflections sweep across the chrome knight and the black glass board. The camera does not move. Glossy
+    fantasy game animation.
+  source_image_id: 291504
+- key: chessweeper-loading-jackpot-lights-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Jackpot Apocalypse, lights up'
+  size: 640x640
+  seed: 99463
+  source_from: chessweeper-loading-jackpot-lights-b
+  last_from: chessweeper-loading-jackpot-lights-a
+  duration: 2
+  prompt_prose: The bulbs go dark in a smooth wave from the top to the bottom, the neon fades and faint violet light
+    rests on the chrome knight. The camera does not move. Glossy fantasy game animation.
+  last_image_id: 291504

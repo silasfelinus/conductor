@@ -409,7 +409,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -433,8 +433,10 @@ tasks:
       beside 36 screens; six full-size models stay under it (149k, 63 draws in the heaviest
       museum view, counted, not measured). Left: owner approvals, then tuning on the real
       models; still open here: budget class on the request, paint, review render.
-    updated: '2026-12-24T01:07:08Z'
+    updated: '2026-12-28T01:33:19Z'
     owner: worker
+    claimed_by: 2026-12-28T01-31-mesh-colour-trellis-7f3c
+    claimed_at: '2026-12-28T01:33:19Z'
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
@@ -942,8 +944,15 @@ tasks:
       page had just done, three new steps separate pictures from videos. That these two were
       the cause on the headset is inferred; a third owner run at 72 Hz tells. Remaining t-032
       scope: that run, sharing, asset catalog, physical headset pass.
-    updated: '2026-12-24T02:34:15Z'
-    implementation_pr: 'silasfelinus/holodeck#360'
+
+      2026-12-26: folder picker is a poster wall on the gallery tablet and desktop panel
+      (owner request 12:04Z). holodeck#462 merged as bda7a62. Mature folders follow the
+      switch, every category on one page, only libraries that fit slideshow or videos, over
+      4,000 pictures now play in daily samples. Full browser tour green on 8fbc79b (run
+      51959882127). Untested: physical Quest 2, real folders. Leftover: throwaway branch
+      quick/folder-wall-check in holodeck can be deleted. Next: Phase 6.
+    updated: '2026-12-26T17:07:34Z'
+    implementation_pr: 'silasfelinus/holodeck#462'
 
   - id: t-033
     milestone: m7
@@ -3034,3 +3043,39 @@ tasks:
       defaults, which waits for Silas.
     owner: worker
     updated: '2026-12-23T11:21:39Z'
+
+  - id: t-163
+    milestone: m7
+    title: "Watch ordinary photos and movies in live 3D from Ferngrotto"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Browse the existing private Holodeck media catalog and open an eligible 2D image or movie.
+      Toggle Live 3D from the player on the tablet or desktop, without exporting a copy first.
+      Ferngrotto estimates depth and produces a stereo pair for the existing Quest cinema;
+      the browser has a clear flat fallback. Keep the original sound, captions and playback position
+      when switching modes, pause or seek. Already-stereo items use standard playback.
+      Keep the source and derived frames private, and stop compute on sign-out, loss of access, seek,
+      item change or close. Show when 3D is preparing, unavailable or the host is busy; let 2D
+      keep playing. Validate isolated authorized playback plus guest, different-account, private
+      and mature restrictions. Report startup, sustained 24 fps, audio sync and concurrent Art
+      Queue impact with synthetic fixtures, and distinguish Quest emulation from physical tests.
+    note: >-
+      Direct owner follow-up, 2026-12-26 PT: "Can we do an actual 2d to 3D player where we live
+      convert from ferngrotto? That would save all these steps. Video and image browsing?"
+      Build on the existing per-eye stereo cinema (t-030, software merged) and authorized media
+      range-streaming path. Separate from Video Gen file exports (#7885) and the optional
+      handoff shortcut (#460); do not duplicate the catalog, queue or playback controls.
+      First ship a photo vertical slice (one ephemeral stereo pair, no disk output), then a
+      bounded seekable movie session, one host slot with the shared GPU admission policy.
+      No cloud inference, third-party streams, publishing or permission broadening.
+      Synthetic preflight on Ferngrotto RTX 3060: pinned Depth Anything V2 Small FP16 ran
+      40.8 depth-only frames/s at 518 square. Full GPU warp/encode prototype produced
+      all 144 H.264 frames and 282 AAC packets at 1280x360, but took 9.20 seconds
+      for a six-second fixture (15.7 frames/s; first video fragment 4.94 seconds).
+      Photo synthesized visibly different left and right images. These are not authenticated
+      player, long-duration, contention or headset tests. For sustained video, profile
+      mux/startup and test lower-rate depth with cut-aware reuse while keeping video cadence.
+    updated: '2026-12-27T07:14:52Z'

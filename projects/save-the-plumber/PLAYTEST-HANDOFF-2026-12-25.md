@@ -26,6 +26,7 @@ A script made these runs with real presses, so they are the fastest clean pace. 
 ## Fixed during the final checks
 
 - kind_robots#7868: after some secrets the map had no press for a road, which cut off Worlds 1 and 2 from 2-4 and the main road at 3-3.
+- 2026-12-27: the Ballast Boots and the Bellows have painted pictures in place of the words IRON and GLIDE (t-109, kind_robots#7913 and #7914).
 - kind_robots#7869: the save lost or misfiled some Gears and Pearls, so 100% and the best ending could not be reached. Old saves carry over.
 
 ## Look at these first
@@ -37,7 +38,6 @@ A script made these runs with real presses, so they are the fastest clean pace. 
 
 ## Known and left as they are
 
-- The Ballast Boots and the Bellows show a glowing IRON or GLIDE label because neither ever had a painted picture.
 - On phones and tablets the close and full-screen buttons cover the start of the course name.
 - A world's no-deaths achievement counts within one sitting; a reload between courses starts its count again.
 - The title page still counts the original 32 stages, not all 61 courses.

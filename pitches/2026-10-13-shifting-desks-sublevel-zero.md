@@ -3,7 +3,7 @@ date: 2026-10-13
 project-target: shifting-desks
 expansion-kind: playable content
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The Vault now reaches the Boardroom Antechamber, Founder’s Office and Server Room Zero, with twelve encounters and eight Board routes. Personnel File ending stamps and conditional Successor thaw complete the five-floor run.
@@ -19,3 +19,6 @@ Merge: fe55977b4b3c1a88713dcf355310eb4cf2723bde
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (fe55977b4b3c1a88713dcf355310eb4cf2723bde); original evidence retained. No duplicate implementation or rollback requested.

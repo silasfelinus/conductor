@@ -3,7 +3,7 @@ date: 2026-10-25
 project-target: crystal-street
 expansion-kind: game feature
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Adds synthesised sound effects to Crystal Street so actions and day beats have audio feedback without shipping audio files.
@@ -17,3 +17,6 @@ Merge: ac6dd4aae917ffb2559df0cabc0ac0257b39ebb2
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (ac6dd4aae917ffb2559df0cabc0ac0257b39ebb2); original evidence retained. No duplicate implementation or rollback requested.

@@ -3,7 +3,7 @@ date: 2026-11-19
 project-target: dead-air
 expansion-kind: quality
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The lettering guard that keeps fake text out of stills now also rejects text, caption and subtitle words in motion prompts, after a GPU clip baked fake subtitles into a film.
@@ -18,3 +18,6 @@ Canonical roadmap: projects/dead-air/roadmap.yaml task t-010
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (ee47c246decc3b86fe068a08702d0a9564b17942); original evidence retained. No duplicate implementation or rollback requested.

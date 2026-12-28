@@ -3,7 +3,7 @@ date: 2026-11-10
 project-target: slime-city
 expansion-kind: front door: link preview
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Shared Slime City links now unfurl with a code-drawn title card of the skyline and three slime crews instead of the site icon.
@@ -18,3 +18,6 @@ Art URL: https://github.com/silasfelinus/kind_robots/blob/08afc1156d68e957e29d95
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (08afc1156d68e957e29d958d98a4a0684fbc0de2); original evidence retained. No duplicate implementation or rollback requested.

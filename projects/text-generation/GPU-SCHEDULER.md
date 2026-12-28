@@ -278,6 +278,25 @@ the call may be admitted again. Local request files do not hold art, so they
 keep the shorter bound above. Not yet measured on Ferngrotto.
 
 
+### Art delay after a companion's text (2026-12-27)
+
+Silas asked for an optional wait, five minutes by default, between a companion's
+text and art taking the GPU back. Kind Robots owns it, and the relay needs no
+new code: while the wait runs, the site's art claim hands out nothing
+(`heldFor: art-delay`) and the TextJob summary carries the same conversation hint
+a live call sends, renewed on every poll and never more than 30 seconds ahead.
+The scheduler therefore keeps the model loaded as it does for a call, with the
+same 30-minute cap per stretch, and does its usual verified release when the
+hint stops.
+
+- A text sent during the wait starts it again. Protect art, Unpause art and the
+  Off choice on the art queue page end it. The art queue's own pause still holds
+  both lanes and is never changed.
+- The hint names another model as soon as someone texts a companion who uses it,
+  and stops for background text due within ten minutes.
+- Checked with this scheduler against a test copy of the site, not on Ferngrotto.
+
+
 ### Replies that survive interruptions (2026-12-25)
 
 The site replaces itself after every merge, so a worker request can get no
@@ -313,6 +332,12 @@ reports any `size_vram` it is unloaded before it answers and the lane turns off.
 
 Not measured on Ferngrotto: reply time, memory use, and the effect on render
 time. Compare a few renders with and without it before leaving it on.
+
+`python ops/home-server/reply_check.py` takes those numbers by hand without
+switching the lane on: during a real picture it writes a made-up reply through
+the same processor-only path, then compares that picture with earlier ones of
+the same kind. It first leaves exactly one relay running, and touches none when
+there is already one.
 
 
 ### Checking the computer

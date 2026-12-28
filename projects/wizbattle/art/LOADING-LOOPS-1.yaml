@@ -1,0 +1,206 @@
+# WizBattle loading loops (three scenes), 2026-12-27 PT. Each scene is a still (A), a Kontext edit of it (B) and two
+# WAN clips (A to B, B to A), chained with source_from / last_from so each step submits once the one before is DONE.
+# Silas, 2026-12-27 PT: "I want three loops queued for anyone that doesn't have them. In general our loops have been a
+# bit complicated. Things like time and mood changes are great." So only light, weather or time of day changes.
+round: wizbattle-loading-loops-1
+project_slug: wizbattle
+designer: WizBattle loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'WizBattle: bold inked cel-shaded cartoon arena, purple-grey stone brick, acid green slime, hot orange
+    and magenta accents, chunky black outlines, square composition with one continuous full-bleed scene, eye-level
+    camera held still. Surfaces, signs and props carry plain unlettered faces.'
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry
+subjects:
+- key: wizbattle-loading-arena-torches-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The arena wakes'
+  size: 1024x1024
+  seed: 99301
+  prompt_prose: An empty stone brick labyrinth arena at night seen straight down its central corridor, purple-grey
+    walls with thin streaks of dried green slime, big round floodlights along the tops of the walls all dark, a
+    flagstone floor with a shallow puddle, cool blue moonlight.
+  jobs:
+    krea2-frames: 85343
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291512
+- key: wizbattle-loading-arena-torches-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The arena wakes'
+  size: 1024x1024
+  seed: 99321
+  source_from: wizbattle-loading-arena-torches-a
+  prompt_prose: 'Change only the lighting: every floodlight along the walls now blazes hot orange and magenta, the
+    slime streaks glow acid green, and coloured light and long shadows stretch over the same flagstones and puddle.
+    Keep every object, the layout, the camera, the framing and the art style exactly as they are.'
+  source_image_id: 291512
+  jobs:
+    kontext-frames: 85362
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: wizbattle-loading-arena-torches-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The arena wakes'
+  size: 640x640
+  seed: 99341
+  source_from: wizbattle-loading-arena-torches-a
+  last_from: wizbattle-loading-arena-torches-b
+  duration: 2
+  prompt_prose: The floodlights along the walls warm up pair by pair from the far end, orange and magenta light
+    spreads over the flagstones, and the slime streaks brighten to glowing acid green. The camera does not move.
+    Inked cel-shaded cartoon animation.
+  source_image_id: 291512
+- key: wizbattle-loading-arena-torches-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The arena wakes'
+  size: 640x640
+  seed: 99361
+  source_from: wizbattle-loading-arena-torches-b
+  last_from: wizbattle-loading-arena-torches-a
+  duration: 2
+  prompt_prose: The floodlights dim pair by pair, the slime glow fades to dark streaks and cool blue moonlight settles
+    over the empty flagstones. The camera does not move. Inked cel-shaded cartoon animation.
+  last_image_id: 291512
+- key: wizbattle-loading-sewer-pool-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The green pool'
+  size: 1024x1024
+  seed: 99302
+  prompt_prose: A round stone basin of still dark water sits in the middle of an old brick sewer chamber, a curved
+    ceiling above, four pipes in the wall behind it with thin trickles of green, faint grey light from a grating
+    overhead.
+  jobs:
+    krea2-frames: 85344
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291513
+- key: wizbattle-loading-sewer-pool-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The green pool'
+  size: 1024x1024
+  seed: 99322
+  source_from: wizbattle-loading-sewer-pool-a
+  prompt_prose: 'Change only the glow: the basin is now full of luminous acid green slime light, soft green ripples
+    of light play over the curved brick ceiling, and fine glowing mist hangs just above the surface. Keep every
+    object, the layout, the camera, the framing and the art style exactly as they are.'
+  source_image_id: 291513
+  jobs:
+    kontext-frames: 85363
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: wizbattle-loading-sewer-pool-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The green pool'
+  size: 640x640
+  seed: 99342
+  source_from: wizbattle-loading-sewer-pool-a
+  last_from: wizbattle-loading-sewer-pool-b
+  duration: 2
+  prompt_prose: A soft acid green glow grows from deep inside the dark basin until the whole pool shines, rippling
+    light spreads across the brick ceiling and fine mist rises from the surface. The camera does not move. Inked
+    cel-shaded cartoon animation.
+  source_image_id: 291513
+- key: wizbattle-loading-sewer-pool-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The green pool'
+  size: 640x640
+  seed: 99362
+  source_from: wizbattle-loading-sewer-pool-b
+  last_from: wizbattle-loading-sewer-pool-a
+  duration: 2
+  prompt_prose: The mist thins, the rippling light on the ceiling fades and the glow sinks back down until the basin
+    holds still dark water again. The camera does not move. Inked cel-shaded cartoon animation.
+  last_image_id: 291513
+- key: wizbattle-loading-rooftop-storm-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Rooftop weather'
+  size: 1024x1024
+  seed: 99303
+  prompt_prose: A flat city rooftop arena at dusk, low purple brick walls around a wide wet floor, a round water
+    tower in the centre background, distant crooked buildings with small lit windows, a calm orange and violet sky
+    with slow clouds.
+  jobs:
+    krea2-frames: 85345
+  art:
+    krea2-frames:
+      status: DONE
+      art_image_id: 291514
+- key: wizbattle-loading-rooftop-storm-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Rooftop weather'
+  size: 1024x1024
+  seed: 99323
+  source_from: wizbattle-loading-rooftop-storm-a
+  prompt_prose: 'Change only the weather: heavy dark storm clouds with an acid green glow inside them now cover
+    the sky over the same rooftop, rain falls in long inked lines, the water tower is edged with green light and
+    puddles shine on the floor. Keep every object, the layout, the camera, the framing and the art style exactly
+    as they are.'
+  source_image_id: 291514
+  jobs:
+    kontext-frames: 85364
+  art:
+    kontext-frames:
+      status: PENDING
+      art_image_id: null
+- key: wizbattle-loading-rooftop-storm-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Rooftop weather'
+  size: 640x640
+  seed: 99343
+  source_from: wizbattle-loading-rooftop-storm-a
+  last_from: wizbattle-loading-rooftop-storm-b
+  duration: 2
+  prompt_prose: Dark clouds roll in over the orange sky, an acid green glow swells inside them, rain starts to fall
+    in long lines and puddles brighten across the rooftop floor. The camera does not move. Inked cel-shaded cartoon
+    animation.
+  source_image_id: 291514
+- key: wizbattle-loading-rooftop-storm-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Rooftop weather'
+  size: 640x640
+  seed: 99363
+  source_from: wizbattle-loading-rooftop-storm-b
+  last_from: wizbattle-loading-rooftop-storm-a
+  duration: 2
+  prompt_prose: The rain thins and stops, the storm clouds break apart and drift off, the green glow fades and the
+    calm orange and violet dusk returns over the rooftop. The camera does not move. Inked cel-shaded cartoon animation.
+  last_image_id: 291514

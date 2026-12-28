@@ -278,3 +278,24 @@ def test_historical_review_survives_when_roadmap_task_note_is_archived(repo, mon
     assert result["missing"] is False
     assert len(result["entries"]) == 5
     assert result["entries"][0]["roadmap_task"] == "t-101"
+
+
+def test_retired_daily_delivery_queue_cannot_materialize_new_date(repo, capsys, monkeypatch):
+    date = "2026-12-27"
+    data = docket(repo, date)
+    with pytest.raises(ValueError, match="retired"):
+        dd.materialize(date, data)
+    for action, expected in (("brief", 0), ("check", 0), ("materialize", 1)):
+        monkeypatch.setattr(sys, "argv", ["daily_project_deliveries.py", "--date", date, "--" + action])
+        assert dd.main() == expected
+        assert "retired" in capsys.readouterr().out
+    assert not dd.record_path(date, "chapter-0").exists()
+
+
+def test_archived_delivery_is_not_rollback_or_modification_work(repo):
+    data = docket(repo)
+    dd.materialize("2026-10-13", data)
+    path = dd.record_path("2026-10-13", "chapter-0")
+    path.write_text(path.read_text().replace("status: awaiting-silas", "status: archived"))
+    assert dd.feedback() == []
+    assert dd.payload("2026-10-13")["entries"][0]["decision"] == "archived"

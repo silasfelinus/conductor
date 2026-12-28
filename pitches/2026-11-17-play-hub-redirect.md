@@ -3,7 +3,7 @@ date: 2026-11-17
 project-target: kr-arcade
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Typing kindrobots.org/play or /games showed a bare Page not found panel; both now redirect to the arcade hall.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/kr-arcade/roadmap.yaml task t-169
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (7a2aca97524bb0672292f3ae6d23d68a050d8b56); original evidence retained. No duplicate implementation or rollback requested.

@@ -223,8 +223,8 @@ tasks:
 - id: t-065
   milestone: m10
   title: Give Serendipity real texting receipts, streaming and a bounded partner picker
-  status: review
-  updated: '2026-12-22T02:23:27.062Z'
+  status: ready
+  updated: '2026-12-27T20:36:27.278Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -243,14 +243,13 @@ tasks:
     Code slices merged after exact CI: Kind Robots #7749 at 35239d319d6761d365180377406fef9f6e10b102 and Conductor #9205 at 589b47302b5aa65178e261015ecac2d7129edc19. Real Vue component fixtures passed at 390, 768 and 1440 px; real Pinia stores tested with synthetic receipts, search races and account switches; TextJob/security contracts and 37 relay tests passed. No relay install, live deployment or signed-in physical phone/Quest verification was performed. Return to ready for a separately approved relay rollout and actual private local-worker and phone acceptance.
 
     Kind Robots branch worker/serendipity-t065-messenger-719c at 735937836d34d83a9bd4394f17bf19fe74fa13a7 shares the bounded Serendipity partner picker with Messenger, preserves presets and existing thread features, adds independent named threads and older conversations, and fences stale account responses. Two pure behavior tests passed in Node using local TypeScript imports; full CI and live device acceptance pending.
-  owner: worker
-  claimed_by: 2026-12-22T0220Z-serendipity-t065-dock-719c
-  claimed_at: '2026-12-22T02:18:36.043Z'
+
+    Kind Robots #7767 merged 82dbba69f17280ef76574e07b7e2b4fcdefd1e44 at checked head 49ea5dd55fdd47a04bbc019692b9bc2f98d400a6. TypeScript, contract tests, schema parity and changed-file formatting all completed successfully; branch janitor succeeded. Shared Messenger improvements on main. Return ready for physical-phone and live worker streaming acceptance, no deployment or live verification inferred.
 - id: t-068
   milestone: m17
   title: "Actionable notebook: freeform notes become tracked actions"
   status: ready
-  updated: '2026-12-25T20:40:43Z'
+  updated: '2026-12-28T01:08:59.258Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -269,26 +268,17 @@ tasks:
     Test ten mixed notes, a restart part-way, a missing connection, duplicate submits, role loss and
     hostile text in notes and tool results. Report separately what was seen working on the live site and
     what only passed tests.
-  owner: worker
-  note: >-
-    Kind Robots #7872 merged ff2a929e1ae2b97115c62ec87d6dbe2d48772b3c with TypeScript,
-    Contract verifiers, verify, Changed-file Prettier and GitGuardian green. Additive
-    migration 20261225200000_serendipity_notebook. First working notebook on the Command
-    Center: freeform notes planned by a local TextJob into read-only tools, drafts, the
-    owner's own tasks, AGENT work orders, questions or named missing access. Seen working on
-    a scratch database through the real routes with Qwen3 8B: ten mixed notes, a server stop
-    part-way, a missing then connected service, duplicate submits, role and account
-    isolation, and the component at 390, 768 and 1440 px. Service replies there were stand-
-    ins. Not seen yet: signed-in use on the live site, the home worker sorting a real note,
-    real service connections, and a dispatched order picked up by a Worker. Still to build
-    from the acceptance: attachments and voice notes as input, reviewed memories in
-    planning, and links from a note to a project conversation. Partial scope, return ready.
-  implementation_pr: 'silasfelinus/kind_robots#7872'
+  note: |-
+    Kind Robots #7872 merged ff2a929e1ae2b97115c62ec87d6dbe2d48772b3c with TypeScript, Contract verifiers, verify, Changed-file Prettier and GitGuardian green. Additive migration 20261225200000_serendipity_notebook. First working notebook on the Command Center: freeform notes planned by a local TextJob into read-only tools, drafts, the owner's own tasks, AGENT work orders, questions or named missing access. Seen working on a scratch database through the real routes with Qwen3 8B: ten mixed notes, a server stop part-way, a missing then connected service, duplicate submits, role and account isolation, and the component at 390, 768 and 1440 px. Service replies there were stand- ins. Not seen yet: signed-in use on the live site, the home worker sorting a real note, real service connections, and a dispatched order picked up by a Worker. Still to build from the acceptance: attachments and voice notes as input, reviewed memories in planning, and links from a note to a project conversation. Partial scope, return ready.
+
+    Kind Robots worker/serendipity-t068-voice-5b29d209 at 5b29d2098ebd80195e44ef1e1b7466dc6d8862f8: explicit Add text to notebook button on owned Holodeck voice conversations; server resolves the original signed-in administrator transcript with companion maturity, original client-ID/thread identity, and stable private deduplication. Copies no pictures or assistant messages and forces allowDelegate false; uses existing durable note runner and preserves conversation. Eleven Node notebook tests and mocked voice-source ownership, role, maturity, identity and retry checks passed. No actual database, device, deployment or live voice import tested. Partial scope, return ready after merge for attachment/memory/project linkage and live commissioning.
+
+    Kind Robots #7903 merged 939c4a1516499c5b3874fe21ec214e391730a838 at checked head 6493ed0919711339ade7deb8b7f079769e0a13f5. All TypeScript, contract, schema parity and changed-file formatting workflows passed and branch janitor succeeded. Explicit saved voice transcript import on main; no production device or database commissioning. Return ready for reviewed memory, project linkage and attachments.
 - id: t-051
   milestone: m17
   title: "Tool registry: Serendipity uses each working service in chat as it becomes ready"
-  status: ready
-  updated: '2026-12-25T20:30:00Z'
+  status: review
+  updated: '2026-12-28T01:12:26.611Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -305,14 +295,26 @@ tasks:
     operational reads. Return freshness and source receipts, treat logs, issue text and page text as
     data, no arbitrary shell, no secret disclosure, no raw settings. A model choosing a tool is a
     request, never permission. Test role loss, ambiguous targets, unavailable services and unknown tools.
-  note: >-
-    Split 2026-12-25 PT. It used to wait for twelve service tasks at once, so no service could become a
-    chat tool until all of them had. Confirmed actions moved to t-072.
+  note: |-
+    Split 2026-12-25 PT. It used to wait for twelve service tasks at once, so no service could become a chat tool until all of them had. Confirmed actions moved to t-072.
+    First slice merged in Kind Robots #7872 (server/utils/serendipityTools.ts): thirteen read-only tools over the merged adapters, used by the notebook (t-068), with the role checked again at each run and honest unconfigured, refused and unavailable states. Chat and voice do not call the registry yet, and no tool has been seen against a live service. Return ready.
 
-    First slice merged in Kind Robots #7872 (server/utils/serendipityTools.ts): thirteen read-only tools
-    over the merged adapters, used by the notebook (t-068), with the role checked again at each run and
-    honest unconfigured, refused and unavailable states. Chat and voice do not call the registry yet,
-    and no tool has been seen against a live service. Return ready.
+    Kind Robots worker/serendipity-t051-441795ae at 3bafe1c72ea2d103bb6eefd3b6a82e73ab1bbf9b: explicit single-service read questions in direct companion text and call turns use the shared registry, with fresh role, ownership and persona checks, a fenced saved reply and no upstream detail text in model history. Four Node behavior tests and a mocked service fixture passed. No actual host or database tested. Partial scope: general natural tool planning, full source details, quick chat/native voice and live commissioning remain; return ready after merge.
+
+    Kind Robots #7894 merged 9eceff6ce416040697394ff812bc0123d59de5c8 at checked head e9b419a1704709609ff8a4908779e1f67b171d69: TypeScript, schema parity, changed-file formatting and contract tests all completed successfully; branch janitor succeeded. Partial conversational read tools only; return ready for expanded routing, source receipts and commissioning. No live service or deployment claim.
+
+    Kind Robots worker/serendipity-t051-health-06d11657 at fb71e211ee386a9f6eb01096365dfc9194d6d0b6 exposes the thirteen registered read tools' role, input, configuration presence and bounded account/role-scoped health receipts, with explicit named probes, cooldown, deduplication, staleness and no credential values or upstream contents. Four Node tests and a synthetic registry fixture passed. CI and actual private host commissioning remain. Health receipts are process-local; no UI, general planning or native quick-chat routing yet. Partial scope; return ready after merge.
+
+    Kind Robots #7897 merged f147e467d2f28bd3c51d41f75d775dc9e7dd10f6 at checked head 46cd3def6fa289116e84f7f549bb3d26c68ae880; TypeScript, contract tests, schema parity and changed-file formatting all completed successfully and branch janitor succeeded. Health metadata and explicit checks on main; partial scope, return ready. No live service commissioning or deployment claimed.
+
+    Kind Robots worker/serendipity-t051-multi-1e2c46fc at 1e2c46fcdcd96463a63f54a6768635a2ea5d618d: bounded explicit multi-service read plans in direct companion text/call turns, with independent source receipts, per-dispatch role checks and final delivery fencing. Seven Node behavior tests and mocked service failure isolation, role loss, ownership, call and repeat-delivery fixtures passed locally. No private host, database, native quick-chat or live provisioning verified. Partial scope; return ready after merge.
+
+    Kind Robots #7900 merged 5f88e4c3544a6bb8ab0a5ce9ba93e18fd4609681 at checked head 702156ec1a835dce0a89ae07136730571dc8e2b5. TypeScript, contract tests, schema parity, changed-file formatting and branch janitor all completed successfully. Multiple independent conversational service reads with role fencing and separate receipts are on main. Remaining native quick chat and live commissioning. Return ready; partial acceptance only.
+
+    Kind Robots worker/serendipity-t051-health-ui-0e4ad535 at 0e4ad535e2b882860455d606defb7495693d1004: shared companion Settings rail registry consumer lists role-scoped read tools, input, configuration presence only, honest state and timestamps, refresh and independently requested checks; no credential entry, no host grants, no automatic probes. Five focused Node health tests plus mocked component transport checks for independent failure, role revocation and account switch passed. No actual Vue browser device or private service commissioning verified. Partial t-051 registry consumer, not full t-069 acceptance; return ready after merge for native quick-chat parity and live verification.
+  owner: worker
+  claimed_by: 20261228T010942Z-serendipity-t051-health-ui
+  claimed_at: '2026-12-28T01:09:42.464Z'
 - id: t-069
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
@@ -352,6 +354,11 @@ tasks:
     Windows link/reparse and path boundaries, revocation and typed script versus Todo routing.
     See HOST-PERMISSIONS.md. The owner's examples are potential folders only, not actual grants;
     do not inspect or change any of them until a specific narrow rollout is authorized.
+  updated: '2026-12-27T20:54:44.685Z'
+  note: |-
+    Kind Robots worker/serendipity-t067-policy-87a0859d at 87a0859d697fe33c3359dcd4954227b766ffec36: pure fail-closed synthetic host permission evaluator for opaque scopes, current account and admin, enrolled host and boot epoch, exact inventory and policy revision, expiring per-action acknowledgement, persona narrowing, revocation and remote-Todo separation. Five focused Node tests passed. No host paths or credentials read, no web API or persistence wired, no filesystem enforcement, no real grants, no deployment. Partial foundation; return ready after merge for durable policy and authenticated host enforcement before any owner settings.
+
+    Kind Robots #7902 merged 7e67567fff60804175c15c543ccff508ec3cb1a9 at checked head bbf436adc9d4dd4c5903c44cd19fb3587aeaf334. TypeScript, contract tests, schema parity, changed-file formatting and branch janitor all completed successfully. Synthetic policy evaluator on main. No real grants, persistence, host enforcement or deployment. Return ready; partial acceptance only.
 - id: t-072
   milestone: m17
   title: "Confirmed actions as chat and notebook tools"
@@ -509,7 +516,7 @@ tasks:
 - id: t-066
   milestone: m17
   title: "Serendipity command center with direct conversations and separate work lanes"
-  status: review
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -527,7 +534,7 @@ tasks:
     canonical workflows. No new queue, permission or fabricated data. Verify
     desktop/mobile entry and account/role isolation; existing Operations remains
     optional and its host controls are not moved.
-  updated: '2026-12-25T02:58:02Z'
+  updated: '2026-12-27T20:36:33.923Z'
   note: |-
     Kind Robots worker/serendipity-t066-command-center-66ea at 2b73b0800af8648122caa75050cbd1cf10eb7749 makes the existing Serendipity front page a command center with directly openable owned Chat Friend threads, canonical projected projects, separate owner-scoped AGENT and HONEYDO queues, and deep links to the existing human-task editor. Explicit no-kind Todo reads still mean AGENT. No fake assignment/project-thread association or scheduling. Three focused tests and strict helper types, Vue compilation, 390px touch and 1440px browser UI with synthetic accounts, and actual H3 mock-auth/Prisma category-isolation smoke passed. No live writes or deployment tested.
 
@@ -544,9 +551,8 @@ tasks:
     Kind Robots #7766 exact d67a37ae98b71f83a291256e87e2cd4005b3fbea merged 1b780ba21db4d794805dd28f27c3953ddb1b3147 after TypeScript, format, schema, contract and GitGuardian. Companion Conductor #9218 exact 759b635f50deab06c54d4368963a55e5c2444692 merged 7cbf4667942ea5db9692aa360ccef477f77d1f3e after all 18 CI checks, including Python and CodeQL. Private exact-order Worker reports distinguish queued, started, failed, stale without automatic rerun, Worker-finished and manual completion. Synthetic H3 locking/fencing fixtures and actual browser UI at 390/768/1440 passed. Earlier project-linked conversations and work-panel code are served by the live site, verified from the actual page bundle, but signed-in production data was not accessed. No production deployment, migration or opt-in was performed. Ready not done: deploy additive app release, update all participating Workers, drain legacy selections, explicitly enable optional tracking and verify one authorized real order. Local execution and human assignment remain outside this change.
 
     Kind Robots worker/serendipity-t066-portrait-dot at dba4131e8e51e0fd2935ab22d2a4c1493350b728: owner-approved portrait-first chat with existing account-scoped saved threads, quiet offline voice, one Workspace menu and right-side settings on landscape. Original admin/work-role routes, live speech/relay permission and saved history unchanged. Three selection tests, Vue template/style compilation and a four-width local Chromium layout fixture passed. The broader legacy verification reached canonical routing then failed a stale formatting assertion in the unchanged voice catalog. Hosted CI, signed-in live functionality and physical iPad/Quest are unverified; no deployment.
-  owner: worker
-  claimed_by: 20261225T025125Z-serendipity-t066-portrait-dot-f81c
-  claimed_at: '2026-12-25T02:51:25Z'
+
+    Kind Robots #7864 merged aed181f9a9dbe4cd4d02a96fd1327fc49c0fd721 at checked head 891f1feb6f369a00d210250d289a9a0d7e8f04f2. TypeScript, contract tests, schema parity and changed-file formatting all completed successfully; branch janitor succeeded. Portrait-first chat on main. Return ready for signed-in device commissioning and the outstanding work-routing acceptance; no deployment or live verification inferred.
 - id: t-057
   milestone: m16
   title: "Expose shared local video generation through Serendipity"

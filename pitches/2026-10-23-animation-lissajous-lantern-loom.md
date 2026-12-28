@@ -3,7 +3,7 @@ date: 2026-10-23
 project-target: animation-manager
 expansion-kind: animation
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Three glowing lanterns trace 3:2, 4:3 and 5:4 Lissajous threads that reform every loop, with hover glow and click flare.
@@ -17,3 +17,6 @@ Merge: 65573719a5d2e98bbbe5a2866e5b95473656d75d
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (65573719a5d2e98bbbe5a2866e5b95473656d75d); original evidence retained. No duplicate implementation or rollback requested.

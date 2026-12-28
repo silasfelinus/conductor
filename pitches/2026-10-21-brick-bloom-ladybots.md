@@ -3,7 +3,7 @@ date: 2026-10-21
 project-target: kr-arcade
 expansion-kind: arcade stage
 delivery-status: in-progress
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Five orbiting ladybot dots shield a crate on Vine Hall walls 3b and 4b, scoring per pop with a bonus for the last one; module and test only.
@@ -18,3 +18,6 @@ Next step: Wire the ring into utils/arcade/games/brickBloom.ts on the two Vine H
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Later implementation [kind_robots#4004](https://github.com/silasfelinus/kind_robots/pull/4004) merged; current `utils/arcade/games/brickBloom.ts` contains ring spawning, collision/pop, shield and rendering logic. This partial receipt is superseded by the shipped integration.

@@ -1,0 +1,62 @@
+# The two movement powers that never had a painted picture. The game already looks for props/ballast.webp and
+# props/bellows.webp and shows the words IRON and GLIDE until they arrive. Drawn at 20, 18 and 12 pixels tall in play.
+# White ground and wording match the shipped springstep, tidecoat and sailwing pictures.
+round: save-the-plumber-power-up-pictures
+project_slug: save-the-plumber
+designer: Save the Plumber art bay
+is_public: true
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 0
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: ballast
+  lane: krea2
+  entity: prop
+  title: Ballast Boots heavy power
+  size: 1024x1024
+  seed: 96101
+  negative: background scenery, ground, floor, cast shadow, gradient background, text, letters, numbers, logo, watermark,
+    signature, multiple characters, duplicate, sprite sheet, grid, frames, cropped, cut off, photorealistic, photograph,
+    3d render, blurry, low quality, deformed, spring, coil, wings
+  prompt_prose: A pair of squat heavy iron diving boots standing side by side, dark violet enamel with big brass
+    rivets, chunky brass buckles and very thick lead soles, weighty rounded silhouette, single original storybook
+    platformer game item icon, centred with generous margin, bold clean dark outline, cel-shaded with glossy painterly
+    highlights, reads instantly at small sizes, the object alone floating on a plain flat pure white background
+  jobs:
+    krea2: 85325
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 291495
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-27 of the original; a pair of dark violet riveted boots with brass
+      buckles and thick soles on a white ground, no text.'
+- key: bellows
+  lane: krea2
+  entity: prop
+  title: Bellows Glider lift power
+  size: 1024x1024
+  seed: 96102
+  negative: background scenery, ground, floor, cast shadow, gradient background, text, letters, numbers, logo, watermark,
+    signature, multiple characters, duplicate, sprite sheet, grid, frames, cropped, cut off, photorealistic, photograph,
+    3d render, blurry, low quality, deformed, boots, feathers, accordion keys
+  prompt_prose: A compact leather bellows backpack with warm orange pleated folds between two rounded wooden paddles,
+    a stubby brass nozzle pointing down and two short apricot canvas fins at its sides, plump rounded silhouette,
+    single original storybook platformer game item icon, centred with generous margin, bold clean dark outline,
+    cel-shaded with glossy painterly highlights, reads instantly at small sizes, the object alone floating on a
+    plain flat pure white background
+  jobs:
+    krea2: 85326
+  art:
+    krea2:
+      status: DONE
+      art_image_id: 291515
+  review:
+    krea2: 'KEEP: agent frame review 2026-12-27 of the original; orange bellows pack with wooden paddles, brass
+      nozzle and canvas fins on a white ground, no text.'

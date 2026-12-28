@@ -204,3 +204,55 @@ Note from another session, which leaves this claim as it is. A fuller version of
 
 Silas was shown both versions on 2026-12-26 and chose the one in holodeck PR 448, which is merged as d92c138 after its full browser regression passed; PR 447 is closed unmerged and its branch is kept. Two real headsets, commercial recordings and headphone delay were not tried. Films shared through Watch together do not share sections or rare events.
 <!-- note:end t-024 -->
+
+## t-029 — Find your way: picture links, a map with the player on it, screens you cannot miss
+
+<!-- note:begin t-029 -->
+Guide boards with picture links and a map, a mark over each music player, a sign and a bar for each theatre screen, and the four worlds with pictures on the tablet's Places tab. Holodeck branch worker/resonance-wayfinding; the pictures are Kind Robots PR 7877, merged.
+
+silasfelinus/holodeck PR 455 is in main (f4fe5bc); the four pictures are silasfelinus/kind_robots PR 7877, live. Each music world has a guide board with a picture link to each other one and a map, a mark over its music player, a sign where its theatre screen opens and a bar of controls under it; all four are on the first Places page with pictures. The full browser check (Actions run 51901825197) passed on e8c0191; with the refreshed worlds merged in after it, the headset test of every world and the unit suite passed. Not tried in a real headset. docs/finding-your-way.md.
+<!-- note:end t-029 -->
+
+## t-030 — Livelier, lusher worlds: a sky that answers, stronger reactions, more to play with
+
+<!-- note:begin t-030 -->
+In Holodeck's main: the shared sky show, louder reactions and lights to send up (PR 452), the Abyssal Symphony (PRs 456 and 458), the Faerie Frequency (PR 454), Neon Neko Underground (PR 457) and the Dream Theatre (PR 459, 4e1856c). The full browser check of main at 4e1856c passed (Actions run 51947499961), 98 of 98, with new things of each world used by trigger and by hand in an emulated Quest; unit tests and types pass there too. Before and after pictures of each world were looked at. The glen and the theatre are heavier to draw than before. Not tried in a real headset; frame rates there belong to the speed test (t-025). docs/sky-show.md.
+<!-- note:end t-030 -->
+
+## t-031 — Party items: sparklers, rainbows painted in the air, and more to hold on a dance floor
+
+<!-- note:begin t-031 -->
+Holodeck PR 461 (worker/party-items). Six party items on a second shelf of the Assets tab: sparkler, rainbow brush, fire poi, confetti cannon, bubble fish, pocket disco. Unit tests and Holodeck CI green; the full browser check is running. Not tried in a physical headset.
+
+Holodeck PR 461 merged as a1aff87 after its own green full browser check. Six party items on a Party shelf of the Assets tab: sparkler, rainbow brush, fire poi, confetti cannon, bubble fish, pocket disco. Not tried in a physical headset or with commercial recordings; others in a room do not see them yet.
+<!-- note:end t-031 -->
+
+## t-028 — The tablet: a double tap opens it, a Media tab, the room's effects up front
+
+<!-- note:begin t-028 -->
+Built and in its last full browser check, Holodeck PR 453 (worker/tablet-media). The double tap is in main by Holodeck PR 450.
+
+Two clicks of a stick open the tablet in that hand (Holodeck PR 450). A Media tab starts and runs music, films and slideshows with the strength of the place's effects and its screen beside them, an Effects tab has the rest, and the player stays with whoever leaves a music world (Holodeck PR 453, ed6a071). Two full browser checks green on the branch; the version joined with PRs 461 and 462 passed the ordinary checks and the tablet's headset steps by hand. Not tried in a real headset.
+<!-- note:end t-028 -->
+
+## t-026 — Resonance Studio: see what the engine hears, and tune it
+
+<!-- note:begin t-026 -->
+Holodeck branch worker/resonance-worlds-t-026-92zb7604 at de43a32abdb9dffdefa6db2a062efc159db3b799: multiple independently editable bindings, world-specific channels, bounded maximum swing, enhanced live meter and targeted reset. Six focused Node tests passed. Browser fixture extended but not run; separate Kind Robots admin entry and dedicated visual/device verification remain.
+
+Holodeck PR 466 merged at 8cd62ac15bda18f758f8d29ba4f18b1666a98904; all current PR checks green and 61 focused regression tests passed locally. Companion Kind Robots PR 7895 adds the ADMIN-only entry to the same live workbench and remains open for CI. Keep t-026 in review until the companion is merged. Physical headset and full browser regression not verified; no deployment performed.
+
+Studio implementation complete: Holodeck #463 and #466 (8cd62ac15bda18f758f8d29ba4f18b1666a98904), plus Kind Robots #7895 (3733d4cafa5cf426dcdc0debcddff0b7197da0a5). Both companion PRs merged on verified latest-head green CI; 61 focused resonance/profile/sky/layout tests passed and both branches cleaned up. Admin entry opens the existing authorized live workbench rather than a second engine; tablet and browser use one profile with independently bounded bindings, palette, undo and named saved versions. Original flash and resource caps are unchanged. Implementation acceptance is complete; deployment, broad browser regression and physical headset playtest are separate verification, and have not been claimed as completed.
+<!-- note:end t-026 -->
+
+## t-027 — Custom effects and new worlds without code
+
+<!-- note:begin t-027 -->
+Review bounded no-code effect composer, web and tablet editing, portable recipes, rack renderer and 66 passing focused tests. Standalone proof-world integration remains after this PR; browser and headset verification are not claimed.
+
+Holodeck #468 merged at eef1b1c5e003cf5ac3fa3a4c7372893c08398af8 on actual green latest-head client-build, bootstrap-tests, and GitGuardian; 66 focused tests passed. Composer, profile reuse and portable household recipe transfer implemented. Remaining scope: discoverable Studio proof world assembled using the recipe and verification of its entry, profile defaults and reset.
+
+Follow-up review for Constellation Garden as a new visitable world using the same Garden recipe, with entry from Places, isolated defaults/reset, a bounded reusable stage and instructions. 39 focused composer, profile, Studio and space-layout tests passed, including the existing four music worlds' zone isolation. Full CI and browser/headset verification remain separate.
+
+Holodeck #468 (eef1b1c5e003cf5ac3fa3a4c7372893c08398af8) and #469 (5d0dedfb3bb51e3a06649ffe3bc736321e812670) merged on verified green latest-head client-build, bootstrap-tests and GitGuardian. Constellation Garden is a separate visitable Studio-composed proof world, with desktop/tablet Places entry, reusable account recipe/default/reset and portable household transfer for authorized Studio users. The new stage is registered in the real world speed benchmark. 94 local focused tests passed; official CI 52167342686 passed 1849 tests (9 skipped, zero failures), plus 43 Python checks. Source in main and branch cleanup verified. Documentation explains creating, saving, transferring and visiting the proof world. This is a predefined configurable stage rather than a freeform world-layout editor. Browser regression covering the new Garden and physical headset testing have not been run; deployment was not performed here. Separate draft #465 remains blocked by the shared-listening private-to-authorized transition browser regression (52096503481); it is not represented as fixed or merged by this task. Actual regression is now tracked separately as t-032; this event may be applied without falsely retiring the active project.
+<!-- note:end t-027 -->

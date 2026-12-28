@@ -3,7 +3,7 @@ date: 2026-10-18
 project-target: emperor-of-dust
 expansion-kind: encounter data
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Three Day 4 incidents, three briefings with one false, and a Komodo hint, with a contract test wired into the dispatch workflow.
@@ -17,3 +17,6 @@ Merge: 42e1ce619a1085a41835bbd860b63ac31037dc5f
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (42e1ce619a1085a41835bbd860b63ac31037dc5f); original evidence retained. No duplicate implementation or rollback requested.

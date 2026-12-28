@@ -3,7 +3,7 @@ date: 2026-11-13
 project-target: interface-vision
 expansion-kind: front door: link preview
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Shared Challenge Center leaderboard links now unfurl with a trophy-and-podium card instead of the generic site icon.
@@ -18,3 +18,6 @@ Art URL: https://github.com/silasfelinus/kind_robots/blob/52df00cfe948c1ef4c967a
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (52df00cfe948c1ef4c967a95a4198ed58308a47f); original evidence retained. No duplicate implementation or rollback requested.

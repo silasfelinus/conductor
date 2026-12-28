@@ -3,7 +3,7 @@ date: 2026-11-19
 project-target: dead-air
 expansion-kind: content
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Authored the missing 2026-11-25 private five-shot brief, an early-1960s department-store ad for rented holiday dinner guests, restoring the full seven-day film runway.
@@ -18,3 +18,6 @@ Canonical roadmap: projects/dead-air/roadmap.yaml task t-004
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (d22d072df89d95a24013e1bdb0496d4df5c11278); original evidence retained. No duplicate implementation or rollback requested.

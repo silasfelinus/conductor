@@ -52,11 +52,11 @@ milestones:
   - id: m9
     title: "PHASE 9: rare events, shared visits and performance"
     weight: 6
-    status: not-started
+    status: in-progress
   - id: m10
     title: "PHASE 10: Resonance Studio and custom effects"
     weight: 5
-    status: not-started
+    status: done
 tasks:
   - id: t-001
     milestone: m1
@@ -520,8 +520,7 @@ tasks:
   - id: t-028
     milestone: m9
     title: "The tablet: a double tap opens it, a Media tab, the room's effects up front"
-    status: claimed
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-020]
@@ -534,14 +533,15 @@ tasks:
       films and slideshows. The strength of the effects of the world somebody stands in is on that tab and
       works while they watch, with every other control one press away. Both hands' sticks and triggers tried in
       the emulated headset; the page's tablet is the same.
-    updated: '2026-12-26T03:54:28Z'
-    claimed_by: 20261226T035428Z-resonance-tablet-ua37
-    claimed_at: '2026-12-26T03:54:28Z'
+    updated: '2026-12-26T19:07:16+00:00'
+    note: >-
+      Built and in its last full browser check, Holodeck PR 453 (worker/tablet-media).
+
+      Full history: projects/resonance-worlds/HISTORY.md#t-028
   - id: t-029
     milestone: m9
     title: "Find your way: picture links, a map with the player on it, screens you cannot miss"
-    status: review
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-020, t-021]
@@ -554,15 +554,19 @@ tasks:
       theatre screen that can be seen, switched on and given a film from inside the world, and that says plainly
       when a private room is needed. All four on the tablet's Places tab with pictures. Every link and button
       pressed by trigger in the emulated headset.
-    updated: '2026-12-26T04:18:30Z'
+    updated: '2026-12-26T07:10:36Z'
     claimed_by: 20261226T034150Z-resonance-wayfinding-7c1e
     claimed_at: '2026-12-26T03:41:50Z'
-    note: 'Guide boards with picture links and a map, a mark over each music player, a sign and a bar for each theatre screen, and the four worlds with pictures on the tablet''s Places tab. Holodeck branch worker/resonance-wayfinding; the pictures are Kind Robots PR 7877, merged.'
+    note: >-
+      Guide boards with picture links and a map, a mark over each music player, a sign and a bar for each theatre screen, and the four worlds with pictures on the tablet's Places tab.
+
+      Full history: projects/resonance-worlds/HISTORY.md#t-029
   - id: t-026
     milestone: m10
     title: "Resonance Studio: see what the engine hears, and tune it"
-    status: ready
-    owner: null
+    status: done
+    claimed_by: 20261227T101829Z-resonance-worlds-t-026-92zb7604
+    claimed_at: '2026-12-27T10:18:29Z'
     passes: 0
     stakes: reversible
     depends_on: [t-025]
@@ -570,12 +574,17 @@ tasks:
       An admin page and in-world bench that shows the engine's signals live beside a playing track, and
       edits which signal drives which effect, its strength, smoothing, palette and limits, with undo and
       saved versions. Flash and budget limits cannot be edited away.
-    updated: '2026-12-24T02:45:00Z'
+    updated: '2026-12-27T12:06:21Z'
+    note: >-
+      Holodeck branch worker/resonance-worlds-t-026-92zb7604 at de43a32abdb9dffdefa6db2a062efc159db3b799: multiple independently editable bindings, world-specific channels, bounded maximum swing, enhanced live meter and targeted reset.
+
+      Full history: projects/resonance-worlds/HISTORY.md#t-026
   - id: t-027
     milestone: m10
     title: "Custom effects and new worlds without code"
-    status: waiting
-    owner: null
+    status: done
+    claimed_by: 20261227T122153Z-resonance-worlds-t-027-ynacbx7c
+    claimed_at: '2026-12-27T12:21:53Z'
     passes: 0
     stakes: reversible
     depends_on: [t-026]
@@ -583,12 +592,15 @@ tasks:
       A new effect is made in the Studio from existing shapes, movements, particles and signals, saved,
       reused in any world and shared with the household. A small new world is put together that way as
       the proof, and the steps are written down.
-    updated: '2026-12-24T02:45:00Z'
+    updated: '2026-12-27T20:35:48Z'
+    note: >-
+      Review bounded no-code effect composer, web and tablet editing, portable recipes, rack renderer and 66 passing focused tests.
+
+      Full history: projects/resonance-worlds/HISTORY.md#t-027
   - id: t-030
     milestone: m9
     title: "Livelier, lusher worlds: a sky that answers, stronger reactions, more to play with"
-    status: claimed
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -600,6 +612,52 @@ tasks:
       Abyssal Symphony on it, with more to play with, richer scenery and more overhead; then the Faerie Frequency,
       Neon Neko Underground and the Dream Theatre, each in its own flavor. Reduced flashing and reduced effects keep
       working, no world flashes more than the limit, and detail falls away on slower headsets.
-    updated: '2026-12-26T03:55:00Z'
-    claimed_by: 2026-12-26T035500Z-lusher-worlds-9e2c
-    claimed_at: '2026-12-26T03:55:00Z'
+    updated: '2026-12-26T14:40:00Z'
+    note: >-
+      In Holodeck's main: the shared sky show, louder reactions and lights to send up (PR 452), the Abyssal Symphony (PRs 456 and 458), the Faerie Frequency (PR 454), Neon Neko Underground (PR 457) and the Dream Theatre (PR 459, 4e1856c).
+
+      Full history: projects/resonance-worlds/HISTORY.md#t-030
+  - id: t-031
+    milestone: m9
+    title: "Party items: sparklers, rainbows painted in the air, and more to hold on a dance floor"
+    status: done
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Owner, 2026-12-26 PT: "we want more fun effects. How about more items? We have a few starter things like the
+      superball launcher and trampoline. I want things that will make good dance party effects. Sparklers, air
+      painting with rainbows, etc." New items on the tablet's Assets tab, built on the list of holodeck t-158, so
+      that each can be held in either hand, thrown, dropped and taken up everywhere in Holodeck. They follow the
+      song while music plays and are fun without it. Paint, sparks and bubbles come to an end by themselves.
+      Reduced flashing and reduced effects hold for them. Each is tried by hand and by trigger in the emulated
+      headset and on the page. Physical headset evidence is separate.
+    updated: '2026-12-26T15:04:40+00:00'
+    claimed_by: 20261226T085000Z-resonance-party-items-4d7a
+    claimed_at: '2026-12-26T08:50:00Z'
+    note: >-
+      Holodeck PR 461 (worker/party-items).
+
+      Full history: projects/resonance-worlds/HISTORY.md#t-031
+  - id: t-032
+    milestone: m9
+    title: "Fix shared listening after the host returns to a permitted track"
+    status: review
+    owner: worker
+    claimed_by: 20261227T205537Z-resonance-worlds-t-032-en2rrtnr
+    claimed_at: '2026-12-27T20:55:37Z'
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024, t-027]
+    acceptance: >-
+      In the actual two-account desktop/emulated-headset fixture, a listener who has opted into room music
+      resumes the next authorized track after the host plays a private track, automatically and in step,
+      without revealing private media metadata, weakening permission checks, or requiring a new Play press.
+      Isolate and measure the real media-start failure; a focused equivalent reproducer and full official
+      browser regression pass on the exact fix, including the new Garden navigation. Merge eligible green
+      work; document the evidence and leave physical headset testing as a separate playtest handoff.
+    updated: '2026-12-27T20:59:29.724Z'
+    note: |-
+      Evidenced defect in Holodeck draft #465: official browser regression run 52096503481 failed again at together.mjs:120. The room stayed connected, but the listener reported audio slow to start and was about 88 seconds behind after returning from private to authorized media. The single fresh-grant retry is not sufficient in the full scenario. Diagnostic details posted on #465. Do not merge draft or weaken the fixture. Existing feature roadmap t-027 is independently implemented and green.
+
+      Focused actual browser fixture and sanitized audio startup traces committed to Holodeck worker branch at 7c6a5c3cebe7d83d4033a9303e627a4cd127069a; opening draft regression PR. Syntax and YAML parse pass; browser evidence pending, no product fix or completion claimed.

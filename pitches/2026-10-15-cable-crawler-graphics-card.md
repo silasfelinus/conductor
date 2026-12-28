@@ -3,7 +3,7 @@ date: 2026-10-15
 project-target: kr-arcade
 expansion-kind: arcade stage
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Cable Crawler adds a Graphics Card component level, extending the depth slice with new hazards and a new objective.
@@ -17,3 +17,6 @@ Merge: 0b132a5f812aaacf24401a1e015345a6b662a090
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (0b132a5f812aaacf24401a1e015345a6b662a090); original evidence retained. No duplicate implementation or rollback requested.

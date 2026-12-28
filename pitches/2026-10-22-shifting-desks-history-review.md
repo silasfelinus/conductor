@@ -3,7 +3,7 @@ date: 2026-10-22
 project-target: shifting-desks
 expansion-kind: gamebook branch
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Review scenes now offer options drawn from the player's own history, and the Board's case files echo earlier choices with new authored endings.
@@ -17,3 +17,6 @@ Merge: dfe5050368f012342049f69f7de1bf32690a79eb
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (dfe5050368f012342049f69f7de1bf32690a79eb); original evidence retained. No duplicate implementation or rollback requested.

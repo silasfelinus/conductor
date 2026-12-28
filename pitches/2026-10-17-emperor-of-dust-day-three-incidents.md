@@ -3,7 +3,7 @@ date: 2026-10-17
 project-target: emperor-of-dust
 expansion-kind: encounter data
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Three Day 3 incidents (The Bell That Rang Alone, The Vanishing Toll, Lanterns in the Fen), three briefings with one false, and a Komodo hint, with a contract test.
@@ -17,3 +17,6 @@ Merge: 44befafa3cea4ca8835dbaeec66a2abec64c7c6e
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (44befafa3cea4ca8835dbaeec66a2abec64c7c6e); original evidence retained. No duplicate implementation or rollback requested.

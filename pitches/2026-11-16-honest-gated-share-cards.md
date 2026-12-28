@@ -3,7 +3,7 @@ date: 2026-11-16
 project-target: slime-city
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Shared Slime City links now say Sign in free to play, and admin-only gallery and studio cards say private preview instead of promising free browsing behind a login wall.
@@ -20,3 +20,6 @@ Canonical roadmap: projects/slime-city/roadmap.yaml task t-063
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (88b21a1b3703bfd4a46ba1886f65cef6f6633bd7); original evidence retained. No duplicate implementation or rollback requested.

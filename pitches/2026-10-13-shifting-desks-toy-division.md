@@ -3,7 +3,7 @@ date: 2026-10-13
 project-target: shifting-desks
 expansion-kind: playable content
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Records now descends into three Toy Division locations with twelve consequential encounters and seven launch-party routes, including grade gates and the imprinted prototype speech. Society orders and PAL memos accompany the floor.
@@ -19,3 +19,6 @@ Merge: 8dc5530f517ee969f1f78c0460e18e78dc478d25
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (8dc5530f517ee969f1f78c0460e18e78dc478d25); original evidence retained. No duplicate implementation or rollback requested.

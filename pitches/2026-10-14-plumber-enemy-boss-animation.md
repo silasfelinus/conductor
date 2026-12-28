@@ -3,7 +3,7 @@ date: 2026-10-14
 project-target: save-the-plumber
 expansion-kind: animation
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The front-page toy box grows to fourteen enemy families that play their painted cycles on hover or tap. The boss panel plays its attack sheet, with reduced-motion and drawn-sprite fallbacks.
@@ -17,3 +17,6 @@ Merge: e874c1dba26edb90374707155db9984e434af93d
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (e874c1dba26edb90374707155db9984e434af93d); original evidence retained. No duplicate implementation or rollback requested.

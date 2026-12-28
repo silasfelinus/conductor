@@ -3,7 +3,7 @@ date: 2026-10-20
 project-target: emperor-of-dust
 expansion-kind: room and quest art
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 Six painted fortress room backdrops and 228 of 231 quest notice, success and failure images replace the gradient and map-crop fallbacks.
@@ -19,3 +19,6 @@ ArtJob IDs: [40949, 40950, 40951, 40952, 40953, 40954, 40955, 40956, 40957, 4095
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (787757b3068e791e0313d5550d0affe71c5b6279); original evidence retained. No duplicate implementation or rollback requested.

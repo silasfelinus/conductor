@@ -3,7 +3,7 @@ date: 2026-11-23
 project-target: interface-vision
 expansion-kind: front-door
 delivery-status: shipped
-status: awaiting-silas
+status: archived
 
 ## Delivered change
 The login page promised a 'suite of AI-enhanced tools'; it now says a free account saves game progress and art, and games stay free without one.
@@ -19,3 +19,6 @@ Canonical roadmap: projects/interface-vision/roadmap.yaml task t-105
 
 ## Review after the work
 Approve = keep, approve with changes = revise, pass = request a scoped, CI-verified rollback. Rejections never directly delete production data.
+
+## Backlog disposition (2026-12-27 PT)
+Closed as a historical delivered improvement, not a new proposal. Referenced implementation PR merged to main (77bb91d155562e81213e1177ed01168a64483c29); original evidence retained. No duplicate implementation or rollback requested.
