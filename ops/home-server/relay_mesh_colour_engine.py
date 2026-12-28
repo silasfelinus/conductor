@@ -5,7 +5,7 @@ so it is never updated or altered for this. The 0.41.0 copy staged for the text
 benchmark already holds every node TRELLIS.2 needs; the relay runs that copy on
 its own port while it owns the GPU lease, then stops it and frees the card.
 
-MeshColour-Setup.ps1 downloads the model files and writes READY once their
+mesh_colour_setup.py downloads the model files and writes READY once their
 digests match. Without READY the relay does not offer to make coloured meshes.
 """
 import json

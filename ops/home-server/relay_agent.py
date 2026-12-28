@@ -541,7 +541,7 @@ def claim_job(*, mesh_capable=False, mesh_colour=False):
             "agentVersion": RELAY_VERSION,
             "supportsInputImages": True,
             **({"mesh3dRevision": 1, "singleSlot": True} if mesh_capable is True else {}),
-            # Coloured meshes need the TRELLIS.2 files that MeshColour-Setup.ps1 checks.
+            # Coloured meshes need the TRELLIS.2 files that mesh_colour_setup.py checks.
             **({"supportsMeshColour": True} if mesh_capable is True and mesh_colour is True else {}),
             **({"checkpointInventory": inventory} if inventory is not None else {}),
             # kind_robots holds payload.media == "audio" jobs back from any
@@ -2069,9 +2069,10 @@ def run_relay(watch):
                     time.sleep(POLL_SECONDS)
                     continue
                 mesh_capable = getattr(mesh_recovery, "admission_enabled", False) is True
-                job = (claim_job(mesh_capable=True,
-                                 mesh_colour=getattr(mesh_recovery, "colour_ready", False) is True)
-                       if mesh_capable else claim_job())
+                claims = {"mesh_capable": True} if mesh_capable else {}
+                if mesh_capable and getattr(mesh_recovery, "colour_ready", False) is True:
+                    claims["mesh_colour"] = True
+                job = claim_job(**claims)
                 art_idle = job is None
                 if job:
                     _in_flight_job_id = job["id"]
