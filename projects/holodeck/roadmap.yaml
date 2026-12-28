@@ -3047,7 +3047,7 @@ tasks:
   - id: t-163
     milestone: m7
     title: "Watch ordinary photos and movies in live 3D from Ferngrotto"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3070,7 +3070,9 @@ tasks:
       Partial only: Holodeck #475 merged at 8e77805d77dfaa03ea5ec0ad8175aa376a22035f from tested head 1e3d17e649cffe32414f3420884489d8174023bd. Normal CI 52229381960 passed. Five Ferngrotto synthetic tests include decoding the expected original soundtrack at a seek point and matching stereo frame count. No live GPU, private media, caption integration, or browser/player verification. Next build the authorized leased depth worker and desktop/tablet socket or streaming transport, preserving audio, captions and 2D fallback. Photo draft #464 is a separate acceptance gate.
 
       Continue the authorized private on-demand movie path after photo and bounded renderer merges; synthetic fixtures only, no deployment.
-    updated: '2026-12-28T20:06:42Z'
+
+      Candidate cc69961f9525abdf8b9b12aceb315777946e7462 joins a bounded authorized movie endpoint, canonical lease local helper and desktop/tablet stereo clip transport using the original media clock. Synthetic route, FFmpeg, lease and browser fixtures exercised. Keep off by default; no general enable or completion until actual sustained GPU playback, contention and headset behavior are verified.
+    updated: '2026-12-28T20:15:44Z'
     owner: worker
     claimed_by: 20261228T200642Z-holodeck-t163-movie-wire-6e41
     claimed_at: '2026-12-28T20:06:42Z'
