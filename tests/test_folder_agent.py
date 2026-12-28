@@ -215,6 +215,8 @@ def test_create_edit_add_and_undo(box):
 
 def test_an_unclear_edit_changes_nothing(box):
     tmp, made = box
+    change(made, "edit", "Plan/list.txt", key="m0", edits=[{"find": "milk", "replace": ""}])
+    assert (tmp / "D/Plan/list.txt").read_bytes() == b"eggs\r\n"
     write(tmp / "D/Plan/twice.txt", "a\na\n")
     for key, find in (("m1", "a"), ("m2", "zebra")):
         answer = change(made, "edit", "Plan/twice.txt", key=key, edits=[{"find": find, "replace": "b"}])

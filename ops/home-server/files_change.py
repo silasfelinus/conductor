@@ -191,7 +191,11 @@ class Changes:
                 find = fit(edit["find"])
                 if text.count(find) != 1:
                     raise No("I couldn't tell exactly which part to change, so I changed nothing.")
-                text = text.replace(find, fit(edit["replace"]))
+                new = fit(edit["replace"])
+                if not new and f"{ending}{find}{ending}" in f"{ending}{text}{ending}":
+                    # A line that goes takes its line break with it.
+                    find = find + ending if text.count(find + ending) else ending + find
+                text = text.replace(find, new, 1)
             if add:
                 text += ("" if not text or text.endswith("\n") else ending) + fit(add) + ending
             try:
