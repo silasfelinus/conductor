@@ -849,3 +849,15 @@ Kind Robots #7904 implements the authored route reducer and separate receipt and
 
 Reducer and isolated receipt contract merged as 0c8cdf95f347fdc708560beef3df0482a8184684. All four hosted checks, strict local type-check, and exhaustive traversal of 1,152 legal paths passed. Separate artwork and integration tasks remain.
 <!-- note:end t-061 -->
+
+## t-062 — Deliver original illustrations for the Posthumous Affairs scenes and outcomes
+
+<!-- note:begin t-062 -->
+Source: projects/shifting-desks/POSTHUMOUS-AFFAIRS.md and posthumous-affairs/route.json. Audit actual existing secret ending art (ArtImage 270388 is a candidate, not verified delivery) and catalog for reuse; retain original secret. Commission only missing 3 scene / 3 outcome slots using existing approved art lane, artwork linked with job/image IDs and verified URLs, style match, visual curation. All roles illustrated; no speculative duplicates or permanent placeholders.
+
+Audit existing standalone illustration slots, then queue only the missing authored scenes and outcomes.
+
+Verify approved illustrated scenes and outcome assets for playtest.
+
+Conductor #9423 commissioned the six missing slots only. All six completed renders were visually reviewed, and Silas cleared the artwork for public use. In route order: waiting room 85319/291489, probate copier 85320/291490, exit interview 85321/291491, clean desk 85322/291492, one night strike 85323/291493, next manager 85324/291494 (ArtJob/ArtImage). Each exact content-addressed asset URL returned HTTP 200 image/webp signed out. Existing secret-ending art remains unchanged. No rerenders, queue publication or promotion. Archive integration and QA remain separate tasks.
+<!-- note:end t-062 -->
