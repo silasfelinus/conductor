@@ -656,9 +656,7 @@ tasks:
       browser regression pass on the exact fix, including the new Garden navigation. Merge eligible green
       work; document the evidence and leave physical headset testing as a separate playtest handoff.
     updated: '2026-12-28T05:23:34Z'
-    note: |-
-      Evidenced defect in Holodeck draft #465: official browser regression run 52096503481 failed again at together.mjs:120. The room stayed connected, but the listener reported audio slow to start and was about 88 seconds behind after returning from private to authorized media. The single fresh-grant retry is not sufficient in the full scenario. Diagnostic details posted on #465. Do not merge draft or weaken the fixture. Existing feature roadmap t-027 is independently implemented and green.
+    note: >-
+      Evidenced defect in Holodeck draft #465: official browser regression run 52096503481 failed again at together.mjs:120.
 
-      Focused actual browser fixture and sanitized audio startup traces committed to Holodeck worker branch at 7c6a5c3cebe7d83d4033a9303e627a4cd127069a; opening draft regression PR. Syntax and YAML parse pass; browser evidence pending, no product fix or completion claimed.
-
-      Holodeck #470 merged at 9994224fd647c0ec7795e666a4ccc288ac28d88a from exact tested head 172da0b0c4cbabea5357a29d06e9019bc5b870c6. Regular CI 52205565202, focused two-account browser run 52205559184 and full browser regression 52205562050 all passed. Shared playback now keeps the authorized stream alive during slow startup and catches up to the room clock after returning from a private track without requesting a new grant. No live rollout, physical Quest test or private-media playtest was performed.
+      Full history: projects/resonance-worlds/HISTORY.md#t-032

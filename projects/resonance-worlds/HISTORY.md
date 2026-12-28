@@ -256,3 +256,13 @@ Follow-up review for Constellation Garden as a new visitable world using the sam
 
 Holodeck #468 (eef1b1c5e003cf5ac3fa3a4c7372893c08398af8) and #469 (5d0dedfb3bb51e3a06649ffe3bc736321e812670) merged on verified green latest-head client-build, bootstrap-tests and GitGuardian. Constellation Garden is a separate visitable Studio-composed proof world, with desktop/tablet Places entry, reusable account recipe/default/reset and portable household transfer for authorized Studio users. The new stage is registered in the real world speed benchmark. 94 local focused tests passed; official CI 52167342686 passed 1849 tests (9 skipped, zero failures), plus 43 Python checks. Source in main and branch cleanup verified. Documentation explains creating, saving, transferring and visiting the proof world. This is a predefined configurable stage rather than a freeform world-layout editor. Browser regression covering the new Garden and physical headset testing have not been run; deployment was not performed here. Separate draft #465 remains blocked by the shared-listening private-to-authorized transition browser regression (52096503481); it is not represented as fixed or merged by this task. Actual regression is now tracked separately as t-032; this event may be applied without falsely retiring the active project.
 <!-- note:end t-027 -->
+
+## t-032 — Fix shared listening after the host returns to a permitted track
+
+<!-- note:begin t-032 -->
+Evidenced defect in Holodeck draft #465: official browser regression run 52096503481 failed again at together.mjs:120. The room stayed connected, but the listener reported audio slow to start and was about 88 seconds behind after returning from private to authorized media. The single fresh-grant retry is not sufficient in the full scenario. Diagnostic details posted on #465. Do not merge draft or weaken the fixture. Existing feature roadmap t-027 is independently implemented and green.
+
+Focused actual browser fixture and sanitized audio startup traces committed to Holodeck worker branch at 7c6a5c3cebe7d83d4033a9303e627a4cd127069a; opening draft regression PR. Syntax and YAML parse pass; browser evidence pending, no product fix or completion claimed.
+
+Holodeck #470 merged at 9994224fd647c0ec7795e666a4ccc288ac28d88a from exact tested head 172da0b0c4cbabea5357a29d06e9019bc5b870c6. Regular CI 52205565202, focused two-account browser run 52205559184 and full browser regression 52205562050 all passed. Shared playback now keeps the authorized stream alive during slow startup and catches up to the room clock after returning from a private track without requesting a new grant. No live rollout, physical Quest test or private-media playtest was performed.
+<!-- note:end t-032 -->
