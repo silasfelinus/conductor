@@ -7,6 +7,7 @@
 2. **Agents do all the checking.** Never leave a record waiting for the owner or a historian. The agent that writes a record checks every claim against the article and fixes it.
 3. **Live controversies are acknowledged, not decided.** Active border disputes and open scholarly questions get a short line that says what is not settled. The atlas takes no side.
 4. **Many more than 500 events.** Cover the formation of each current country, border changes, famous people, animal species, wars and natural disasters, besides what is already planned. Working sizes are in FEASIBILITY.md.
+5. **Totally Fake News (2026-12-28 UTC).** A section of absolutely fake events, for fun, with art, that can be switched on and off. It is off until someone turns it on. The four rules above are for real events only: a fake event has no source and never counts as an atlas event in checks, totals, audits, or the video export unless the owner asks for it there. See t-015.
 
 Release, YouTube upload and any spending still need the owner's word.
 
