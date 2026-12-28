@@ -401,3 +401,53 @@ database with stand-in services only. Not seen: any real service, the live site 
 in, Ferngrotto's own model, or the Windows microphone app, which still answers locally.
 Live commissioning stays on t-037, t-042, t-043, t-044 and t-049.
 <!-- note:end t-051 -->
+
+## t-042 — Integrate Plex active playback summary
+
+<!-- note:begin t-042 -->
+Read-only server adapter for live session count, unique viewers, stream state and optional transcode breakdown; privacy-minimal overview by default, authorized detail, stale/offline/unconfigured states. Prefer existing private network or relay; no public exposure or credential changes.
+
+Kind Robots worker/serendipity-t042-plex-f17c9b34 at fa4740f6761bde7ebf7af92b87c80c81acc00c2e adds Admin-only GET /api/serendipity/plex, server-owned URL/token, bounded read-only Plex session request, aggregate-only normalization, 30-second cache and bounded stale snapshots. Fixture tests distinguish idle, active, stale, unavailable, unauthorized and malformed responses; no raw identities, titles, playback histories or secrets returned. No production configuration changed. Partial: shared habitat UI and real private host commissioning remain. Return to ready after green merge.
+
+Kind Robots #7519 merged 9bc1ec3e4a4229b13e2c4a87a2a53a4b1a0df261. All latest-head required checks passed at 7e90c98532c4871c6d8a121cfe7badc30a4d0ca8; no failed or pending checks. Read-only backend landed. Shared Operations UI and live private host commissioning remain; return ready.
+
+Kind Robots worker/serendipity-t042-plex-7a9e31 at ce5f3e6f21f41be85a2c71140ab7dcfa14ce2ad8 connects the existing admin-only Plex aggregate API to the shared Operations habitat, compact and focused views, 30-second polling and manual refresh, account/role guarded request lifetime and explicit unavailable/unknown/stale states. Five-file scoped diff and fixture/route assertions added; CI pending. Actual host configuration, private live session evidence and visual verification remain. Return ready after merge.
+
+Kind Robots #7591 merged 3227735681e3d613b9c267c2a7c419fc9c02288e at 1f94ec0ada553fbc95c7576c98fe7847234c6188; all 12 applicable checks passed, formatting autofix skipped. Shared Plex habitat landed; live host commissioning and visual acceptance remain. Return ready.
+
+Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+pasted the results. Plex: Working, a real read through readPlexSummary, the same adapter
+as the Operations panel.
+<!-- note:end t-042 -->
+
+## t-043 — Integrate Sonarr and Radarr queues
+
+<!-- note:begin t-043 -->
+Read-only separate adapters for queue/download items, status, progress, remaining bytes/time where returned, stalled/import errors and counts; paginate, normalize without double counting; no download or deletion mutations. Bounded server calls and isolated failures.
+
+Kind Robots worker/serendipity-t043-arr-queues-81d6b3a9 at de53132b8d96bea19ea94f81ed9c4fdfb42203d1 adds separate bounded server-side Sonarr and Radarr v3 queue reads, Admin-only combined endpoint, no client-controlled credentials or URLs, pagination with duplicate and changing-count detection, per-item progress and explicit partial/error/unavailable/unauthorized states. Added independent synthetic queue, timeout and authorization fixture tests to contract CI. No host configuration, writes or deployment. Partial: shared UI and live commissioning remain; return to ready after green merge.
+
+Kind Robots #7529 merged 972c264ed97e5c07053db7ed79157a615af7688c. All latest-head required checks passed at e5bda4d7963f70ef9bed6df953e6c5b92dad54d4; no failed or pending checks. Read-only backend landed. Shared Operations UI and live private host commissioning remain; return ready.
+
+Kind Robots worker/serendipity-t043-downloads-7be292 at 1fee6a101d75019cd9222009d1f9c585de538639 adds the shared Downloads habitat for Sonarr, Radarr and existing Kapowarr adapter (related t-044 UI scope). Separate status and record counts, detailed progress/error indicators, bounded Kapowarr pagination, independent request failures, account/role generation guards and 30-second refresh. No aggregate unique-download claim, no mutations. Five-file scoped diff and wiring assertions added; CI pending. Actual private host commissioning remains for both tasks. Return ready after merge; reconcile t-044 separately after merge.
+
+Kind Robots #7592 merged f9cbaea8423cc746ca33f56e032631de66f88dfd; exact head f53ad8f669d11921bb999e66678cdaae1bf482d9 passed all 11 applicable checks, autofix skipped. Shared Sonarr/Radarr/Kapowarr habitat on main, preserving Plex. Live host commissioning and visual acceptance remain. Return ready.
+
+Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+pasted the results. Sonarr and Radarr: both Working, real reads through readArrQueue,
+the same adapter as the Operations panel.
+<!-- note:end t-043 -->
+
+## t-044 — Integrate Kapowarr queue
+
+<!-- note:begin t-044 -->
+Inspect actual fork API and map active/pending/completed or failed downloads as supported; reuse private relay pattern and read-only credentials. Distinguish unknown from empty. Aggregate media habitat with per-service drilldown.
+
+Kind Robots worker/serendipity-t044-kapowarr-3b9d1c72 at ffa81ef1c7d504db33e7fab532e420cf5941cf0d implements admin-only read-only Kapowarr queue summary against actual fork adb0b820; bounded full snapshot, local pagination, precise unknown-size bytes versus known-size percent semantics, explicit unknown/error/auth states, no source URLs or file paths returned. Fork requires a server-only query API key; no redirect or upstream error logs. Independent synthetic fixtures registered in CI. No host access or configuration change. Partial: shared UI and actual private host commissioning remain; return ready after green merge.
+
+Kind Robots #7579 auto-merged at b8070c7d (stranded worker/serendipity-t044-kapowarr-3b9d1c72 ffa81ef1 picked up by reviewer; final head fdb7e323 after Prettier autofix). All latest-attempt checks passed including Changed-file Prettier, TypeScript and four contract shards; local verifyKapowarrQueue contract ok. Reviewer cross-checked against Kapowarr fork adb0b820 (/activity/queue envelope, api_key auth, todict fields, DownloadState). Admin-only read-only queue adapter on main, inert until server env configured. Remaining shared habitat UI and private host commissioning. No host access or configuration change.
+
+Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+pasted the results. Kapowarr: Working, a real read through readKapowarrQueue, the same
+adapter as the Operations panel.
+<!-- note:end t-044 -->
