@@ -1,0 +1,16 @@
+version: 1
+project: holodeck
+task: t-163
+operation: review
+session: 20261228T050640Z-holodeck-t163-movies-dot-8f90
+updated: '2026-12-28T05:08:58Z'
+note: >-
+  First movie slice on Holodeck worker/holodeck-t163-movie-core-8f90 at
+  1e3d17e649cffe32414f3420884489d8174023bd. Bounded RGB frame window produces SBS,
+  refreshes depth on a cut and cancels before output. Five Windows tests passed,
+  including real FFmpeg seek/mux with distinct synthetic original audio and the
+  expected decoded stereo frames. This is not the movie player and does not
+  claim AI inference, sustained throughput, caption integration or a live route.
+  Existing private photo draft #464 has its own tests and release gate.
+  After this partial slice, return ready for the authorized room-service movie
+  worker, desktop/tablet toggle, native audio/captions and real GPU admission.
