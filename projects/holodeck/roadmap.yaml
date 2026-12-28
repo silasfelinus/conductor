@@ -3047,7 +3047,7 @@ tasks:
   - id: t-163
     milestone: m7
     title: "Watch ordinary photos and movies in live 3D from Ferngrotto"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3068,4 +3068,9 @@ tasks:
       First movie slice on Holodeck worker/holodeck-t163-movie-core-8f90 at 1e3d17e649cffe32414f3420884489d8174023bd. Bounded RGB frame window produces SBS, refreshes depth on a cut and cancels before output. Five Windows tests passed, including real FFmpeg seek/mux with distinct synthetic original audio and the expected decoded stereo frames. This is not the movie player and does not claim AI inference, sustained throughput, caption integration or a live route. Existing private photo draft #464 has its own tests and release gate. After this partial slice, return ready for the authorized room-service movie worker, desktop/tablet toggle, native audio/captions and real GPU admission.
 
       Partial only: Holodeck #475 merged at 8e77805d77dfaa03ea5ec0ad8175aa376a22035f from tested head 1e3d17e649cffe32414f3420884489d8174023bd. Normal CI 52229381960 passed. Five Ferngrotto synthetic tests include decoding the expected original soundtrack at a seek point and matching stereo frame count. No live GPU, private media, caption integration, or browser/player verification. Next build the authorized leased depth worker and desktop/tablet socket or streaming transport, preserving audio, captions and 2D fallback. Photo draft #464 is a separate acceptance gate.
-    updated: '2026-12-28T05:36:05Z'
+
+      Continue the authorized private on-demand movie path after photo and bounded renderer merges; synthetic fixtures only, no deployment.
+    updated: '2026-12-28T20:06:42Z'
+    owner: worker
+    claimed_by: 20261228T200642Z-holodeck-t163-movie-wire-6e41
+    claimed_at: '2026-12-28T20:06:42Z'
