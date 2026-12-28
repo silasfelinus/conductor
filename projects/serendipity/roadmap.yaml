@@ -85,8 +85,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: ready
-  updated: '2026-12-28T10:37:24+00:00'
+  status: claimed
+  updated: '2026-12-28T11:08:00+00:00'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -133,6 +133,11 @@ tasks:
     Verify current Ferngrotto worker and trace a bounded synthetic conversational turn; preserve owner services, jobs and GPU contracts.
 
     Read-only Ferngrotto commissioning on Dec 28 PT: one PM2 daemon and relay, relay/Ollama/Comfy online, qwen3:8b installed and registered; graphics memory 2770/12288 MiB and RAM 1938/24508 MiB free at baseline. Existing host report median first content 17.2 s cold (58) and 0.6 s warm (7), general local TextJob history, not hardware speech or this test. One scoped synthetic high-priority local qwen3:8b TextJob #166 was enqueued with 8-minute deadline and one attempt while one art render was active. After its deadline the record still showed PENDING, zero attempts, no lease or heartbeat and no per-job timing; no current inference duration can be measured. Worker summary/claim handles expired work, while telemetry intentionally does not reap. Waiting behind the render is possible but was not isolated from polling or admission. No services, settings or existing work changed. Next: observe eligible queue status/admission and expiry across an art completion and verify a real Serendipity reply in an authorized session; do not change GPU/CPU policy or claim first-audible timing without measurements.
+
+    Test and fix read-side expiry display for pending expired jobs while retaining the existing worker reaper and active lease behavior.
+  owner: worker
+  claimed_by: 2026-12-28T110700Z-serendipity-t024-deadline-dot-51a3
+  claimed_at: '2026-12-28T11:08:00+00:00'
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
