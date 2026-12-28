@@ -1112,3 +1112,13 @@ Flagged, not changed: WH-062 "The Casino of Lost Tuesdays" is set at a Blue Lake
 Blue Lake's real casino is tribally owned. Silas may want to review it against
 EXCLUDED-CONTENT-2026-10-22.md.
 <!-- note:end t-079 -->
+
+## t-080 — Adopt the shared save and the daily, weekly and evergreen quest board
+
+<!-- note:begin t-080 -->
+Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game's progress lives only in the browser today. Save: list every storage key that holds its progress in utils/gameSaves/registry.ts, call the game save store's `prepare` before the game store loads and `watch` after, and mount `<kr-save-panel>` in its settings; then test a save on one device and a load on another, the device-or-account choice and a backup restore. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, mount the board on the front screen and add the game to verifyGameSaves and verifyQuests.
+
+Kind Robots branch worker/weird-humboldt-t080-shared-21af at a9fd912082423400af8004e5fb5b185b3dfe9d63. Uses the existing shared save and quests across Ecotone's nine progress and preference keys, with four daily, four weekly and five evergreen quests. Two fixture contracts using real Ecotone play transitions and a two-device backup round trip passed; Vue script and template compiled. Browser acceptance pending. No production deployment or real-account mutation.
+
+Kind Robots #7929 merged at 44938e44a8c82d430195d1712c7735f48699d63b from exact head a9fd912082423400af8004e5fb5b185b3dfe9d63. TypeScript 52246047128, contract 52246047068, schema 52246047078, formatting 52246047140 and GitGuardian passed. Adds Ecotone's nine shared save keys, Settings conflict and backup, and four daily, four weekly and five evergreen quests with accepted-action receipts. Two TypeScript tests and offline Chromium game entry with real stores, hand, quests and save panels passed at 390 and 1440 px: guest quest progress, fake account Save Now, fresh device adoption, conflict/account choice, backup download and restore. No deployment, public release or real-account production test.
+<!-- note:end t-080 -->
