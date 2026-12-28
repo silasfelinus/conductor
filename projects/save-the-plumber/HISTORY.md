@@ -2941,3 +2941,11 @@ Present the verified full private playthrough, world map, secrets, final fight, 
 2026-12-25: CLOSED. The finished game is handed over for human playtest: PLAYTEST-HANDOFF-2026-12-25.md has how to start, what is in it, the measured runs, what was fixed, what to look at first and what is known and left alone. The project moves to playtest/normal and master issue kind_robots#4873 is flagged for human testing and closed. The live site at kindrobots.org runs kind_robots 8864e03e, which holds both fixes from the final checks; there, signed out, a new file reached the map, came back after a reload, and Pip ran and jumped in 1-1.
 Nothing was published: players' courses stay hidden, and public Play registration, Arcade placement, publication and creative signoff remain Silas's own separate decisions.
 <!-- note:end t-014 -->
+
+## t-109 — Paint the Ballast Boots and Bellows pickups
+
+<!-- note:begin t-109 -->
+Playtest iteration. Silas, 2026-12-27 PT: "Draw and add them".
+
+2026-12-27 PT: CLOSED. Two Krea 2 renders at priority 0 (jobs 85325 and 85326, images 291495 and 291515), both kept on first review. kind_robots#7913 and #7914 added them to a new `power-ups` install batch and cleared the closed gap between the boots. Install runs 52198392991 and 52201051401 wrote both files without overwriting and drew the installed bytes at 390x844, 768x1024 and 1440x900: pickup, badge and reserve box. A scripted heroine walked into each pickup and gained the power. No physical device was used.
+<!-- note:end t-109 -->
