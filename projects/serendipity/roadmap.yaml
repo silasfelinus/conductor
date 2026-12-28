@@ -277,8 +277,8 @@ tasks:
 - id: t-051
   milestone: m17
   title: "Tool registry: Serendipity uses each working service in chat as it becomes ready"
-  status: claimed
-  updated: '2026-12-28T02:06:58Z'
+  status: done
+  updated: '2026-12-28T03:00:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -318,14 +318,25 @@ tasks:
     companion Settings rail. Partial scope, return ready. Next session
     (2026-12-28T0215Z-serendipity-t051-ask-2c9e) takes natural questions in every companion
     chat, quick chat included, and the t-069 page.
+
+    Kind Robots #7921 merged cd6d7fc24a31a5efa2bbd8bdbd2a7a31d2129a3f, all required checks
+    green. Ordinary wording now reaches the registry in texts, voice notes, calls and quick
+    chat. The choice is made in code (utils/serendipityChatTools.ts); a question that sounds
+    like a service and matches nothing is sorted once by the standard local model, as a
+    request only. Two new read tools: alexandria_health (load, memory, uptime, root disk of
+    the site's own machine) and connections. A silent service says why. Seen on a scratch
+    database with stand-in services only. Not seen: any real service, the live site signed
+    in, Ferngrotto's own model, or the Windows microphone app, which still answers locally.
+    Live commissioning stays on t-037, t-042, t-043, t-044 and t-049.
   owner: worker
   claimed_by: 2026-12-28T0215Z-serendipity-t051-ask-2c9e
   claimed_at: '2026-12-28T02:06:58Z'
+  implementation_pr: 'silasfelinus/kind_robots#7921'
 - id: t-069
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
-  status: waiting
-  updated: '2026-12-25T20:30:00Z'
+  status: ready
+  updated: '2026-12-28T03:00:51Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -339,6 +350,17 @@ tasks:
     the host confirms. An optional companion restriction can only narrow the account baseline. No new
     credential entry in the browser. Test missing, failing, slow and recovered services, role loss and
     phone, tablet and desktop layouts.
+  note: >-
+    Kind Robots #7922 merged 508fce56b0b3e6a37fa260a176e32cd067d20152, all required checks
+    green. Workspace > Connections (/admin/serendipity?panel=connections): one card per
+    service, checked for real when it opens, with the missing setting named, steps to add
+    it, last worked, and Copy results. Additive table ServiceCheck keeps the last look
+    across restarts. Tested through the real routes on a scratch database with stand-in
+    services, including refused key, nothing listening, missing settings, family and
+    ordinary accounts. Left: see it at phone, tablet and desktop width, and the owner's own
+    look at the live results. Folder scopes (t-067) show as nothing shared. Do not rebuild
+    the page or add a second list.
+  implementation_pr: 'silasfelinus/kind_robots#7922'
 - id: t-067
   milestone: m17
   title: "Authorize Serendipity folders and named repo work by account and host"
