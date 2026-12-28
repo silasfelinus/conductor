@@ -303,6 +303,34 @@ tasks:
   claimed_by: 2026-12-28T0215Z-serendipity-t051-ask-2c9e
   claimed_at: '2026-12-28T02:06:58Z'
   implementation_pr: 'silasfelinus/kind_robots#7921'
+- id: t-073
+  milestone: m17
+  title: "Show real work steps for multi-step companion requests"
+  status: ready
+  updated: '2026-12-28T03:18:00Z'
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-051]
+  acceptance: >-
+    In typed companion chats, provide an explicit Work through it option for a compound request
+    and one compact, expandable Work steps card beside the answer. Ordinary messages keep their
+    existing fast reply path and never make an extra planner call. Reuse the shipped actionable
+    notebook runner and account-owned records from t-068, the t-051 tool registry and the existing
+    local TextJob lane. No duplicate queue or assumption that all of t-068 is commissioned.
+    A bounded structured plan proposes short action labels, validated tool inputs and necessary
+    dependencies. Check schema, order, budgets and current permissions on the server. Let approved
+    independent reads run concurrently within budget and feed their scoped results to dependent
+    steps. Do not grant new access or imply permission to execute a mutation; the t-072
+    confirmation boundary still applies. Start with read-only work.
+    Show planned, running, done, blocked and failed states from persisted execution events only.
+    Give each completed read a safe source or receipt and name missing access plainly. Answer
+    from actual results or report partial results. Never display hidden model reasoning, raw
+    tool payloads or fictional progress. Preserve account and thread isolation on refresh,
+    retry, role loss and switching companions. Test one real chat entry through a multi-step
+    fixture with a dependent lookup, a partial failure, an approval boundary and a reload.
+    Benchmark submit-to-first-visible-step and end-to-end p50/p95 on Ferngrotto alongside normal
+    chat; report fixture, host and live-site testing separately.
 - id: t-069
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
