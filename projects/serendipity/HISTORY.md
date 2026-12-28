@@ -364,3 +364,40 @@ FROM GITHUB ISSUE silasfelinus/kind_robots#7733 (https://github.com/silasfelinus
 
 Processed. All 25 answers are recorded in PLAYTEST-CHECKLIST.md. Fixes: kind_robots #7768 (1f1cb6c) and holodeck #293 (0f414ef), both merged with every latest-head check green; no migration. Earlier merges that answer other rows: kind_robots #7734 and holodeck #263 (voice without the Windows relay, talk card in the hall), holodeck #246 (3D models), #252 and #256 (folder and photo speed). Seven rows gave only 'Something else' with no note; apart from media playback their cause is inferred from the owner's messages the same day. Remaining work sits on t-024, t-025, t-053, t-057 and holodeck t-096. Not verified on the live site or a headset.
 <!-- note:end t-001 -->
+
+## t-051 — Tool registry: Serendipity uses each working service in chat as it becomes ready
+
+<!-- note:begin t-051 -->
+Split 2026-12-25 PT. It used to wait for twelve service tasks at once, so no service could become a chat tool until all of them had. Confirmed actions moved to t-072.
+First slice merged in Kind Robots #7872 (server/utils/serendipityTools.ts): thirteen read-only tools over the merged adapters, used by the notebook (t-068), with the role checked again at each run and honest unconfigured, refused and unavailable states. Chat and voice do not call the registry yet, and no tool has been seen against a live service. Return ready.
+
+Kind Robots worker/serendipity-t051-441795ae at 3bafe1c72ea2d103bb6eefd3b6a82e73ab1bbf9b: explicit single-service read questions in direct companion text and call turns use the shared registry, with fresh role, ownership and persona checks, a fenced saved reply and no upstream detail text in model history. Four Node behavior tests and a mocked service fixture passed. No actual host or database tested. Partial scope: general natural tool planning, full source details, quick chat/native voice and live commissioning remain; return ready after merge.
+
+Kind Robots #7894 merged 9eceff6ce416040697394ff812bc0123d59de5c8 at checked head e9b419a1704709609ff8a4908779e1f67b171d69: TypeScript, schema parity, changed-file formatting and contract tests all completed successfully; branch janitor succeeded. Partial conversational read tools only; return ready for expanded routing, source receipts and commissioning. No live service or deployment claim.
+
+Kind Robots worker/serendipity-t051-health-06d11657 at fb71e211ee386a9f6eb01096365dfc9194d6d0b6 exposes the thirteen registered read tools' role, input, configuration presence and bounded account/role-scoped health receipts, with explicit named probes, cooldown, deduplication, staleness and no credential values or upstream contents. Four Node tests and a synthetic registry fixture passed. CI and actual private host commissioning remain. Health receipts are process-local; no UI, general planning or native quick-chat routing yet. Partial scope; return ready after merge.
+
+Kind Robots #7897 merged f147e467d2f28bd3c51d41f75d775dc9e7dd10f6 at checked head 46cd3def6fa289116e84f7f549bb3d26c68ae880; TypeScript, contract tests, schema parity and changed-file formatting all completed successfully and branch janitor succeeded. Health metadata and explicit checks on main; partial scope, return ready. No live service commissioning or deployment claimed.
+
+Kind Robots worker/serendipity-t051-multi-1e2c46fc at 1e2c46fcdcd96463a63f54a6768635a2ea5d618d: bounded explicit multi-service read plans in direct companion text/call turns, with independent source receipts, per-dispatch role checks and final delivery fencing. Seven Node behavior tests and mocked service failure isolation, role loss, ownership, call and repeat-delivery fixtures passed locally. No private host, database, native quick-chat or live provisioning verified. Partial scope; return ready after merge.
+
+Kind Robots #7900 merged 5f88e4c3544a6bb8ab0a5ce9ba93e18fd4609681 at checked head 702156ec1a835dce0a89ae07136730571dc8e2b5. TypeScript, contract tests, schema parity, changed-file formatting and branch janitor all completed successfully. Multiple independent conversational service reads with role fencing and separate receipts are on main. Remaining native quick chat and live commissioning. Return ready; partial acceptance only.
+
+Kind Robots worker/serendipity-t051-health-ui-0e4ad535 at 0e4ad535e2b882860455d606defb7495693d1004: shared companion Settings rail registry consumer lists role-scoped read tools, input, configuration presence only, honest state and timestamps, refresh and independently requested checks; no credential entry, no host grants, no automatic probes. Five focused Node health tests plus mocked component transport checks for independent failure, role revocation and account switch passed. No actual Vue browser device or private service commissioning verified. Partial t-051 registry consumer, not full t-069 acceptance; return ready after merge for native quick-chat parity and live verification.
+
+Kind Robots #7915 merged f8297d6864111a07d7cef830351422a33f4db492 and live on
+kindrobots.org (GET /api/version, 2026-12-28 02:05Z): service connections list in the
+companion Settings rail. Partial scope, return ready. Next session
+(2026-12-28T0215Z-serendipity-t051-ask-2c9e) takes natural questions in every companion
+chat, quick chat included, and the t-069 page.
+
+Kind Robots #7921 merged cd6d7fc24a31a5efa2bbd8bdbd2a7a31d2129a3f, all required checks
+green. Ordinary wording now reaches the registry in texts, voice notes, calls and quick
+chat. The choice is made in code (utils/serendipityChatTools.ts); a question that sounds
+like a service and matches nothing is sorted once by the standard local model, as a
+request only. Two new read tools: alexandria_health (load, memory, uptime, root disk of
+the site's own machine) and connections. A silent service says why. Seen on a scratch
+database with stand-in services only. Not seen: any real service, the live site signed
+in, Ferngrotto's own model, or the Windows microphone app, which still answers locally.
+Live commissioning stays on t-037, t-042, t-043, t-044 and t-049.
+<!-- note:end t-051 -->
