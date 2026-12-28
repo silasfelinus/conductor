@@ -561,11 +561,15 @@ tasks:
     Scoped ArtQueue timing extraction and fixture tests on Kind Robots worker/serendipity-t037-artqueue-timing-73af9c42 at d17b2f4be27f4945eed7896a1dbf9addd16dbddc. Distinguishes queue wait and claim-to-completion duration, handles missing and invalid timestamps, uses createdAt ordering for oldest pending. No live queue mutations. CI pending; partial scope, return to ready after merge if remaining habitat requirements are not verified.
 
     Kind Robots #7483 merged at ee306eae43280ef14d329965ea1fe14d05f46b1b; all latest-head checks completed successfully, optional autofix skipped and prune passed. Timing fixtures landed. Worker status, filtering and drilldown remain to be verified; partial task returns to ready.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. ArtQueue and Ferngrotto: Working. Filtering and drilldown here are
+    still to be checked.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Against existing shared habitat, verify elapsed
     processing time is computed from actual start/end, not queue wait; use fixture rows
     for each state, including absent timestamps. No new ArtQueue.
-  updated: '2026-12-16T11:17:00Z'
+  updated: '2026-12-28T12:11:28Z'
 - id: t-066
   milestone: m17
   title: "Serendipity command center with direct conversations and separate work lanes"
