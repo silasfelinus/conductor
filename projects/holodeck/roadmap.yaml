@@ -3050,7 +3050,7 @@ tasks:
   - id: t-163
     milestone: m7
     title: "Watch ordinary photos and movies in live 3D from Ferngrotto"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3079,7 +3079,6 @@ tasks:
       Holodeck #476 merged 5b11d9cc with hosted bootstrap and client build green from cc69961f. Off-by-default private admin movie pilot provides bounded leased side-by-side windows beside the original audio, caption and seek clock. Actual synthetic Chromium Movie and Photo flows and FFmpeg seek passed, including 2D fallback and stale cancellation; canonical lease synthetic denial tested. No deployment or host opt-in. Sustained GPU playback under Art Queue contention and physical Quest verification remain open. Per Silas's current direction, shift focus to Serendipity after this PR.
 
       Holodeck candidate c9dcb2f935e7370db90a43b084ea758412cfe2cc separates startup lead from contiguous playback windows and prefetches at most two. Chromium regression reproduces against old code and passes on candidate. Includes measured warm GPU and CPU-resident handoff evidence; no server or production change.
-    updated: '2026-12-28T22:18:47Z'
-    owner: worker
-    claimed_by: 20261228T221537Z-holodeck-t163-warm-cadence-dot-b17a
-    claimed_at: '2026-12-28T22:16:06Z'
+
+      Partial: Holodeck #478 merged at 730bbb649fb6b44b9c30cc36c8762011d80c9945 after green exact-head CI 52397777871. Adjacent buffered clips tested in Chromium with simulated warm responses. Warm worker implementation, production verification and physical Quest remain open.
+    updated: '2026-12-28T22:35:03.535Z'
