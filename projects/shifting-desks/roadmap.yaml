@@ -1034,11 +1034,16 @@ tasks:
   - id: t-064
     milestone: m5
     title: "Verify the complete Posthumous Affairs route and preserve existing playtest behavior"
-    status: ready
+    status: claimed
     playtest_iteration: true
     passes: 0
     stakes: reversible
     depends_on: ["t-063"]
-    updated: '2026-12-27T12:12:27Z'
-    note: >-
+    updated: '2026-12-28T10:07:50+00:00'
+    note: |-
       Exercise source receipts, all paths/outcomes, repeat taps/reloads, locked/unlocked aids, earlier choices, saved/imported legacy data, eviction, deterministic receipts, reset, quest/achievement idempotency and old 11-ending simulations. Test 390/768/1440 browser layout, keyboard/touch, actual scene/outcome art and existing public route from front desk. Record actual tests and playtest handoff; no subjective verdict or release gate inferred. Keep existing game in playtest and no automatic promotion.
+
+      Validate complete route with the signed-out production browser smoke and existing reducer/save checks.
+    owner: worker
+    claimed_by: 2026-12-28T100700Z-shifting-desks-t064-dot-a9b1
+    claimed_at: '2026-12-28T10:07:50+00:00'
