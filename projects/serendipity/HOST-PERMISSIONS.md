@@ -14,9 +14,32 @@ repositories. These are candidate scopes, not approved paths or effective grants
 | Native Serendipity relay and Windows command registry | Known, typed commands on the enrolled private relay and purpose-limited local device actions. | An account-scoped folder grant, write sandbox, generic shell, or approval attached to a model response. |
 | Holodeck asset import pipeline | Evidence for opted-in, versioned source packs and import receipts. | A grant to traverse complete drives, to export unreviewed Fab/Unreal assets, or to alter source projects. |
 
-The saved account preference and the host's effective enforcement do not yet
-exist as one system. A web-only checkbox or browser storage value must never
+Apart from reading folders (below), the saved account preference and the host's
+effective enforcement do not yet exist as one system. A web-only checkbox or browser storage value must never
 display “granted” or send work until the enforcement point acknowledges it.
+
+## Built: reading folders (2026-12-28)
+
+Silas asked for this rollout ("Start folders", 2026-12-28): Serendipity reads the
+folders he picks on Ferngrotto. Read only.
+
+- `ops/home-server/folder_agent.py` (PM2 app `kr-folders`) keeps the list of
+  offered folders and their real paths in the Windows account's own app data,
+  outside every repository. `setup` offers the known checkouts that exist and
+  opens a folder window for more. Offering a folder does not open it.
+- He opens and takes back folders on Kind Robots, Serendipity > Connections. The
+  reader confirms each revision and checks it before a search, before each file
+  and before it answers. It refuses links and junctions, network places, whole
+  drives, account and program folders, hidden files, and names that look like
+  keys or passwords.
+- The site gets folder names, opaque ids, file names inside an open folder and
+  the matching pieces of text. It never gets an absolute path.
+- Site half: Kind Robots `docs/contracts/serendipity-route-contract.md`,
+  "Folders on Ferngrotto".
+
+Still to build here: repository review and write scopes, asset and media scopes
+through their own catalogs, and registered local routines. Reading a checkout as
+a folder is not any of those.
 
 ## Contract to implement
 
