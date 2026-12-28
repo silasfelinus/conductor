@@ -157,6 +157,32 @@ class TaskEventProcessorTests(unittest.TestCase):
         self.assertEqual(before, after)
         self.assertTrue(event.exists())
 
+    def test_held_event_fails_once_then_warns_until_it_can_apply(self):
+        event = self._single_open_task_project("active")
+        with self.assertRaisesRegex(ValueError, "HELD demo/t-002"):
+            MODULE.process(event, dry_run=False)
+        self.assertRegex(
+            MODULE.process(event, dry_run=False), r"^::warning::STILL HELD since .*demo/t-002"
+        )
+        self.assertTrue(event.exists())
+        self.assertEqual(self.roadmap()["tasks"][-1]["status"], "ready")
+
+        (self.root / "project-overrides.yaml").write_text(
+            yaml.safe_dump({"overrides": [{"slug": "demo", "status": "playtest"}]}),
+            encoding="utf-8",
+        )
+        self.assertEqual(MODULE.process(event, dry_run=False), "demo/t-002: done")
+        self.assertFalse(event.exists())
+
+    def test_held_event_that_cannot_be_marked_is_left_intact_and_keeps_failing(self):
+        event = self._single_open_task_project("active")
+        flow = "{version: 1, project: demo, task: t-002, operation: done}\n"
+        event.write_text(flow, encoding="utf-8")
+        for _ in range(2):
+            with self.assertRaisesRegex(ValueError, "HELD demo/t-002"):
+                MODULE.process(event, dry_run=False)
+        self.assertEqual(event.read_text(encoding="utf-8"), flow)
+
     def test_held_event_does_not_block_unrelated_events(self):
         held = self._single_open_task_project("active")
         (self.root / "projects" / "other").mkdir()

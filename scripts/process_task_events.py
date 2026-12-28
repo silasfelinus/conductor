@@ -742,6 +742,23 @@ def empties_active_project_reason(
     )
 
 
+def mark_event_held(path: Path, event: dict[str, Any]) -> None:
+    """Append `held_since` to a held event so later runs warn instead of failing.
+
+    Text-append keeps the author's file as written. If the result would not parse
+    back to the same event plus the marker (e.g. a flow-style mapping), leave the
+    file alone: it then keeps failing visibly, which is the safe direction.
+    """
+    stamp = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+    text = path.read_text(encoding="utf-8").rstrip("\n") + f"\nheld_since: '{stamp}'\n"
+    try:
+        if yaml.safe_load(text) != {**event, "held_since": stamp}:
+            return
+    except yaml.YAMLError:
+        return
+    path.write_text(text, encoding="utf-8")
+
+
 def process(path: Path, dry_run: bool) -> str:
     try:
         event, project, task_id, operation = parse_event_shape(path)
@@ -869,10 +886,16 @@ def process(path: Path, dry_run: bool) -> str:
     new_roadmap = yaml.safe_load(new_text) if new_text != roadmap_text else roadmap
     hold = empties_active_project_reason(project, task_id, roadmap, new_roadmap)
     if hold is not None:
-        # Raise before writing anything: the event stays queued, this run still
-        # fails visibly (workflow-medic signal), and every unrelated event in the
-        # batch still applies and commits instead of being stranded by the
-        # validator's all-or-nothing "active project has no open tasks" check.
+        # The roadmap is never written: the event stays queued and every unrelated
+        # event in the batch still applies and commits instead of being stranded by
+        # the validator's all-or-nothing "active project has no open tasks" check.
+        # The run that first holds the event fails visibly and marks it; later runs
+        # re-check it but only warn, so one waiting event no longer turns every
+        # unrelated push red (resonance-worlds 2026-12-27/28: 9 red runs, 2 holds).
+        if event.get("held_since"):
+            return f"::warning::STILL HELD since {event['held_since']}: {hold}"
+        if not dry_run:
+            mark_event_held(path, event)
         raise ValueError(hold)
 
     if not dry_run:
