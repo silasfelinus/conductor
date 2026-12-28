@@ -230,7 +230,7 @@ leaderboards: "We want high priority for two player and leaderboards."
 | Fairy glen | Parking meter, rubber chicken, office printer |
 | Prehistoric jungle | Roller skates, smartphone, disco ball |
 | Space station | Garden gnome, medieval helmet, live cow |
-| Creepy curio shop | Suspiciously normal IKEA furniture |
+| Creepy curio shop | Suspiciously normal IKEA furniture (built as NORMÄL, an invented flat-pack shop) |
 | Rubber duck dimension | One extremely confused actual duck |
 | Ancient Egypt | Fax machine, lava lamp, inflatable pool |
 | Alien supermarket | A perfectly ordinary human accountant |
@@ -308,7 +308,7 @@ note**: what the hub city has on Holodeck main `0846229`, 2026-12-23 PT.
 | Proposed district | Attraction | Nearest thing in the hub city now |
 | --- | --- | --- |
 | Rural outskirts | The Haystack Incident | A farm, being added past the last buildings |
-| Haunted district | Curiosities & Questionable Decisions | Slag Causeway, west, toward the Famous Last Words cemetery |
+| Haunted district | Curiosities & Questionable Decisions | Built: The Curio Shop, west end of Slag Causeway, behind the Famous Last Words cemetery |
 | Enchanted woodland | Fairy Difficult | Woods, being added |
 | Amusement district | What the Duck?! | The Beautiful Catastrophe, a circus tent to the east, or the arcade on Splice Avenue |
 | Commercial district | The Inconvenience Store | Crown Market, south-east |

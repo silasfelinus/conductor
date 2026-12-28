@@ -30,6 +30,14 @@ Reuse controllerHands and trackedHands, telekinesis (packages/superfamous/loose.
 Done in holodeck #348. Grabbing looks through what can be held with an early reject, not a spatial index: a job holds at most about 200 pieces. Volume is on or off for sound and for music. How a throw feels needs a physical headset.
 <!-- note:end t-004 -->
 
+## t-007 — Curio shop and first complete timed challenge
+
+<!-- note:begin t-007 -->
+Done in holodeck #474. Started by Silas, 2026-12-27 PT: "Start the curio shop". Way in: The Curio Shop, a haunted shop at the west end of Slime City behind the cemetery; also `?visit=curio-shop` and the clerk's board. Two walls of shelves round the player's own floor, with drawers, trunks and curtains that open and may hide what is wanted. Five jobs: Stock Take (easy), The Disapproval Committee and Suspiciously Normal (normal), Cursed, Itemized and The Last Will of Lady Crumb (hard). Some manifest lines are riddles. No Expert job: the brief's 300 and more things do not fit on shelves round a two metre floor. The design's IKEA furniture is NORMÄL here, an invented flat-pack shop, so no real brand is used. Two players, handing over and the three leaderboards work from the start, on the system of t-020 and t-016. No generated or paid assets.
+
+Checked: 5,700 seeded shops across jobs, floors and eye heights, all fair; every job played to the end with a mouse in Chromium; two pages through a real room service; an emulated Quest 2 walking and sitting. By calculation at most about 205,000 triangles, some 147,000 for each eye in a hard job in the emulated headset. Not tried on a real headset: reach, how a drawer feels, frame rate on a Quest 2. The manual browser regression was not run on the branch. This closes m2.
+<!-- note:end t-007 -->
+
 ## t-008 — Rubber duck arena and large-scale population on Quest 2
 
 <!-- note:begin t-008 -->
