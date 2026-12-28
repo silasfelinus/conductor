@@ -85,8 +85,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: review
-  updated: '2026-12-28T12:11:59+00:00'
+  status: ready
+  updated: '2026-12-28T12:28:28Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -143,9 +143,8 @@ tasks:
     Carry server-measured queue age into the existing local timing report, without changing claim eligibility, GPU policy or live services.
 
     Paired opt-in-independent instrumentation. Kind Robots e79e9c4e47bd766662e7e41bceaf8c08ed029e71 adds optional numeric queueWaitMs to won first interactive unscheduled claims from server time, excluding retries, scheduled waits and invalid clocks. Does not persist, change CAS or affect providers. Twelve focused tests plus actual isolated claim function against fake DB passed. Conductor 1d57098d437617b7c94ce407d4daa5bc9d9de9ee accepts that optional field and reports distinct first-claim wait median/p95/sample count, with old hosts omitted and no prompts, results, or auth; 61 fake relay/scheduler/report tests and PowerShell parser passed. No live wake, inference, restart or settings change. After both green merges return ready for live proof; not a pickup-speed fix itself.
-  owner: worker
-  claimed_by: 2026-12-28T121020Z-serendipity-t024-queue-timing-dot-86aa
-  claimed_at: '2026-12-28T12:09:14+00:00'
+
+    Kind Robots #7941 (4885f790) and Conductor #9449 (6b07ee00) merged green. Optional queue wait for unscheduled first interactive claims is separate from model timing; boosted forum drafts are excluded. Twelve original API/contract checks, three latest timing tests and 61 focused relay/report tests passed; no verified host rollout or inference timing. Retain real signed-in pickup during art and first audible timing/host commissioning.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
@@ -240,8 +239,8 @@ tasks:
 - id: t-065
   milestone: m10
   title: Give Serendipity real texting receipts, streaming and a bounded partner picker
-  status: review
-  updated: '2026-12-28T12:18:25Z'
+  status: ready
+  updated: '2026-12-28T12:28:28Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -264,9 +263,8 @@ tasks:
     Kind Robots #7767 merged 82dbba69f17280ef76574e07b7e2b4fcdefd1e44 at checked head 49ea5dd55fdd47a04bbc019692b9bc2f98d400a6. TypeScript, contract tests, schema parity and changed-file formatting all completed successfully; branch janitor succeeded. Shared Messenger improvements on main. Return ready for physical-phone and live worker streaming acceptance, no deployment or live verification inferred.
 
     Kind Robots worker/serendipity-t065-receipts-80f3 candidate 7ef4c250c01ec942cbd4d652668f24b7d11cdd4e. Repair out-of-order same-thread polling and stale send/draft/retry callbacks on thread or account switch without creating a new chat system. Real browser fixture at 390/1440 exercised Sending, Delivered, Seen, Typing, incremental and final reply, retry and account isolation with mocked HTTP results. Verified old store fails the regression by replacing the final message with a stale preview. Earlier slices remain authoritative for bounded partner picker. Return ready after merge for actual physical phone/input/audio and authorized private worker stream acceptance; do not mark full t-065 done from this synthetic fixture.
-  owner: worker
-  claimed_by: 20261228T120818Z-serendipity-t065-receipt-80f3
-  claimed_at: '2026-12-28T12:08:18Z'
+
+    Kind Robots #7943 merged green (6aaf0c06). Latest thread read wins and old send/retry results cannot alter a new visit. Actual 390/1440 browser fixtures with synthetic endpoints covered Sending, Delivered, Seen, Typing, stream-to-final, stale refresh, retry and account switching, including prior-code regression reproduction. Keep actual authenticated private-worker streaming, physical phone input/audio and live rollout verification open.
 - id: t-068
   milestone: m17
   title: "Actionable notebook: freeform notes become tracked actions"
