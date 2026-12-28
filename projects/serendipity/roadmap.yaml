@@ -277,8 +277,8 @@ tasks:
 - id: t-051
   milestone: m17
   title: "Tool registry: Serendipity uses each working service in chat as it becomes ready"
-  status: review
-  updated: '2026-12-28T01:12:26.611Z'
+  status: ready
+  updated: '2026-12-28T02:02:58Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -312,9 +312,13 @@ tasks:
     Kind Robots #7900 merged 5f88e4c3544a6bb8ab0a5ce9ba93e18fd4609681 at checked head 702156ec1a835dce0a89ae07136730571dc8e2b5. TypeScript, contract tests, schema parity, changed-file formatting and branch janitor all completed successfully. Multiple independent conversational service reads with role fencing and separate receipts are on main. Remaining native quick chat and live commissioning. Return ready; partial acceptance only.
 
     Kind Robots worker/serendipity-t051-health-ui-0e4ad535 at 0e4ad535e2b882860455d606defb7495693d1004: shared companion Settings rail registry consumer lists role-scoped read tools, input, configuration presence only, honest state and timestamps, refresh and independently requested checks; no credential entry, no host grants, no automatic probes. Five focused Node health tests plus mocked component transport checks for independent failure, role revocation and account switch passed. No actual Vue browser device or private service commissioning verified. Partial t-051 registry consumer, not full t-069 acceptance; return ready after merge for native quick-chat parity and live verification.
+
+    Kind Robots #7915 merged f8297d6864111a07d7cef830351422a33f4db492 and live on
+    kindrobots.org (GET /api/version, 2026-12-28 02:05Z): service connections list in the
+    companion Settings rail. Partial scope, return ready. Next session
+    (2026-12-28T0215Z-serendipity-t051-ask-2c9e) takes natural questions in every companion
+    chat, quick chat included, and the t-069 page.
   owner: worker
-  claimed_by: 20261228T010942Z-serendipity-t051-health-ui
-  claimed_at: '2026-12-28T01:09:42.464Z'
 - id: t-069
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
