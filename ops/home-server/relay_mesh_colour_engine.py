@@ -3,7 +3,9 @@
 The art engine on port 8188 runs an older ComfyUI with about sixty custom nodes,
 so it is never updated or altered for this. The 0.41.0 copy staged for the text
 benchmark already holds every node TRELLIS.2 needs; the relay runs that copy on
-its own port while it owns the GPU lease, then stops it and frees the card.
+its own port while it owns the GPU lease, then stops it and frees the card. The
+one node of ours it loads, comfy_nodes/holodeck_outer_shell.py, is copied into
+the private root at each start, so a pull is enough to update it.
 
 mesh_colour_setup.py downloads the model files and writes READY once their
 digests match. Without READY the relay does not offer to make coloured meshes.
@@ -11,6 +13,7 @@ digests match. Without READY the relay does not offer to make coloured meshes.
 import json
 import os
 import re
+import shutil
 import subprocess
 import time
 import urllib.error
@@ -23,7 +26,10 @@ from relay_subprocess import background_creation_flags
 PORT = 8191
 START_SECONDS = 300
 READY = "colour-ready.json"
-SENTINEL_NODE = "Trellis2TextureStage"
+SHELL_NODE_FILE = Path(__file__).resolve().parent / "comfy_nodes" / "holodeck_outer_shell.py"
+SENTINEL_NODE = "HolodeckOuterShell"
+NODE_ARGS = ["--disable-all-custom-nodes", "--whitelist-custom-nodes", SHELL_NODE_FILE.name,
+             "--disable-api-nodes", "--disable-auto-launch"]
 # folder, file, bytes, SHA-256 as published on Hugging Face (Comfy-Org/TRELLIS.2 and Comfy-Org/BiRefNet).
 MODEL_FILES = (
     ("diffusion_models", "trellis_2_int8_convrot.safetensors", 5253048192,
@@ -50,6 +56,12 @@ def _request(url, body=None, timeout=10):
     with opener.open(request, timeout=timeout) as response:
         raw = response.read(4 * 1024 * 1024)
     return json.loads(raw) if raw.strip() else None
+
+
+def place_node(root):
+    folder = Path(root) / "custom_nodes"
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(SHELL_NODE_FILE, folder / SHELL_NODE_FILE.name)
 
 
 def files_ready(root):
@@ -117,12 +129,12 @@ class ColourEngine:
         env["PYTHONIOENCODING"] = "utf-8"
         logs = self.root / "logs"
         logs.mkdir(parents=True, exist_ok=True)
+        place_node(self.root)
         with (logs / "colour-engine.log").open("wb") as log:
             self.process = self.popen(
                 [str(self.python), "-s", "main.py", "--listen", "127.0.0.1", "--port", str(self.port),
                  "--base-directory", str(self.root), "--input-directory", self.input_root,
-                 "--output-directory", self.output_root, "--disable-all-custom-nodes",
-                 "--disable-api-nodes", "--disable-auto-launch"],
+                 "--output-directory", self.output_root, *NODE_ARGS],
                 cwd=self.comfy_dir, env=env, stdin=subprocess.DEVNULL, stdout=log,
                 stderr=subprocess.STDOUT, creationflags=background_creation_flags())
         deadline = self.clock() + START_SECONDS

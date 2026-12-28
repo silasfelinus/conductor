@@ -87,11 +87,16 @@ def test_proof_needs_every_file_listed_and_always_stops_the_engine(tmp_path):
     setup.prove_engine(tmp_path, tmp_path, "python", popen=popen, request=listing(names),
                        run=lambda *_a, **_k: ended.append(1))
     assert ended
-    ended.clear()
-    with pytest.raises(setup.SetupStopped, match="birefnet"):
-        setup.prove_engine(tmp_path, tmp_path, "python", popen=popen, request=listing(names[:-1]),
-                           run=lambda *_a, **_k: ended.append(1))
-    assert ended
+    assert (tmp_path / "custom_nodes" / "holodeck_outer_shell.py").read_bytes() == colour.SHELL_NODE_FILE.read_bytes()
+
+    def without_node(url):
+        return {} if url.endswith("/HolodeckOuterShell") else listing(names)(url)
+    for request, gap in ((listing(names[:-1]), "birefnet"), (without_node, "HolodeckOuterShell")):
+        ended.clear()
+        with pytest.raises(setup.SetupStopped, match=gap):
+            setup.prove_engine(tmp_path, tmp_path, "python", popen=popen, request=request,
+                               run=lambda *_a, **_k: ended.append(1))
+        assert ended
 
 
 def test_relay_restarts_only_while_no_picture_is_drawn(tmp_path):

@@ -79,6 +79,8 @@ def test_engine_frees_the_art_model_starts_once_and_carries_no_token(tmp_path, s
     assert len(state.started) == 1
     args, kwargs = state.started[0]
     assert "--disable-all-custom-nodes" in args and args[args.index("--port") + 1] == "8191"
+    assert args[args.index("--whitelist-custom-nodes") + 1] == "holodeck_outer_shell.py"
+    assert (made.root / "custom_nodes" / "holodeck_outer_shell.py").is_file()
     assert "KR_RELAY_TOKEN" not in kwargs["env"]
     assert made.running()
     made.stop()

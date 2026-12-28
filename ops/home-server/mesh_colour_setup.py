@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gpu_lease import GpuLease  # noqa: E402
 from relay_mesh_colour_engine import (  # noqa: E402
-    MODEL_FILES, PORT, READY, SENTINEL_NODE, _request, files_ready)
+    MODEL_FILES, NODE_ARGS, PORT, READY, SENTINEL_NODE, _request, files_ready, place_node)
 from relay_subprocess import background_creation_flags  # noqa: E402
 
 SOURCES = {name: ("https://huggingface.co/Comfy-Org/"
@@ -125,26 +125,30 @@ def prove_engine(root, home, python, popen=subprocess.Popen, request=_request, c
     log_path = Path(root) / "logs" / "setup-check.log"
     log_path.parent.mkdir(parents=True, exist_ok=True)
     port = PORT + 1
+    place_node(root)
     with log_path.open("wb") as log:
         process = popen([str(python), "-s", "main.py", "--cpu", "--listen", "127.0.0.1", "--port", str(port),
-                         "--base-directory", str(root), "--disable-all-custom-nodes", "--disable-api-nodes",
-                         "--disable-auto-launch"], cwd=str(home), stdin=subprocess.DEVNULL, stdout=log,
+                         "--base-directory", str(root), *NODE_ARGS],
+                        cwd=str(home), stdin=subprocess.DEVNULL, stdout=log,
                         stderr=subprocess.STDOUT, creationflags=background_creation_flags(),
                         env={k: v for k, v in os.environ.items() if not k.upper().startswith("KR_")})
-    wanted = {"UNETLoader": 1, "VAELoader": 2, "CLIPVisionLoader": 1, "LoadBackgroundRemovalModel": 1, SENTINEL_NODE: 0}
+    wanted = ("UNETLoader", "VAELoader", "CLIPVisionLoader", "LoadBackgroundRemovalModel",
+              "Trellis2TextureStage", SENTINEL_NODE)
     try:
         deadline = clock() + 300
         while clock() < deadline:
             if process.poll() is not None:
                 raise SetupStopped(f"The ComfyUI copy stopped while starting. Its log is {log_path}")
             try:
-                text = json.dumps([request(f"http://127.0.0.1:{port}/object_info/{node}") for node in wanted])
+                listed = {node: request(f"http://127.0.0.1:{port}/object_info/{node}") for node in wanted}
             except (OSError, ValueError):
                 sleep(3)
                 continue
+            text = json.dumps(listed)
             missing = [name for _, name, _, _ in MODEL_FILES if name not in text]
-            if missing or SENTINEL_NODE not in text:
-                raise SetupStopped("ComfyUI does not list: " + ", ".join(missing or [SENTINEL_NODE]))
+            missing += [node for node, answer in listed.items() if node not in (answer or {})]
+            if missing:
+                raise SetupStopped("ComfyUI does not list: " + ", ".join(missing))
             say("ComfyUI lists all five model files")
             return
         raise SetupStopped(f"The ComfyUI copy did not answer. Its log is {log_path}")
