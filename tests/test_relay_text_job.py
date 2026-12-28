@@ -332,3 +332,48 @@ def test_heartbeat_outage_past_the_lease_still_stops():
 
     with pytest.raises(worker.LeaseLost):
         late.run(execute=slow, now=lambda: instant[0])
+
+
+@pytest.mark.parametrize(("attempt", "field", "expected"), [
+    (1, {}, None),
+    (1, {"queueWaitMs": 0}, 0),
+    (1, {"queueWaitMs": 732}, 732),
+    (1, {"queueWaitMs": 30 * 24 * 60 * 60 * 1000}, 2592000000),
+    (2, {"queueWaitMs": 732}, None),
+    (True, {"queueWaitMs": 732}, None),
+    (1, {"queueWaitMs": True}, None),
+    (1, {"queueWaitMs": 1.0}, None),
+    (1, {"queueWaitMs": -1}, None),
+    (1, {"queueWaitMs": 2592000001}, None),
+    (1, {"queueWaitMs": "732"}, None),
+    (1, {"queueWaitMs": None}, None),
+])
+def test_optional_server_clock_queue_wait(attempt, field, expected):
+    rig = Rig()
+    rig.job.update(attempt=attempt, **field)
+    logs = []
+
+    def execute(job, checkpoint):
+        assert job == rig.job
+        checkpoint()
+        return RESULT
+
+    assert rig.run(execute=execute, log=logs.append) == "done"
+    queue = [line for line in logs if "phase=queue_wait" in line]
+    if expected is None:
+        assert queue == []
+    else:
+        assert queue == [
+            f"text latency: job=7 attempt=1 phase=queue_wait ms={expected} residency=unknown"
+        ]
+    assert all(TOKEN not in line and RESULT["text"] not in line for line in logs)
+
+
+def test_refused_claim_never_records_queue_wait():
+    rig = Rig()
+    logs = []
+    with pytest.raises(worker.LeaseLost, match="refused claim with HTTP 409"):
+        rig.run(log=logs.append, post=lambda _: (
+            409, {"success": True, "data": {"job": {**JOB, "queueWaitMs": 452}}}
+        ))
+    assert logs == []

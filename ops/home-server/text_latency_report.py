@@ -9,12 +9,13 @@ import sys
 
 EVENT = re.compile(
     r"text latency: job=([1-9][0-9]{0,15}) attempt=([1-9][0-9]{0,9}) "
-    r"phase=(claim|cold_load|stream_first_content|executor_first_content|"
+    r"phase=(claim|queue_wait|cold_load|stream_first_content|executor_first_content|"
     r"generation_complete|durable_done|failed_attempt|cancelled|expired) "
     r"ms=([0-9]{1,12}) residency=(cold|warm|unknown)\s*$"
 )
 TERMINAL = ("durable_done", "failed_attempt", "cancelled", "expired")
 MAX_ATTEMPTS = 10_000
+QUEUE_WAIT_MAX_MS = 30 * 24 * 60 * 60 * 1000
 
 
 def stats(values):
@@ -27,11 +28,22 @@ def stats(values):
 
 def summarize(lines):
     attempts, conflicts = {}, set()
+    queue_waits, queue_conflicts = {}, set()
     for line in lines:
         match = EVENT.search(line)
         if not match:
             continue
         job, attempt, phase, ms, residency = match.groups()
+        if phase == "queue_wait":
+            wait = int(ms)
+            if attempt != "1" or residency != "unknown" or wait > QUEUE_WAIT_MAX_MS:
+                continue
+            if job not in queue_waits and len(queue_waits) >= MAX_ATTEMPTS:
+                raise ValueError("Queue receipt limit exceeded; use a bounded log window")
+            if job in queue_waits and queue_waits[job] != wait:
+                queue_conflicts.add(job)
+            queue_waits[job] = wait
+            continue
         key = (job, attempt)
         if key not in attempts and len(attempts) >= MAX_ATTEMPTS:
             raise ValueError("Timing receipt limit exceeded; use a bounded log window")
@@ -42,7 +54,10 @@ def summarize(lines):
         state[phase] = value
     result = {"attempts": len(attempts), "conflicting_attempts": len(conflicts),
               "incomplete_attempts": 0, "unmeasured_done": 0, "terminal": {phase: 0 for phase in TERMINAL},
-              "residency": {}}
+              "residency": {},
+              "interactive_first_claim_wait": stats([
+                  wait for job, wait in queue_waits.items() if job not in queue_conflicts
+              ])}
     timings = {mode: {phase: [] for phase in (
         "cold_load", "stream_first_content", "executor_first_content",
         "generation_complete", "durable_done")} for mode in ("cold", "warm")}
