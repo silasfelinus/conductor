@@ -358,7 +358,7 @@ tasks:
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
   status: ready
-  updated: '2026-12-28T03:00:51Z'
+  updated: '2026-12-28T12:11:32Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -382,6 +382,13 @@ tasks:
     ordinary accounts. Left: see it at phone, tablet and desktop width, and the owner's own
     look at the live results. Folder scopes (t-067) show as nothing shared. Do not rebuild
     the page or add a second list.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. 13 of 14 connections Working (ArtQueue, Ferngrotto, Sonarr, Radarr,
+    Kapowarr, Plex, GitHub, inbox, Conductor projects, work orders, to-do list, Alexandria,
+    media library). Collected news failed because stories lived in memory until someone
+    opened the newsfeed; Kind Robots #7940 has the news question load them. Left: the page
+    at phone, tablet and desktop width.
   implementation_pr: 'silasfelinus/kind_robots#7922'
 - id: t-067
   milestone: m17
@@ -428,7 +435,7 @@ tasks:
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
-  status: ready
+  status: done
   passes: 0
   stakes: reversible
   depends_on: []
@@ -442,15 +449,19 @@ tasks:
     Kind Robots worker/serendipity-t042-plex-7a9e31 at ce5f3e6f21f41be85a2c71140ab7dcfa14ce2ad8 connects the existing admin-only Plex aggregate API to the shared Operations habitat, compact and focused views, 30-second polling and manual refresh, account/role guarded request lifetime and explicit unavailable/unknown/stale states. Five-file scoped diff and fixture/route assertions added; CI pending. Actual host configuration, private live session evidence and visual verification remain. Return ready after merge.
 
     Kind Robots #7591 merged 3227735681e3d613b9c267c2a7c419fc9c02288e at 1f94ec0ada553fbc95c7576c98fe7847234c6188; all 12 applicable checks passed, formatting autofix skipped. Shared Plex habitat landed; live host commissioning and visual acceptance remain. Return ready.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. Plex: Working, a real read through readPlexSummary, the same adapter
+    as the Operations panel.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Read-only fixture contract: active, idle, stale,
     unavailable and unauthorized sessions. Actual private host evidence is a separate
     commissioning receipt; do not infer zero viewers when disconnected.
-  updated: '2026-12-17T19:59:47.393Z'
+  updated: '2026-12-28T12:06:17Z'
 - id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"
-  status: ready
+  status: done
   passes: 0
   stakes: reversible
   depends_on: []
@@ -464,15 +475,19 @@ tasks:
     Kind Robots worker/serendipity-t043-downloads-7be292 at 1fee6a101d75019cd9222009d1f9c585de538639 adds the shared Downloads habitat for Sonarr, Radarr and existing Kapowarr adapter (related t-044 UI scope). Separate status and record counts, detailed progress/error indicators, bounded Kapowarr pagination, independent request failures, account/role generation guards and 30-second refresh. No aggregate unique-download claim, no mutations. Five-file scoped diff and wiring assertions added; CI pending. Actual private host commissioning remains for both tasks. Return ready after merge; reconcile t-044 separately after merge.
 
     Kind Robots #7592 merged f9cbaea8423cc746ca33f56e032631de66f88dfd; exact head f53ad8f669d11921bb999e66678cdaae1bf482d9 passed all 11 applicable checks, autofix skipped. Shared Sonarr/Radarr/Kapowarr habitat on main, preserving Plex. Live host commissioning and visual acceptance remain. Return ready.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. Sonarr and Radarr: both Working, real reads through readArrQueue,
+    the same adapter as the Operations panel.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Independent read-only fixture adapters, at least one
     queue/error/timeout case per service, with explicit unknown status; no live
     credentials required to implement.
-  updated: '2026-12-17T20:23:03.337Z'
+  updated: '2026-12-28T12:06:21Z'
 - id: t-044
   milestone: m13
   title: "Integrate Kapowarr queue"
-  status: ready
+  status: done
   passes: 0
   stakes: reversible
   depends_on: []
@@ -482,11 +497,15 @@ tasks:
     Kind Robots worker/serendipity-t044-kapowarr-3b9d1c72 at ffa81ef1c7d504db33e7fab532e420cf5941cf0d implements admin-only read-only Kapowarr queue summary against actual fork adb0b820; bounded full snapshot, local pagination, precise unknown-size bytes versus known-size percent semantics, explicit unknown/error/auth states, no source URLs or file paths returned. Fork requires a server-only query API key; no redirect or upstream error logs. Independent synthetic fixtures registered in CI. No host access or configuration change. Partial: shared UI and actual private host commissioning remain; return ready after green merge.
 
     Kind Robots #7579 auto-merged at b8070c7d (stranded worker/serendipity-t044-kapowarr-3b9d1c72 ffa81ef1 picked up by reviewer; final head fdb7e323 after Prettier autofix). All latest-attempt checks passed including Changed-file Prettier, TypeScript and four contract shards; local verifyKapowarrQueue contract ok. Reviewer cross-checked against Kapowarr fork adb0b820 (/activity/queue envelope, api_key auth, todict fields, DownloadState). Admin-only read-only queue adapter on main, inert until server env configured. Remaining shared habitat UI and private host commissioning. No host access or configuration change.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. Kapowarr: Working, a real read through readKapowarrQueue, the same
+    adapter as the Operations panel.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Use fork API fixtures to validate pagination, counts
     and unknown/error states. Existing shared habitat is sufficient for implementation;
     no host provisioning implied.
-  updated: '2026-12-17T14:25:00Z'
+  updated: '2026-12-28T12:06:24Z'
 - id: t-049
   milestone: m13
   title: "Integrate Alexandria host and container health"
@@ -500,12 +519,16 @@ tasks:
     Kind Robots worker/serendipity-t049-health-8b321c at a8980bd440b3325926d3a0eafd02dd3d1366d80d adds a transport-independent bounded Alexandria metrics snapshot normalizer covering CPU, memory, storage pools, container state/restarts/health, uptime and alarms, with explicit unknown, partial, stale and unavailable states. Drops unrecognized fields, rejects invalid timestamps, duplicate names and oversized collections. Fixture assertions wired into Command Center contract. CI pending; installed monitoring source and authorized private transport, server route and UI remain. No live host calls. Return ready after merge.
 
     Kind Robots #7605 merged c872d2ccc41a90552d1bd3e3b316cbec52c70e34 at head fa28587a9646e5eeea0a10fee5e8948d3a3d339d; 5 latest-head checks passed, one skipped. Bounded Alexandria health snapshot normalizer and fixtures on main. Installed monitoring source audit, authorized private transport, server route and UI remain; no live host calls yet. Return ready.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. Alexandria: Working, but that check covers host load and memory
+    only. Containers, storage pools and alarms still need a private source.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Implement bounded read-only adapter contracts with
     fixture CPU, memory, disk, container and outage cases. Report unavailable fields
     rather than filling zeros; installed host and credentials remain distinct from
     implementation.
-  updated: '2026-12-19T06:30:00Z'
+  updated: '2026-12-28T12:11:24Z'
 
 - id: t-050
   milestone: m13
@@ -558,11 +581,15 @@ tasks:
     Scoped ArtQueue timing extraction and fixture tests on Kind Robots worker/serendipity-t037-artqueue-timing-73af9c42 at d17b2f4be27f4945eed7896a1dbf9addd16dbddc. Distinguishes queue wait and claim-to-completion duration, handles missing and invalid timestamps, uses createdAt ordering for oldest pending. No live queue mutations. CI pending; partial scope, return to ready after merge if remaining habitat requirements are not verified.
 
     Kind Robots #7483 merged at ee306eae43280ef14d329965ea1fe14d05f46b1b; all latest-head checks completed successfully, optional autofix skipped and prune passed. Timing fixtures landed. Worker status, filtering and drilldown remain to be verified; partial task returns to ready.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. ArtQueue and Ferngrotto: Working. Filtering and drilldown here are
+    still to be checked.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Against existing shared habitat, verify elapsed
     processing time is computed from actual start/end, not queue wait; use fixture rows
     for each state, including absent timestamps. No new ArtQueue.
-  updated: '2026-12-16T11:17:00Z'
+  updated: '2026-12-28T12:11:28Z'
 - id: t-066
   milestone: m17
   title: "Serendipity command center with direct conversations and separate work lanes"
