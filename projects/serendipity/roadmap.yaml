@@ -85,8 +85,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: ready
-  updated: '2026-12-25T20:34:10+00:00'
+  status: claimed
+  updated: '2026-12-28T10:26:00+00:00'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -129,6 +129,11 @@ tasks:
     Proven on a scratch database with the real worker route and relay code: site outage mid-reply, failed first try, relay restart mid-reply. Proven with PM2 7.1.4 on Linux: old health check grew daemons, new one did not.
     Not verified: anything on Ferngrotto, Windows PowerShell 5.1, or PM2 refused by an administrator window. That the health check caused the 60 daemons is inferred.
     Remaining: owner pulls and restarts the relay, sends a message, and pastes ops/home-server/Check-ChatReadiness.ps1 output; 20 warm and 5 cold turns; first audible sample. A chat still waits for the picture being drawn. The CPU route for that (KR_TEXT_CPU_WHILE_DRAWING, ops/home-server/cpu_text_lane.py) is built, off, and unmeasured. Return ready.
+
+    Verify current Ferngrotto worker and trace a bounded synthetic conversational turn; preserve owner services, jobs and GPU contracts.
+  owner: worker
+  claimed_by: 2026-12-28T102540Z-serendipity-t024-dot-8a37
+  claimed_at: '2026-12-28T10:26:00+00:00'
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
