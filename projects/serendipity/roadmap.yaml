@@ -415,7 +415,7 @@ tasks:
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
-  status: ready
+  status: done
   passes: 0
   stakes: reversible
   depends_on: []
@@ -429,11 +429,15 @@ tasks:
     Kind Robots worker/serendipity-t042-plex-7a9e31 at ce5f3e6f21f41be85a2c71140ab7dcfa14ce2ad8 connects the existing admin-only Plex aggregate API to the shared Operations habitat, compact and focused views, 30-second polling and manual refresh, account/role guarded request lifetime and explicit unavailable/unknown/stale states. Five-file scoped diff and fixture/route assertions added; CI pending. Actual host configuration, private live session evidence and visual verification remain. Return ready after merge.
 
     Kind Robots #7591 merged 3227735681e3d613b9c267c2a7c419fc9c02288e at 1f94ec0ada553fbc95c7576c98fe7847234c6188; all 12 applicable checks passed, formatting autofix skipped. Shared Plex habitat landed; live host commissioning and visual acceptance remain. Return ready.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. Plex: Working, a real read through readPlexSummary, the same adapter
+    as the Operations panel.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Read-only fixture contract: active, idle, stale,
     unavailable and unauthorized sessions. Actual private host evidence is a separate
     commissioning receipt; do not infer zero viewers when disconnected.
-  updated: '2026-12-17T19:59:47.393Z'
+  updated: '2026-12-28T12:06:17Z'
 - id: t-043
   milestone: m13
   title: "Integrate Sonarr and Radarr queues"
