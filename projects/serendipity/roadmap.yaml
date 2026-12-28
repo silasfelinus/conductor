@@ -345,7 +345,7 @@ tasks:
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
   status: ready
-  updated: '2026-12-28T03:00:51Z'
+  updated: '2026-12-28T12:11:32Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -369,6 +369,13 @@ tasks:
     ordinary accounts. Left: see it at phone, tablet and desktop width, and the owner's own
     look at the live results. Folder scopes (t-067) show as nothing shared. Do not rebuild
     the page or add a second list.
+
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
+    pasted the results. 13 of 14 connections Working (ArtQueue, Ferngrotto, Sonarr, Radarr,
+    Kapowarr, Plex, GitHub, inbox, Conductor projects, work orders, to-do list, Alexandria,
+    media library). Collected news failed because stories lived in memory until someone
+    opened the newsfeed; Kind Robots #7940 has the news question load them. Left: the page
+    at phone, tablet and desktop width.
   implementation_pr: 'silasfelinus/kind_robots#7922'
 - id: t-067
   milestone: m17
