@@ -230,15 +230,14 @@ tasks:
   - id: t-015
     milestone: m2
     title: "Hopeful Hues title screen: replace emoji menu stand-ins and drop the in-page sub-bar"
-    status: review
+    status: done
     playtest_iteration: true
     passes: 0
     stakes: reversible
-    note: |-
-      Source: scheduled kindrobots.org visual audit 2026-12-15 (design-fidelity lens, docs/agents/frontend-verification.md). On /play/hopeful-hues at 1440 the title splash has good key art, but (rule 6) Save slots / Scrapbook / Quests / Achievements / Settings / How to play use emoji glyphs (floppy disk, book, rainbow, trophy, gear, question mark) as icons instead of illustrated art, (rule 8) the menu is a stack of small text buttons rather than big illustrated console tiles, (rule 3) 'How to play' and a 'Today's kindness' text block sit on the splash instead of the tutorial sidebar, and (rule 4) a second persistent sub-bar ('Hopeful Hues - Superkate & the Kind Robots' / 'Rainbow match-three') sits under the header. Fix: use generated Superkate-cast illustrations as focusable tiles, route How to play to the shared tutorial sidebar, and remove the sub-bar. Verify at 390/768/1440.
+    note: >-
+      Source: scheduled kindrobots.org visual audit 2026-12-15 (design-fidelity lens, docs/agents/frontend-verification.md).
 
-      Implementation at Kind Robots worker/hopeful-hues-t015-ribbon-28d0, candidate f0838aaca8e54e3c9b559ba85ad6fadcfd8b7fdc. Uses delivered cast portraits for title actions, one shared embedded Help route, standalone Help fallback, no duplicate wrapper bar, keeps daily kindness on quests. Tested actual public route with only candidate iframe JS/CSS overridden at 390x844, 768x1024 and 1440x900: every image decoded, no clipping/scroll, keyboard Settings and Save slots worked, shared workspace help opened the guide, self-post spoof rejected. Vue wrapper compiled, source syntax/format passed; deployed wrapper not yet verified.
-    owner: worker
+      Full history: projects/hopeful-hues/HISTORY.md#t-015
     claimed_by: 20261228T101107Z-hopeful-hues-t015-ribbon-28d0
     claimed_at: '2026-12-28T10:11:07Z'
-    updated: '2026-12-28T10:16:32Z'
+    updated: '2026-12-28T10:24:35+00:00'
