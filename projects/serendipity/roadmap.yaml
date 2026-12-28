@@ -389,7 +389,7 @@ tasks:
 - id: t-067
   milestone: m17
   title: "Authorize Serendipity folders and named repo work by account and host"
-  status: claimed
+  status: ready
   passes: 0
   stakes: reversible
   gate_human: false
@@ -407,14 +407,13 @@ tasks:
     Windows link/reparse and path boundaries, revocation and typed script versus Todo routing.
     See HOST-PERMISSIONS.md. The owner's examples are potential folders only, not actual grants;
     do not inspect or change any of them until a specific narrow rollout is authorized.
-  updated: '2026-12-28T22:03:10Z'
+  updated: '2026-12-28T22:40:55Z'
   note: |-
     Kind Robots worker/serendipity-t067-policy-87a0859d at 87a0859d697fe33c3359dcd4954227b766ffec36: pure fail-closed synthetic host permission evaluator for opaque scopes, current account and admin, enrolled host and boot epoch, exact inventory and policy revision, expiring per-action acknowledgement, persona narrowing, revocation and remote-Todo separation. Five focused Node tests passed. No host paths or credentials read, no web API or persistence wired, no filesystem enforcement, no real grants, no deployment. Partial foundation; return ready after merge for durable policy and authenticated host enforcement before any owner settings.
 
     Kind Robots #7902 merged 7e67567fff60804175c15c543ccff508ec3cb1a9 at checked head bbf436adc9d4dd4c5903c44cd19fb3587aeaf334. TypeScript, contract tests, schema parity, changed-file formatting and branch janitor all completed successfully. Synthetic policy evaluator on main. No real grants, persistence, host enforcement or deployment. Return ready; partial acceptance only.
-  owner: worker
-  claimed_by: 2026-12-28T220310Z-serendipity-t067-folders-4b7e
-  claimed_at: '2026-12-28T22:03:10Z'
+
+    Reading folders shipped, asked for by Silas on 2026-12-28 ("Start folders"): Conductor #9453 (c1abc515, ops/home-server/folder_agent.py, PM2 app kr-folders) and Kind Robots #7957 (068a1431, Connections > Folders, folder_files tool, three additive tables). One account baseline for all companions, exceptions only narrow it, everything closed by default, revision confirmed by the host and checked before search, before each file and before use. Tested start to finish on a scratch database with synthetic folders. Windows, his real folders and the page on a screen are not verified yet; he runs setup and opens the folders himself, so do not open one for him. Remaining: repository review and write scopes, asset and media scopes, registered routines.
 - id: t-072
   milestone: m17
   title: "Confirmed actions as chat and notebook tools"
