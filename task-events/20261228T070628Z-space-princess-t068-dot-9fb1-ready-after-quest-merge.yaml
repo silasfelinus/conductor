@@ -1,8 +1,0 @@
-version: 1
-project: rainbow-bullet-hell-space-princess
-task: t-068
-operation: ready
-session: 20261228T070628Z-space-princess-t068-dot-9fb1
-updated: '2026-12-28T07:27:29.321Z'
-note: >-
-  Quest portion merged in Kind Robots #7931 at a562a7e698876255a7794f628e98b45868e7fd81 from tested head a23330b590938b553f3faf78a8172d941efeaa00. All normal checks passed. Seven focused tests cover Space Princess and Ruler's adjacent quest integration; the game page and shared quest/save panels ran in isolated 390/768/1440 Chromium fixtures, including a cross-device simulated account exchange and same-browser owner switch. Native flight slot 3 and Hangar also restore cross-device through the existing campaign class and actual codec. The fixture proved the older unsynced dirty flight is currently replaced silently when another device has a newer account save; shared portable backup in #7931 covers quests, not the native flight. Return ready for the narrow native conflict chooser and portable flight backup. No rollout or real account data accessed.

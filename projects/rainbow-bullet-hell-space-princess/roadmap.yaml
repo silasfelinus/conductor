@@ -1149,8 +1149,8 @@ tasks:
   - id: t-068
     milestone: m6
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"
-    status: review
-    updated: '2026-12-28T07:15:01.471Z'
+    status: ready
+    updated: '2026-12-28T07:27:29.321Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
@@ -1158,6 +1158,5 @@ tasks:
       Silas, 2026-12-01 PT: "I would like each game to share save load, and have daily weekly and evergreen quests. Non-arcade games..." (the message ended there). Not a handoff blocker: it rides as playtest iteration. Shared layer shipped in kind_robots#6361: quest books register in kind_robots utils/quests/registry.ts, games report metrics through stores/questStore.ts `record`, and `<kr-quest-board game="<slug>">` shows today, this week and any time with claimable quest stars. Days and weeks reset at midnight Pacific, weeks on Monday. Prom of Doom and Every Villain Tactics are the reference adoptions. This game's progress lives only in the browser today. Save: list every storage key that holds its progress in utils/gameSaves/registry.ts, call the game save store's `prepare` before the game store loads and `watch` after, and mount `<kr-save-panel>` in its settings; then test a save on one device and a load on another, the device-or-account choice and a backup restore. Quests: write a book of at least four daily, four weekly and five evergreen quests in the game's own voice, report each metric from a real player action exactly once, mount the board on the front screen and add the game to verifyGameSaves and verifyQuests.
 
       Kind Robots worker/space-princess-t068-dot-9fb1 at 57f37b3b6d8f2caa3fc8530c5d0b5b0ff129eba1 adds 4 daily, 4 weekly and 5 evergreen authored campaign quests, actual engine receipts (no demo/replay, no previous owner), and accountable portable quest saves through the shared API. The current native Arcade campaign already owns all three synced checkpoint and Hangar slots; no parallel records or old-save moves. Three focused tests include a real campaign-engine action and independent device backup/conflict/ownership. Three isolated Chromium sessions at 390, 768 and 1440 px render actual Space Princess page, tabs, board and save panel; the cabinet event and account service are fixtures. No deployment or live account testing.
-    owner: worker
-    claimed_by: 20261228T070628Z-space-princess-t068-dot-9fb1
-    claimed_at: '2026-12-28T07:06:28.783Z'
+
+      Quest portion merged in Kind Robots #7931 at a562a7e698876255a7794f628e98b45868e7fd81 from tested head a23330b590938b553f3faf78a8172d941efeaa00. All normal checks passed. Seven focused tests cover Space Princess and Ruler's adjacent quest integration; the game page and shared quest/save panels ran in isolated 390/768/1440 Chromium fixtures, including a cross-device simulated account exchange and same-browser owner switch. Native flight slot 3 and Hangar also restore cross-device through the existing campaign class and actual codec. The fixture proved the older unsynced dirty flight is currently replaced silently when another device has a newer account save; shared portable backup in #7931 covers quests, not the native flight. Return ready for the narrow native conflict chooser and portable flight backup. No rollout or real account data accessed.
