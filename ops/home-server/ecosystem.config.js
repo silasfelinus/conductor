@@ -347,6 +347,31 @@ module.exports = {
       time: false
     },
 
+    // kr-folders — reads the folders Silas allowed, for Serendipity
+    // (serendipity/t-067). Its own process, so a render never holds up a
+    // question and a restart never costs a render. The folder list and its real
+    // paths stay on this computer; see folder_agent.py. First run:
+    //   C:\Python312\python.exe D:\code\Conductor\ops\home-server\folder_agent.py setup
+    {
+      name: 'kr-folders',
+      cwd: __dirname,
+      script: 'C:/Python312/python.exe',
+      args: 'folder_agent.py',
+      interpreter: 'none',
+      windowsHide: true,
+      autorestart: true,
+      restart_delay: 5000,
+      env: {
+        KR_RELAY_TOKEN: process.env.KR_RELAY_TOKEN || '',
+        KR_BASE_URL: 'https://kindrobots.org',
+        PYTHONIOENCODING: 'utf-8'
+      },
+      out_file: `${LOG_DIR}/kr-folders.out.log`,
+      error_file: `${LOG_DIR}/kr-folders.err.log`,
+      merge_logs: true,
+      time: false
+    },
+
     // kr-lora-train — LoRA Studio training agent (Admin > LoRA Studio). Claims
     // queued trainings via /api/lora/training/claim, pulls the chosen images,
     // pauses the ArtJob queue while it holds the card, trains with kohya
