@@ -26,3 +26,11 @@ Canonical pilot atlas and time navigation implemented on worker/timeline-of-ever
 
 Merged #7898 at 1774e49cf8dffd86e765c0d21399e83cc3f0d2f1 after all latest required checks succeeded; formatter diff reviewed and branch deleted. 38 provisional records, independent timeline/map controls, adaptive navigation, regional focus and cosmic scenes. Browser/device and full corpus verification remain t-012 and subsequent content tasks; no public release.
 <!-- note:end t-004 -->
+
+## t-015 — Totally Fake News: a switchable section of made-up events, with art
+
+<!-- note:begin t-015 -->
+Switch in the Layers menu, 18 invented events in their own file and 18 queued pictures. The kind_robots PR opens from worker/timeline-of-everything-t-015.
+
+Totally Fake News merged in kind_robots#7923, with matching descriptions in #7927. A switch at the end of the Layers menu, off by default and remembered, adds 18 invented events to the map, ruler, search and playback. They live in utils/timelineOfEverything/fakeNews.ts, outside the fixtures, counts and Wikipedia checks. All 18 pictures were delivered and looked at, five of them redrawn. Seen in a preview build at 1440, 500 and 390 pixels wide, not on the signed-in live page.
+<!-- note:end t-015 -->
