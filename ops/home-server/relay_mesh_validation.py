@@ -8,7 +8,8 @@ import tempfile
 from pathlib import Path
 
 from relay_mesh_delivery import _artifact, _folder, _json, _sha
-from relay_mesh_executor import CHILD_ENV, _attempt_id, _local_directory, mesh_payload
+from relay_mesh_executor import (CHILD_ENV, _attempt_id, _local_directory, mesh_payload,
+                                 plain_or_coloured)
 from relay_mesh_staging import MAX_MESH_BYTES, _publish, _read
 from relay_subprocess import background_creation_flags
 
@@ -110,7 +111,7 @@ class BlenderMeshValidator:
         source, source_digest = _json(folder / "receipt.json")
         if (source.get("status") != "staged-candidate"
                 or source.get("approval") != "not-reviewed"
-                or source.get("geometryOnly") is not True
+                or not plain_or_coloured(source, spec["profile"])
                 or source.get("jobId") != job["id"] or source.get("attempt") != job["attempts"]
                 or source.get("referenceArtImageId") != spec["referenceArtImageId"]
                 or source.get("profile") != spec["profile"] or source.get("seed") != spec["seed"]):

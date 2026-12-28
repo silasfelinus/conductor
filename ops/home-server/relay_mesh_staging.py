@@ -6,7 +6,7 @@ import re
 import tempfile
 from pathlib import Path
 
-from relay_mesh_executor import _attempt_id, _local_directory, mesh_payload
+from relay_mesh_executor import _attempt_id, _local_directory, mesh_payload, plain_or_coloured
 
 MAX_MESH_BYTES = 64 * 1024 * 1024
 
@@ -61,7 +61,7 @@ def stage_mesh_candidate(job, candidate, *, input_root, output_root, staging_roo
             raise ValueError("Staging root must be disjoint from Comfy roots")
     if (not isinstance(candidate, dict) or candidate.get("schemaVersion") != 1
             or candidate.get("jobId") != attempt or candidate.get("status") != "candidate"
-            or candidate.get("geometryOnly") is not True or candidate.get("approval") != "not-reviewed"
+            or not plain_or_coloured(candidate, spec["profile"]) or candidate.get("approval") != "not-reviewed"
             or candidate.get("profile") != spec["profile"] or candidate.get("seed") != spec["seed"]
             or not isinstance(candidate.get("promptId"), str)
             or not re.fullmatch(r"[a-zA-Z0-9_-]{1,128}", candidate["promptId"])):
@@ -71,7 +71,7 @@ def stage_mesh_candidate(job, candidate, *, input_root, output_root, staging_roo
     if not isinstance(reference, str) or not isinstance(output, str):
         raise ValueError("Mesh candidate path outside attempt")
     ref_match = re.fullmatch(rf"kr-mesh/{attempt}/reference-([0-9a-f]{{64}})\.(png|jpg|webp)", reference or "")
-    if not ref_match or not re.fullmatch(rf"holodeck/benchmark/{attempt}/mesh_[0-9]+_?\.glb", output or "", re.IGNORECASE):
+    if not ref_match or not re.fullmatch(rf"holodeck/benchmark/{attempt}/(mesh|shape)_[0-9]+_?\.glb", output or "", re.IGNORECASE):
         raise ValueError("Mesh candidate path outside attempt")
     ref_digest = hashlib.sha256(_read(input_root / reference, 32 * 1024 * 1024)).hexdigest()
     if ref_digest != ref_match[1]:
@@ -87,7 +87,8 @@ def stage_mesh_candidate(job, candidate, *, input_root, output_root, staging_roo
     receipt = {"schemaVersion": 1, "status": "staged-candidate", "approval": "not-reviewed",
                "jobId": job["id"], "attempt": job["attempts"], "promptId": candidate["promptId"],
                "referenceArtImageId": spec["referenceArtImageId"], "referenceSha256": ref_digest,
-               "profile": spec["profile"], "seed": spec["seed"], "geometryOnly": True,
+               "profile": spec["profile"], "seed": spec["seed"],
+               "geometryOnly": candidate["geometryOnly"],
                "artifact": {"filename": "model.glb", "bytes": len(data), "sha256": sha}}
     folder = staging_root / attempt
     folder.mkdir(exist_ok=True)

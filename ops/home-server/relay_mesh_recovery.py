@@ -6,7 +6,9 @@ import time
 from relay_mesh_attempt import run_mesh_candidate
 from relay_mesh_delivery import deliver_validated_mesh, read_staged_candidate, _json, _folder
 from pathlib import Path
-from relay_mesh_executor import MeshExecutor, MeshNativeExit, MeshReconciliationRequired, mesh_payload
+from relay_mesh_colour_engine import build_colour_engine
+from relay_mesh_executor import (MeshExecutor, MeshGenerationFailed, MeshNativeExit,
+                                 MeshReconciliationRequired, mesh_payload)
 from relay_mesh_transport import MeshTransport
 from prepare_runtime_mesh import prepare as prepare_runtime_copy
 from relay_mesh_validation import BlenderMeshValidator, MeshRejected
@@ -99,6 +101,12 @@ class MeshRecovery:
             lease.clear_mesh_reservation(attempt, reconciled=True)
         self.staged = None
         self.delivered = None
+        engine = getattr(self.executor, "colour_engine", None)
+        if engine is not None:
+            try:
+                engine.stop()
+            except Exception as error:  # the release already stands
+                self._log(f"mesh colour engine did not stop cleanly ({type(error).__name__})")
         self._log(f"mesh {attempt}: server holds a terminal failure; GPU reservation released")
         return True
 
@@ -237,11 +245,25 @@ class MeshRecovery:
             if self.staged != attempt:
                 if staged_only:
                     return True  # a vanished marker cannot authorize generation
-                result = run_mesh_candidate(
-                    job, executor=self.executor, lease=lease,
-                    renew=self.transport.renew, fetch_reference=self.transport.fetch_reference,
-                    staging_root=self.staging_root, report_stage=self._report,
-                )
+                try:
+                    result = run_mesh_candidate(
+                        job, executor=self.executor, lease=lease,
+                        renew=self.transport.renew, fetch_reference=self.transport.fetch_reference,
+                        staging_root=self.staging_root, report_stage=self._report,
+                    )
+                except MeshGenerationFailed as failure:
+                    # The prompt has ended and will not end better by waiting.
+                    # Holding the GPU for it would stop every other job.
+                    self._finish(job)
+                    if self.transport.fail(job, "generation-failed") is not True:
+                        raise MeshReconciliationRequired("Mesh failure not confirmed") from failure
+                    lease.clear_mesh_reservation(attempt, reconciled=True)
+                    self.staged = None
+                    self.delivered = None
+                    self._log(f"mesh job {job_id}: failed while generating ({failure}); "
+                              "GPU reservation released")
+                    return True
+                self._finish(job)
                 if result.get("status") != "staged-candidate":
                     raise MeshReconciliationRequired("Mesh staging outcome not confirmed")
                 self.staged = attempt
@@ -281,6 +303,21 @@ class MeshRecovery:
                 if self.complete_enabled and self.delivered is not None:
                     self._complete(job, lease, attempt)
         return True
+
+    def _finish(self, job):
+        """Stop the private colour engine; a plain mesh never had one."""
+        finish = getattr(self.executor, "finish", None)
+        if finish is None:
+            return
+        try:
+            finish(job)
+        except Exception as error:  # the attempt's own outcome matters more
+            self._log(f"mesh colour engine did not stop cleanly ({type(error).__name__})")
+
+    @property
+    def colour_ready(self):
+        ready = getattr(self.executor, "colour_ready", None)
+        return self.admission_enabled and ready is not None and ready() is True
 
     def _complete(self, job, lease, attempt):
         if self.delivered is None:
@@ -364,6 +401,9 @@ def build_mesh_recovery(*, base_url, token, agent_id, comfy_url, env=None, log=N
         journal_root=env["KR_MESH_JOURNAL_ROOT"],
         comfy_url=comfy_url,
     )
+    executor.colour_engine = build_colour_engine(
+        env, input_root=executor.input_root, output_root=executor.config["outputRoot"],
+        art_url=comfy_url)
     for root in (executor.input_root, _local_directory(executor.config["outputRoot"])):
         if staging == root or staging in root.parents or root in staging.parents:
             raise ValueError("Mesh staging root must be disjoint from Comfy roots")

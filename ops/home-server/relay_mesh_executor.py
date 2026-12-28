@@ -17,7 +17,8 @@ from relay_subprocess import background_creation_flags
 
 MAX_REFERENCE_BYTES = 32 * 1024 * 1024
 MAX_SAFE_INTEGER = 2**53 - 1
-PROFILES = {"mv-turbo", "v2.1"}
+COLOUR_PROFILES = {"trellis2"}
+PROFILES = {"mv-turbo", "v2.1"} | COLOUR_PROFILES
 NODE_DRIVER = """
 import { readFileSync } from 'node:fs'
 import { submitMeshCandidate, pollMeshCandidate } from './tools/mesh-executor.mjs'
@@ -45,6 +46,7 @@ try {
     : error?.code === 'EACCES' || error?.code === 'EPERM' ? 'local-access'
     : error?.code === 'ENOSPC' ? 'local-space'
     : message.startsWith('Mesh submission uncertain') ? 'submission-uncertain'
+    : message === 'ComfyUI mesh execution failed' ? 'generation-failed'
     : 'executor-error'
   process.stderr.write('MESH_ERROR:' + category + '\\n')
   process.exitCode = 1
@@ -64,6 +66,13 @@ class MeshReconciliationRequired(RuntimeError):
 
 class MeshNativeExit(MeshReconciliationRequired):
     """Native termination needs an operator restart, not automatic child retries."""
+
+
+class MeshGenerationFailed(MeshReconciliationRequired):
+    """ComfyUI ended this prompt with an error, or its private engine is gone.
+
+    Nothing is still running, so the attempt can be failed and the GPU freed.
+    """
 
 
 def _integer(value, minimum):
@@ -95,6 +104,12 @@ def mesh_payload(job):
     if not _integer(job.get("id"), 1) or not _integer(job.get("attempts"), 1):
         raise ValueError("Invalid ArtJob attempt identity")
     return spec
+
+
+def plain_or_coloured(receipt, profile):
+    """A shape-only profile must say so; a colour one may fall back to its plain shape."""
+    value = receipt.get("geometryOnly")
+    return value is True or (value is False and profile in COLOUR_PROFILES)
 
 
 def _attempt_id(job):
@@ -181,7 +196,7 @@ class MeshExecutor:
     """One bounded Node invocation per operation; caller keeps the GPU lease."""
 
     def __init__(self, *, checkout, input_root, journal_root, output_root,
-                 comfy_url, node="node", run=subprocess.run):
+                 comfy_url, node="node", run=subprocess.run, colour_engine=None):
         self.checkout = _local_directory(checkout)
         self.input_root = _local_directory(input_root)
         self.config = {
@@ -204,6 +219,39 @@ class MeshExecutor:
             raise ValueError("Holodeck mesh executor unavailable")
         self.node = node
         self.run = run
+        self.colour_engine = colour_engine
+
+    def colour_ready(self):
+        return (self.colour_engine is not None and self.colour_engine.available()
+                and (self.checkout / "tools" / "trellis-workflow.mjs").is_file())
+
+    def finish(self, job):
+        """Give the card back once a coloured attempt has ended, however it ended."""
+        if self.colour_engine is not None and mesh_payload(job)["profile"] in COLOUR_PROFILES:
+            self.colour_engine.stop()
+
+    def _colour_config(self, operation, attempt):
+        """The private engine's address, started for a new prompt only.
+
+        A prompt lives and dies with that engine: once the journal names one,
+        a missing engine means the prompt is over, never something to resubmit.
+        """
+        engine = self.colour_engine
+        journal = Path(self.config["journalRoot"])
+        submitted = any((journal / f"{attempt}{end}").exists()
+                        for end in (".prompt.json", ".submitting.json"))
+        if engine is None:
+            raise MeshGenerationFailed(f"No colour engine on this PC for {attempt}")
+        if submitted:
+            if not engine.running():
+                raise MeshGenerationFailed(f"Colour engine stopped during {attempt}")
+        elif operation == "submit":
+            try:
+                engine.start()
+            except (OSError, RuntimeError) as error:
+                raise MeshGenerationFailed(
+                    f"Colour engine unavailable for {attempt} ({type(error).__name__})") from error
+        return {**self.config, "comfyUrl": engine.url}
 
     def _request(self, job, reference):
         spec = mesh_payload(job)
@@ -232,7 +280,9 @@ class MeshExecutor:
         if operation not in {"submit", "poll"} or lease_held is not True:
             raise ValueError("Mesh operation requires existing GPU lease")
         request = self._request(job, reference)
-        packet = {"operation": operation, "request": request, "config": self.config}
+        colour = request["profile"] in COLOUR_PROFILES
+        config = self._colour_config(operation, request["jobId"]) if colour else self.config
+        packet = {"operation": operation, "request": request, "config": config}
         env = {k: v for k, v in os.environ.items() if k.upper() in CHILD_ENV}
         try:
             completed = self.run(
@@ -248,12 +298,13 @@ class MeshExecutor:
                          "schema-request", "schema-deadline", "comfy-http", "graph-option",
                          "output-exists", "local-directory", "comfy-timeout",
                          "local-file-missing", "local-access", "local-space",
-                         "submission-uncertain", "executor-error"}
+                         "submission-uncertain", "generation-failed", "executor-error"}
                 category = next((line[11:] for line in completed.stderr.splitlines()
                                  if line.startswith("MESH_ERROR:") and line[11:] in codes),
                                 "native-or-unclassified")
                 status = completed.returncode & 0xffffffff
                 error_type = (MeshNativeExit if completed.returncode < 0 or status >= 0xc0000000
+                              else MeshGenerationFailed if category == "generation-failed"
                               else MeshReconciliationRequired)
                 raise error_type(
                     f"Mesh {operation} outcome uncertain; reconcile {_attempt_id(job)}; "
@@ -290,20 +341,23 @@ class MeshExecutor:
         ):
             raise ValueError("Mismatched mesh receipt")
         if operation == "submit":
-            if result.get("schemaVersion") != 1 or fields.get("outputKind") != "geometry-only":
+            if result.get("schemaVersion") != 1 or fields.get("outputKind") != (
+                    "textured" if request["profile"] in COLOUR_PROFILES else "geometry-only"):
                 raise ValueError("Invalid mesh submission receipt")
             return
         if (
             result.get("schemaVersion") != 1
             or result.get("status") != "candidate"
-            or result.get("geometryOnly") is not True
+            or not plain_or_coloured(result, request["profile"])
             or result.get("approval") != "not-reviewed"
             or not isinstance(result.get("inspection"), dict)
             or not isinstance(result["inspection"].get("sha256"), str)
             or not re.fullmatch(r"[0-9a-f]{64}", result["inspection"]["sha256"])
             or not isinstance(result.get("output"), str)
             or not re.fullmatch(
-                rf"holodeck/benchmark/{request['jobId']}/mesh_[0-9]+_?\.glb",
+                rf"holodeck/benchmark/{request['jobId']}/"
+                rf"{'shape' if request['profile'] in COLOUR_PROFILES and result['geometryOnly'] else 'mesh'}"
+                r"_[0-9]+_?\.glb",
                 result["output"], re.IGNORECASE
             )
         ):

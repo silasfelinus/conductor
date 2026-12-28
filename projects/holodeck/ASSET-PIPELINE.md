@@ -20,8 +20,9 @@ A room should stay within about 150k visible triangles in total.
 
 1. **Request.** An ArtJob (`media: mesh-3d`) names the reference art and a
    budget class. Nothing else for the requester to decide.
-2. **Generate.** kr-relay runs Hunyuan3D under the existing GPU lease and
-   adds texture painting where the host's ComfyUI has the paint nodes.
+2. **Generate.** kr-relay runs the job under the existing GPU lease. Profile
+   `trellis2` makes shape and colour together; `mv-turbo` and `v2.1` make a
+   plain shape. See "Coloured models" below.
 3. **Optimize once.** Headless Blender welds coincident points, decimates
    once from the full source straight to the class budget, shades smooth and
    refuses torn output (open edges above max(1.5 x source, 2%), Conductor
@@ -70,3 +71,28 @@ cannot reach the requested triangle limit, reject rather than silently strip
 materials. Geometry-only inputs keep the prior geometry cleanup path. This
 does not install Hunyuan paint nodes, bake textures, provide a cloud import
 entitlement or approve any asset. Visual inspection is still necessary.
+
+## Coloured models (profile `trellis2`, t-015)
+
+TRELLIS.2 (Microsoft, MIT) makes the shape and its materials in one pass from
+the reference picture, so nothing is painted onto a finished Hunyuan mesh.
+
+- **Engine.** Every node ships with ComfyUI 0.34 and later. The art ComfyUI on
+  port 8188 is left alone: the relay starts the 0.41.0 copy staged for the text
+  benchmark on port 8191, only while a coloured job owns the GPU lease, and
+  stops it afterwards. Code: `ops/home-server/relay_mesh_colour_engine.py`,
+  graph: Holodeck `tools/trellis-workflow.mjs`.
+- **Budget.** The dense surface is cut once to 9,500 triangles, then unwrapped
+  and baked (1024 px colour, metal/roughness and normal maps). Nothing
+  simplifies a textured mesh afterwards, so the delivered file is also the
+  headset copy.
+- **When colouring fails** the plain shape (90,000 triangles) from the same run
+  is delivered instead and the receipt says `coloured: false`. When the whole
+  run fails the job ends as `generation-failed` and the GPU goes back to art.
+- **Host setup.** `ops/home-server/mesh_colour_setup.py`, run by Silas: about
+  9 GB of model files, digests checked, no program installed. The relay claims
+  `trellis2` jobs only once that setup has finished.
+- **Licences.** TRELLIS.2 and BiRefNet are MIT. The picture encoder is Meta's
+  DINOv3, under the DINOv3 License: no military, weapons, nuclear or espionage
+  use, and a copy of the licence goes with the weights if they are passed on.
+  UltraTex paints existing meshes but is non-commercial, so it is not used.
