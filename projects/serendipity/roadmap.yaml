@@ -240,8 +240,8 @@ tasks:
 - id: t-065
   milestone: m10
   title: Give Serendipity real texting receipts, streaming and a bounded partner picker
-  status: claimed
-  updated: '2026-12-28T12:08:18Z'
+  status: review
+  updated: '2026-12-28T12:18:25Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -262,6 +262,8 @@ tasks:
     Kind Robots branch worker/serendipity-t065-messenger-719c at 735937836d34d83a9bd4394f17bf19fe74fa13a7 shares the bounded Serendipity partner picker with Messenger, preserves presets and existing thread features, adds independent named threads and older conversations, and fences stale account responses. Two pure behavior tests passed in Node using local TypeScript imports; full CI and live device acceptance pending.
 
     Kind Robots #7767 merged 82dbba69f17280ef76574e07b7e2b4fcdefd1e44 at checked head 49ea5dd55fdd47a04bbc019692b9bc2f98d400a6. TypeScript, contract tests, schema parity and changed-file formatting all completed successfully; branch janitor succeeded. Shared Messenger improvements on main. Return ready for physical-phone and live worker streaming acceptance, no deployment or live verification inferred.
+
+    Kind Robots worker/serendipity-t065-receipts-80f3 candidate 7ef4c250c01ec942cbd4d652668f24b7d11cdd4e. Repair out-of-order same-thread polling and stale send/draft/retry callbacks on thread or account switch without creating a new chat system. Real browser fixture at 390/1440 exercised Sending, Delivered, Seen, Typing, incremental and final reply, retry and account isolation with mocked HTTP results. Verified old store fails the regression by replacing the final message with a stale preview. Earlier slices remain authoritative for bounded partner picker. Return ready after merge for actual physical phone/input/audio and authorized private worker stream acceptance; do not mark full t-065 done from this synthetic fixture.
   owner: worker
   claimed_by: 20261228T120818Z-serendipity-t065-receipt-80f3
   claimed_at: '2026-12-28T12:08:18Z'
