@@ -871,3 +871,13 @@ Kind Robots branch worker/shifting-desks-t063-posthumous-archive-dot at 59807051
 
 Kind Robots #7933 merged cf309ba73e488239dcb24306bc1d063d15b1c331 after all required exact-head checks passed. The existing Personnel Archive now opens the optional Posthumous Files only after a filed ordinary Position Eliminated receipt: three illustrated scenes, locked and optional choices, exit/resume, spoiler-safe outcome receipts, and isolated persisted progress using the existing store, backups and shared save. Real archive components rendered all outcomes and six signed-out live image bytes at 390/768/1440 with synthetic saves. Existing original secret and eleven base endings remained intact. Actual deployed front-desk smoke is tracked separately in t-064.
 <!-- note:end t-063 -->
+
+## t-064 — Verify the complete Posthumous Affairs route and preserve existing playtest behavior
+
+<!-- note:begin t-064 -->
+Exercise source receipts, all paths/outcomes, repeat taps/reloads, locked/unlocked aids, earlier choices, saved/imported legacy data, eviction, deterministic receipts, reset, quest/achievement idempotency and old 11-ending simulations. Test 390/768/1440 browser layout, keyboard/touch, actual scene/outcome art and existing public route from front desk. Record actual tests and playtest handoff; no subjective verdict or release gate inferred. Keep existing game in playtest and no automatic promotion.
+
+Validate complete route with the signed-out production browser smoke and existing reducer/save checks.
+
+Verified production revision cf309ba73e488239dcb24306bc1d063d15b1c331 after normal publish 52269750330. The actual public /play/shifting-desks front desk entered Personnel Archive and Posthumous Files at browser widths 390, 768 and 1440 using isolated signed-out natural synthetic Position Eliminated saves. All three distinct outcomes and six authorized public illustrations decoded; touch, keyboard, explicit opening, resume after reload, spoiler locks, and unchanged original ending ledger passed. Candidate reducer/store fixtures exercised 1,152 legal paths, aids, stale or repeated choices, receipt persistence and eviction, backup/reset, legacy and malformed sidecars; optional choices do not write base quest, ending or award counters. All 11 base endings remained naturally reachable. Keep Playtest; no subjective verdict, live account save, or physical device is claimed.
+<!-- note:end t-064 -->
