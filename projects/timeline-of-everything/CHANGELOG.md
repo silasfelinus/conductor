@@ -5,3 +5,4 @@
 - 2026-12-27 PT: Owner decisions: Wikipedia is the single source of truth, agents do all checking, live disputes are acknowledged and not decided, many more than 500 events. All 64 atlas events rechecked (kind_robots#7907). Plan, sizes and tasks t-005 to t-008 and t-012 updated, t-013 and t-014 added.
 - 2026-12-27 PT: Every current country and 100 major border changes added to the private atlas (kind_robots#7918), 370 events in all. Live disputes are shown and not decided. t-006 stays open for migration, trade routes, and Indigenous and non-state histories.
 - 2026-12-27 PT: 374 famous people added to the private atlas (kind_robots#7924), 744 events in all, 48 of the people with a dispute line. t-013 stays open for the rest of Wikipedia's level 4 list and for pictures.
+- 2026-12-28 PT: 233 animal events added to the private atlas (kind_robots#7939), 977 events in all, 37 of the animals with a dispute line. t-014 stays open for pictures and more species.
