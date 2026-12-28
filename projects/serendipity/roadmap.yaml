@@ -361,8 +361,8 @@ tasks:
 - id: t-069
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
-  status: ready
-  updated: '2026-12-28T12:11:32Z'
+  status: claimed
+  updated: '2026-12-28T20:27:47Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -376,24 +376,15 @@ tasks:
     the host confirms. An optional companion restriction can only narrow the account baseline. No new
     credential entry in the browser. Test missing, failing, slow and recovered services, role loss and
     phone, tablet and desktop layouts.
-  note: >-
-    Kind Robots #7922 merged 508fce56b0b3e6a37fa260a176e32cd067d20152, all required checks
-    green. Workspace > Connections (/admin/serendipity?panel=connections): one card per
-    service, checked for real when it opens, with the missing setting named, steps to add
-    it, last worked, and Copy results. Additive table ServiceCheck keeps the last look
-    across restarts. Tested through the real routes on a scratch database with stand-in
-    services, including refused key, nothing listening, missing settings, family and
-    ordinary accounts. Left: see it at phone, tablet and desktop width, and the owner's own
-    look at the live results. Folder scopes (t-067) show as nothing shared. Do not rebuild
-    the page or add a second list.
+  note: |-
+    Kind Robots #7922 merged 508fce56b0b3e6a37fa260a176e32cd067d20152, all required checks green. Workspace > Connections (/admin/serendipity?panel=connections): one card per service, checked for real when it opens, with the missing setting named, steps to add it, last worked, and Copy results. Additive table ServiceCheck keeps the last look across restarts. Tested through the real routes on a scratch database with stand-in services, including refused key, nothing listening, missing settings, family and ordinary accounts. Left: see it at phone, tablet and desktop width, and the owner's own look at the live results. Folder scopes (t-067) show as nothing shared. Do not rebuild the page or add a second list.
+    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and pasted the results. 13 of 14 connections Working (ArtQueue, Ferngrotto, Sonarr, Radarr, Kapowarr, Plex, GitHub, inbox, Conductor projects, work orders, to-do list, Alexandria, media library). Collected news failed because stories lived in memory until someone opened the newsfeed; Kind Robots #7940 has the news question load them. Left: the page at phone, tablet and desktop width.
 
-    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
-    pasted the results. 13 of 14 connections Working (ArtQueue, Ferngrotto, Sonarr, Radarr,
-    Kapowarr, Plex, GitHub, inbox, Conductor projects, work orders, to-do list, Alexandria,
-    media library). Collected news failed because stories lived in memory until someone
-    opened the newsfeed; Kind Robots #7940 has the news question load them. Left: the page
-    at phone, tablet and desktop width.
+    Verify the real Connections surface at phone, tablet and desktop size; make manual media checks truthful without resetting browse or widening access.
   implementation_pr: 'silasfelinus/kind_robots#7922'
+  owner: worker
+  claimed_by: 20261228T202747Z-serendipity-t069-connections-46bf
+  claimed_at: '2026-12-28T20:27:47Z'
 - id: t-067
   milestone: m17
   title: "Authorize Serendipity folders and named repo work by account and host"
