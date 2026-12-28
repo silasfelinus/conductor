@@ -29,7 +29,8 @@ READY = "colour-ready.json"
 SHELL_NODE_FILE = Path(__file__).resolve().parent / "comfy_nodes" / "holodeck_outer_shell.py"
 SENTINEL_NODE = "HolodeckOuterShell"
 NODE_ARGS = ["--disable-all-custom-nodes", "--whitelist-custom-nodes", SHELL_NODE_FILE.name,
-             "--disable-api-nodes", "--disable-auto-launch"]
+             "--disable-api-nodes", "--disable-auto-launch",
+             "--disable-metadata"]  # else the whole graph is written into every model
 # folder, file, bytes, SHA-256 as published on Hugging Face (Comfy-Org/TRELLIS.2 and Comfy-Org/BiRefNet).
 MODEL_FILES = (
     ("diffusion_models", "trellis_2_int8_convrot.safetensors", 5253048192,
