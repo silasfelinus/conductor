@@ -38,6 +38,14 @@ Done in holodeck #474. Started by Silas, 2026-12-27 PT: "Start the curio shop". 
 Checked: 5,700 seeded shops across jobs, floors and eye heights, all fair; every job played to the end with a mouse in Chromium; two pages through a real room service; an emulated Quest 2 walking and sitting. By calculation at most about 205,000 triangles, some 147,000 for each eye in a hard job in the emulated headset. Not tried on a real headset: reach, how a drawer feels, frame rate on a Quest 2. The manual browser regression was not run on the branch. This closes m2.
 <!-- note:end t-007 -->
 
+## t-023 — Find the constellations: silly ones, by connecting two stars
+
+<!-- note:begin t-023 -->
+Done in holodeck #482. Started by Silas, 2026-12-28 PT: "Start constellations". Way in: Constellation Prize, a giant telescope the wrong way round at the east end of the curio shop's street, one street from the duck; also `?visit=constellation-prize` and the clerk's board. 26 constellations with pictures. Five jobs: Look Up, Somebody Refiled the Sky and Dots, Unjoined under the open sky; The Earth Is in the Way and Advanced Stargazing after it has been removed, the last one over on the third wrong line. The third and the last job hang forgeries among the stars, a constellation with two stars out of place. The marked stars are a red one in a ring and a teal one in a square. The place is a hill at night over the farm, not the farm itself, so that nothing stands in front of a star. Two players and the three leaderboards work from the start. No generated or paid assets. The pull request also stops the right stick from turning the player in any hunt.
+
+Checked: 5,000 seeded skies without a complaint; jobs won and lost with a mouse in Chromium, stars joined by keyboard alone, reduced motion, the skip; two pages through a real room service; an emulated Quest 2 standing and sitting. By calculation at most about 35,000 triangles in some 30 draws. Not tried on a real headset: frame rate on a Quest 2, how stars underfoot feel, the loudness of the bang. The manual browser regression was not run. The longer sweep names some seated monocle rooms of the duck arena; it did so before this change too.
+<!-- note:end t-023 -->
+
 ## t-008 — Rubber duck arena and large-scale population on Quest 2
 
 <!-- note:begin t-008 -->
