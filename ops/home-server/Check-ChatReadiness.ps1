@@ -10,7 +10,11 @@ a second copy of itself when it cannot reach the first. Paste the whole output.
 Keep this file ASCII-only: Windows PowerShell 5.1 misreads anything else.
 #>
 [CmdletBinding()]
-param([string]$LogPath = (Join-Path $PSScriptRoot 'logs\kr-relay.out.log'))
+param([string]$LogPath)
+
+# Not a parameter default: Windows PowerShell 5.1 has no $PSScriptRoot there
+# yet when a script with CmdletBinding is started with -File.
+if (-not $LogPath) { $LogPath = Join-Path $PSScriptRoot 'logs\kr-relay.out.log' }
 
 $ErrorActionPreference = 'Stop'
 $looks = 0
