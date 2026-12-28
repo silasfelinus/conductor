@@ -376,6 +376,8 @@ def look(file_map, places, request, check):
     # A spot that names a file is that file.
     direct = {}
     for place, relative in list(within):
+        if not relative:  # the top of a drive or a share is always a folder
+            continue
         path = fx.io_path(fx.join(by_id[place]["root"], relative))
         try:
             info = os.lstat(path)
@@ -756,7 +758,7 @@ class Reader:
             path = fc.real_target(place["root"], relative)
         except fc.No as no:
             return str(no)
-        if not os.path.isdir(fx.io_path(path)):
+        if fx.scan(path) is None:  # also right for the top of a share, which Windows may not describe
             return "That folder isn't there."
         if any(part in fx.UNMAPPED for part in relative.lower().split("/")):
             return "Windows and other programs keep their own files there."

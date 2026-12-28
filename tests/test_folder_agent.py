@@ -107,6 +107,20 @@ def test_a_folder_by_name_by_path_and_a_file_by_path(box):
     assert ask(made, "look", within=[spot("Other/node_modules/x/readme.md")])["matches"][0]["text"]
 
 
+def test_the_top_of_a_share_that_windows_cannot_describe(box, monkeypatch):
+    tmp, made = box
+    real = os.lstat
+
+    def lstat(path, *arguments, **more):
+        if str(path) == str(tmp / "S"):
+            raise OSError("no such name")
+        return real(path, *arguments, **more)
+
+    monkeypatch.setattr(fa.os, "lstat", lstat)
+    listed = ask(made, "look", within=[spot("", "share-pc")], list=True)
+    assert [row["name"] for row in listed["entries"]] == ["notes"] and not listed["missing"]
+
+
 def test_a_place_that_was_taken_back_or_kept_from_someone(box):
     _, made = box
     allow(made, read=READ[1:])
