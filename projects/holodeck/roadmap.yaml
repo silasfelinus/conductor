@@ -3047,7 +3047,7 @@ tasks:
   - id: t-163
     milestone: m7
     title: "Watch ordinary photos and movies in live 3D from Ferngrotto"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3066,7 +3066,6 @@ tasks:
       Direct owner follow-up, 2026-12-26 PT: "Can we do an actual 2d to 3D player where we live convert from ferngrotto? That would save all these steps. Video and image browsing?" Build on the existing per-eye stereo cinema (t-030, software merged) and authorized media range-streaming path. Separate from Video Gen file exports (#7885) and the optional handoff shortcut (#460); do not duplicate the catalog, queue or playback controls. First ship a photo vertical slice (one ephemeral stereo pair, no disk output), then a bounded seekable movie session, one host slot with the shared GPU admission policy. No cloud inference, third-party streams, publishing or permission broadening. Synthetic preflight on Ferngrotto RTX 3060: pinned Depth Anything V2 Small FP16 ran 40.8 depth-only frames/s at 518 square. Full GPU warp/encode prototype produced all 144 H.264 frames and 282 AAC packets at 1280x360, but took 9.20 seconds for a six-second fixture (15.7 frames/s; first video fragment 4.94 seconds). Photo synthesized visibly different left and right images. These are not authenticated player, long-duration, contention or headset tests. For sustained video, profile mux/startup and test lower-rate depth with cut-aware reuse while keeping video cadence.
 
       First movie slice on Holodeck worker/holodeck-t163-movie-core-8f90 at 1e3d17e649cffe32414f3420884489d8174023bd. Bounded RGB frame window produces SBS, refreshes depth on a cut and cancels before output. Five Windows tests passed, including real FFmpeg seek/mux with distinct synthetic original audio and the expected decoded stereo frames. This is not the movie player and does not claim AI inference, sustained throughput, caption integration or a live route. Existing private photo draft #464 has its own tests and release gate. After this partial slice, return ready for the authorized room-service movie worker, desktop/tablet toggle, native audio/captions and real GPU admission.
-    updated: '2026-12-28T05:08:58Z'
-    owner: worker
-    claimed_by: 20261228T050640Z-holodeck-t163-movies-dot-8f90
-    claimed_at: '2026-12-28T05:06:40Z'
+
+      Partial only: Holodeck #475 merged at 8e77805d77dfaa03ea5ec0ad8175aa376a22035f from tested head 1e3d17e649cffe32414f3420884489d8174023bd. Normal CI 52229381960 passed. Five Ferngrotto synthetic tests include decoding the expected original soundtrack at a seek point and matching stereo frame count. No live GPU, private media, caption integration, or browser/player verification. Next build the authorized leased depth worker and desktop/tablet socket or streaming transport, preserving audio, captions and 2D fallback. Photo draft #464 is a separate acceptance gate.
+    updated: '2026-12-28T05:36:05Z'
