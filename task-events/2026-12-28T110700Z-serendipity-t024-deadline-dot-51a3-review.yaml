@@ -1,7 +1,0 @@
-version: 1
-project: serendipity
-task: t-024
-operation: review
-session: 2026-12-28T110700Z-serendipity-t024-deadline-dot-51a3
-note: >-
-  Scoped Kind Robots candidate e368e84150ff2fe4db1c215b1470c069d5703d8e exposes a read-only expired-pending receipt flag, stops Serendipity waiting without resubmitting, and labels the Text Queue badge Deadline passed before the worker reaps it. Live synthetic job #166 was eventually marked deadline-failed at 10:37:22 UTC, about 149 seconds after its deadline, with zero attempts; worker admission latency remains unverified. Nine focused tests and actual Pinia send-and-poll fixture pass, and the actual queue Vue template compiles. No worker claim/lease, deadlines, restart, database schema, or policy changes. Return ready after merge unless full live commissioning is verified.
