@@ -112,6 +112,10 @@ Two different kinds of invalid event are handled differently (conductor/t-127):
   exception: it can never apply, so it is consumed as `TASK_CLOSED` with no
   roadmap mutation, the same way a lost claim race is. A recurring task's claim
   stays queued, because the task rearms.
+  An event that would close the last open task of an `active` project is held: the
+  first run fails and appends `held_since` to the event, and later runs re-check it
+  with a warning instead of failing. It applies by itself once the project has a
+  new lifecycle in `project-overrides.yaml` or more open work.
 - **Malformed events** (invalid YAML, an unsupported `operation`, a missing/invalid
   `project`/`task` field, or a project with no `roadmap.yaml`) can never become
   valid no matter how many times the processor retries them — normally
