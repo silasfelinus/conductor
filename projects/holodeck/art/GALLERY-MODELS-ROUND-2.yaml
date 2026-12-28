@@ -1,0 +1,40 @@
+# Second try at the Infinite Gallery's reading robot (t-032 scenery through the t-015 lane).
+# Owner, 2026-12-28: "Redo the robot". Round 1's model (job 85122) spent 78,700 of its 93,500
+# triangles on the shadow under it, so the robot itself came out as a rough hooded figure. This
+# picture has it hovering, like the whale, so there is no floor to model, and gives it robot parts
+# that stand out as shapes. The key is the same on purpose: the gallery uses the newest approved
+# model with a key, so round 1's robot stays until the owner approves this one.
+round: holodeck-gallery-models-2
+project_slug: holodeck
+designer: Holodeck
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+priority: 20
+lanes:
+- key: krea2
+  label: Krea 2
+  engine: krea2
+  prompt: prose
+subjects:
+- key: gallery-sculpture-reading-robot
+  lane: krea2
+  entity: illustration
+  title: Infinite Gallery - reading robot sculpture, model reference 2
+  size: 1024x1024
+  seed: 4205
+  prompt_prose: A chunky retro toy robot sculpted from smooth matte terracotta clay, sitting on a thick square block
+    and reading a large open book that rests low on its knees. Its head is a big rounded box like an old television,
+    with two huge round lens eyes standing out like portholes, a wide slotted speaker mouth, a round disc on each
+    side for ears and one short antenna topped with a ball. Its chest is a barrel with one large round dial, its
+    arms are thick ribbed tubes with ball joints at the shoulders and elbows, its hands are simple mitten grippers
+    holding the book, and its stout legs end in heavy square boots hanging over the front of the block. The book
+    is one solid slab opened in a shallow V, well below the chin, so the whole face shows. The robot and its block
+    hover together high in mid-air, seen in three-quarter front view at eye level, surrounded on every side by one
+    uniform pale gray backdrop, with soft even light from all around. Bold continuous forms, crisp silhouette, studio
+    product photography, generous empty margin on every side.
+  mesh3d:
+    profile: mv-turbo
+    seed: 4205
+    priority: 2
