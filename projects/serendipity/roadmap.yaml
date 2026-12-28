@@ -85,8 +85,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: review
-  updated: '2026-12-28T11:12:34+00:00'
+  status: ready
+  updated: '2026-12-28T11:22:56+00:00'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -137,9 +137,8 @@ tasks:
     Test and fix read-side expiry display for pending expired jobs while retaining the existing worker reaper and active lease behavior.
 
     Scoped Kind Robots candidate e368e84150ff2fe4db1c215b1470c069d5703d8e exposes a read-only expired-pending receipt flag, stops Serendipity waiting without resubmitting, and labels the Text Queue badge Deadline passed before the worker reaps it. Live synthetic job #166 was eventually marked deadline-failed at 10:37:22 UTC, about 149 seconds after its deadline, with zero attempts; worker admission latency remains unverified. Nine focused tests and actual Pinia send-and-poll fixture pass, and the actual queue Vue template compiles. No worker claim/lease, deadlines, restart, database schema, or policy changes. Return ready after merge unless full live commissioning is verified.
-  owner: worker
-  claimed_by: 2026-12-28T110700Z-serendipity-t024-deadline-dot-51a3
-  claimed_at: '2026-12-28T11:08:00+00:00'
+
+    Kind Robots #7937 merged bce48f6d6a62c120321f6bfd9d58bf0ff504a28c after all required current-head checks and review clearance. Serendipity now stops waiting when the server says an unclaimed reply has missed its deadline; Text Queue labels the same state before durable worker cleanup. No lease, retry, queue policy, model settings or scheduler changes. Nine focused regressions, actual Pinia send/poll with stubbed receipts, and Vue compile passed. Normal production rollout not verified. The test reaped near art completion with zero attempts; host reply admission and actual user-facing end-to-end latency remain the next priority, so this task returns ready rather than done.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery

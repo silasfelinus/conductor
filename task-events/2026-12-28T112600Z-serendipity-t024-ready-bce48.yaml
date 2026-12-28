@@ -1,7 +1,0 @@
-version: 1
-project: serendipity
-task: t-024
-operation: ready
-session: 2026-12-28T110700Z-serendipity-t024-deadline-dot-51a3
-note: >-
-  Kind Robots #7937 merged bce48f6d6a62c120321f6bfd9d58bf0ff504a28c after all required current-head checks and review clearance. Serendipity now stops waiting when the server says an unclaimed reply has missed its deadline; Text Queue labels the same state before durable worker cleanup. No lease, retry, queue policy, model settings or scheduler changes. Nine focused regressions, actual Pinia send/poll with stubbed receipts, and Vue compile passed. Normal production rollout not verified. The test reaped near art completion with zero attempts; host reply admission and actual user-facing end-to-end latency remain the next priority, so this task returns ready rather than done.
