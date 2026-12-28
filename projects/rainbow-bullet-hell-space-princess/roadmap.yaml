@@ -1149,8 +1149,8 @@ tasks:
   - id: t-068
     milestone: m6
     title: "Adopt the shared save and the daily, weekly and evergreen quest board"
-    status: claimed
-    updated: '2026-12-28T07:28:01.879Z'
+    status: review
+    updated: '2026-12-28T07:32:49.703Z'
     playtest_iteration: true
     passes: 0
     stakes: reversible
@@ -1160,6 +1160,8 @@ tasks:
       Kind Robots worker/space-princess-t068-dot-9fb1 at 57f37b3b6d8f2caa3fc8530c5d0b5b0ff129eba1 adds 4 daily, 4 weekly and 5 evergreen authored campaign quests, actual engine receipts (no demo/replay, no previous owner), and accountable portable quest saves through the shared API. The current native Arcade campaign already owns all three synced checkpoint and Hangar slots; no parallel records or old-save moves. Three focused tests include a real campaign-engine action and independent device backup/conflict/ownership. Three isolated Chromium sessions at 390, 768 and 1440 px render actual Space Princess page, tabs, board and save panel; the cabinet event and account service are fixtures. No deployment or live account testing.
 
       Quest portion merged in Kind Robots #7931 at a562a7e698876255a7794f628e98b45868e7fd81 from tested head a23330b590938b553f3faf78a8172d941efeaa00. All normal checks passed. Seven focused tests cover Space Princess and Ruler's adjacent quest integration; the game page and shared quest/save panels ran in isolated 390/768/1440 Chromium fixtures, including a cross-device simulated account exchange and same-browser owner switch. Native flight slot 3 and Hangar also restore cross-device through the existing campaign class and actual codec. The fixture proved the older unsynced dirty flight is currently replaced silently when another device has a newer account save; shared portable backup in #7931 covers quests, not the native flight. Return ready for the narrow native conflict chooser and portable flight backup. No rollout or real account data accessed.
+
+      Follow-up worker/space-princess-t068-flight-conflicts-9fb2 at 4bf5b467e88bee6e830bbd0bc74446a77d52cd90. Native Rainbow flight and Hangar records alone hold dirty copies when the account diverges and revalidate shown revision for either choice. Existing Arcade storage remains authoritative. Validated downloadable slot backup, explicit confirmed restore and scoped actor/slot fencing. Eight focused tests pass across native flight saves, Space Princess quests and Ruler regression; the native fixture exercises actual flight codec and two simulated devices across refresh and account-change races. Actual Vue entry tested in Chromium with fixture services for visible conflict choice, download, confirmed import and quest restoration. No production account, deployment or server schema change.
     owner: worker
     claimed_by: 20261228T072801Z-space-princess-flight-conflict-dot-9fb2
     claimed_at: '2026-12-28T07:28:01.879Z'
