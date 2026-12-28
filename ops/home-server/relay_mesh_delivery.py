@@ -9,7 +9,8 @@ import json
 import re
 from pathlib import Path
 
-from relay_mesh_executor import _attempt_id, _local_directory, mesh_payload
+from relay_mesh_executor import (COLOUR_PROFILES, _attempt_id, _local_directory, mesh_payload,
+                                 plain_or_coloured)
 from relay_mesh_staging import MAX_MESH_BYTES, _publish, _read
 
 
@@ -73,7 +74,7 @@ def deliver_validated_mesh(job, *, staging_root, delivery_root):
     _folder(folder)
     staged, source_digest = _json(folder / "receipt.json")
     if (staged.get("status") != "staged-candidate" or staged.get("approval") != "not-reviewed"
-            or staged.get("geometryOnly") is not True
+            or not plain_or_coloured(staged, spec["profile"])
             or type(staged.get("jobId")) is not int or staged["jobId"] != job["id"]
             or type(staged.get("attempt")) is not int or staged["attempt"] != job["attempts"]
             or staged.get("referenceArtImageId") != spec["referenceArtImageId"]
@@ -97,6 +98,8 @@ def deliver_validated_mesh(job, *, staging_root, delivery_root):
                "referenceArtImageId": spec["referenceArtImageId"], "sourceReceiptSha256": source_digest,
                "validationReceiptSha256": validation_digest,
                "artifact": {"filename": "model.glb", "bytes": len(data), "sha256": _sha(data)}}
+    if spec["profile"] in COLOUR_PROFILES:
+        receipt["coloured"] = staged["geometryOnly"] is False
     encoded = (json.dumps(receipt, sort_keys=True, separators=(",", ":")) + "\n").encode()
     marker = target / "delivery.json"
     if marker.exists() and _read(marker, len(encoded)) != encoded:
@@ -125,7 +128,7 @@ def read_staged_candidate(job, *, staging_root):
     staged, _ = _json(marker)
     if (staged.get("status") != "staged-candidate"
             or staged.get("approval") != "not-reviewed"
-            or staged.get("geometryOnly") is not True
+            or not plain_or_coloured(staged, spec["profile"])
             or type(staged.get("jobId")) is not int or staged["jobId"] != job["id"]
             or type(staged.get("attempt")) is not int or staged["attempt"] != job["attempts"]
             or type(staged.get("referenceArtImageId")) is not int

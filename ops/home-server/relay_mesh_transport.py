@@ -11,6 +11,7 @@ from relay_mesh_validation import rejection_detail
 REJECTIONS = {
     "import-failed", "nonfinite-geometry", "not-static", "empty-mesh", "degenerate-triangle",
     "over-budget", "missing-geometry", "simplify-failed", "surface-torn", "export-failed",
+    "generation-failed",
 }
 
 

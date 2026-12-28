@@ -171,7 +171,8 @@ def test_mesh_recovery_turn_precedes_claim(relay, monkeypatch):
     assert not any(event[0] in ("claim", "process") for event in events)
 
 
-def test_fresh_mesh_claim_routes_only_to_durable_reservation(relay, monkeypatch):
+@pytest.mark.parametrize("colour", [None, False, True])
+def test_fresh_mesh_claim_routes_only_to_durable_reservation(relay, monkeypatch, colour):
     import relay_mesh_recovery
     from gpu_lease import GpuLease
 
@@ -195,11 +196,13 @@ def test_fresh_mesh_claim_routes_only_to_durable_reservation(relay, monkeypatch)
 
     monkeypatch.setattr(relay_mesh_recovery, "build_mesh_recovery",
                         lambda **kw: SimpleNamespace(admission_enabled=True,
+                                                     **({} if colour is None else {"colour_ready": colour}),
                                                      reserve_claim=reserve, recover=recover))
 
-    def claim_job(*, mesh_capable=False):
-        assert mesh_capable is True
-        observed.append("claim")
+    def claim_job(**claims):
+        # Only a relay whose colour setup finished says so.
+        expected = {"mesh_capable": True, **({"mesh_colour": True} if colour else {})}
+        observed.append("claim" if claims == expected else f"claimed with {claims}")
         return job
 
     monkeypatch.setattr(relay, "claim_job", claim_job)
