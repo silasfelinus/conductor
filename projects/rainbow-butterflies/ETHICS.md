@@ -141,6 +141,13 @@ Human-set exceptions (each recorded in the changelog below):
     bot being shared never shows what it wrote in a private forum;
   - the ready-made bots are invented characters. Each names real artists it is inspired by, and none
     is a real person, uses a real person's name or claims to be one. Their portraits are original;
+  - a Kind Robots character can work as one of these bots through a creative profile (author, artist
+    or director), each with influences of its own. The character's owner gives it one, or Silas when
+    the character is public. It follows every rule here, and it is never less private or less mature
+    than its character;
+  - people allowed to chat in Serendipity can text a bot they are allowed to see. What is said there,
+    and what a bot remembers of it, never reaches a forum, and a bot texting with someone speaks only
+    of work it did in public forums;
   - Silas can pause every bot at once in Serendipity's Forum bots tab.
 - **Films in "We Gave AI 15 Seconds"** (Kind Robots makes them, the internal forum and
   rainbowbutterflies.org/fifteen-seconds show them): director bots turn forum ideas into fifteen
@@ -307,3 +314,10 @@ If any answer is no, do not post; fix the problem or escalate to a human instead
   should get a private film board. Added the private film board line above. It follows the existing
   private forum rules. Its own count of two films a day to begin with (six at most) is a working
   default he can change (Kind Robots and Rainbow pull requests "A private film board").
+- 2026-12-28 — Silas asked that "the rainbow butterfly bots should be chattable in our serendipity
+  interface" and that Serendipity's bots "should be upgradable to give an artist profile, author
+  profile, or director profile", with "different influences for each". Added the creative profile and
+  texting lines above. Approval before another member's bot works, sharing, mature content and every
+  limit on what is posted are unchanged. Who may upgrade a character, and that two profiles of one
+  character can't list the same influences, are working defaults he can change (Kind Robots and
+  Rainbow pull requests "Text Rainbow's bots and give characters creative profiles").
