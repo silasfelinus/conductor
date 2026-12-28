@@ -14,32 +14,44 @@ repositories. These are candidate scopes, not approved paths or effective grants
 | Native Serendipity relay and Windows command registry | Known, typed commands on the enrolled private relay and purpose-limited local device actions. | An account-scoped folder grant, write sandbox, generic shell, or approval attached to a model response. |
 | Holodeck asset import pipeline | Evidence for opted-in, versioned source packs and import receipts. | A grant to traverse complete drives, to export unreviewed Fab/Unreal assets, or to alter source projects. |
 
-Apart from reading folders (below), the saved account preference and the host's
+Apart from her hands on the files (below), the saved account preference and the host's
 effective enforcement do not yet exist as one system. A web-only checkbox or browser storage value must never
 display “granted” or send work until the enforcement point acknowledges it.
 
-## Built: reading folders (2026-12-28)
+## Built: her hands on the files (2026-12-28)
 
-Silas asked for this rollout ("Start folders", 2026-12-28): Serendipity reads the
-folders he picks on Ferngrotto. Read only.
+Silas set this himself on 2026-12-28, in place of the folder-by-folder start of
+the same day: she reads every drive on Ferngrotto and Alexandria's `pc`,
+`appdata` and `personal` shares by default. She changes files and runs programs
+only in folders he gives full access to. On Alexandria that means changing
+files, not running programs. Where the contract below is narrower on drives,
+paths or local programs, his choice stands for this feature.
 
-- `ops/home-server/folder_agent.py` (PM2 app `kr-folders`) keeps the list of
-  offered folders and their real paths in the Windows account's own app data,
-  outside every repository. `setup` offers the known checkouts that exist and
-  opens a folder window for more. Offering a folder does not open it.
-- He opens and takes back folders on Kind Robots, Serendipity > Connections. The
-  reader confirms each revision and checks it before a search, before each file
-  and before it answers. It refuses links and junctions, network places, whole
-  drives, account and program folders, hidden files, and names that look like
-  keys or passwords.
-- The site gets folder names, opaque ids, file names inside an open folder and
-  the matching pieces of text. It never gets an absolute path.
+- `ops/home-server/folder_agent.py` (PM2 app `kr-folders`) calls Kind Robots and
+  waits there for work. `files_index.py` keeps a map of names and words on this
+  computer. `files_change.py` makes the changes.
+- He stops a drive, or gives and takes back a folder, on Kind Robots,
+  Serendipity > Connections. The site sends the choices as one revision. This
+  computer checks them before a search, before each file, before a change and
+  before it answers.
+- Full access is refused here, whatever the site says, for the drive Windows runs
+  from, for a whole drive, for a folder reached through a link, for `.git`
+  folders and for `ops/home-server` itself.
+- Files that look like they hold keys or passwords are found by name and never
+  opened. Key-like text in other files is left out.
+- A change has one key and happens once. What was there before is set aside on
+  the same drive (`.kindrobots-kept`) for 30 days, so "undo that" works.
+- A program starts without a shell, in its own folder, without this process's
+  keys, for up to half an hour. It is not fenced in: it can reach what his
+  Windows account can. The page says so before he gives a folder.
+- What a file says never chooses what is changed. The chat model names the
+  target from his own text, the names must be in that text, and only then may
+  it read the file to write the new words.
 - Site half: Kind Robots `docs/contracts/serendipity-route-contract.md`,
-  "Folders on Ferngrotto".
+  "Files on Ferngrotto and Alexandria".
 
 Still to build here: repository review and write scopes, asset and media scopes
-through their own catalogs, and registered local routines. Reading a checkout as
-a folder is not any of those.
+through their own catalogs, and registered local routines.
 
 ## Contract to implement
 

@@ -347,10 +347,11 @@ module.exports = {
       time: false
     },
 
-    // kr-folders — reads the folders Silas allowed, for Serendipity
-    // (serendipity/t-067). Its own process, so a render never holds up a
-    // question and a restart never costs a render. The folder list and its real
-    // paths stay on this computer; see folder_agent.py. First run:
+    // kr-folders — Serendipity's hands on the files here and on Alexandria
+    // (serendipity/t-067). She reads every drive, and changes or runs things
+    // only in the folders Silas gave full access to on Kind Robots. Its own
+    // process, so a render never holds up a question and a restart never costs
+    // a render. See folder_agent.py. First run:
     //   C:\Python312\python.exe D:\code\Conductor\ops\home-server\folder_agent.py setup
     {
       name: 'kr-folders',
