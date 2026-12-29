@@ -266,3 +266,11 @@ Focused actual browser fixture and sanitized audio startup traces committed to H
 
 Holodeck #470 merged at 9994224fd647c0ec7795e666a4ccc288ac28d88a from exact tested head 172da0b0c4cbabea5357a29d06e9019bc5b870c6. Regular CI 52205565202, focused two-account browser run 52205559184 and full browser regression 52205562050 all passed. Shared playback now keeps the authorized stream alive during slow startup and catches up to the room clock after returning from a private track without requesting a new grant. No live rollout, physical Quest test or private-media playtest was performed.
 <!-- note:end t-032 -->
+
+## t-033 — Nuclear Sunset: a music world on an irradiated 1950s beach, and a beach for Slime City
+
+<!-- note:begin t-033 -->
+Holodeck PR 483 (branch worker/nuclear-sunset, head 151d29b) has the whole world: the beach, its way in on foot from Slag Causeway in Slime City, sea monsters, band, bingo, cabanas, lifeguard, twelve televisions with 21 broadcasts, and everything the other music worlds have. All 1,920 unit tests, typecheck and build pass, and its walks on the page and in the emulated Quest pass. The full browser regression runs on that head before merge. Its picture for the guide boards is in Kind Robots (PR 7966). Not timed on a physical headset.
+
+Nuclear Sunset is in Holodeck main as ba22b78 (PR 483), and the official browser regression passed on its exact head 68d3cca (run 52437749525): the page and the emulated Quest both walk the beach. Its picture for the guide boards is in Kind Robots (PR 7966). After t-034 and the first part of t-035 landed on top, the unit tests, the beach's page walk and its emulated Quest walk were run again on main, and two small faults seen in pictures of the new corner were fixed in PR 487 (b6b1377). Not tried on a physical headset, for frame rate on Quest 2, or with commercial recordings.
+<!-- note:end t-033 -->
