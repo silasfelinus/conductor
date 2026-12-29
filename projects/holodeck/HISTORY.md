@@ -964,3 +964,11 @@ Candidate e3f8716a pins the authored Dream stage and renders standard auxiliary 
 
 Merged Holodeck #502 at d91eae8abde6b5ec6e412c91dca124b3d22884b9; exact hosted bootstrap, build and GitGuardian green (52520771168). Seventeen local tests, client typecheck/build and exact Chromium Dream route using synthetic silent 2D media: stage plays with auxiliary off; stage pauses, auxiliary resumes the same element/time, closing auxiliary leaves stage playing. Flat scope only; SBS mirrors tracked in t-174. No private media, headset or deployment.
 <!-- note:end t-172 -->
+
+## t-173 — Restore animated slides and live depth handoffs in Dream Theater
+
+<!-- note:begin t-173 -->
+Holodeck worker/holodeck-t173-dream-media at 628614ceb53f5a550ebd217ede212032f3509cf6 keeps authorized animated GIFs moving in 2D, gives cold 3D stills a bounded pre-advance window, and retains the previous photo and pauses on a refused Next instead of tearing the slideshow down. Actual synthetic Chromium desktop and tablet checked 12-second stereo preparation, GIF and real Theatre texture frame changes, eligible still stereo resumption, denied Next and grant cancellation. TypeScript and 13 focused stereo/photo tests passed. No production deployment, real media, headset or GPU run.
+
+Holodeck #503 merged at 9a294285110b6f0484bb9569f06774db23c1537c after CI, exact head 2bd00c000e20b6aafa83167f534156dacb2ba39b. The combined stage-mirror and playback tree passed the actual Chromium desktop and 390px fixture with moving 2D GIF, Dream Theatre bitmap updates, 12-second cold stereo still, stereo resumption after GIF, and refused Next preserving the current photo. TypeScript and 21 focused tests passed. Engineering scope only: no production rollout, physical Quest test, real media or GPU run.
+<!-- note:end t-173 -->
