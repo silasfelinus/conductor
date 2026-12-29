@@ -105,6 +105,7 @@ def run_site(site, root):
     prefix = "ghcr.io/silasfelinus/" + repo + "@"
     try:
         adapter = checked_file(root / (site + "-adapter"), executable=True)
+        command([str(adapter), "preflight"], 40)
         wanted = published(repo)
         result["commit"] = wanted
         before = json.loads(command([str(adapter), "inspect"], 15))

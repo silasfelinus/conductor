@@ -28,9 +28,15 @@ malformed receipt is not success and must not trigger an automatic retry.
   checks canonical main against a successful main publisher, resolves that
   exact published tag to a validated OCI revision and immutable digest, and
   refuses to update when publishing or host identity cannot be verified.
-- Install precisely two local root-owned, non-group/other-writable executables,
-  `kind-robots-adapter` and `rainbow-butterflies-adapter`. Neither is supplied
-  or guessed here. They are never selected via a request value. Local invocation
+- After exact-image integrations exist, install the provided `adapter.py`
+  as two local root-owned, non-group/other-writable executables,
+  `kind-robots-adapter` and `rainbow-butterflies-adapter`, alongside
+  `dispatch.py`. These lock inspection to the exact owner-verified DockerMan
+  template basenames `my-kindrobots.xml` and `my-rainbowbutterflies.xml`,
+  containers `KindRobots` and `rainbowbutterflies`, and network `cafepurr`.
+  No template contents or environment are printed or inspected. Preflight
+  refuses both image pulls and mutations until a separate exact-image
+  integration for that site is enrolled. They are never selected via a request value. Local invocation
   contracts: `inspect` returns only a JSON object with exact `image` and
   `commit`; `apply <pinned-image> <commit>` uses the existing saved service
   template and waits for bounded health; `rollback <prior-image> <prior-commit>`
@@ -46,7 +52,7 @@ malformed receipt is not success and must not trigger an automatic retry.
   rollback database migrations; compatibility gates still apply.
 - **Rainbow Butterflies:** owner must confirm the existing saved template and
   exact scoped updater; keep its network, routing, SSO origin and session
-  settings. Do not guess DockerMan name or rebuild from generic Docker args.
+  settings. Do not rebuild from generic Docker args.
 - Health receipts are closure evidence only after matching the exact public
   served commit. Kind Robots also checks database/schema health. Rainbow
   health is not an authenticated SSO smoke test. Recovery is attempted once
@@ -55,3 +61,25 @@ malformed receipt is not success and must not trigger an automatic retry.
 
 Local tests use mock publisher/image/adapter/health paths only. No live
 installation, actual deployment, or rollback is performed by this PR.
+
+
+## Remaining exact cutover integration
+
+The installed `update_container` takes a container name and resolves the saved
+template internally. It cannot accept a digest or scratch template and can
+remove the previous image. Never override the saved XML or point an existing
+mutable tag at a candidate just to get through that path.
+
+Recommended nonproduction proof: use a disposable Unraid/DockerMan fixture
+with synthetic templates for two fake sites, dummy env and mounts, a temporary
+network and isolated Docker socket. Verify a native helper or typed Docker
+Engine request can preserve the exact canonical settings across recreation
+while changing only the image to a digest. Recheck settings and digest
+before route health, keep the last known image and support verified rollback.
+Deny privileged, Tailscale-enabled, and unsupported host/runtime properties
+rather than trying to infer their semantics. If using DockerMan's PHP
+`xmlToCommand` to cross-check parity, treat its command text only as fixture
+evidence; do not execute interpolated command text on the host. Only a
+reviewed exact-image implementation, separately tested with the same
+Kind Robots migration lock and no reverse migration, should be installed as
+`kind-robots-exact-image` / `rainbow-butterflies-exact-image`.

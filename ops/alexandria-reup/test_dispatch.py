@@ -40,12 +40,12 @@ class Tests(unittest.TestCase):
     def test_uses_exact_immutable_image(self):
         answer, called = self.drive()
         self.assertEqual(answer["status"], "updated")
-        self.assertEqual([x[0] for x in called], ["inspect", "apply", "inspect"])
+        self.assertEqual([x[0] for x in called], ["preflight", "inspect", "apply", "inspect"])
 
     def test_failed_apply_rolls_back_exact_checkpoint(self):
         answer, called = self.drive(fail=True)
         self.assertEqual(answer["status"], "rolled-back")
-        self.assertEqual([x[0] for x in called], ["inspect", "apply", "rollback", "inspect"])
+        self.assertEqual([x[0] for x in called], ["preflight", "inspect", "apply", "rollback", "inspect"])
 
     def test_unverified_rollback_is_labeled_failure(self):
         answer, _ = self.drive(fail=True, rollback_fail=True)
@@ -54,7 +54,7 @@ class Tests(unittest.TestCase):
     def test_changed_main_rejects_mutation(self):
         answer, called = self.drive(moved=True)
         self.assertEqual(answer["status"], "blocked")
-        self.assertEqual([x[0] for x in called], ["inspect"])
+        self.assertEqual([x[0] for x in called], ["preflight", "inspect"])
 
     def test_missing_adapter_means_no_public_or_docker_calls(self):
         with patch.object(dispatch, "checked_file", side_effect=FileNotFoundError), patch.object(dispatch, "get") as get, patch.object(dispatch,"command") as command:
