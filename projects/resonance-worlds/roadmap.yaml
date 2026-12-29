@@ -764,7 +764,7 @@ tasks:
   - id: t-038
     milestone: m9
     title: "Use equipped Superfamous powers inside all Soundscapes"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -776,8 +776,11 @@ tasks:
       unrelated zones. Use local authored or real scene anchors for contextual actions;
       do not repurpose city-only targets, races, scoring or interactions. Test activation,
       exit cleanup and the tablet in browser and simulated XR; distinguish hardware tests.
-    note: "Direct owner playtest: Powers should work in soundscapes, full stop."
-    updated: '2026-12-29T08:37:33Z'
+    note: |-
+      Direct owner playtest: Powers should work in soundscapes, full stop.
+
+      First slice only: Holodeck 706213e9 enables equipped Speed on the native locomotion path in all four Soundscapes without leaving the zone, but not other powers. 106 focused tests, client typecheck/build, and real Faerie tablet and Space jump passed. After this PR, return task to ready for remaining mobility, local anchors, and casts; do not close the acceptance. No headset or production test.
+    updated: '2026-12-29T08:40:25Z'
     owner: worker
     claimed_by: 20261229T084522Z-resonance-t038-motion-9be4
     claimed_at: '2026-12-29T08:37:33Z'
