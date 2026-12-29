@@ -1,0 +1,25 @@
+version: 1
+project: resonance-worlds
+task: t-033
+operation: done
+session: 20261229T002000Z-resonance-nuclear-sunset-7c41
+verify_pr: silasfelinus/holodeck#483
+updated: '2026-12-29T06:13:09Z'
+note: >-
+  Nuclear Sunset is in Holodeck main as ba22b78 (PR 483), and the official browser regression passed on its exact
+  head 68d3cca (run 52437749525): the page and the emulated Quest both walk the beach. Its picture for the guide
+  boards is in Kind Robots (PR 7966). After t-034 and the first part of t-035 landed on top, the unit tests, the
+  beach's page walk and its emulated Quest walk were run again on main, and two small faults seen in pictures of the
+  new corner were fixed in PR 487 (b6b1377). Not tried on a physical headset, for frame rate on Quest 2, or with
+  commercial recordings.
+learning:
+  date: '2026-12-29'
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: >-
+    A sound asked for by the first press on a page comes before the page has sound: keep the ask until the audio
+    context runs. An offline audio render pays for every scheduled note that waits, so lay notes out a page at a time
+    with suspend (19 s became 1.3 s). Look at pictures of an addition to a world before calling it finished.
