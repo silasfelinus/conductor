@@ -914,3 +914,13 @@ Scroll-only implementation handoff silasfelinus/holodeck#490 exact 3505d75b16b37
 
 The independent scroll change merged in silasfelinus/holodeck#490 as 559f8e9625bb21e4105247787602a480972ccfb6 after exact head 3505d75b passed hosted bootstrap, client build and GitGuardian. Seven focused tests passed. Signed-out Chromium on that exact head wheeled from the real Soundscape tablet map into the continuous Places catalog. Bog Witch WebP loaded with HTTP 200, its preview did not navigate, no admin-only preview image was requested, and reversing scroll then selecting Nuclear Sunset performed the real teleport. Existing XR directional hooks remain; no physical-headset or production deployment verification. Original artwork task t-165 unchanged.
 <!-- note:end t-169 -->
+
+## t-167 — One Media tablet with continuous catalog navigation
+
+<!-- note:begin t-167 -->
+Direct owner request. Existing scoped candidate 815be860 on worker/holodeck-media-navigation-dot has 45 focused tests and passed client typecheck and build; synthetic local browser timed out before startup. Claim and validate the exact implementation before review; no deployment.
+
+Candidate Holodeck 815be860: 56 focused Linux tests, client typecheck/build, Chromium 1366x900 desktop and 390x844 touch guest and signed-in synthetic room navigation, stable categories, nested folder scroll and Back. In isolated same-site HTTPS desktop, the silent synthetic audio clock advanced on Shuffle and stopped on Pause. No physical XR, production or private media validation.
+
+silasfelinus/holodeck#491 merged ecaf497842907a718562c7ed879417f2d5a2d796; its tree 0b81d704089e01e1f49dee9786c118d7eb07f27a equals the tested integration with Places #490. Hosted run 52470074255 passed bootstrap (1,935 unit tests, 10 skips, zero failures; 43 room-service tests), house kit, client build and typecheck; GitGuardian also passed. Real tablet Chromium at 1366x900 desktop and 390x844 touch kept category targets fixed through Music/Photos, opened and scrolled a 30-item synthetic folder with Back, and navigated Gallery and Settings. On that exact merged tree, Places mouse wheel and CDP touch drag worked without stealing Media scroll; same-site HTTPS synthetic audio advanced on Shuffle and stopped on Pause. No physical headset, real private media, or deployment verified.
+<!-- note:end t-167 -->
