@@ -473,11 +473,11 @@ tasks:
 - id: t-075
   milestone: m17
   title: "Serendipity asks with preset answers to tap"
-  status: claimed
+  status: done
   owner: worker
   claimed_by: 2026-12-29T213000Z-serendipity-t075-choices-7f3k
   claimed_at: '2026-12-29T21:30:24Z'
-  updated: '2026-12-29T21:30:24Z'
+  updated: '2026-12-29T21:57:21Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -493,6 +493,18 @@ tasks:
     run a program. Malformed model output shows as a plain text, never as markup. The answer
     given stays marked after a reload. Report site tests, the real local model and device
     checks separately.
+  note: |-
+    Kind Robots #8023 (ce701f2a). Her chat model ends a question with one CHOICES line and
+    utils/chatChoices.ts turns it into two to five answers to tap plus a field for the owner's
+    own words, in Serendipity and Sabrina text chats. A tap sends an ordinary text through the
+    same route as a typed one. Film, show and audiobook requests use the same buttons for the
+    exact item to confirm. An answer the model worded cannot change a file or run a program.
+    One additive column, ChatMessage.choices. The saved text spells the answers out, so the
+    Holodeck and chat lists need no change.
+    Site: real routes and the migration passed on a scratch database with the model and the
+    request app stood in for; the card passed in a simulated page. Model: Qwen3 8B in a cloud
+    workspace used the line in every chat that asked for a choice, and also in some everyday
+    chat. Device: not yet seen signed in, on the iPad or with Ferngrotto's model.
 
 - id: t-074
   milestone: m17
