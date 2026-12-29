@@ -2726,7 +2726,7 @@ tasks:
   - id: t-167
     milestone: m9
     title: "One Media tablet with continuous catalog navigation"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     acceptance: >-
@@ -2738,12 +2738,11 @@ tasks:
       with duplicated art destinations removed from Settings and reachable from
       Gallery or Places. Verify the real tablet entry in a browser and keep
       simulated input results separate from physical headset evidence.
-    note: >-
-      Direct owner request. Existing scoped candidate 815be860 on
-      worker/holodeck-media-navigation-dot has 45 focused tests and passed client
-      typecheck and build; synthetic local browser timed out before startup.
-      Claim and validate the exact implementation before review; no deployment.
-    updated: '2026-12-29T07:00:26Z'
+    note: |-
+      Direct owner request. Existing scoped candidate 815be860 on worker/holodeck-media-navigation-dot has 45 focused tests and passed client typecheck and build; synthetic local browser timed out before startup. Claim and validate the exact implementation before review; no deployment.
+
+      Candidate Holodeck 815be860: 56 focused Linux tests, client typecheck/build, Chromium 1366x900 desktop and 390x844 touch guest and signed-in synthetic room navigation, stable categories, nested folder scroll and Back. In isolated same-site HTTPS desktop, the silent synthetic audio clock advanced on Shuffle and stopped on Pause. No physical XR, production or private media validation.
+    updated: '2026-12-29T07:00:35Z'
     owner: worker
     claimed_by: 20261229T070019Z-holodeck-t167-media-815b
     claimed_at: '2026-12-29T07:00:26Z'
@@ -2780,7 +2779,7 @@ tasks:
   - id: t-166
     milestone: m9
     title: "Fit the desktop tablet in side-by-side and tablet-only views"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -2791,14 +2790,13 @@ tasks:
       and the in-world XR tablet. The tablet-only view takes available space
       without clipping the face. Verify the report viewport, a wider desktop
       and a phone in a browser before merge.
-    note: |-
-      Owner follow-up to the flat layout, 2026-12-28 PT. Deliberately limited to fit and readability, not navigation or asset work in the tablet. Candidate silasfelinus/holodeck#489; browser checks passed at 1262x822, 1440x900 and 390x844. Verify exact head CI before merge. No production deployment or physical Quest verification is implied.
+    note: >-
+      Owner follow-up to the flat layout, 2026-12-28 PT.
 
-      Holodeck PR #489 is ready for review at a70684af382e1762fa81ce37fd8543c91c835d2b. Focused Chrome Media Room and hit targets passed, with hosted client-build and bootstrap-tests green; no deploy.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-166
     claimed_by: dot-holodeck-tablet-t166-a70684af
     claimed_at: '2026-12-29T06:58:14Z'
-    updated: '2026-12-29T06:58:43Z'
+    updated: '2026-12-29T07:00:22Z'
 
   - id: t-154
     milestone: m9

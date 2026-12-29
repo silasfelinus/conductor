@@ -894,3 +894,13 @@ Application review handoff: silasfelinus/holodeck#488 for art and safe role-awar
 
 Original scoped artwork/play-state repair merged via silasfelinus/holodeck#488 (b36364c1). Standalone signed-out local Chromium at 7af3a27c opened the actual tablet Places, fetched the Bog Witch WebP with HTTP 200, verified the preview does not navigate and no admin-only artwork was requested, and teleported to Nuclear Sunset. Critical Garden stays an admin-only informational preview: no approved URL or trading access. Source WebPs were separately HTTP audited. Production rollout, headset and the separate scrolling PR #490 are not closed or claimed by this event.
 <!-- note:end t-165 -->
+
+## t-166 — Fit the desktop tablet in side-by-side and tablet-only views
+
+<!-- note:begin t-166 -->
+Owner follow-up to the flat layout, 2026-12-28 PT. Deliberately limited to fit and readability, not navigation or asset work in the tablet. Candidate silasfelinus/holodeck#489; browser checks passed at 1262x822, 1440x900 and 390x844. Verify exact head CI before merge. No production deployment or physical Quest verification is implied.
+
+Holodeck PR #489 is ready for review at a70684af382e1762fa81ce37fd8543c91c835d2b. Focused Chrome Media Room and hit targets passed, with hosted client-build and bootstrap-tests green; no deploy.
+
+Merged silasfelinus/holodeck#489 as 9ebb7fe47122ea4615a7cf4867f1e357e23b4030. At 1262x822, Media Room kept a 666px world pane and rendered a 558x372 tablet; tablet-only rendered 1098x732. Chrome also verified wider desktop, phone stacking, canvas hit targets, native sheet containment and launch controls. XR tablet rendering was not changed; no physical headset test or production deployment.
+<!-- note:end t-166 -->
