@@ -124,23 +124,18 @@ tasks:
   - id: t-006
     milestone: m3
     title: "Migration, civilization, states and historical territories"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
       Curate globally distributed migration routes, societies/civilizations, supported historical regions and trade routes across eras. Cover the formation of every current country, the start of each named Cliopatria territory, and major border changes. Include Indigenous and non-state histories; mark ranges and geometry uncertainty. Active territorial disputes carry a dispute line and no verdict. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
-    updated: '2026-12-29T06:13:26Z'
+    updated: '2026-12-29T06:35:15Z'
     note: >-
-      Partial delivery 2026-12-28: kind_robots#7918 adds 206 country records and 100 border-
-      change records, each written from its Wikipedia article with the revision recorded. With
-      Haiti from the pilot, all 193 UN members, Vatican City, Palestine and ten places with
-      limited recognition or free association have a founding event. 96 records carry a
-      dispute line and no verdict. The atlas now holds 370 events. Remaining for this task:
-      migration and trade routes, Indigenous and non-state histories, historical regions, and
-      the start of each named Cliopatria territory. No pictures are chosen for the 306 new
-      records, and the busier map has not been seen on a real screen. Returned to ready rather
-      than claiming full acceptance. Merged at 63f200b85c27ca4729ebd05725c56a78a92690b6.
+      Partial delivery 2026-12-28: kind_robots#7918 adds 206 country records and 100 border- change records, each written from its Wikipedia article with the revision recorded.
+
+      Full history: projects/timeline-of-everything/HISTORY.md#t-006
+    implementation_pr: 'silasfelinus/kind_robots#7993'
   - id: t-007
     milestone: m3
     title: "Disasters, wars and discoveries"
@@ -198,13 +193,16 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Missing-event and event-flag moderation"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
       Implement missing-event report and event flag with optional comment, privacy and rate limiting, receipt and authenticated reviewer moderation queue; accept/reject/revise workflow, audit trail, no direct public mutation. Test spam/auth boundaries.
+    claimed_by: 20261229T0700Z-toe-reports-2f8e
+    claimed_at: '2026-12-29T06:52:37Z'
+    updated: '2026-12-29T06:52:37Z'
   - id: t-011
     milestone: m5
     title: "Autoplay and reproducible private video export"
