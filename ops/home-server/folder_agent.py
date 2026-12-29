@@ -21,6 +21,7 @@ import queue
 import re
 import secrets
 import shutil
+import socket
 import sqlite3
 import stat
 import subprocess
@@ -43,10 +44,10 @@ PM2_NAME = "kr-folders"
 HOST_NAME = "Ferngrotto"
 BASE_URL = os.environ.get("KR_BASE_URL", "https://kindrobots.org").rstrip("/")
 
-# Alexandria's shares, by the names Silas gave. The address is the one Windows
-# already has them mapped from, for when the name can't be looked up.
+# Alexandria's shares, by the names Silas gave, and the ways to it from here:
+# its name, its Tailscale address, and its address on the home network.
 SHARES = (("pc", "Alexandria pc"), ("appdata", "Alexandria appdata"), ("personal", "Alexandria personal"))
-SHARE_HOSTS = ("alexandria", "192.168.7.172")
+SHARE_HOSTS = ("alexandria", "100.89.251.10", "192.168.7.172")
 
 POLL_WAIT_S = 20
 POLICY_FRESH_S = 60
@@ -179,11 +180,30 @@ def _mapped():
 _share_hosts = {}
 
 
+_answered = {}
+
+
+def _answers(host):
+    """Whether file sharing answers there at all. Windows itself would wait
+    most of a minute for an address that doesn't."""
+    known = _answered.get(host)
+    if not known or time.monotonic() - known[1] > 60:
+        try:
+            socket.create_connection((host, 445), timeout=3).close()
+            found = True
+        except OSError:
+            found = False
+        known = _answered[host] = (found, time.monotonic())
+    return known[0]
+
+
 def share_root(share):
     known = _share_hosts.get(share)
     if known and time.monotonic() - known[1] < 600:
         return known[0]
     for host in SHARE_HOSTS:
+        if not _answers(host):
+            continue
         root = f"\\\\{host}\\{share}"
         if fx.scan(root) is not None:
             _share_hosts[share] = (root, time.monotonic())
@@ -713,7 +733,8 @@ class Reader:
             # Alexandria is asked less often, so that its disks can sleep.
             rest = 600 if place["id"].startswith("share-") and ready.get(place["id"]) else 50
             if self.clock() - self.ready_at.get(place["id"], -1e9) >= rest:
-                ready[place["id"]] = fx.scan(place["root"]) is not None
+                away = place["root"].startswith("\\\\") and not any(map(_answers, SHARE_HOSTS))
+                ready[place["id"]] = not away and fx.scan(place["root"]) is not None
                 self.ready_at[place["id"]] = self.clock()
         with self.lock:
             if [(p["id"], p["name"], p["change"]) for p in places] != [
