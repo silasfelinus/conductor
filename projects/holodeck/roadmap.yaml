@@ -3291,7 +3291,7 @@ tasks:
   - id: t-172
     milestone: m9
     title: "Mirror Dream Theatre playback on its stage and optional screens"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3300,23 +3300,22 @@ tasks:
       are open. Both display the same authorized playback and transport controls,
       with one media session, playback time and audio source. Protect media privacy
       and preserve other rooms and live 3D behavior. Verify with synthetic browser media.
-    note: |-
+    note: >-
       Direct regression report from live build 5e464ca1: the main theatre screen does not play media but another opened screen does.
 
-      Candidate e3f8716a pins the authored Dream stage and renders standard auxiliary surfaces from the same authorized frame/texture and one playback clock. 17 focused tests, client typecheck/build, and real Chromium in the built Dream route displayed a silent synthetic fixture on the authored stage with optional screens off. No private media, physical headset or deployment.
-    updated: '2026-12-29T12:27:39Z'
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-172
+    updated: '2026-12-29T12:34:19Z'
     claimed_by: 20261229T122534Z-holodeck-t172-film-83e1
     claimed_at: '2026-12-29T12:24:49Z'
 
   - id: t-173
     milestone: m7
     title: "Restore animated slides and live depth handoffs in Dream Theater"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20261229123358Z-holodeck-t173-dream-media
     claimed_at: '2026-12-29T12:33:58.458Z'
-    updated: '2026-12-29T12:33:58.458Z'
+    updated: '2026-12-29T12:34:06.164Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3325,3 +3324,4 @@ tasks:
       still-photo 3D selected across a mixed slideshow. Give cold stills a bounded
       preparation window, clear stale frames, and keep the player usable on a refused slide.
       Test synthetic media; no live worker or room changes.
+    note: 'Holodeck worker/holodeck-t173-dream-media at 628614ceb53f5a550ebd217ede212032f3509cf6 keeps authorized animated GIFs moving in 2D, gives cold 3D stills a bounded pre-advance window, and retains the previous photo and pauses on a refused Next instead of tearing the slideshow down. Actual synthetic Chromium desktop and tablet checked 12-second stereo preparation, GIF and real Theatre texture frame changes, eligible still stereo resumption, denied Next and grant cancellation. TypeScript and 13 focused stereo/photo tests passed. No production deployment, real media, headset or GPU run.'

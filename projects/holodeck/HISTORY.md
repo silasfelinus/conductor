@@ -954,3 +954,13 @@ Scoped app review silasfelinus/holodeck#498 exact 5aacaf4d. One fixture used 739
 
 Merged silasfelinus/holodeck#498 at 0b997dafeade6258f7598698a47f29e4bf092788 after exact head 5aacaf4d passed hosted checks. Actual GalleryRoom Chromium fixture used 739 synthetic mature-marked files, eight pinned pages and delayed thumbnails. Baseline painted at most 9 of 16 JPEG screens and 9 of 32 GIF screens over 18 seconds with zero motion. Fixed runs populated all 16 and 32 layers, verified rendered pixel changes and actual animated GIF texture paints, and cleared on mature relock. Typecheck and 23 focused tests passed. Preview animation remains bounded. No real files, production rollout or physical-headset verification.
 <!-- note:end t-171 -->
+
+## t-172 — Mirror Dream Theatre playback on its stage and optional screens
+
+<!-- note:begin t-172 -->
+Direct regression report from live build 5e464ca1: the main theatre screen does not play media but another opened screen does.
+
+Candidate e3f8716a pins the authored Dream stage and renders standard auxiliary surfaces from the same authorized frame/texture and one playback clock. 17 focused tests, client typecheck/build, and real Chromium in the built Dream route displayed a silent synthetic fixture on the authored stage with optional screens off. No private media, physical headset or deployment.
+
+Merged Holodeck #502 at d91eae8abde6b5ec6e412c91dca124b3d22884b9; exact hosted bootstrap, build and GitGuardian green (52520771168). Seventeen local tests, client typecheck/build and exact Chromium Dream route using synthetic silent 2D media: stage plays with auxiliary off; stage pauses, auxiliary resumes the same element/time, closing auxiliary leaves stage playing. Flat scope only; SBS mirrors tracked in t-174. No private media, headset or deployment.
+<!-- note:end t-172 -->
