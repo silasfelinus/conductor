@@ -10,6 +10,7 @@ param(
     [switch]$RestartIdleRelay,
     [switch]$Preview,
     [switch]$AlexandriaOnly,
+    [switch]$UpdateAlexandria,
     [switch]$SkipAlexandria
 )
 
@@ -20,11 +21,16 @@ $failed = @()
 $pulled = @()
 $skipped = @()
 
-if ($AlexandriaOnly -and $SkipAlexandria) { throw 'Choose AlexandriaOnly or SkipAlexandria, not both.' }
+if (($AlexandriaOnly -or $UpdateAlexandria) -and $SkipAlexandria) { throw 'Choose AlexandriaOnly or SkipAlexandria, not both.' }
 if (-not $SkipAlexandria) {
     Write-Host "`n== Alexandria ==" -ForegroundColor Cyan
-    . (Join-Path $PSScriptRoot 'reup-alexandria.ps1')
-    $failed += @(Test-ReupAlexandria -Preview:$Preview)
+    if ($UpdateAlexandria) {
+        . (Join-Path $PSScriptRoot 'reup-alexandria-update.ps1')
+        $failed += @(Invoke-ReupAlexandriaUpdate -Preview:$Preview)
+    } else {
+        . (Join-Path $PSScriptRoot 'reup-alexandria.ps1')
+        $failed += @(Test-ReupAlexandria -Preview:$Preview)
+    }
     if ($AlexandriaOnly) {
         if ($failed.Count) { Write-Warning ('Incomplete: ' + ($failed -join ', ')); exit 1 }
         if ($Preview) { Write-Host 'Preview only: no network requests or deployment.' }
