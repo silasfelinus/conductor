@@ -193,13 +193,16 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Missing-event and event-flag moderation"
-    status: ready
-    owner: null
+    status: claimed
+    owner: worker
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
       Implement missing-event report and event flag with optional comment, privacy and rate limiting, receipt and authenticated reviewer moderation queue; accept/reject/revise workflow, audit trail, no direct public mutation. Test spam/auth boundaries.
+    claimed_by: 20261229T0700Z-toe-reports-2f8e
+    claimed_at: '2026-12-29T06:52:37Z'
+    updated: '2026-12-29T06:52:37Z'
   - id: t-011
     milestone: m5
     title: "Autoplay and reproducible private video export"
