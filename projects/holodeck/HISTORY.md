@@ -884,3 +884,13 @@ Merged as holodeck#387: Settings > Controls with a map for motion (controllers o
 Owner 2026-12-23 PT: "I also need a button on tablet menu. Admin only. It records audio, transcribes it, and is read by serendipity/sabrina for processing and response. I should later be able to see these posts as individual threads on the serendipity front end." and "This deserves a tablet tab. I should be able to message individual bots, select from whom I've chatted with, and see past messages. Also choose the text message responder. Optionally send a screenshot from my headset or screen? Pretty sure that requires inkling, but we have it as an option". Kind Robots #7829 merged; Holodeck #374.
 Merged as holodeck#380, kind_robots#7829 and #7833: the Messages tab with chats, voice notes and the model picked for each conversation, and screenshots shown before they are sent. The owner chose Qwen3-VL 8B for reading pictures and dropped Inkling (2026-12-23 PT: "Never mind on inkling"). Pictures wait for him to download that model. Not tried in a real headset, with a real voice, or against the home computer's own models.
 <!-- note:end t-156 -->
+
+## t-165 — Restore illustrated Places and distinguish announced destinations from live rooms
+
+<!-- note:begin t-165 -->
+Direct owner request Dec 28 Pacific. Nuclear Sunset exists and is already routed in source; repair any card and rollout discrepancy instead of creating a second room. Bog Witch is not playable yet; Critical Garden deployment and access stay separate.
+
+Application review handoff: silasfelinus/holodeck#488 for art and safe role-aware previews. Signed-out local Chromium on stacked #490 verified Bog Witch WebP, non-launching preview, no admin image request and the real Sunset teleport. Critical Garden has no approved integration URL; preserve admin-only preview and no trading access. No production rollout or headset verification. Scroll is a separately reviewable owner follow-up.
+
+Original scoped artwork/play-state repair merged via silasfelinus/holodeck#488 (b36364c1). Standalone signed-out local Chromium at 7af3a27c opened the actual tablet Places, fetched the Bog Witch WebP with HTTP 200, verified the preview does not navigate and no admin-only artwork was requested, and teleported to Nuclear Sunset. Critical Garden stays an admin-only informational preview: no approved URL or trading access. Source WebPs were separately HTTP audited. Production rollout, headset and the separate scrolling PR #490 are not closed or claimed by this event.
+<!-- note:end t-165 -->
