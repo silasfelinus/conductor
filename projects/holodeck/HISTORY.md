@@ -944,3 +944,13 @@ Integrated Holodeck candidate 8d98a54f: 16 focused Powers, Places, Media and lay
 
 Holodeck #493 merged at 0f88ab8a58eac0e1cea86d4e28758083a55f2561; exact head 8d98a54f passed bootstrap-tests, client-build and GitGuardian. Scoped tutorial tabs preserve loadout; worker reported actual desktop/touch browser test and synthetic XR, not physical headset or deployment.
 <!-- note:end t-164 -->
+
+## t-171 — Keep wide Infinite Gallery slideshows loading and moving
+
+<!-- note:begin t-171 -->
+Direct owner bug report: only the center showed a still, the other screens stayed loading with either GIFs or ordinary photos.
+
+Scoped app review silasfelinus/holodeck#498 exact 5aacaf4d. One fixture used 739 synthetic private images, pinned across eight catalog pages and delayed thumbnails. Baseline rendered at most 9 of 16 JPEG and 9 of 32 GIF screens after 18 seconds, with no motion. Fixed browser runs populated all actual 16 and 32 screen textures, sampled visible pixel changes, advanced GIF texture frames, and cleared on maturity lock. Client typecheck and 23 gallery tests passed. Preview work remains bounded; full-length motion may be sampled/downscaled. No real media, physical headset or rollout verification.
+
+Merged silasfelinus/holodeck#498 at 0b997dafeade6258f7598698a47f29e4bf092788 after exact head 5aacaf4d passed hosted checks. Actual GalleryRoom Chromium fixture used 739 synthetic mature-marked files, eight pinned pages and delayed thumbnails. Baseline painted at most 9 of 16 JPEG screens and 9 of 32 GIF screens over 18 seconds with zero motion. Fixed runs populated all 16 and 32 layers, verified rendered pixel changes and actual animated GIF texture paints, and cleared on mature relock. Typecheck and 23 focused tests passed. Preview animation remains bounded. No real files, production rollout or physical-headset verification.
+<!-- note:end t-171 -->
