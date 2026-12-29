@@ -86,7 +86,7 @@ tasks:
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
   status: ready
-  updated: '2026-12-28T12:28:28Z'
+  updated: '2026-12-29T04:03:33.883Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -145,11 +145,13 @@ tasks:
     Paired opt-in-independent instrumentation. Kind Robots e79e9c4e47bd766662e7e41bceaf8c08ed029e71 adds optional numeric queueWaitMs to won first interactive unscheduled claims from server time, excluding retries, scheduled waits and invalid clocks. Does not persist, change CAS or affect providers. Twelve focused tests plus actual isolated claim function against fake DB passed. Conductor 1d57098d437617b7c94ce407d4daa5bc9d9de9ee accepts that optional field and reports distinct first-claim wait median/p95/sample count, with old hosts omitted and no prompts, results, or auth; 61 fake relay/scheduler/report tests and PowerShell parser passed. No live wake, inference, restart or settings change. After both green merges return ready for live proof; not a pickup-speed fix itself.
 
     Kind Robots #7941 (4885f790) and Conductor #9449 (6b07ee00) merged green. Optional queue wait for unscheduled first interactive claims is separate from model timing; boosted forum drafts are excluded. Twelve original API/contract checks, three latest timing tests and 61 focused relay/report tests passed; no verified host rollout or inference timing. Retain real signed-in pickup during art and first audible timing/host commissioning.
+
+    Owner Dec 28 PT screenshot: qwen3:8b Ollama reply during Comfy video waited 23m52s before writing, then wrote 66 tokens in 2.1s (31.8 tokens/s). This is direct owner UI evidence of queue delay, not a controlled cold/warm benchmark or first audible sample. Owner reports recording tested; recorded transcript and Sabrina reply shown, audible output timing unverified. Hold open for concurrent admission and latency.
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
   status: ready
-  updated: '2026-12-25T20:34:10+00:00'
+  updated: '2026-12-29T04:03:33.883Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -235,6 +237,8 @@ tasks:
     Owner-approved follow-up (Silas, 2026-12-22 01:05 PT, chat-friend calls task): keep the chat model loaded for the length of a voice call. Branch worker/chat-call-keep-warm: while the site reports a live call, gpu_scheduler.run_batch no longer closes at 90 s or 8 replies (each close cost the caller a cold load although the call already held art); it renews the engine's short keep-alive in quiet stretches, ends within one poll of hanging up and is capped by KR_TEXT_CALL_WARM_MAX_SECONDS (default 1800). Synthetic tests only; no Ferngrotto measurement yet.
 
     From the 2026-12-25 reply reliability pass (see t-024). The call art hold already runs through the shared scheduler (#9188, #9231), and chat now goes ahead of background text at every safe boundary (conductor #9385). Answering while a picture is drawn is built as an opt-in processor route, KR_TEXT_CPU_WHILE_DRAWING, which takes chat only, leaves the graphics card and Protect art alone, and is off until it is measured on Ferngrotto. Still open: that measurement, native app conversation mode, and the physical microphone and latency check. No status change.
+
+    Owner Dec 28 PT live conversation and Comfy video test: reply arrived after 23m52s waiting and 2.1s writing; ordinary reply delivery works for that turn, concurrent interactive performance does not meet acceptance. CPU fallback and safe GPU overlap still require authorized host measurements. No live settings changed.
 
 - id: t-065
   milestone: m10
