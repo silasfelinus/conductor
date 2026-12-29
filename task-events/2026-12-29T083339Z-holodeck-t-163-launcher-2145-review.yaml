@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-163
+operation: review
+session: 2026-12-29T083339Z-holodeck-t-163-launcher-2145
+updated: '2026-12-29T08:35:11Z'
+note: >-
+  Holodeck worker/holodeck-t163-live-depth-launcher-2145 at 7a49d515330b3c20dfb5f26cabf3c5aa3c626344 stores only the private settings pointer across launch, validates bounded host settings before any restart, keeps independent photo and movie flags off by default, and adds room-only known variables for the existing shared GPU lease. All 19 launcher tests passed including synthetic fixture validation, disable, pointer reuse and client isolation. No production environment reads or edits, rollout or GPU measurement. Partial slice: throughput and actual authorized physical Quest playback remain.
