@@ -3,20 +3,20 @@ $ErrorActionPreference = 'Stop'
 if ($Scenario) {
     $main = 'a' * 40
     $older = 'b' * 40
-    function git {
-        if ($Scenario -eq 'Preview') { throw 'Preview attempted git' }
-        $global:LASTEXITCODE = 0
-        "$main refs/heads/main"
-    }
-    function gh {
-        if ($Scenario -eq 'Preview') { throw 'Preview attempted gh' }
-        $global:LASTEXITCODE = 0
-        $sha = if ($Scenario -eq 'Unpublished' -and $args[3] -eq 'silasfelinus/rainbowbutterflies') { $older } else { $main }
-        '[{"event":"pull_request","headSha":"' + $older + '"},{"event":"push","headSha":"' + $sha + '"}]'
-    }
     function Invoke-RestMethod {
         param($Uri,$Method,$TimeoutSec,$MaximumRedirection,$ErrorAction)
         if ($Scenario -eq 'Preview') { throw 'Preview attempted HTTP' }
+        if ($Uri -like 'https://api.github.com/*') {
+            if ($Scenario -eq 'PublisherUnavailable') { throw 'rate limited fixture' }
+            if ($Uri -like '*/commits/main') { return @{sha=$main} }
+            if ($Uri -like '*/actions/workflows/publish-container.yml/runs?*') {
+                $sha = if ($Scenario -eq 'Unpublished' -and $Uri -like '*/rainbowbutterflies/*') { $older } else { $main }
+                return @{workflow_runs=@(
+                    @{event='pull_request';head_sha=$older;head_branch='main';conclusion='success'},
+                    @{event='push';head_sha=$sha;head_branch='main';conclusion='success'}
+                )}
+            }
+        }
         if ($Uri -eq 'https://kindrobots.org/api/version') { return @{success=$true;data=@{commit=$main}} }
         if ($Uri -eq 'https://rainbowbutterflies.org/api/health') {
             $sha = if ($Scenario -eq 'RainbowStale') { $older } else { $main }
@@ -40,6 +40,7 @@ foreach ($case in @(
     @('Healthy',0,'Kind Robots: healthy, verified.*Rainbow Butterflies: healthy, verified'),
     @('RainbowStale',1,'Kind Robots: healthy, verified.*Rainbow Butterflies: healthy but serves.*Incomplete: Rainbow Butterflies'),
     @('Unpublished',1,'Rainbow Butterflies: verified health.*not confirmed published.*Incomplete: Rainbow Butterflies'),
+    @('PublisherUnavailable',1,'Kind Robots: healthy and serves.*metadata could not be verified.*Rainbow Butterflies: healthy and serves.*metadata could not be verified.*Incomplete: Kind Robots, Rainbow Butterflies'),
     @('Unhealthy',1,'Kind Robots: could not verify.*Rainbow Butterflies: healthy, verified.*Incomplete: Kind Robots')
 )) {
     $result = & $engine -NoProfile -File $PSCommandPath -Scenario $case[0] | Out-String

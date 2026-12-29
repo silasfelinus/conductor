@@ -1,17 +1,16 @@
 # Read-only Alexandria checks. Reup has no registered cross-host mutator.
 function Get-ReupMainCommit([string]$Repository) {
-    $row = & git ls-remote --exit-code $Repository refs/heads/main 2>$null
-    if ($LASTEXITCODE -ne 0 -or "$row" -notmatch '^([a-f0-9]{40})\s+refs/heads/main$') { throw 'Authoritative main unavailable' }
-    return $Matches[1]
+    $reply = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repository/commits/main" -Method Get -TimeoutSec 15 -MaximumRedirection 0 -ErrorAction Stop
+    if ($reply.sha -isnot [string] -or $reply.sha -notmatch '^[a-f0-9]{40}$') { throw 'Authoritative main unavailable' }
+    return $reply.sha
 }
 
 function Get-ReupPublishedCommit([string]$Repository) {
     # A passing PR workflow is intentionally no-push in both repositories.
-    $json = & gh run list --repo $Repository --workflow publish-container.yml --branch main --status success --limit 12 --json event,headSha 2>$null
-    if ($LASTEXITCODE -ne 0) { throw 'Publisher status unavailable' }
-    $runs = $json | Out-String | ConvertFrom-Json
-    foreach ($run in $runs) {
-        if (($run.event -eq 'push' -or $run.event -eq 'workflow_dispatch') -and $run.headSha -match '^[a-f0-9]{40}$') { return $run.headSha }
+    $reply = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repository/actions/workflows/publish-container.yml/runs?branch=main&status=success&per_page=12" -Method Get -TimeoutSec 15 -MaximumRedirection 0 -ErrorAction Stop
+    foreach ($run in $reply.workflow_runs) {
+        if ($run.head_branch -eq 'main' -and $run.conclusion -eq 'success' -and
+            ($run.event -eq 'push' -or $run.event -eq 'workflow_dispatch') -and $run.head_sha -match '^[a-f0-9]{40}$') { return $run.head_sha }
     }
     throw 'No successful main publishing run'
 }
@@ -28,8 +27,6 @@ function Test-ReupAlexandria([switch]$Preview) {
             continue
         }
         try {
-            $wanted = Get-ReupMainCommit ("https://github.com/" + $site.Repo + ".git")
-            $published = Get-ReupPublishedCommit $site.Repo
             $reply = Invoke-RestMethod -Uri $site.Version -Method Get -TimeoutSec 15 -MaximumRedirection 0 -ErrorAction Stop
             if ($site.Health) {
                 if ($reply.success -ne $true) { throw 'Invalid version response' }
@@ -40,6 +37,14 @@ function Test-ReupAlexandria([switch]$Preview) {
                 $running = $reply.commit
             }
             if ($running -isnot [string] -or $running -notmatch '^[a-f0-9]{40}$') { throw 'No full served commit' }
+            try {
+                $wanted = Get-ReupMainCommit $site.Repo
+                $published = Get-ReupPublishedCommit $site.Repo
+            } catch {
+                Write-Warning "${name}: healthy and serves $($running.Substring(0,12)), but public publishing metadata could not be verified. No deployment was triggered."
+                $name
+                continue
+            }
             if ($published -ne $wanted) {
                 Write-Warning "${name}: verified health and served $($running.Substring(0,12)), but main $($wanted.Substring(0,12)) is not confirmed published (latest successful publisher: $($published.Substring(0,12))). No deployment was triggered."
                 $name

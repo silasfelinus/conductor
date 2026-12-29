@@ -7,9 +7,11 @@ it now checks Kind Robots and Rainbow Butterflies independently. A stale,
 unpublished, or unverified site is reported by name and makes the run
 incomplete without preventing Ferngrotto maintenance.
 
-On Ferngrotto, read-only verification uses the existing Git and GitHub CLI
-login, the sites' fixed public version/health endpoints, and successful
-**main** image publishing workflows. It ignores no-push PR runs. It verifies
+On Ferngrotto, read-only verification uses anonymous public GitHub metadata,
+the sites' fixed public version/health endpoints, and successful **main**
+image publishing workflows. It does not require GitHub CLI or login. If
+publishing metadata is unavailable or rate-limited, the health result still
+prints and the site is marked unverified. It ignores no-push PR runs. It verifies
 the full served commit against the main publisher and Git main; it does not
 use a mutable tag as evidence of a completed rollout. These are public service
 checks, not Docker digest or a live login check.
