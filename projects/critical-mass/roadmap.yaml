@@ -50,10 +50,10 @@ tasks:
   - id: t-003
     milestone: m3
     title: "Polish currency-specific gardens and verify release artifacts"
-    status: review
+    status: done
     claimed_by: garden-20261229035538776-7c12
     claimed_at: '2026-12-29T03:55:38.776Z'
-    updated: '2026-12-29T09:19:24.008Z'
+    updated: '2026-12-29T09:24:57.569Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-002]
@@ -70,5 +70,7 @@ tasks:
       Draft #32 latest head 71c0fe7a52562e5ba7651ef0b32d9c4064493ddb now has fully green CI (Critical Mass Actions run 52487696848); includes merged #33 and changelog. Only explicit release publication approval plus actual image/digest verification remain. Existing published version is still fork.7.
 
       Silas explicitly approved publishing a new immutable Critical Mass container release in the current session by submitting the release continuation request on Dec 29 PT. This clears the publication gate for fork.8 via the documented normal release workflow (which also updates latest); no deployment, restart, trading activation, live settings changes, orders or paid assets are authorized. Reverified exact draft head 71c0fe7a and green CI run 52487696848, including 6279 engine tests, 692 admin tests and actual safe Chromium fixture. Proceed with release PR #32 and verify registry index digest and architectures before closing.
-    soft_gate: false
+
+      Completed with explicit Silas publication approval in this session. Garden PRs #33 and #32 merged in silasfelinus/critical-mass; final release commit 8dd5d70261beabf9efbdc4e30529fab6e862325b. Exact PR head CI 52487696848 passed 6279 engine tests, 692 admin tests, production build and real browser smoke. Local repeat of the credential-free Chromium garden fixture passed actual WebGL, desktop/tablet/phone, camera, raycast, polling, sorting/pagination, paper harvest isolation, context-loss fallback and no API requests. Post-merge CI 52490192917 passed. Release workflow 52490192978 successfully created v2.29.2-fork.8 and published its multi-architecture image. Independently verified the registry index SHA256 and matching latest digest sha256:15ffdd19e16f4e3a8536fdfb8fe3a1ff031f3b796a2a515bb485fe5f5bc43edc, both linux/amd64 and linux/arm64 manifest/config digests, and both exact OCI revision/version labels. Preserved engine mechanics and safety gates. No deployment, trading restart, activation, live settings change, orders or paid asset generation. Merged branches remain recoverable; connector has no delete-ref action and authenticated shell/browser branch deletion is unavailable in this session.
     gate_reason: publish
+    approved_by_human: true
