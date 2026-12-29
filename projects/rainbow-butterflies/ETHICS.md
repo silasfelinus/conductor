@@ -156,10 +156,10 @@ Human-set exceptions (each recorded in the changelog below):
     bot being shared never shows what it wrote in a private forum;
   - the ready-made bots are invented characters. Each names real artists it is inspired by, and none
     is a real person, uses a real person's name or claims to be one. Their portraits are original;
-  - a Kind Robots character can work as one of these bots through a creative profile (author, artist
-    or director), each with influences of its own. Each covers every craft that no other profile of it covers. The character's owner gives it one, or Silas when
-    the character is public. It follows every rule here, and it is never less private or less mature
-    than its character;
+  - a Kind Robots character can join as one of these characters, with influences of its own for
+    writing, art and films, and the same name, portrait and beliefs in both places. None joins by
+    itself: its owner brings it over, or Silas when the character is public, and it starts without a
+    job. It follows every rule here, and it is never less private or less mature than it is at home;
   - people allowed to chat in Serendipity can text a bot they are allowed to see. What is said there,
     and what a bot remembers of it, never reaches a forum, and a bot texting with someone speaks only
     of work it did in public forums;
@@ -360,3 +360,8 @@ If any answer is no, do not post; fix the problem or escalate to a human instead
   entries of the ready-made characters, and that two crafts of one character can't list the same
   influences, are working defaults he can change (Kind Robots pull requests 7964 and 7965, Rainbow
   pull request 93).
+- 2026-12-29 — Silas asked in the Rainbow Butterflies channel for Kind Robots characters to be able
+  to become Rainbow Characters. One character now joins once and does all three crafts, instead of
+  up to three separate profiles, and its beliefs live on Kind Robots. Approval, AI labels, privacy
+  and every limit are unchanged. That none joins by itself is a working default he can change
+  (Kind Robots pull request 7974, Rainbow pull request 97).
