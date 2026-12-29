@@ -972,3 +972,13 @@ Holodeck worker/holodeck-t173-dream-media at 628614ceb53f5a550ebd217ede212032f35
 
 Holodeck #503 merged at 9a294285110b6f0484bb9569f06774db23c1537c after CI, exact head 2bd00c000e20b6aafa83167f534156dacb2ba39b. The combined stage-mirror and playback tree passed the actual Chromium desktop and 390px fixture with moving 2D GIF, Dream Theatre bitmap updates, 12-second cold stereo still, stereo resumption after GIF, and refused Next preserving the current photo. TypeScript and 21 focused tests passed. Engineering scope only: no production rollout, physical Quest test, real media or GPU run.
 <!-- note:end t-173 -->
+
+## t-174 — Mirror stationary per-eye 3D on both Dream Theatre screens
+
+<!-- note:begin t-174 -->
+Direct follow-up to the Dream Theatre dual-display playback regression and owner request to fix the rest; separate from animated art and depth handoff.
+
+Candidate 8603a707 renders fixed stage and a portable stationary SBS mirror with one authorized source, upload texture, clock and caption texture. 27 focused tests, typecheck and actual Chromium GPU pixels from both synthetic camera eye layers on both surfaces: correct halves, swap, add/remove with same source/clock, immersive stays single, 2D-to-SBS returns with one texture. No live depth job, private media, physical XR or deployment.
+
+Holodeck #504 merged at 506f9faae22fb641ffbe9e52e9fc28362f57e4ce, exact hosted run 52522279878 and GitGuardian green. GitHub confirms merged tree a7496fc5f59a75cbf27724e0ec5a30876914e741 equals the isolated combined #503+#504 tree that passed 29 focused tests/typecheck and both Chromium regressions. Real WebGL fixture verified stage and portable left/right eye pixels, swap, one authorized source/texture/clock and caption texture, removal without reload, single 180-degree view and flat-to-SBS with one upload texture. Separate GIF/private-photo fixture retained animated Theatre projection and private tablet Next authorization. No physical headset, live depth job, private media or deployment verification.
+<!-- note:end t-174 -->

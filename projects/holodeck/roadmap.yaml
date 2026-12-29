@@ -3233,7 +3233,7 @@ tasks:
   - id: t-174
     milestone: m9
     title: "Mirror stationary per-eye 3D on both Dream Theatre screens"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-172]
@@ -3243,12 +3243,11 @@ tasks:
       session. Preserve per-eye crops and subtitles, no extra depth requests or
       playback checks, and keep immersive 180/360, flat playback and room privacy
       unchanged. Prove portable screen add/remove and single source in a browser.
-    note: |-
+    note: >-
       Direct follow-up to the Dream Theatre dual-display playback regression and owner request to fix the rest; separate from animated art and depth handoff.
 
-      Candidate 8603a707 renders fixed stage and a portable stationary SBS mirror with one authorized source, upload texture, clock and caption texture. 27 focused tests, typecheck and actual Chromium GPU pixels from both synthetic camera eye layers on both surfaces: correct halves, swap, add/remove with same source/clock, immersive stays single, 2D-to-SBS returns with one texture. No live depth job, private media, physical XR or deployment.
-    updated: '2026-12-29T12:37:21Z'
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-174
+    updated: '2026-12-29T13:38:51Z'
     claimed_by: 20261229T123513Z-holodeck-t174-stereo-ca08
     claimed_at: '2026-12-29T12:35:41Z'
   - id: t-170
