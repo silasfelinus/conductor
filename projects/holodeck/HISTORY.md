@@ -982,3 +982,15 @@ Candidate 8603a707 renders fixed stage and a portable stationary SBS mirror with
 
 Holodeck #504 merged at 506f9faae22fb641ffbe9e52e9fc28362f57e4ce, exact hosted run 52522279878 and GitGuardian green. GitHub confirms merged tree a7496fc5f59a75cbf27724e0ec5a30876914e741 equals the isolated combined #503+#504 tree that passed 29 focused tests/typecheck and both Chromium regressions. Real WebGL fixture verified stage and portable left/right eye pixels, swap, one authorized source/texture/clock and caption texture, removal without reload, single 180-degree view and flat-to-SBS with one upload texture. Separate GIF/private-photo fixture retained animated Theatre projection and private tablet Next authorization. No physical headset, live depth job, private media or deployment verification.
 <!-- note:end t-174 -->
+
+## t-175 — Launch Constellation Finder from the sky and return to the same spot
+
+<!-- note:begin t-175 -->
+Direct owner request. Reuse the shipped Constellation Prize; Constellation Garden remains a separate world.
+
+Implement Constellation Finder in Sky settings, opt-in per-visit full dome and scoped return without changing room permissions, media or other hunts.
+
+Holodeck #514 at 5801f5c1861620ceea52bf6102e7256e6bbae9bb adds Sky controls that launch the existing Constellation Prize with a local opt-in full dome and a temporary captured origin. 66 focused checks, typecheck and build pass. Draft until exact desktop/touch/Quest emulation and CI. No deployment.
+
+Holodeck #514 merged at 45444bd446e213aa4acda661ab70b11afaf87bce. Sky settings now launch the existing Constellation Prize with landscape by default and an optional per-visit full dome. Desktop Escape, 390px touch Back, and the actual in-world Quest 2-emulated controller Back restored the captured position and facing. The browser fixtures verified unchanged local sky settings and no entitlement widening for signed-out users. 66 focused tests and exact hosted bootstrap/build/security checks passed. No live private media or physical Quest verification, and no deployment. Lesson: keep transient sky games out of persisted sky presets and only enable their controls after the game controllers have initialized.
+<!-- note:end t-175 -->
