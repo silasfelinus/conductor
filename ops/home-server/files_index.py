@@ -6,6 +6,8 @@ map stays on this computer and holds no readable text: a search uses it to pick
 files, and then reads those files themselves.
 """
 
+import functools
+import hashlib
 import html
 import io
 import json
@@ -51,7 +53,7 @@ PRIVATE_NAME = re.compile(
     r"(?:^|[^a-z])(?:secrets|credentials?|passwords?|passwd|passphrases?|api[-_ ]?keys?|"
     r"private[-_ ]?keys?|recovery[-_ ]?(?:codes?|keys?|phrases?)|seed[-_ ]?phrases?|2fa)(?:[^a-z]|$)"
     r"|^id_(?:rsa|dsa|ecdsa|ed25519)"
-    r"|^(?:login data|cookies|web data|local state|key[34]\.db|logins\.json|\.netrc|_netrc|\.npmrc|\.pypirc|"
+    r"|^(?:login data|cookies|web data|local state|key[34]\.db|logins\.json|wp-config\.php|acme\.json|\.netrc|_netrc|\.npmrc|\.pypirc|"
     r"\.git-credentials|hosts\.yml|consolehost_history\.txt)$"
     r"|\.(?:pem|key|pfx|p12|kdbx?|keystore|jks|ppk|asc|gpg|pgp|ovpn|rdp|env)$"
     r"|^\.env(?:\.|$)|\.env\.",
@@ -59,6 +61,14 @@ PRIVATE_NAME = re.compile(
 )
 PRIVATE_FOLDER = re.compile(r"(?:^|/)(?:\.ssh|\.gnupg|\.aws|\.azure|\.kube|\.secrets|secrets|credentials|vault|vaultwarden|protect|"
                             r"microsoft/credentials|microsoft/vault)(?:/|$)", re.I)
+
+# Names that are kept away from her altogether, wherever they lie: not listed,
+# not on the map, not read and not changed. This file is public, so the names
+# stand here as digests: words by themselves, and pieces of a longer word with
+# their length. `apart_digest` makes one.
+APART_WORDS = frozenset({"96293e4d42f6dd6c"})
+APART_PIECES = {"a87e92c10691d60a": 5}
+APART_LABELS = ("the business you keep separate",)
 
 LINK_TAGS = (0xA000000C, 0xA0000003)  # a symbolic link, a junction or mount
 NOT_HERE = 0x1000 | 0x40000 | 0x400000  # kept in the cloud, not on this disk
@@ -70,6 +80,26 @@ def io_path(path):
         return path
     path = os.path.normpath(path)
     return "\\\\?\\UNC\\" + path[2:] if path.startswith("\\\\") else "\\\\?\\" + path
+
+
+def apart_digest(word):
+    return hashlib.sha256(f"apart:{word.lower()}".encode("utf-8", "replace")).hexdigest()[:16]
+
+
+@functools.lru_cache(maxsize=200_000)
+def _apart(name):
+    whole = re.findall(r"[a-z]+", name.lower())
+    words = {*whole, *re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+", name)}
+    if any(apart_digest(word) in APART_WORDS for word in words):
+        return True
+    return any(
+        apart_digest(word[start:start + size]) in APART_PIECES
+        for size in set(APART_PIECES.values()) for word in whole for start in range(len(word) - size + 1)
+    )
+
+
+def left_out(path):
+    return any(map(_apart, path.replace("\\", "/").split("/")))
 
 
 def join(root, relative):
@@ -104,9 +134,13 @@ def readable(relative, size):
 def scan(folder):
     """A folder's own folders and files as (name, size, changed), or None."""
     folders, files = [], []
+    if left_out(folder):
+        return None
     try:
         with os.scandir(io_path(folder)) as entries:
             for entry in entries:
+                if left_out(os.path.join(folder, entry.name)):
+                    continue
                 try:
                     info = entry.stat(follow_symlinks=False)
                 except OSError:
@@ -286,6 +320,17 @@ class FileMap:
         self.db.execute("PRAGMA synchronous=NORMAL")
         self.db.execute("PRAGMA cache_size=-65536")
         self.db.executescript(SCHEMA)
+
+    def start_over(self):
+        """Forget everything, words included, and leave none of it in the file."""
+        self.db.execute("PRAGMA secure_delete=ON")
+        for table in ("names", "body", "files", "dirs", "facts"):
+            self.db.execute(f"DROP TABLE IF EXISTS {table}")
+        self.db.executescript(SCHEMA)
+        try:
+            self.db.execute("VACUUM")
+        except sqlite3.OperationalError:
+            pass  # a search is open; the dropped pages were overwritten already
 
     def close(self):
         self.db.close()

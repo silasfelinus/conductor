@@ -14,6 +14,7 @@ before a change and once more before anything is sent back.
 """
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -53,6 +54,7 @@ POLL_WAIT_S = 20
 POLICY_FRESH_S = 60
 SEARCH_S = 14
 MAX_FULL = 60
+MAX_OPENED = 20
 MAX_MATCHES = 5
 MAX_REPLY_CHARS = 9_000
 MAX_READ_CHARS = 24_000
@@ -77,6 +79,7 @@ PRIVATE_TEXT = (
     ),
 )
 OPAQUE = re.compile(r"[A-Za-z0-9_-]{1,40}")
+OPENED = re.compile(r"open-\d{1,9}")
 PERSONA = re.compile(r"[a-z]{1,12}:[a-z0-9-]{1,24}")
 
 
@@ -159,6 +162,41 @@ def list_places():
     return places
 
 
+def away(place):
+    return place["root"].startswith("\\\\") and not any(map(_answers, SHARE_HOSTS))
+
+
+def slow(place):
+    """Alexandria is looked at less often, so that its disks can sleep."""
+    return place["id"].startswith("share-") or place["root"].startswith("\\\\")
+
+
+def opened_places(places, opened):
+    """The single folders he opened in a drive or share that is closed as a
+    whole, each as a place of its own, and why any of them can't be."""
+    by_id = {place["id"]: place for place in places}
+    found, refused = [], {}
+    for key, spot in opened.items():
+        around = by_id.get(spot["place"])
+        if not around or away(around):
+            refused[key] = "This computer can't reach it right now."
+            continue
+        try:
+            root = fc.real_target(around["root"], spot["path"])
+        except fc.No as no:
+            refused[key] = str(no)
+            continue
+        if fx.scan(root) is None:
+            refused[key] = "That folder isn't there."
+            continue
+        found.append({
+            "id": key, "name": f"{spot['path'].rsplit('/', 1)[-1]} in {around['name']}",
+            "label": around["label"] + "\\" + spot["path"].replace("/", "\\"),
+            "root": root, "change": around["change"], "opened": True,
+        })
+    return found, refused
+
+
 def _mapped():
     """The drive letter each Alexandria share goes by here. This program may not
     see his mapped drives, and Z: is the one the rest of this folder counts on."""
@@ -229,8 +267,9 @@ def known_folder(name):
 
 
 def place_of(path, places):
-    """A full path as (place, the rest with forward slashes), or None."""
-    for place in places:
+    """A full path as (place, the rest with forward slashes), or None. A single
+    folder he opened comes before the drive or share around it."""
+    for place in sorted(places, key=lambda place: -len(place["root"])):
         if fc.inside(path, place["root"]):
             rest = os.path.normpath(path)[len(os.path.normpath(place["root"])):].strip("\\/")
             return place, rest.replace("\\", "/")
@@ -272,7 +311,7 @@ def _same_share(path, root):
 
 def read_file(root, relative, pages=fx.MAX_PDF_PAGES):
     """A file's words, or None when it has none or isn't really in this place."""
-    if fx.private(relative) or "\0" in relative or any(part in ("", ".", "..") for part in relative.split("/")):
+    if fx.private(relative) or fx.left_out(fx.join(root, relative)) or "\0" in relative or any(part in ("", ".", "..") for part in relative.split("/")):
         return None
     kind = fx.file_type(relative)
     limit = fx.MAX_DOC_BYTES if kind in fx.DOC_TYPES else fx.MAX_TEXT_BYTES
@@ -287,6 +326,8 @@ def read_file(root, relative, pages=fx.MAX_PDF_PAGES):
         return None
     try:
         real = _opened_path(descriptor)
+        if fx.left_out(real):
+            return None
         if not fc.inside(real, os.path.realpath(root)) and not fc.inside(real, root) and not _same_share(real, root):
             return None
         with os.fdopen(descriptor, "rb", closefd=False) as handle:
@@ -388,7 +429,10 @@ def look(file_map, places, request, check):
         within += found
         if not found:
             missing.append(name)
-    result = {"matches": [], "entries": [], "where": [], "missing": missing, "complete": True, "note": None}
+    result = {"matches": [], "entries": [], "where": [], "missing": missing, "complete": True, "kept": False}
+    if any(fx.left_out(name) for name in names + request["folders"]) or any(
+            fx.left_out(fx.join(by_id[place]["root"], path)) for place, path in within):
+        return {**result, "missing": [], "kept": True}
     if missing and not within:
         return result
     result["where"] = [{"place": place, "path": path} for place, path in within[:4]]
@@ -442,6 +486,8 @@ def look(file_map, places, request, check):
 
     rows = []
     for (place, relative), (size, changed) in picked.items():
+        if fx.left_out(fx.join(by_id[place]["root"], relative)):
+            continue
         spoken = fx.bare(fx.spelled(relative))
         base = relative.rsplit("/", 1)[-1].lower()
         hits = [1 if re.search(rf"(?<!\w){re.escape(word)}", spoken) else 0 for word in stems]
@@ -469,8 +515,8 @@ def look(file_map, places, request, check):
 
     # The map gave the likely ones in two ways, by name and by words. Read both kinds.
     order, seen = [], set()
-    by_words = [key for key in picked]
     place_in = {(row["place"], row["file"]): row for row in rows}
+    by_words = [key for key in picked if key in place_in]
     for pair in zip(rows, (place_in[key] for key in by_words)):
         for row in pair:
             if id(row) not in seen:
@@ -628,16 +674,22 @@ def _spot(value, places=None):
 def parse_policy(value):
     if not isinstance(value, dict) or type(value.get("revision")) is not int or value["revision"] < 1:
         return None
-    read, full = {}, {}
+    read, full, opened = {}, {}, {}
     for row in value.get("read") if isinstance(value.get("read"), list) else []:
         if (isinstance(row, dict) and isinstance(row.get("id"), str) and OPAQUE.fullmatch(row["id"])
                 and isinstance(row.get("except"), list)):
+            read[row["id"]] = frozenset(map(str, row["except"]))
+    for row in value.get("open") if isinstance(value.get("open"), list) else []:
+        spot = _spot(row)
+        if (spot and spot["path"] and isinstance(row.get("id"), str) and OPENED.fullmatch(row["id"])
+                and isinstance(row.get("except"), list) and len(opened) < MAX_OPENED):
+            opened[row["id"]] = spot
             read[row["id"]] = frozenset(map(str, row["except"]))
     for row in value.get("full") if isinstance(value.get("full"), list) else []:
         spot = _spot(row)
         if spot and isinstance(row.get("id"), str) and OPAQUE.fullmatch(row["id"]) and len(full) < MAX_FULL:
             full[row["id"]] = spot
-    return {"revision": value["revision"], "read": read, "full": full}
+    return {"revision": value["revision"], "read": read, "full": full, "open": opened}
 
 
 REQUESTS = {
@@ -717,7 +769,7 @@ class Reader:
         self.lock = threading.Lock()
         self.policy, self.policy_at = None, 0.0
         self.places, self.revision = [], 1
-        self.ready, self.ready_at, self.verdicts = {}, {}, {}
+        self.ready, self.ready_at, self.verdicts, self.unopened = {}, {}, {}, {}
         self.file_map = file_map or fx.FileMap(home_file("files-map.db"))
         self.map_facts = fx.FileMap(self.file_map.path)  # its own line, so a slow search never holds up a check-in
         self.changes = changes or fc.Changes(home_file("changes.db"), without_private)
@@ -728,19 +780,21 @@ class Reader:
         """New drives appear by themselves. This runs off to the side, so that a
         check-in never waits for a share that sleeps."""
         places = self.find_places()
+        with self.lock:
+            opened = dict(self.policy["open"]) if self.policy else {}
+        single, unopened = opened_places(places, opened)
+        places = places + single
         ready = dict(self.ready)
         for place in places:
-            # Alexandria is asked less often, so that its disks can sleep.
-            rest = 600 if place["id"].startswith("share-") and ready.get(place["id"]) else 50
+            rest = 600 if slow(place) and ready.get(place["id"]) else 50
             if self.clock() - self.ready_at.get(place["id"], -1e9) >= rest:
-                away = place["root"].startswith("\\\\") and not any(map(_answers, SHARE_HOSTS))
-                ready[place["id"]] = not away and fx.scan(place["root"]) is not None
+                ready[place["id"]] = not away(place) and fx.scan(place["root"]) is not None
                 self.ready_at[place["id"]] = self.clock()
         with self.lock:
             if [(p["id"], p["name"], p["change"]) for p in places] != [
                     (p["id"], p["name"], p["change"]) for p in self.places]:
                 self.revision = max(self.revision + 1, int(time.time()) // 60 % 2**30)
-            self.places, self.ready = places, ready
+            self.places, self.ready, self.unopened = places, ready, unopened
 
     def places_loop(self):
         while True:
@@ -773,7 +827,7 @@ class Reader:
         """Why a folder can't have full access, or None."""
         if not place["change"]:
             return "Windows runs from that drive, so it stays read only."
-        if place["change"] == "full" and not relative:
+        if place["change"] == "full" and not relative and not place.get("opened"):
             return "Pick a folder on the drive, not the whole drive."
         try:
             path = fc.real_target(place["root"], relative)
@@ -817,6 +871,7 @@ class Reader:
             place = by_id.get(spot["place"])
             why = self.verdict(place, spot["path"]) if place else "That drive isn't here right now."
             refused.append({"id": key, "why": why}) if why else full.append(key)
+        refused += [{"id": key, "why": why} for key, why in self.unopened.items() if policy and key in policy["open"]]
         progress = {}
         for place in places:
             known = self.map_facts.progress(place["id"])
@@ -836,6 +891,8 @@ class Reader:
             "confirmed": sorted(set(by_id) & set(policy["read"])) if policy else [],
             "full": full,
             "refused": refused,
+            "leftOut": list(fx.APART_LABELS),
+            "opens": True,
             "wait": POLL_WAIT_S,
         }
 
@@ -843,10 +900,14 @@ class Reader:
         policy = parse_policy(value)
         with self.lock:
             changed = (policy and policy["read"].keys()) != (self.policy and self.policy["read"].keys())
+            opened = (policy and policy["open"]) != (self.policy and self.policy["open"])
             # No readable choices means nothing is open.
             self.policy, self.policy_at = policy, self.clock()
         if changed:
-            save_json(home_file("map-places.json"), sorted(policy["read"]) if policy else [])
+            save_json(home_file("map-places.json"),
+                      {"read": sorted(policy["read"]), "open": policy["open"]} if policy else {"read": [], "open": {}})
+        if opened:
+            self.refresh_places()
 
     def poll(self):
         data = self.post("/api/serendipity/host/poll", self.report(), POLL_WAIT_S + 15)
@@ -882,7 +943,7 @@ class Reader:
 
         started = self.clock()
         try:
-            if not granted:
+            if not granted and request["kind"] != "browse":
                 return {"state": "denied"}
             outcome = getattr(self, "_" + request["kind"])(request, check)
             check(finishing=True)
@@ -907,7 +968,10 @@ class Reader:
         return next((row for row in self.readable(request["persona"]) if row["id"] == request["spot"]["place"]), None)
 
     def _browse(self, request, check):
-        place = self._at(request)
+        """The folders in one folder, for his own picker on the page. He may
+        pick inside a place that is closed to her."""
+        reading = self._at(request)
+        place = reading or next((row for row in self.places if row["id"] == request["spot"]["place"]), None)
         if not place:
             return {"state": "denied"}
         listing = fx.scan(fx.join(place["root"], request["spot"]["path"]))
@@ -916,7 +980,7 @@ class Reader:
         here = request["spot"]["path"]
         names = [name for name in sorted(listing[0], key=str.lower) if name.lower() not in fx.UNMAPPED]
         return {"state": "ok", "folders": [name[:200] for name in names[:400]], "files": len(listing[1]),
-                "why": self.why_not(place, here)}
+                "why": self.why_not(place, here) if reading else None}
 
     def _resolve(self, request, check):
         full = self.full_access(request["persona"])
@@ -986,6 +1050,8 @@ class Reader:
         root = place["root"]
         path = fc.real_target(root, spot["path"], new=action in ("create", "folder"))
         whole = grant is not None and spot["path"].lower() == grant["path"].lower()
+        if action in ("move", "copy", "delete") and fc.holds_left_out(path):
+            raise fc.No("Something in there is kept away from me, so I left all of it alone.")
         if action in ("move", "delete") and (whole or not spot["path"]):
             raise fc.No("That is the whole folder you gave me, so I left it where it is.")
         if action not in ("create", "folder") and not os.path.lexists(fx.io_path(path)):
@@ -1080,7 +1146,12 @@ def keep_map(once=False, places=list_places, pace=0.02):
     step_aside()
     parent, stamp = os.getppid(), _own_stamp()
     file_map = fx.FileMap(home_file("files-map.db"))
-    allowed_file, checked = home_file("map-places.json"), [0.0, []]
+    rules = hashlib.sha256(repr((sorted(fx.APART_WORDS), sorted(fx.APART_PIECES), fx.PRIVATE_NAME.pattern)).encode()).hexdigest()
+    if file_map.fact("rules") != rules:
+        # What she may not see has changed, so nothing learned before may stay.
+        file_map.start_over()
+        file_map.note("rules", rules)
+    allowed_file, checked = home_file("map-places.json"), [0.0, [], {}]
 
     def allowed():
         if time.monotonic() - checked[0] > 5 or not checked[0]:
@@ -1088,7 +1159,9 @@ def keep_map(once=False, places=list_places, pace=0.02):
                 rows = json.loads(allowed_file.read_text(encoding="utf-8"))
             except (OSError, ValueError):
                 rows = []
-            checked[:] = [time.monotonic(), rows if isinstance(rows, list) else []]
+            if not isinstance(rows, dict):  # as an older version wrote it
+                rows = {"read": rows}
+            checked[:] = [time.monotonic(), rows["read"], rows.get("open", {})]
         return checked[1]
 
     def leaving():
@@ -1096,7 +1169,9 @@ def keep_map(once=False, places=list_places, pace=0.02):
 
     tried = {}
     while not leaving():
+        allowed()
         here = places()
+        here = here + opened_places(here, checked[2])[0]
         for (place,) in file_map.db.execute("SELECT DISTINCT place FROM dirs").fetchall():
             if place not in allowed():  # taken back: she forgets what was there
                 file_map.forget(place)
@@ -1104,7 +1179,7 @@ def keep_map(once=False, places=list_places, pace=0.02):
         for place in here:
             if place["id"] not in allowed() or leaving():
                 continue
-            again = SHARES_AGAIN_S if place["id"].startswith("share-") else DRIVES_AGAIN_S
+            again = SHARES_AGAIN_S if slow(place) else DRIVES_AGAIN_S
             if (time.time() - file_map.progress(place["id"])["done"] < again
                     or time.time() - tried.get(place["id"], 0) < 600) and not once:
                 continue
@@ -1220,7 +1295,8 @@ def run():
             time.sleep(min(60, 3 * failures))
         save_json(home_file("reader-status.json"), {
             "at": time.time(), "site": failures == 0,
-            "places": [{"name": p["name"], "ready": reader.ready.get(p["id"], False)} for p in reader.places]})
+            "places": [{"name": p["name"], "ready": reader.ready.get(p["id"], False),
+                        "open": bool(reader.policy) and p["id"] in reader.policy["read"]} for p in reader.places]})
         if time.monotonic() - tidied > 86_400 or not tidied:
             tidied = time.monotonic()
             reader.changes.tidy([place["root"] for place in reader.places if place["change"]])
@@ -1330,7 +1406,8 @@ def reader_status(since, seconds=60):
 
 def show_status(found):
     for place in found["places"] if found else []:
-        print(f"  {place['name']}: " + ("she can read it" if place["ready"] else "NOT REACHED"))
+        print(f"  {place['name']}: " + ("NOT REACHED" if not place["ready"] else
+                                     "she can read it" if place.get("open", True) else "closed to her"))
 
 
 def setup():
@@ -1351,7 +1428,7 @@ def setup():
     print("READER: " + ("running" if found else "not running") + "; KIND ROBOTS: "
           + ("knows this computer" if known else "not reached"))
     if known:
-        print("She reads all of it now, and learns what is in it over the next hours. Give folders full access at "
+        print("She learns what is in the open ones over the next hours. Choose what she may read and change at "
               "https://kindrobots.org/admin/serendipity?panel=connections")
     return 0 if known else 1
 

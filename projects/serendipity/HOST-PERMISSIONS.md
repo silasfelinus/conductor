@@ -39,6 +39,15 @@ paths or local programs, his choice stands for this feature.
   folders and for `ops/home-server` itself.
 - Files that look like they hold keys or passwords are found by name and never
   opened. Key-like text in other files is left out.
+- Alexandria's `appdata` starts closed (Silas, 2026-12-28): she reaches the apps
+  there through their own APIs. He can open single folders in a closed drive or
+  share on the page. Each one is a place of its own here (`open-<n>`), so only
+  that folder is listed, mapped, read or changed, and closing it drops it from
+  the map.
+- Files and folders with certain names are kept away from her on every drive.
+  `files_index.py` holds those names as digests. When they change, the map is
+  emptied and learned again. It goes by names, so a file elsewhere that only
+  mentions them is still read.
 - A change has one key and happens once. What was there before is set aside on
   the same drive (`.kindrobots-kept`) for 30 days, so "undo that" works.
 - A program starts without a shell, in its own folder, without this process's
