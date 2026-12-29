@@ -180,8 +180,8 @@ tasks:
   - id: t-009
     milestone: m4
     title: "Layers, search and personal bookmarks"
-    status: claimed
-    updated: '2026-12-29T06:35:35Z'
+    status: done
+    updated: '2026-12-29T06:52:23Z'
     passes: 0
     stakes: reversible
     depends_on: [t-004]
@@ -190,6 +190,13 @@ tasks:
     owner: worker
     claimed_by: 20261229T0645Z-toe-find-save-9b3d
     claimed_at: '2026-12-29T06:35:35Z'
+    note: >-
+      Closed 2026-12-29 with kind_robots#7995: filters by layer, region, era and kind, better
+      search, stable event addresses, saved events that follow the account and play in order,
+      empty states, and keyboard and touch controls. Seen in a browser at 390, 768, 1180 and
+      1440 px in a test build of the components. Account sync uses the shared game-save path
+      and has not been tried against a live signed-in account (t-012).
+    implementation_pr: 'silasfelinus/kind_robots#7995'
   - id: t-010
     milestone: m4
     title: "Missing-event and event-flag moderation"
