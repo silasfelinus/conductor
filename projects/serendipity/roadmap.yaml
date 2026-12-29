@@ -520,22 +520,10 @@ tasks:
   passes: 0
   stakes: reversible
   depends_on: []
-  note: |-
-    Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only metrics source and existing Dozzle at logs.acrocatranch.com. Verify installed versions, authorized connectivity and supported endpoints before selecting adapters. Show CPU, RAM, disk/pool capacity, container state and restarts, active health alarms, uptime and data freshness where supported; do not invent unavailable metrics. Keep service failures isolated, link to native tools, avoid new installs, exposure, credential changes or Docker socket access from the application. Use existing private transport or bounded read-only adapter.
+  note: >-
+    Audit existing Alexandria/Unraid monitoring, Netdata or equivalent private read-only metrics source and existing Dozzle at logs.acrocatranch.com.
 
-    Kind Robots worker/serendipity-t049-health-8b321c at a8980bd440b3325926d3a0eafd02dd3d1366d80d adds a transport-independent bounded Alexandria metrics snapshot normalizer covering CPU, memory, storage pools, container state/restarts/health, uptime and alarms, with explicit unknown, partial, stale and unavailable states. Drops unrecognized fields, rejects invalid timestamps, duplicate names and oversized collections. Fixture assertions wired into Command Center contract. CI pending; installed monitoring source and authorized private transport, server route and UI remain. No live host calls. Return ready after merge.
-
-    Kind Robots #7605 merged c872d2ccc41a90552d1bd3e3b316cbec52c70e34 at head fa28587a9646e5eeea0a10fee5e8948d3a3d339d; 5 latest-head checks passed, one skipped. Bounded Alexandria health snapshot normalizer and fixtures on main. Installed monitoring source audit, authorized private transport, server route and UI remain; no live host calls yet. Return ready.
-
-    Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
-    pasted the results. Alexandria: Working, but that check covers host load and memory
-    only. Containers, storage pools and alarms still need a private source.
-
-    Kind Robots #7969 (9a6a73d3): bounded read-only Netdata (disks, alarms) and Dozzle
-    (container state) reads join the host and memory check. Fixture and outage cases pass;
-    a value that is missing is said to be missing. The container view starts from a list of
-    known apps, so websites and databases are never shown. Tested with stand-ins only. The
-    owner's live check is t-074.
+    Full history: projects/serendipity/HISTORY.md#t-049
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Implement bounded read-only adapter contracts with
     fixture CPU, memory, disk, container and outage cases. Report unavailable fields
