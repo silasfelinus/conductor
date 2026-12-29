@@ -1,0 +1,437 @@
+# Owner-directed game project, 2026-12-28 PT. Rules live in kind_robots utils/bogWitch. Master issue kind_robots#7991.
+project: bog-witch
+kind: software
+goal: >-
+  A press-your-luck and drafting card game for two to four witches: six nights, about twenty minutes, thirty-six
+  exquisitely illustrated cards, against CPU witches or people, played flat or in the Holodeck in the same match.
+notes_from_silas: >-
+  2026-12-28 PT: "Not as elaborate as some of my other designs, so I want us to focus on elegance, art, playtest, etc."
+  Versus CPU or humans, VR play, card based. "20 minute games, light strategy, easy to learn." A splash screen, one game
+  screen, a three-step tutorial on the main page and the full tutorial in the sidebar. "Absolutely no svg in the final
+  product in terms of art. We want designs, images, frames, backgrounds, animations, icons, etc." Governing principle:
+  mechanical simplicity, artistic extravagance. A style bible with three candidate styles comes before any batch of art.
+  Dedicated passes for art direction, animation, sound, visual consistency and human playtesting. Scope limits: no
+  campaign, no booster packs, no skill trees, no crafting economy, no hundreds of cards, no mandatory account
+  progression. The whole design: DESIGN-BRIEF.md.
+milestones:
+  - id: m1
+    title: "RULES: engine, cards and CPU witches"
+    weight: 15
+    status: in-progress
+  - id: m2
+    title: "PROTOTYPE AND BALANCE: a whole match on one screen"
+    weight: 15
+    status: not-started
+  - id: m3
+    title: "ART: one chosen style, then every asset in it"
+    weight: 25
+    status: in-progress
+  - id: m4
+    title: "MULTIPLAYER: people in the same bog"
+    weight: 12
+    status: not-started
+  - id: m5
+    title: "PRESENTATION AND SOUND"
+    weight: 13
+    status: not-started
+  - id: m6
+    title: "HOLODECK: the bog in VR"
+    weight: 10
+    status: not-started
+  - id: m7
+    title: "PLAYTESTS, POLISH AND RELEASE"
+    weight: 10
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Project registration, whole design brief and master issue"
+    status: done
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      The design saved whole, a finite roadmap that follows it, scope limits, registry entries and one master issue.
+    note: >-
+      Master issue https://github.com/silasfelinus/kind_robots/issues/7991.
+  - id: t-002
+    milestone: m1
+    title: "Deterministic rules engine"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Seeded, plain JSON state, one move vocabulary, the complete lifecycle of six nights for two to four witches,
+      hidden information kept apart from what each witch may see, and no page or renderer inside. Same seed and moves
+      give the same match. Every rule the design left open is settled and written in RULES.md with its reason.
+  - id: t-003
+    milestone: m1
+    title: "Thirty-six cards as data"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Thirty-six distinct cards, the six in the brief kept, each with a clear effect and humorous flavor text. Numbers
+      and words are data. No filler.
+  - id: t-004
+    milestone: m1
+    title: "Five CPU witches"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003]
+    acceptance: >-
+      Granny Rot, Mad Mabel, Auntie Newt, Petunia the Petty and Mother Mire, told apart by risk and drafting taste.
+      They see only what a person in their seat sees and draw from the same deck. Difficulty changes decision quality
+      only.
+  - id: t-005
+    milestone: m2
+    title: "A whole match on one screen"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003, t-004]
+    acceptance: >-
+      /play/bog-witch: a complete match against one to three CPU witches on phone, tablet and desktop with no
+      scrolling in play and card text readable before choosing. Every picture comes from one manifest with a plain
+      stand-in. Labelled as an unillustrated playtest version.
+  - id: t-006
+    milestone: m2
+    title: "Balance: at least 10,000 automated matches"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      Measured against the targets in the brief: Bogburst rate, seat advantage, card strength, dominant strategies,
+      decisions per match. What simulation cannot show (learning time, minutes, fun) is said plainly.
+  - id: t-007
+    milestone: m3
+    title: "Style bible: three candidate art styles"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Three clearly different styles, each with sample cards, a splash screen, ingredient icons and a witch portrait,
+      side by side for Silas.
+    note: >-
+      Taken since 2026-12-28 PT by the session working for Silas on "Draw three art styles for Bog Witch". Don't start
+      a second round.
+  - id: t-008
+    milestone: m3
+    title: "Silas chooses the style"
+    status: needs-human
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      One style, or a named mix, chosen by Silas and written into the brief.
+    note: >-
+      Every art task below waits on this choice, as his design asks. FOR SILAS: pick one of the three styles once
+      t-007 shows them.
+  - id: t-009
+    milestone: m3
+    title: "Style bible for the chosen style"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      Palette, line, light, texture, lettering, frame grammar and prompt recipe with do and don't samples, so that two
+      hundred pictures look like one hand.
+  - id: t-010
+    milestone: m3
+    title: "Thirty-six card illustrations"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-003]
+    acceptance: >-
+      Unique artwork for every card, no text in any picture, each verified as delivered and decoded in the game.
+  - id: t-011
+    milestone: m3
+    title: "Card frames and card backs"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      Ornate transparent frames for familiar, potion and hex, a frame for ingredients, and occult botanical backs.
+      Live text stays readable at phone size.
+  - id: t-012
+    milestone: m3
+    title: "Ingredients, curses, buttons and interface icons"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      Five illustrated transparent ingredients, the curse, the curse meter, themed buttons with their states, and
+      every icon the screen uses.
+  - id: t-013
+    milestone: m3
+    title: "The witches: portraits and expressions"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      Five CPU witches and a choice of player witches from different folklore traditions, ages, shapes and looks, each
+      with expressions for calm, tempted, smug, cursed, Bogburst and crowned.
+  - id: t-014
+    milestone: m3
+    title: "Splash screen, title lettering and tutorial illustrations"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      One full-bleed splash with room for the menu, bespoke lettering, and three illustrations for Forage, Draft and
+      Bewitch.
+  - id: t-015
+    milestone: m3
+    title: "The layered bog"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      Background layers for phone, tablet and desktop that can move apart: sky, trees, water, reeds, jetty, cauldron,
+      foreground.
+  - id: t-016
+    milestone: m3
+    title: "Animation pass: make the bog breathe"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012, t-015, t-005]
+    acceptance: >-
+      Foraging, curses, drafting, banking, Bogburst and victory as the brief describes them, ambient life between
+      turns, painted spritesheets, and a reduced-motion version of each.
+  - id: t-017
+    milestone: m3
+    title: "Achievement medallions and cosmetics"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      Eight illustrated medallions, and the cosmetic cauldrons, card backs, hats, alternate familiars and workstation
+      items they unlock.
+  - id: t-018
+    milestone: m3
+    title: "Visual consistency pass"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-011, t-012, t-013, t-014, t-015, t-016, t-017]
+    acceptance: >-
+      Every asset seen together, in the game, at three sizes. Anything that looks like another hand is redrawn. No SVG
+      art, emoji, geometric scenery or generic gradient is left.
+  - id: t-019
+    milestone: m4
+    title: "Private rooms, lobbies and a refereed match"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-006]
+    acceptance: >-
+      Two to four seats, any mix of people and CPU witches, invited by link. The server holds the match, checks every
+      move and sends each seat only what it may see. Reuse the existing Kind Robots match services.
+  - id: t-020
+    milestone: m4
+    title: "Coming back: reconnection, absent witches and rematch"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019]
+    acceptance: >-
+      Reload and rejoin without loss, a fair rule for a witch who has wandered off, turn notices, rematch. Waiting
+      between decisions stays under fifteen seconds in typical play.
+  - id: t-021
+    milestone: m5
+    title: "Front page with the menu in the scene"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-005]
+    acceptance: >-
+      The splash with its menu, and the three steps always visible on it.
+  - id: t-022
+    milestone: m5
+    title: "Tutorial sidebar and guided first night"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-014]
+    acceptance: >-
+      Complete rules, illustrated examples, every card explained, and an optional guided first night. Nobody is made
+      to do it.
+  - id: t-023
+    milestone: m5
+    title: "Settings, accessibility and responsive polish"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      Music and sound volume, text size, reduced motion, high contrast, game speed, screen reader names, keyboard
+      play, colour never the only signal.
+  - id: t-024
+    milestone: m5
+    title: "The spellbook"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-011]
+    acceptance: >-
+      The whole collection to browse outside a match, art first.
+  - id: t-025
+    milestone: m5
+    title: "Sound design"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      The musical bed, a dissonant layer for each curse, the resolve on banking, the orchestral collapse, and a sound
+      of its own for each ingredient. Original or rights-safe.
+  - id: t-026
+    milestone: m5
+    title: "Sound mixing pass"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-025, t-016]
+    acceptance: >-
+      Whole matches listened through with the animation in place: balance, repetition, timing, mute and volume.
+  - id: t-027
+    milestone: m6
+    title: "The hollow tree"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-006]
+    acceptance: >-
+      A textured bog with a round table under an enormous hollow tree, a workstation for each witch and animated
+      cauldrons, within the Quest 2 budget. Holodeck owns the city and the hands; ask for the entrance there.
+  - id: t-028
+    milestone: m6
+    title: "Playing by hand"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-027]
+    acceptance: >-
+      Reach into the bog to draw, drop ingredients in the cauldron, take cards from above the table, hold a card up to
+      read it. Familiars live around the table. A theatrical Bogburst. Dexterity gives no advantage.
+  - id: t-029
+    milestone: m6
+    title: "One match, headset and phone"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-028, t-019]
+    acceptance: >-
+      VR and flat players in the same room with the same rules and timing, tested with automated players on both
+      sides.
+  - id: t-030
+    milestone: m7
+    title: "Achievements and cosmetic unlocks"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-017, t-005]
+    acceptance: >-
+      The eight achievements as live records, awarded once, with cosmetics only as rewards and no grinding.
+  - id: t-031
+    milestone: m7
+    title: "Account saves and statistics"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      An unfinished match, settings, statistics and unlocks kept through the shared save service, with guests kept on
+      the device.
+  - id: t-032
+    milestone: m7
+    title: "Whole-game QA"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018, t-020, t-021, t-022, t-023, t-024, t-026, t-029, t-030, t-031]
+    acceptance: >-
+      Complete matches in every mode, at three sizes and in an emulated headset, with art delivery checked for every
+      card. Emulated evidence is labelled so.
+  - id: t-033
+    milestone: m7
+    title: "Human playtesting rounds"
+    status: needs-human
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-032]
+    acceptance: >-
+      Several rounds with people: under two minutes to learn, fifteen to twenty minutes a match, and whether they ask
+      for another.
+    note: >-
+      On the roadmap because Silas asked for dedicated human playtesting passes for this game. FOR SILAS: play it with
+      the family once t-032 is done.
+  - id: t-034
+    milestone: m7
+    title: "Balance revisions and polish from the playtests"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-033]
+    acceptance: >-
+      Changes from what people did, with the 10,000 matches run again after each change to rules or cards.
+  - id: t-035
+    milestone: m7
+    title: "Public launch"
+    status: needs-human
+    owner: null
+    passes: 0
+    stakes: outward-facing
+    depends_on: [t-034]
+    acceptance: >-
+      Announced only on Silas's word.
+    note: >-
+      A release gate, separate from the finished build.

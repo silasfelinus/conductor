@@ -1157,3 +1157,12 @@ vendor API order fulfillment.
 ### timeline-of-everything  (software)
 **Direction (Silas, 2026-12-26 PT):** An illustrated, geographically grounded, non-Eurocentric atlas from the Big Bang to today. Entire front end is a single screen; adaptive time stepping from eons toward centuries/years and optionally months/days. Cosmic origins, Earth and Moon formation, water, plate movements, evolution, migrations, disasters/conflicts, states, notable births/discoveries. Every event gets a concise original dry-wit caption, image, and more-info link with verifiable sources. Accurate alternative projections/orientations and regional focus, bookmarks, missing/flag reports with optional comments, full autoplay, eventual video export. First plan and measure a representative corpus before scaling; no paid spend, publication or deployment implied.
 - Reference: projects/timeline-of-everything/DESIGN-BRIEF.md. [Master issue kind_robots#7890](https://github.com/silasfelinus/kind_robots/issues/7890).
+
+### bog-witch  (software)
+**Direction (Silas, 2026-12-28 PT):** A press-your-luck and drafting card game for two to four bog witches: six nights, about twenty minutes, light strategy, easy to learn. CPU witches or people, flat or in the Holodeck, in the same match. Mechanical simplicity, artistic extravagance: thirty-six exquisite cards, one splash, one game screen, three tutorial steps on the main page and the full rules in the sidebar.
+**Notes:**
+- Scope limits: no campaign, booster packs, skill trees, crafting economy, hundreds of cards or required account progression.
+- No SVG art, emoji stand-ins, geometric scenery or generic gradients in the finished game. Card words and numbers are never painted into pictures.
+- Three candidate styles, then Silas picks one, before any batch of art.
+- One rules engine in kind_robots `utils/bogWitch`, with no page or renderer inside. Holodeck uses the same rules.
+- Reference: projects/bog-witch/DESIGN-BRIEF.md. [Master issue kind_robots#7991](https://github.com/silasfelinus/kind_robots/issues/7991).
