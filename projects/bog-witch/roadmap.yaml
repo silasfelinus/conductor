@@ -268,17 +268,18 @@ tasks:
   - id: t-019
     milestone: m4
     title: "Private rooms, lobbies and a refereed match"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: bog-witch-t019-20261229T210758518Z-5lasa7i
     claimed_at: '2026-12-29T21:07:58.518Z'
-    updated: '2026-12-29T21:07:58.518Z'
+    updated: '2026-12-29T21:10:43.405Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-006]
     acceptance: >-
       Two to four seats, any mix of people and CPU witches, invited by link. The server holds the match, checks every
       move and sends each seat only what it may see. Reuse the existing Kind Robots match services.
+    note: 'First slice: shared server match adapter, authenticated creation, filtered views, canonical commands, CPU seats and existing accepted-friend lobby service. Branch worker/bog-witch-t019-5lasa7i, commit b580ad16ead68ea4b4738550d1e36f5ab2db5538. Three Node behavior tests passed; 12 mixed-seat matches finished and replayed. Launcher UI, invitations by link and actual browser/DB verification remain; return to ready after merge rather than marking the full task done.'
   - id: t-020
     milestone: m4
     title: "Coming back: reconnection, absent witches and rematch"
