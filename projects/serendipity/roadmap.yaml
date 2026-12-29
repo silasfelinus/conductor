@@ -150,8 +150,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: ready
-  updated: '2026-12-29T04:03:33.883Z'
+  status: claimed
+  updated: '2026-12-29T04:04:07.783Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -239,6 +239,9 @@ tasks:
     From the 2026-12-25 reply reliability pass (see t-024). The call art hold already runs through the shared scheduler (#9188, #9231), and chat now goes ahead of background text at every safe boundary (conductor #9385). Answering while a picture is drawn is built as an opt-in processor route, KR_TEXT_CPU_WHILE_DRAWING, which takes chat only, leaves the graphics card and Protect art alone, and is off until it is measured on Ferngrotto. Still open: that measurement, native app conversation mode, and the physical microphone and latency check. No status change.
 
     Owner Dec 28 PT live conversation and Comfy video test: reply arrived after 23m52s waiting and 2.1s writing; ordinary reply delivery works for that turn, concurrent interactive performance does not meet acceptance. CPU fallback and safe GPU overlap still require authorized host measurements. No live settings changed.
+  owner: worker
+  claimed_by: serendipity-grounding-my86ldh7
+  claimed_at: '2026-12-29T04:04:07.783Z'
 
 - id: t-065
   milestone: m10
@@ -367,7 +370,7 @@ tasks:
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
   status: ready
-  updated: '2026-12-28T20:39:29Z'
+  updated: '2026-12-29T04:04:22.941Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -390,6 +393,8 @@ tasks:
     Kind Robots candidate 8f7bd8d8ebfb6d0b9eafe0706fae575c3674f739 makes Connections perform a fresh scoped media health check without replacing library browsing state. Real browser fixtures at phone, tablet and desktop widths exercise failure and recovery, preserved browsing state, and role-loss isolation. Seven focused store/health tests passed. Actual host permissions and account-scoped folder receipts remain separate.
 
     Kind Robots #7947 merged aa1e8c08 after all required checks passed on exact head 6a39c689. Connections now asks Ferngrotto for a fresh, account-bound media receipt without resetting browse or playback. It shows real check state and last success and removes old results on role changes. Seven focused tests and actual browser fixtures at 390, 768 and 1440 passed, including failure/recovery and retained browse state. Production sign-in and host-confirmed folder scope receipts remain open; no new permissions or deployment.
+
+    Owner Dec 28 PT Connections screenshots confirm the live page and completed check 25/29 working (intermediate 26/29 was still checking). Media Library and Jellyfin not answering, Podgrab key refused, Netdata partly working. Calibre and Tandoor setup offered. Service cards show actual status, not evidence of every chat lookup or action. Keep remaining fault recovery and acceptance tests open.
 - id: t-067
   milestone: m17
   title: "Authorize Serendipity folders and named repo work by account and host"
@@ -411,7 +416,7 @@ tasks:
     Windows link/reparse and path boundaries, revocation and typed script versus Todo routing.
     See HOST-PERMISSIONS.md. The owner's examples are potential folders only, not actual grants;
     do not inspect or change any of them until a specific narrow rollout is authorized.
-  updated: '2026-12-28T23:49:16Z'
+  updated: '2026-12-29T04:04:24.178Z'
   note: |-
     Kind Robots worker/serendipity-t067-policy-87a0859d at 87a0859d697fe33c3359dcd4954227b766ffec36: pure fail-closed synthetic host permission evaluator for opaque scopes, current account and admin, enrolled host and boot epoch, exact inventory and policy revision, expiring per-action acknowledgement, persona narrowing, revocation and remote-Todo separation. Five focused Node tests passed. No host paths or credentials read, no web API or persistence wired, no filesystem enforcement, no real grants, no deployment. Partial foundation; return ready after merge for durable policy and authenticated host enforcement before any owner settings.
 
@@ -420,6 +425,8 @@ tasks:
     Reading folders shipped, asked for by Silas on 2026-12-28 ("Start folders"): Conductor #9453 (c1abc515, ops/home-server/folder_agent.py, PM2 app kr-folders) and Kind Robots #7957 (068a1431, Connections > Folders, folder_files tool, three additive tables). One account baseline for all companions, exceptions only narrow it, everything closed by default, revision confirmed by the host and checked before search, before each file and before use. Tested start to finish on a scratch database with synthetic folders. Windows, his real folders and the page on a screen are not verified yet; he runs setup and opens the folders himself, so do not open one for him. Remaining: repository review and write scopes, asset and media scopes, registered routines.
 
     Silas changed the plan himself on 2026-12-28: she reads every drive on Ferngrotto and Alexandria's pc, appdata and personal shares by default, and changes files or runs programs only in folders he gives full access to (Alexandria: files only). This replaces the closed-by-default folder reading. Conductor #9459 (30ceba49: folder_agent.py, files_index.py, files_change.py) and Kind Robots #7960 (cd3b5f40: Connections > Your files, file changes from his own text, undo, one additive table). Tested start to finish on a scratch database with synthetic files. Windows, Alexandria over the network and the page on a screen are not verified yet; he runs setup and gives the folders himself, so do not give one for him. Remaining: repository review and write scopes, asset and media scopes, registered routines.
+
+    Owner Dec 28 PT Connections screenshots show six read-only scopes (C, D, E, Alexandria PC, Alexandria personal, Holodeck checkout); C/D/E together report 2,204,695 indexed files; Alexandria appdata closed and zero full-access folders granted. Owner confirms folder functionality. This is UI evidence, not independent revocation/reparse/credential-boundary testing, write authority or approval to widen scopes. Keep enforcement and real scoped read acceptance open.
 - id: t-072
   milestone: m17
   title: "Confirmed actions as chat and notebook tools"
