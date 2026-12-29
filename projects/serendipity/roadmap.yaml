@@ -150,8 +150,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: claimed
-  updated: '2026-12-29T04:04:07.783Z'
+  status: review
+  updated: '2026-12-29T04:06:06.241Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -239,6 +239,8 @@ tasks:
     From the 2026-12-25 reply reliability pass (see t-024). The call art hold already runs through the shared scheduler (#9188, #9231), and chat now goes ahead of background text at every safe boundary (conductor #9385). Answering while a picture is drawn is built as an opt-in processor route, KR_TEXT_CPU_WHILE_DRAWING, which takes chat only, leaves the graphics card and Protect art alone, and is off until it is measured on Ferngrotto. Still open: that measurement, native app conversation mode, and the physical microphone and latency check. No status change.
 
     Owner Dec 28 PT live conversation and Comfy video test: reply arrived after 23m52s waiting and 2.1s writing; ordinary reply delivery works for that turn, concurrent interactive performance does not meet acceptance. CPU fallback and safe GPU overlap still require authorized host measurements. No live settings changed.
+
+    Candidate Conductor 8f6118e2b218d79ac5ce19e0672b17dff1a21bf4: overlap benchmark uses production CPU thread limit and RAM floor, accepts measured zero additional CPU VRAM, rejects invalid budgets, reports distinct admission rejection and supports offline inputs without contacting engines. Five direct synthetic regressions and compile passed; offline CLI rejected illustrative overlap with previous 1938 MiB free RAM; no hardware measurement, live setting change, real queue pause or inference. Ready after green merge; real host window still required.
   owner: worker
   claimed_by: serendipity-grounding-my86ldh7
   claimed_at: '2026-12-29T04:04:07.783Z'
