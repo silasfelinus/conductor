@@ -1,0 +1,9 @@
+version: 1
+project: critical-mass
+task: t-003
+operation: needs-human
+session: garden-20261229035538776-7c12
+updated: '2026-12-29T09:07:40.790Z'
+gate_reason: publish
+note: >-
+  FOR SILAS: The Garden UI and real-browser regression are merged (critical-mass#33, ce96cccf). All 6,279 engine tests, 692 admin tests, real WebGL smoke and production UI build passed. Draft release candidate #32 now includes this exact main revision, version/lockfile and release notes; new-head CI is running. TO APPROVE: Explicitly authorize publishing v2.29.2-fork.8 to GHCR, including moving latest. This permits release publication and digest verification only, not Unraid deployment, restart, live activation, order placement or live settings changes. Without approval keep #32 draft and existing image unchanged. After approval require green current-head CI, verify tag, both architecture manifests and image digest per docs/RELEASING.md; then reconcile t-003. Merged #33 branch remains recoverable but deletion unavailable via connector and browser is signed out.
