@@ -121,6 +121,22 @@ def test_the_top_of_a_share_that_windows_cannot_describe(box, monkeypatch):
     assert [row["name"] for row in listed["entries"]] == ["notes"] and not listed["missing"]
 
 
+def test_alexandria_is_reached_by_whichever_address_opens(monkeypatch):
+    asked = []
+
+    def scan(root):
+        asked.append(root)
+        return ([], []) if root.startswith("\\\\100.") else None
+
+    monkeypatch.setattr(fa, "_answers", lambda host: host != "alexandria")
+    monkeypatch.setattr(fa, "_share_hosts", {})
+    monkeypatch.setattr(fa.fx, "scan", scan)
+    assert fa.share_root("pc") == "\\\\100.89.251.10\\pc"
+    assert fa.share_root("pc") == "\\\\100.89.251.10\\pc" and len(asked) == 1
+    assert fa._same_share("\\\\alexandria\\pc\\a.txt", "\\\\100.89.251.10\\pc")
+    assert not fa._same_share("\\\\alexandria\\other\\a.txt", "\\\\100.89.251.10\\pc")
+
+
 def test_a_place_that_was_taken_back_or_kept_from_someone(box):
     _, made = box
     allow(made, read=READ[1:])
