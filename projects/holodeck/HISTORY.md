@@ -904,3 +904,13 @@ Holodeck PR #489 is ready for review at a70684af382e1762fa81ce37fd8543c91c835d2b
 
 Merged silasfelinus/holodeck#489 as 9ebb7fe47122ea4615a7cf4867f1e357e23b4030. At 1262x822, Media Room kept a 666px world pane and rendered a 558x372 tablet; tablet-only rendered 1098x732. Chrome also verified wider desktop, phone stacking, canvas hit targets, native sheet containment and launch controls. XR tablet rendering was not changed; no physical headset test or production deployment.
 <!-- note:end t-166 -->
+
+## t-169 — Scroll the tablet Places catalog without numbered pages
+
+<!-- note:begin t-169 -->
+Direct owner request Dec 28 Pacific, independent of the completed artwork task. Implementation review: silasfelinus/holodeck#490.
+
+Scroll-only implementation handoff silasfelinus/holodeck#490 exact 3505d75b16b3774d0f1f83345a5b2436ea6a3499. Seven focused tests, hosted bootstrap/client-build/security, and signed-out local Chromium passed. Actual tablet wheel opens continuous catalog, Bog Witch art loads and remains non-launching, no admin preview URL is fetched, and Nuclear Sunset still teleports. Existing directional and XR control hooks retained. Physical headset and production deployment not verified.
+
+The independent scroll change merged in silasfelinus/holodeck#490 as 559f8e9625bb21e4105247787602a480972ccfb6 after exact head 3505d75b passed hosted bootstrap, client build and GitGuardian. Seven focused tests passed. Signed-out Chromium on that exact head wheeled from the real Soundscape tablet map into the continuous Places catalog. Bog Witch WebP loaded with HTTP 200, its preview did not navigate, no admin-only preview image was requested, and reversing scroll then selecting Nuclear Sunset performed the real teleport. Existing XR directional hooks remain; no physical-headset or production deployment verification. Original artwork task t-165 unchanged.
+<!-- note:end t-169 -->

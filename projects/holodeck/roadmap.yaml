@@ -3161,7 +3161,7 @@ tasks:
   - id: t-169
     milestone: m9
     title: "Scroll the tablet Places catalog without numbered pages"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-165]
@@ -3172,11 +3172,10 @@ tasks:
       testing to visible cards and limit image work to visible rows without exposing
       admin-only previews. Verify the actual signed-out tablet and report any
       physical-headset or rollout limit.
-    note: |-
-      Direct owner request Dec 28 Pacific, independent of the completed artwork task. Implementation review: silasfelinus/holodeck#490.
+    note: >-
+      Direct owner request Dec 28 Pacific, independent of the completed artwork task.
 
-      Scroll-only implementation handoff silasfelinus/holodeck#490 exact 3505d75b16b3774d0f1f83345a5b2436ea6a3499. Seven focused tests, hosted bootstrap/client-build/security, and signed-out local Chromium passed. Actual tablet wheel opens continuous catalog, Bog Witch art loads and remains non-launching, no admin preview URL is fetched, and Nuclear Sunset still teleports. Existing directional and XR control hooks retained. Physical headset and production deployment not verified.
-    updated: '2026-12-29T07:05:44Z'
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-169
+    updated: '2026-12-29T07:07:35Z'
     claimed_by: 20261229T0704Z-holodeck-t169-dot-9482
     claimed_at: '2026-12-29T07:05:27Z'
