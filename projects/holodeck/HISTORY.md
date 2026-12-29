@@ -884,3 +884,43 @@ Merged as holodeck#387: Settings > Controls with a map for motion (controllers o
 Owner 2026-12-23 PT: "I also need a button on tablet menu. Admin only. It records audio, transcribes it, and is read by serendipity/sabrina for processing and response. I should later be able to see these posts as individual threads on the serendipity front end." and "This deserves a tablet tab. I should be able to message individual bots, select from whom I've chatted with, and see past messages. Also choose the text message responder. Optionally send a screenshot from my headset or screen? Pretty sure that requires inkling, but we have it as an option". Kind Robots #7829 merged; Holodeck #374.
 Merged as holodeck#380, kind_robots#7829 and #7833: the Messages tab with chats, voice notes and the model picked for each conversation, and screenshots shown before they are sent. The owner chose Qwen3-VL 8B for reading pictures and dropped Inkling (2026-12-23 PT: "Never mind on inkling"). Pictures wait for him to download that model. Not tried in a real headset, with a real voice, or against the home computer's own models.
 <!-- note:end t-156 -->
+
+## t-165 — Restore illustrated Places and distinguish announced destinations from live rooms
+
+<!-- note:begin t-165 -->
+Direct owner request Dec 28 Pacific. Nuclear Sunset exists and is already routed in source; repair any card and rollout discrepancy instead of creating a second room. Bog Witch is not playable yet; Critical Garden deployment and access stay separate.
+
+Application review handoff: silasfelinus/holodeck#488 for art and safe role-aware previews. Signed-out local Chromium on stacked #490 verified Bog Witch WebP, non-launching preview, no admin image request and the real Sunset teleport. Critical Garden has no approved integration URL; preserve admin-only preview and no trading access. No production rollout or headset verification. Scroll is a separately reviewable owner follow-up.
+
+Original scoped artwork/play-state repair merged via silasfelinus/holodeck#488 (b36364c1). Standalone signed-out local Chromium at 7af3a27c opened the actual tablet Places, fetched the Bog Witch WebP with HTTP 200, verified the preview does not navigate and no admin-only artwork was requested, and teleported to Nuclear Sunset. Critical Garden stays an admin-only informational preview: no approved URL or trading access. Source WebPs were separately HTTP audited. Production rollout, headset and the separate scrolling PR #490 are not closed or claimed by this event.
+<!-- note:end t-165 -->
+
+## t-166 — Fit the desktop tablet in side-by-side and tablet-only views
+
+<!-- note:begin t-166 -->
+Owner follow-up to the flat layout, 2026-12-28 PT. Deliberately limited to fit and readability, not navigation or asset work in the tablet. Candidate silasfelinus/holodeck#489; browser checks passed at 1262x822, 1440x900 and 390x844. Verify exact head CI before merge. No production deployment or physical Quest verification is implied.
+
+Holodeck PR #489 is ready for review at a70684af382e1762fa81ce37fd8543c91c835d2b. Focused Chrome Media Room and hit targets passed, with hosted client-build and bootstrap-tests green; no deploy.
+
+Merged silasfelinus/holodeck#489 as 9ebb7fe47122ea4615a7cf4867f1e357e23b4030. At 1262x822, Media Room kept a 666px world pane and rendered a 558x372 tablet; tablet-only rendered 1098x732. Chrome also verified wider desktop, phone stacking, canvas hit targets, native sheet containment and launch controls. XR tablet rendering was not changed; no physical headset test or production deployment.
+<!-- note:end t-166 -->
+
+## t-169 — Scroll the tablet Places catalog without numbered pages
+
+<!-- note:begin t-169 -->
+Direct owner request Dec 28 Pacific, independent of the completed artwork task. Implementation review: silasfelinus/holodeck#490.
+
+Scroll-only implementation handoff silasfelinus/holodeck#490 exact 3505d75b16b3774d0f1f83345a5b2436ea6a3499. Seven focused tests, hosted bootstrap/client-build/security, and signed-out local Chromium passed. Actual tablet wheel opens continuous catalog, Bog Witch art loads and remains non-launching, no admin preview URL is fetched, and Nuclear Sunset still teleports. Existing directional and XR control hooks retained. Physical headset and production deployment not verified.
+
+The independent scroll change merged in silasfelinus/holodeck#490 as 559f8e9625bb21e4105247787602a480972ccfb6 after exact head 3505d75b passed hosted bootstrap, client build and GitGuardian. Seven focused tests passed. Signed-out Chromium on that exact head wheeled from the real Soundscape tablet map into the continuous Places catalog. Bog Witch WebP loaded with HTTP 200, its preview did not navigate, no admin-only preview image was requested, and reversing scroll then selecting Nuclear Sunset performed the real teleport. Existing XR directional hooks remain; no physical-headset or production deployment verification. Original artwork task t-165 unchanged.
+<!-- note:end t-169 -->
+
+## t-167 — One Media tablet with continuous catalog navigation
+
+<!-- note:begin t-167 -->
+Direct owner request. Existing scoped candidate 815be860 on worker/holodeck-media-navigation-dot has 45 focused tests and passed client typecheck and build; synthetic local browser timed out before startup. Claim and validate the exact implementation before review; no deployment.
+
+Candidate Holodeck 815be860: 56 focused Linux tests, client typecheck/build, Chromium 1366x900 desktop and 390x844 touch guest and signed-in synthetic room navigation, stable categories, nested folder scroll and Back. In isolated same-site HTTPS desktop, the silent synthetic audio clock advanced on Shuffle and stopped on Pause. No physical XR, production or private media validation.
+
+silasfelinus/holodeck#491 merged ecaf497842907a718562c7ed879417f2d5a2d796; its tree 0b81d704089e01e1f49dee9786c118d7eb07f27a equals the tested integration with Places #490. Hosted run 52470074255 passed bootstrap (1,935 unit tests, 10 skips, zero failures; 43 room-service tests), house kit, client build and typecheck; GitGuardian also passed. Real tablet Chromium at 1366x900 desktop and 390x844 touch kept category targets fixed through Music/Photos, opened and scrolled a 30-item synthetic folder with Back, and navigated Gallery and Settings. On that exact merged tree, Places mouse wheel and CDP touch drag worked without stealing Media scroll; same-site HTTPS synthetic audio advanced on Shuffle and stopped on Pause. No physical headset, real private media, or deployment verified.
+<!-- note:end t-167 -->
