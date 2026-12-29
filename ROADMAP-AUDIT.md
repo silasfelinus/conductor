@@ -1,14 +1,14 @@
 # Roadmap Audit
 
-Generated: `2026-12-28T20:53:10.811953+00:00`
+Generated: `2026-12-29T18:08:14.218172+00:00`
 
 This is a conservative structural audit. It reports suspicious state; it does not automatically change task status or remove human gates.
 
 ## Portfolio snapshot
 
-- **116** roadmaps, **9** active + **26** playtest + **14** continuous projects, **4100** tasks
-- **202 ready**, **212 waiting**, **31 needs-human**, **8 claimed/review**, **3446 done**
-- Findings: **0 errors**, **25 warnings**, **141 informational**
+- **118** roadmaps, **10** active + **26** playtest + **14** continuous projects, **4156** tasks
+- **198 ready**, **229 waiting**, **35 needs-human**, **15 claimed/review**, **3478 done**
+- Findings: **1 errors**, **27 warnings**, **143 informational**
 
 ## Project inventory
 
@@ -52,9 +52,9 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 36 | `tzaddik-gallery` | finished | software | 1 | 1 | 1 | 0 | 31 / 34 |
 | 37 | `scene-animator` | finished | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 38 | `text-generation` | finished | software | 1 | 1 | 0 | 0 | 22 / 24 |
-| 39 | `serendipity` | active | software | 22 | 14 | 0 | 0 | 26 / 62 |
+| 39 | `serendipity` | active | software | 21 | 13 | 1 | 1 | 27 / 63 |
 | 40 | `daily-dream-studio` | playtest | software | 0 | 0 | 0 | 0 | 26 / 27 |
-| 41 | `holodeck` | active | software | 30 | 46 | 1 | 7 | 61 / 160 |
+| 41 | `holodeck` | active | software | 29 | 46 | 1 | 9 | 71 / 171 |
 | 42 | `kind-band` | active | software | 11 | 16 | 0 | 0 | 7 / 34 |
 | 43 | `kindrobots-unraid` | paused | software | 0 | 6 | 2 | 0 | 15 / 23 |
 | 44 | `lora-ingestion` | finished | infrastructure | 1 | 0 | 0 | 0 | 16 / 17 |
@@ -86,13 +86,15 @@ This is a conservative structural audit. It reports suspicious state; it does no
 | 70 | `chessweeper` | playtest | software | 0 | 0 | 0 | 0 | 11 / 11 |
 | 71 | `hopeful-hues` | playtest | software | 0 | 0 | 0 | 0 | 15 / 15 |
 | 72 | `bhop-ring` | active | software | 6 | 2 | 0 | 0 | 8 / 17 |
-| 73 | `finders-keepers` | active | software | 5 | 9 | 0 | 0 | 10 / 24 |
+| 73 | `finders-keepers` | active | software | 4 | 9 | 0 | 0 | 11 / 24 |
 | 74 | `wizbattle` | active | software | 12 | 13 | 0 | 0 | 13 / 38 |
 | 75 | `second-place` | active | software | 1 | 4 | 0 | 0 | 0 / 5 |
-| 76 | `resonance-worlds` | playtest | software | 0 | 0 | 0 | 0 | 32 / 32 |
+| 76 | `resonance-worlds` | active | software | 1 | 0 | 0 | 4 | 33 / 38 |
 | 77 | `alien-midwife` | active | software | 0 | 6 | 1 | 0 | 21 / 28 |
-| 78 | `timeline-of-everything` | active | software | 7 | 3 | 0 | 0 | 5 / 15 |
-| 79 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
+| 78 | `timeline-of-everything` | playtest | software | 0 | 0 | 0 | 0 | 15 / 15 |
+| 79 | `critical-mass` | finished | software | 0 | 0 | 0 | 0 | 3 / 3 |
+| 80 | `bog-witch` | active | software | 5 | 21 | 3 | 0 | 6 / 35 |
+| 81 | `dream-cycle` | continuous | software | 2 | 1 | 0 | 0 | 37 / 45 |
 | — | `ai-art-academy` | finished | software | 0 | 0 | 0 | 0 | 79 / 79 |
 | — | `alexa-integration` | paused | software | 0 | 0 | 1 | 0 | 21 / 22 |
 | — | `animation-manager` | retired | software | 2 | 0 | 0 | 0 | 23 / 26 |
@@ -133,22 +135,24 @@ This is a conservative structural audit. It reports suspicious state; it does no
 
 ## Findings by severity
 
-### Error (0)
+### Error (1)
 
-_None._
+- **READY_WITH_UNMET_DEPS** — `resonance-worlds` / `t-036`: Ready task has unmet dependencies: t-034, t-035.
 
-### Warning (25)
+### Warning (27)
 
 - **SOFT_NEEDS_HUMAN** — `alien-midwife` / `t-011`: needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate.
+- **SOFT_NEEDS_HUMAN** — `bog-witch` / `t-008`: needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate.
+- **SOFT_NEEDS_HUMAN** — `bog-witch` / `t-033`: needs-human has no obvious hard-gate marker; consider returning it to ready, setting soft_gate: true, or documenting the actual gate.
 - **POSSIBLY_UNNECESSARY_GATE** — `comic-film` / `t-009`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
-- **STALE_IN_PROGRESS** — `holodeck` / `t-014`: Task has remained review for 7 days.
-- **STALE_IN_PROGRESS** — `holodeck` / `t-029`: Task has remained review for 8 days.
-- **STALE_IN_PROGRESS** — `holodeck` / `t-039`: Task has remained review for 8 days.
-- **STALE_IN_PROGRESS** — `holodeck` / `t-045`: Task has remained review for 3 days.
-- **STALE_IN_PROGRESS** — `holodeck` / `t-047`: Task has remained review for 3 days.
-- **STALE_IN_PROGRESS** — `holodeck` / `t-069`: Task has remained review for 7 days.
-- **STALE_IN_PROGRESS** — `holodeck` / `t-109`: Task has remained review for 6 days.
-- **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 12 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-014`: Task has remained review for 8 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-029`: Task has remained review for 9 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-039`: Task has remained review for 9 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-045`: Task has remained review for 4 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-047`: Task has remained review for 4 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-069`: Task has remained review for 8 days.
+- **STALE_IN_PROGRESS** — `holodeck` / `t-109`: Task has remained review for 7 days.
+- **STALE_IN_PROGRESS** — `interface-vision` / `t-105`: Task has remained review for 13 days.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-economy` / `t-017`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kind-robots` / `t-139`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
 - **GATED_DONE_WITHOUT_APPROVAL** — `kindrobots-unraid` / `t-014`: Human-gated task is done without approved_by_human: true. This may be intentional when objective incident-recovery/reconciliation criteria closed the task without a human policy decision; review the task note/provenance rather than treating this bookkeeping state as a framework defect.
@@ -165,7 +169,7 @@ _None._
 - **POSSIBLY_UNNECESSARY_GATE** — `zuzu-lair` / `t-010`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 - **POSSIBLY_UNNECESSARY_GATE** — `zuzu-showdown` / `t-025`: Reversible software task is human-gated without an obvious hard-gate reason in its note.
 
-### Info (141)
+### Info (143)
 
 - **APPROVAL_WITHOUT_GATE** — `ai-art-academy` / `t-064`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `ai-art-academy` / `t-079`: approved_by_human is set on a task that is not human-gated.
@@ -174,6 +178,7 @@ _None._
 - **APPROVAL_WITHOUT_GATE** — `appmaker` / `t-014`: approved_by_human is set on a task that is not human-gated.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `art-archive`: Inactive project retains 2 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `bespoke-abode` / `t-002`: approved_by_human is set on a task that is not human-gated.
+- **NEEDS_HUMAN_NOTE_FORMAT** — `bog-witch` / `t-035`: needs-human note does not use the AGENTS.md FOR SILAS action format.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `brainstorm`: Inactive project retains 4 ready task(s); harmless but misleading in generated status.
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `butterfly-gallery`: Inactive project retains 1 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `butterfly-gallery` / `t-014`: approved_by_human is set on a task that is not human-gated.
@@ -191,6 +196,7 @@ _None._
 - **INACTIVE_PROJECT_HAS_READY_TASKS** — `conductor`: Inactive project retains 1 ready task(s); harmless but misleading in generated status.
 - **APPROVAL_WITHOUT_GATE** — `conductor` / `t-183`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `conductor` / `t-189`: approved_by_human is set on a task that is not human-gated.
+- **APPROVAL_WITHOUT_GATE** — `critical-mass` / `t-003`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `crystal-street` / `t-002`: approved_by_human is set on a task that is not human-gated.
 - **APPROVAL_WITHOUT_GATE** — `crystal-street` / `t-013`: approved_by_human is set on a task that is not human-gated.
 - **NEEDS_HUMAN_NOTE_FORMAT** — `dead-air` / `t-007`: needs-human note does not use the AGENTS.md FOR SILAS action format.
