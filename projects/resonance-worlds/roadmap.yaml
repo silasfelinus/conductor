@@ -760,8 +760,8 @@ tasks:
   - id: t-037
     milestone: m9
     title: "Nuclear Sunset expansion: reusable character and scenery assets and polish verification"
-    status: ready
-    updated: '2026-12-29T21:16:57.146Z'
+    status: claimed
+    updated: '2026-12-29T22:12:55Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -781,6 +781,9 @@ tasks:
       Holodeck branch worker/resonance-worlds-t037-shadows-60c87a, head 88c70966a0c10e7a607ea7a8101d54161476ab39: live desktop build 506f9faa confirmed the prior #501 beach patch deployed. Audit found 217 of 7392 sampled shadow points below rendered sand; project each overlay onto clipped sand triangles with 18 mm clearance. New test samples interiors and verifies clearance and bounded geometry (1626 triangles); 16 targeted tests passed against main plus this patch and 18 with the independent t-035 candidate. Official manual browser regression and remaining asset evaluation outstanding; return to ready after merge.
 
       Holodeck #506 merged at 3d7cda7bf532a270f20291780e5d9947e501f3d8 after bootstrap-tests, client-build and GitGuardian passed at exact head. Terrain-following beach shadows are fixed in main; no host deploy. Retain existing procedural assets pending reusable catalog evaluation, and verify the combined expansion in one optional browser release regression plus a separate physical Quest playtest.
+    owner: worker
+    claimed_by: tsunamona-blender-4cf2
+    claimed_at: '2026-12-29T22:12:55Z'
   - id: t-038
     milestone: m9
     title: "Use equipped Superfamous powers inside all Soundscapes"
