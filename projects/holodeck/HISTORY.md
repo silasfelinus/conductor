@@ -934,3 +934,13 @@ Mixed private queue implementation silasfelinus/holodeck#495 at 2385937b. Existi
 
 Mixed private Media queue merged via silasfelinus/holodeck#495 at 0ffdc408ace34c210d847026d5ab6d30736df824. Exact application head passed all three hosted checks, client typecheck and 37 focused tests. Local Chromium with synthetic ordinary footage marked mature and silent audio verified type labels, open/pause/resume/finish into audio, PIN lock and unlock, no mature queue metadata written, and no cross-account queue visibility. Explicit Add is separate from direct play; protected queue rows are kept only in session. Watch Together and grant boundaries unchanged. No production deployment or physical headset validation performed as part of this closeout.
 <!-- note:end t-170 -->
+
+## t-164 — Tablet Powers: illustrated tutorials by button
+
+<!-- note:begin t-164 -->
+Direct owner request: one tab for each button, with pictures and tutorials that show the correct button press. No changes to the separate tablet shortcut or Places work.
+
+Integrated Holodeck candidate 8d98a54f: 16 focused Powers, Places, Media and layout tests, including synthetic XR canvas labels; client typecheck and build passed. Prior desktop and touch browser smoke exercised the same Powers UI. No physical headset or production verification.
+
+Holodeck #493 merged at 0f88ab8a58eac0e1cea86d4e28758083a55f2561; exact head 8d98a54f passed bootstrap-tests, client-build and GitGuardian. Scoped tutorial tabs preserve loadout; worker reported actual desktop/touch browser test and synthetic XR, not physical headset or deployment.
+<!-- note:end t-164 -->
