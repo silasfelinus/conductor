@@ -1,0 +1,14 @@
+version: 1
+project: critical-mass
+task: t-002
+operation: done
+session: garden-20261229034710765-2e93
+updated: '2026-12-29T03:54:54.727Z'
+note: >-
+  Critical Mass PR #30 merged as 99192b0dcb90c26544470131aa80266957adf75e; latest head CI build (26.x)
+  passed engine tests, admin render tests and production build. Scope is admin-only.
+  Positions use recorded basis, sort by age/growth/size/health, show purchase records,
+  tier, target and mode. Original purchase records are not independent sell orders.
+learning: >-
+  Model aggregate current open positions from authoritative server totals, not
+  unconsumed amounts inferred from historical buy records. Explicit mode required for harvest.
