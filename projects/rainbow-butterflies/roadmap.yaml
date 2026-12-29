@@ -1063,3 +1063,36 @@ tasks:
     have been visited by the signed-in account. Preserve earned access without granting
     progress, enforce gates server-side, and test idempotence and account isolation.
     No live deployment.
+
+- id: t-062
+  milestone: m2
+  title: "Unlock the Super Secret Rainbow Club after every regular Mission pitch is visited"
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-061]
+  updated: '2026-12-29T22:34:49Z'
+  acceptance: >-
+    Reveal exactly one Post-it name clue only after an authenticated account has
+    actually visited every regular pitch across all three ordered gallery stages.
+    Require that same server-verified progress before checking the typed name.
+    Access or unlock alone, unknown/legacy records, and the final pitch must not
+    count toward regular completion. Keep the clue, expected answer and final
+    pitch out of anonymous, unfinished and ordinary gallery responses. Correct
+    entry unlocks the final Super Secret Rainbow Club invitation, not membership.
+    Joining is explicit and durable on the same account and earns an accessible
+    club icon beside its username across existing Rainbow identity surfaces.
+    Reuse canonical KR-owned account persistence and existing Rainbow bylines;
+    retain Human/Agent/Character and model attribution and never expose account
+    identifiers or visit/attempt details with the icon. No production deployment,
+    broadened permissions, paid work, or changes to the legacy communal unlocks.
+  note: |-
+    Owner direction: one secret, after visiting every other pitch. Preserve the
+    Post-it artwork elsewhere only as decoration when the clue is ineligible.
+    Reuse t-061 authoritative regular visit set and server completion helper;
+    no parallel progress store. Use a private no-store authenticated response
+    for eligibility and explicit idempotent join; bound attempts and return
+    generic wrong-name outcomes without recording raw input. Verify signed-out,
+    incomplete, access-only, completion across all stages, incorrect/correct
+    name, repeat/reconnect, cross-account isolation, and both joined and nonmember
+    bylines at desktop/phone widths. The club is not yet implemented.
