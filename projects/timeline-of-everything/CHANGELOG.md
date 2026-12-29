@@ -12,3 +12,4 @@
 - 2026-12-28 PT: Credited Wikimedia Commons pictures shown on all 323 cultural events in the private atlas (kind_robots#7961). t-007 stays open for pictures on the other layers and more events.
 - 2026-12-28 PT: Credited Wikimedia Commons pictures on all 374 famous people in the private atlas (kind_robots#7968). t-013 stays open for more people, South America and Oceania first.
 - 2026-12-28 PT: 1,322 historical states and Indigenous events and 170 migration and trade events added to the private atlas (kind_robots#7990, kind_robots#7993), 3,444 events in all. t-006 is done. Cliopatria names without a matching event are listed in research/cliopatria-coverage.md.
+- 2026-12-28 PT: Filters, better search, event addresses, and saved events that follow the account and play in order (kind_robots#7995). t-009 is done.
