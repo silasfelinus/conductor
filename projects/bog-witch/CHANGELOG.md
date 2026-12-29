@@ -7,3 +7,4 @@
 - 14,300 automated matches measured against the brief's targets, in BALANCE.md.
 - The playtest version is live at /play/bog-witch and in the Arcade: a whole match against one to three CPU witches on
   one screen, with every picture still to come (silasfelinus/kind_robots#8002, #8006).
+- Silas chose the look: Rotten Herbal in pen and wash. STYLE-BIBLE.md holds the hand, palette and painting recipe.
