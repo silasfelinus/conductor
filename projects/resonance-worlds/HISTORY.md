@@ -300,3 +300,13 @@ Holodeck candidate 5b6532269e2ae0db7083c6ca6e988bbaf9fab84c: Migration horizon r
 
 Holodeck #507 merged at 6d22d1c180cf4201054dd5abb66f0c7138b1be16. Six phases and all requested spectacles are implemented; Green Flash already supplies Second Sun. Exact c6b29def hosted checks and 28 focused tests passed. Actual desktop Chrome and emulated Quest 2 rendered Migration, Last Broadcast, Supernova Garden in normal and reduced modes and preserved a playing synthetic CRT. Optional broader earlier-head run passed desktop Sunset, then timed out in a separate playlist-restore scenario; no full-suite pass or hardware/deployment claim.
 <!-- note:end t-035 -->
+
+## t-039 — Nuclear Sunset Kaiju Dance pilot: shore puppetry
+
+<!-- note:begin t-039 -->
+Direct owner request for playable or puppeteered Kaiju, starting with Dance.
+
+Kaiju Dance candidate 0291db1e brings an optional stationary shore console and four separate procedural roles with local head/hand input, desktop buttons and automatic ambient restoration. Thirty focused Sunset tests (including all four rigs and zero changes to the other actors), client typecheck and build pass. Browser route verification is separate, no physical headset, live, Brawl or monster viewpoint claim.
+
+Holodeck #513 merged at c74562b57ff3e541f0c4ed7e9e54df404713b52a with all exact hosted checks green. Thirty focused tests; desktop reached the real shore console, selected all four roles, waved and released without moving the camera; IWER Quest 2 verified Crabigail followed a tracked controller and Release restored ambient dancing. No deployment or physical headset. Brawl and monster viewpoint are separate tasks.
+<!-- note:end t-039 -->
