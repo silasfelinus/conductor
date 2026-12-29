@@ -276,8 +276,8 @@ tasks:
 - id: t-068
   milestone: m17
   title: "Actionable notebook: freeform notes become tracked actions"
-  status: claimed
-  updated: '2026-12-29T09:20:34.799Z'
+  status: review
+  updated: '2026-12-29T09:24:34.705Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -302,6 +302,8 @@ tasks:
     Kind Robots worker/serendipity-t068-voice-5b29d209 at 5b29d2098ebd80195e44ef1e1b7466dc6d8862f8: explicit Add text to notebook button on owned Holodeck voice conversations; server resolves the original signed-in administrator transcript with companion maturity, original client-ID/thread identity, and stable private deduplication. Copies no pictures or assistant messages and forces allowDelegate false; uses existing durable note runner and preserves conversation. Eleven Node notebook tests and mocked voice-source ownership, role, maturity, identity and retry checks passed. No actual database, device, deployment or live voice import tested. Partial scope, return ready after merge for attachment/memory/project linkage and live commissioning.
 
     Kind Robots #7903 merged 939c4a1516499c5b3874fe21ec214e391730a838 at checked head 6493ed0919711339ade7deb8b7f079769e0a13f5. All TypeScript, contract, schema parity and changed-file formatting workflows passed and branch janitor succeeded. Explicit saved voice transcript import on main; no production device or database commissioning. Return ready for reviewed memory, project linkage and attachments.
+
+    Kind Robots candidate 53a683913f94451ca3a11e681cefe19b20a9d11e: freeform notebook batches consisting entirely of unambiguous single-service read questions now run the existing chat router plus current account/persona tool offers and note plan validator, with no local planner TextJob. Each line keeps its original query and durable action. Mixed, compound, unsupported or mutation-bearing batches fall back intact to normal local planning; existing queued planner jobs, role/permission/dispatch gates and CAS remain unchanged. 16 focused Node regressions green; actual isolated runner functions with synthetic database and adapter proved no planner calls, duplicate poller CAS and persisted read receipts, plus mixed-note and existing job fallback. No real service, physical timing, production data or rollout. Partial, return ready after green merge.
   owner: worker
   claimed_by: serendipity-notebook-my8hx23z
   claimed_at: '2026-12-29T09:20:34.799Z'
