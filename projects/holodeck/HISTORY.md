@@ -924,3 +924,13 @@ Candidate Holodeck 815be860: 56 focused Linux tests, client typecheck/build, Chr
 
 silasfelinus/holodeck#491 merged ecaf497842907a718562c7ed879417f2d5a2d796; its tree 0b81d704089e01e1f49dee9786c118d7eb07f27a equals the tested integration with Places #490. Hosted run 52470074255 passed bootstrap (1,935 unit tests, 10 skips, zero failures; 43 room-service tests), house kit, client build and typecheck; GitGuardian also passed. Real tablet Chromium at 1366x900 desktop and 390x844 touch kept category targets fixed through Music/Photos, opened and scrolled a 30-item synthetic folder with Back, and navigated Gallery and Settings. On that exact merged tree, Places mouse wheel and CDP touch drag worked without stealing Media scroll; same-site HTTPS synthetic audio advanced on Shuffle and stopped on Pause. No physical headset, real private media, or deployment verified.
 <!-- note:end t-167 -->
+
+## t-170 — One private Media queue for songs and videos
+
+<!-- note:begin t-170 -->
+Direct owner report: a played mature video was not in Queue and music and videos should be queueable together. No real mature media or rollout.
+
+Mixed private queue implementation silasfelinus/holodeck#495 at 2385937b. Existing ordered queue holds typed song and video entries. Existing private grants play video; no new Watch Together behavior. Client typecheck, 37 focused tests, and targeted Chromium with synthetic ordinary video marked mature plus silent audio passed play/pause/finish, visible kinds, PIN lock/unlock, local queue privacy and account switch. Mature entries are kept in the session and not serialized in the queue; direct play remains separate from explicit Add. Existing Windows adjacent server fixture fails identically without the change. No production deployment or physical headset validation.
+
+Mixed private Media queue merged via silasfelinus/holodeck#495 at 0ffdc408ace34c210d847026d5ab6d30736df824. Exact application head passed all three hosted checks, client typecheck and 37 focused tests. Local Chromium with synthetic ordinary footage marked mature and silent audio verified type labels, open/pause/resume/finish into audio, PIN lock and unlock, no mature queue metadata written, and no cross-account queue visibility. Explicit Add is separate from direct play; protected queue rows are kept only in session. Watch Together and grant boundaries unchanged. No production deployment or physical headset validation performed as part of this closeout.
+<!-- note:end t-170 -->

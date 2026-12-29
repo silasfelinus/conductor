@@ -3232,7 +3232,7 @@ tasks:
   - id: t-170
     milestone: m9
     title: "One private Media queue for songs and videos"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-167]
@@ -3243,11 +3243,10 @@ tasks:
       Do not show or play locked mature rows; keep them in the current session
       without writing mature metadata to device storage or another account.
       Verify with synthetic footage and sound only.
-    note: |-
-      Direct owner report: a played mature video was not in Queue and music and videos should be queueable together. No real mature media or rollout.
+    note: >-
+      Direct owner report: a played mature video was not in Queue and music and videos should be queueable together.
 
-      Mixed private queue implementation silasfelinus/holodeck#495 at 2385937b. Existing ordered queue holds typed song and video entries. Existing private grants play video; no new Watch Together behavior. Client typecheck, 37 focused tests, and targeted Chromium with synthetic ordinary video marked mature plus silent audio passed play/pause/finish, visible kinds, PIN lock/unlock, local queue privacy and account switch. Mature entries are kept in the session and not serialized in the queue; direct play remains separate from explicit Add. Existing Windows adjacent server fixture fails identically without the change. No production deployment or physical headset validation.
-    updated: '2026-12-29T08:41:56Z'
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-170
+    updated: '2026-12-29T08:43:23Z'
     claimed_by: 20261229T0839Z-holodeck-t170-dot-9488
     claimed_at: '2026-12-29T08:41:41Z'
