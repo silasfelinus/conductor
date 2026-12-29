@@ -526,11 +526,10 @@ tasks:
 - id: t-035
   milestone: m5
   title: "Normalize visible icons in the Kind Robots shared header"
-  status: review
-  owner: worker
+  status: done
   claimed_by: 20261229T233300Z-global-ui-t035-header-b174
   claimed_at: '2026-12-29T23:32:57.511Z'
-  updated: '2026-12-29T23:38:09.272Z'
+  updated: '2026-12-29T23:52:49.113Z'
   passes: 0
   stakes: reversible
   depends_on: []
@@ -543,6 +542,8 @@ tasks:
     Direct owner request, 2026-12-29 PT, with a cropped tablet header screenshot.
 
     Exact header SFC templates/CSS compile; Chromium fixture at 320, 390, 768, 1024 and 1440 pixels verified centered 24-pixel visual boxes in uniform 44-pixel controls, keyboard focus and no horizontal overflow. Existing badges, role visibility, click handlers and CSS outside header remain. Prettier and whitespace passed. No deployment or production browser claim.
+
+    Five Chrome fixture widths and all required checks passed on the exact merged change. Standard header icons are centered in equal tap targets. Production rollout not verified.
 
 milestones:
 - id: m1
