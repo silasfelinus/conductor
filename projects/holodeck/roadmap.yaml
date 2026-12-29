@@ -3228,3 +3228,22 @@ tasks:
     claimed_by: 2026-12-29T071500Z-holodeck-t168-dot-38ac
     claimed_at: '2026-12-29T07:15:00Z'
     note: 'Paired draft candidates: Kind Robots #8001 (5cc1f5dfc814cc35826cd7e45c4e5c329214a56e) adds an admin-authenticated bounded runtime asset catalogue and exact approved-ID lookup; Holodeck #492 (fa4f5ce0e17df1e01b48901926cd82b1e075c290) adds progressive tablet browsing, existing authorized model library/Vault links and current placement rights. The exact KR fixture passed all 3 cases and changed-file Prettier. Exact Holodeck Linux build, typecheck and focused actual HTTP/WS room authorization, oversized ID and placement checks passed. Real Chromium through the actual tablet on loopback HTTPS with its test CA proved no eager second page, then loaded, selected and successfully placed a page-two item. Binary delivery is verified separately by the focused room fixture, not the browser fixture which uses no real model. Windows full room suite saw unrelated media-root failures and the Windows browser harness is not compatible with Linux NSS certutil flags. Linux full room-suite attempts showed unrelated friend-invite and simulated-outage timing failures in separate runs; exact-head hosted checks remain the merge gate. No physical headset, live data or deployment. Preserve upstream Kind Robots release dependency; parent owns readiness and merges.'
+
+  - id: t-170
+    milestone: m9
+    title: "One private Media queue for songs and videos"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-167]
+    acceptance: >-
+      Add songs and videos to one ordered queue from Media, label their kinds,
+      and distinguish explicit queueing from direct play and Recent. Support
+      next, pause, finish and shuffle without changing shared playback access.
+      Do not show or play locked mature rows; keep them in the current session
+      without writing mature metadata to device storage or another account.
+      Verify with synthetic footage and sound only.
+    note: >-
+      Direct owner report: a played mature video was not in Queue and music and
+      videos should be queueable together. No real mature media or rollout.
+    updated: '2026-12-29T08:35:57Z'
