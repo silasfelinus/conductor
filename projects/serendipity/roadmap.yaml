@@ -420,7 +420,7 @@ tasks:
   milestone: m17
   title: "Confirmed actions as chat and notebook tools"
   status: ready
-  updated: '2026-12-29T02:21:00Z'
+  updated: '2026-12-29T03:22:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -439,6 +439,13 @@ tasks:
     only, no model decision. One additive table. Replay, race, stale item, role and expiry cases
     passed on a scratch database with stand-in apps; no real request sent yet. The GitHub,
     preset, ArtQueue and video actions in the acceptance remain.
+
+    Kind Robots #7979 (412dd825), asked for by Silas 2026-12-28 PT: a text to Serendipity or
+    Sabrina that asks for a picture queues one private ArtJob, and the picture arrives in the
+    same chat. The text itself is the go-ahead for that one picture. Code decides, not the
+    model. Only that picture skips the art delay; Pause art, the queue pause and calls still
+    hold it and the chat says so. One additive table, ChatDrawing. Real routes passed on a
+    scratch database with a stand-in relay; not yet drawn on Ferngrotto.
 
 - id: t-074
   milestone: m17
