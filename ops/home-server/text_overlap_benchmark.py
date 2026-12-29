@@ -10,6 +10,7 @@ import time
 import uuid
 from pathlib import Path
 
+from cpu_text_lane import cpu_threads, min_free_ram_from_env
 from gpu_lease import GpuLease
 from relay_text_executor import OllamaExecutor, _opener, _request
 from text_benchmark_harness import COMFY, OLLAMA, LiveHost, PeakSampler
@@ -36,17 +37,34 @@ def idle(queue):
             and not queue["queue_running"] and not queue["queue_pending"])
 
 
-def admitted(free_vram, free_ram, art_peak, text_peak, ram_peak):
-    """Budgets are additional peak usage from separate comparable solo trials."""
-    return (free_vram >= art_peak + text_peak + 1024
-            and free_ram >= ram_peak + 2048)
+def admission_reason(free_vram, free_ram, art_peak, text_peak, ram_peak,
+                     route="gpu", cpu_ram_floor=None):
+    """Use measured additional solo peaks, not model file sizes or guesses."""
+    if (route not in ROUTES or any(type(v) is not int or v < 0 for v in
+                                  (free_vram, free_ram, art_peak, text_peak, ram_peak))
+            or art_peak == 0 or ram_peak == 0 or (route == "gpu" and text_peak == 0)):
+        return "invalid measured budgets"
+    if free_vram < art_peak + text_peak + 1024:
+        return "insufficient VRAM headroom"
+    if free_ram < ram_peak + 2048:
+        return "insufficient RAM headroom"
+    if route == "cpu" and free_ram < (cpu_ram_floor if cpu_ram_floor is not None
+                                      else min_free_ram_from_env()):
+        return "below production CPU lane RAM floor"
+    return None
+
+
+def admitted(free_vram, free_ram, art_peak, text_peak, ram_peak, route="gpu",
+             cpu_ram_floor=None):
+    return admission_reason(free_vram, free_ram, art_peak, text_peak, ram_peak,
+                            route, cpu_ram_floor) is None
 
 
 def stream_text(model, route, sample_active, clock=time.monotonic, client=None):
     client = client or _opener()
     options = {"num_ctx": 2048, "num_predict": 128, "temperature": 0}
     if route == "cpu":
-        options["num_gpu"] = 0
+        options.update(num_gpu=0, num_thread=cpu_threads())
     body = {"model": model, "messages": [{"role": "user", "content": PROMPT}],
             "think": False, "stream": True, "keep_alive": 0, "options": options}
     start = clock()
@@ -119,9 +137,13 @@ def run_cell(args, workflow, host=None):
                 raise RuntimeError("queue pause ownership unconfirmed")
             host.comfy_free()
             free, used = host.gpu_memory()
-            if not admitted(free, host.ram_free_mib(), args.art_peak_mib,
-                            args.text_peak_mib, args.ram_peak_mib):
-                report["error"] = "measured solo budgets do not fit with headroom"
+            free_ram = host.ram_free_mib()
+            report.update(free_vram_mib=free, free_ram_mib=free_ram,
+                          cpu_ram_floor_mib=min_free_ram_from_env() if args.route == "cpu" else None)
+            reason = admission_reason(free, free_ram, args.art_peak_mib,
+                                      args.text_peak_mib, args.ram_peak_mib, args.route)
+            if reason:
+                report["error"] = reason
             else:
                 sampler = PeakSampler(host, 0.5)
                 sampler.start()
@@ -184,13 +206,26 @@ def main():
     parser.add_argument("--art-peak-mib", type=int)
     parser.add_argument("--text-peak-mib", type=int)
     parser.add_argument("--ram-peak-mib", type=int)
+    parser.add_argument("--free-vram-mib", type=int, help="offline measured free VRAM")
+    parser.add_argument("--free-ram-mib", type=int, help="offline measured free RAM")
     args = parser.parse_args()
     if not args.live:
+        if args.free_vram_mib is not None or args.free_ram_mib is not None:
+            if not args.route or any(v is None for v in
+                                    (args.free_vram_mib, args.free_ram_mib,
+                                     args.art_peak_mib, args.text_peak_mib, args.ram_peak_mib)):
+                parser.error("offline admission needs route, both free-memory readings and all solo peaks")
+            reason = admission_reason(args.free_vram_mib, args.free_ram_mib,
+                                      args.art_peak_mib, args.text_peak_mib,
+                                      args.ram_peak_mib, args.route)
+            print(json.dumps({"executed": False, "route": args.route,
+                              "admitted": reason is None, "reason": reason}, indent=2))
+            return 0
         print(json.dumps({"executed": False, "cells": matrix()}, indent=2))
         return 0
     if (not args.authorize_window or not all((args.kind, args.model, args.route, args.workflow))
-            or any(value is None or value <= 0 for value in
-                   (args.art_peak_mib, args.text_peak_mib, args.ram_peak_mib))):
+            or admission_reason(10**12, 10**12, args.art_peak_mib,
+                                args.text_peak_mib, args.ram_peak_mib, args.route)):
         parser.error("live requires an authorized window, vetted fixture, and measured solo peak budgets")
     workflow = json.loads(args.workflow.read_text(encoding="utf-8"))
     if not isinstance(workflow, dict) or not workflow:
@@ -202,3 +237,4 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
