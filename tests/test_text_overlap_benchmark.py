@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops/home-server"))
-from text_overlap_benchmark import active, admitted, idle, matrix, stream_text
+from text_overlap_benchmark import active, admitted, admission_reason, idle, matrix, stream_text
+from cpu_text_lane import cpu_threads
 
 
 def test_matrix_and_budget():
@@ -26,7 +27,9 @@ def test_exact_prompt_and_malformed_queue():
 def test_cpu_stream_measurement_and_no_generated_text():
     class Client:
         def open(self, req, timeout):
-            assert json.loads(req.data)["options"]["num_gpu"] == 0
+            options = json.loads(req.data)["options"]
+            assert options["num_gpu"] == 0
+            assert options["num_thread"] == cpu_threads()
             return io.BytesIO(b'{"message":{"content":"private fixture"}}\n'
                               b'{"done":true,"eval_duration":1000000000,"eval_count":12}\n')
 
@@ -34,3 +37,17 @@ def test_cpu_stream_measurement_and_no_generated_text():
     assert result["overlap_observed"]
     assert result["tokens_per_s"] == 12
     assert "private fixture" not in str(result)
+
+
+def test_cpu_budget_allows_measured_zero_vram_but_requires_production_ram_floor():
+    assert admitted(7000, 12000, 5000, 0, 7000, "cpu", 10240)
+    assert not admitted(7000, 10000, 5000, 0, 7000, "cpu", 10240)
+    assert not admitted(7000, 12000, 5000, 0, 7000, "gpu")
+    assert admission_reason(9518, 1938, 5000, 0, 7000, "cpu", 10240) == "insufficient RAM headroom"
+
+
+def test_invalid_budgets_fail_closed():
+    for bad in (None, -1, 0.5, True):
+        assert not admitted(7000, 12000, 5000, bad, 7000, "cpu")
+    assert not admitted(7000, 12000, 0, 0, 7000, "cpu")
+    assert not admitted(7000, 12000, 5000, 0, 0, "cpu")
