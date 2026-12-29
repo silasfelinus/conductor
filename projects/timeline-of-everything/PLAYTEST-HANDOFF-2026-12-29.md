@@ -20,9 +20,11 @@ this note does not approve a public release.
 
 Figures for 5,034 events and for a synthetic 20,000 are in kind_robots
 `docs/design/timeline-of-everything-data.md`, "Speed, accessibility and limits".
-Script time for one step stays under 40 ms with 5,034 events and under 100 ms
-with 20,000, at the 95th percentile. An automatic accessibility check found no
-faults left on eight screens.
+At the 95th percentile, script time for one step was at most 49 ms with 5,034
+events and 94 ms with 20,000. A second run with 20,000 reached 110 ms, and its
+memory reading was 69 MB against 239 MB in the first, so take both as rough.
+
+An automatic accessibility check found no faults left on eight screens.
 
 ## What was not checked
 
