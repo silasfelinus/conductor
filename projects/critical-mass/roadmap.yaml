@@ -1,0 +1,59 @@
+project: critical-mass
+kind: software
+goal: "Make Critical Mass a compact, ornate, read-only 3D investment garden while preserving the existing trading engine."
+notes_from_silas: |
+  Current price and average cost must be adjacent without scrolling. Use actual menus,
+  full-screen garden plots sortable by planted date, growth and invested size.
+  Preserve nine-tier consolidation, holdback behavior, paper/live isolation and safety gates.
+  No live activation, orders or paid asset generation.
+  Target repository: silasfelinus/critical-mass (personal fork).
+milestones:
+  - id: m1
+    title: "Compact garden-first dashboard"
+    weight: 30
+    status: not-started
+  - id: m2
+    title: "Living botanical visualization"
+    weight: 45
+    status: not-started
+  - id: m3
+    title: "Verification and polish"
+    weight: 25
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Pair current price and average cost, prioritize garden and collapse detail menus"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >
+      Use existing authoritative status values; retain all safety alerts and operational
+      confirmations. Make funds accessible through compact navigation, including stopped funds.
+      Verify on phone, tablet and desktop with mocked status; do not change trading logic.
+  - id: t-002
+    milestone: m2
+    title: "Render a read-only 3D botanical garden with all open plots"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    note: >
+      Use existing React Three Fiber. Map acquisition date, target progress, capital,
+      health and consolidation tier independently; show constituent purchases without
+      implying independent sell orders. Provide accessible plot inspection and sorting.
+      Preserve paper/live harvest isolation and unavailable data handling. Use original
+      procedural meshes without paid credits.
+  - id: t-003
+    milestone: m3
+    title: "Polish currency-specific gardens and verify release artifacts"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001, t-002]
+    note: >
+      Add ornate species, paths, lighting, camera behavior and harvest history polish.
+      Run admin and trading regressions, check immutable image and documented deployment
+      verification without enabling trading, placing orders, or modifying live state.
