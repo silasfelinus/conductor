@@ -2723,6 +2723,27 @@ tasks:
 
       Full history: projects/holodeck/HISTORY.md#t-151
     updated: '2026-12-23T10:28:00Z'
+  - id: t-167
+    milestone: m9
+    title: "One Media tablet with continuous catalog navigation"
+    status: ready
+    passes: 0
+    stakes: reversible
+    acceptance: >-
+      Media and Library share one tablet tab, category controls remain available
+      in the same position when opening Music or other content, folder navigation
+      and Back stay within the scrollable tablet body, and playback, shuffle,
+      maturity, PIN and access rules keep using the same authorized services.
+      Gallery opens an in-place submenu; Effects and Looks move under Settings,
+      with duplicated art destinations removed from Settings and reachable from
+      Gallery or Places. Verify the real tablet entry in a browser and keep
+      simulated input results separate from physical headset evidence.
+    note: >-
+      Direct owner request. Existing scoped candidate 815be860 on
+      worker/holodeck-media-navigation-dot has 45 focused tests and passed client
+      typecheck and build; synthetic local browser timed out before startup.
+      Claim and validate the exact implementation before review; no deployment.
+    updated: 2026-12-29T06:50:58Z
   - id: t-152
     milestone: m9
     title: "Superpowers with pictures, on a Powers tab that the tablet opens on"
