@@ -53,3 +53,50 @@ Closed 2026-12-29 with kind_robots#7995: filters by layer, region, era and kind,
 <!-- note:begin t-010 -->
 Closed 2026-12-29 with kind_robots#7996: an event report and a missing-event report with a receipt, own reports that can be changed or taken back, database-counted limits (10 new reports a day, 20 changes an hour), and an administrator queue on the moderation page with accept, reject, ask for more and reopen, each with a trail. Reports never change the atlas. Additive migration 20261229080000_timeline_reports. The queue has not been opened against a live database (t-012).
 <!-- note:end t-010 -->
+
+## t-005 — Deep-time atlas content and geotemporal rendering
+
+<!-- note:begin t-005 -->
+Partial delivery: 29 source-backed deep-time records, 62 canonical + two retained prototype drafts, three migrated illustrated records, dated map samples and explicit no-interpolation caveat. Twenty focused tests passed. Branch worker/timeline-of-everything-t-005-4f8c at b88a283df7253f31652f6ebec4e0e83531facb25. Remaining: individual licensed picture delivery and review, exact upstream rotation revision, pre-540 Ma reconstruction and better chronology-specific geometry where evidence exists. Return to ready after merge rather than claiming full acceptance.
+
+Partial PR kind_robots#7901 merged at a2d256810842c9a8d0282663e2692bb639fb465b; 29 new records and map sample provenance, all latest checks green. Still needs source picture delivery, precise reconstruction coverage and editorial review. Reopen for remaining acceptance, not done.
+
+Closed 2026-12-29: 93 Earth, Moon, climate and plate events and 9 of the cosmos before 540 million years ago, each checked against Wikipedia, with an illustration instead of a map where no sourced map exists (kind_robots#8015). Known limits, stated in the atlas and in research/corpus-audit.md: no map before 540 million years ago, and the exact revision of the plate model is not known.
+<!-- note:end t-005 -->
+
+## t-007 — Disasters, wars and discoveries
+
+<!-- note:begin t-007 -->
+2026-12-28: wars and disasters part done. 209 wars and 168 natural disasters are in the private atlas (kind_robots#7952), 1,354 events in all, 78 of the new ones with a dispute line, on a new Wars layer beside Disasters. Thin so far: Africa and the Americas before 1500, and Oceania.
+2026-12-28: discoveries and inventions part done. 275 are in the private atlas (kind_robots#7958), 1,629 events in all, 34 of the new ones with a dispute line, all on the Ideas layer. Thin so far: Oceania, the Americas before 1500, and Africa outside Egypt.
+2026-12-28: cultural events part done. 323 are in the private atlas (kind_robots#7959), 1,952 events in all, 30 of the new ones with a dispute line, on a new Culture layer. Thin so far: Oceania, South America and Africa.
+2026-12-28: culture pictures part done. All 323 cultural events have a freely licensed Wikimedia Commons picture, looked at and credited, and the card shows it (kind_robots#7961). Pictures load from Wikimedia. Still open: pictures for discoveries, wars, disasters and the other layers, and more events. Cards not yet seen on a real screen.
+Closed 2026-12-29: 274 disasters, 351 wars, 391 discoveries and ideas and 457 cultural events, spread over every era and region, with pictures, credits and dispute lines (kind_robots#8013).
+<!-- note:end t-007 -->
+
+## t-011 — Autoplay and reproducible private video export
+
+<!-- note:begin t-011 -->
+Closed 2026-12-29: three repeatable tours of 76, 246 and 5,034 stops with pause, skip, seek, four speeds, chapter cards and captions; missing pictures never hold them up. The 76-stop tour was played from the Big Bang to today in a browser; the full one was run by a test. A private 20-stop sample video with captions and credits was made with scripts/timeline_tour_export.ts. Nothing was uploaded (kind_robots#8016).
+<!-- note:end t-011 -->
+
+## t-012 — Whole-atlas performance, accessibility and private handoff
+
+<!-- note:begin t-012 -->
+Closed 2026-12-29: 5,034 events and a synthetic 20,000 were timed with and without a screen, crowded pins and the ruler were fixed, and an automatic accessibility check found no faults left on eight screens (kind_robots#8017). Not checked, because it can't be done from an agent session: a slow phone, a screen reader, and the live page while signed in. Compressed buckets were not needed at this size; split by chapter past about 10,000 events. Limits, cost and next steps are in PLAYTEST-HANDOFF-2026-12-29.md. No public release.
+<!-- note:end t-012 -->
+
+## t-013 — Notable people across eras and regions
+
+<!-- note:begin t-013 -->
+First set merged in kind_robots PR #7924: 374 people from Wikipedia's level 4 list of 1,908, balanced by region and era, 48 with a dispute line, 744 real events in the atlas. Still open: the rest of the list, starting with South America (15) and Oceania (6), which are thin. Method and date rules are in kind_robots docs/design/timeline-of-everything-data.md, People.
+Pictures 2026-12-29: kind_robots#7968 (a731eee3) gives all 374 people a freely licensed, credited Commons picture, each one looked at. Still open: the rest of Wikipedia's level 4 list, South America and Oceania first.
+Closed 2026-12-29: 930 people events across eras and regions, with pictures and credits. Wikipedia's level 4 list is covered in part, by choice (kind_robots#8008).
+<!-- note:end t-013 -->
+
+## t-014 — Animal species, origins and extinctions
+
+<!-- note:begin t-014 -->
+First set merged in kind_robots#7939: 233 animal events checked against Wikipedia (123 evolution, 55 extinction, 27 discovery and rescue, 23 domestication, 5 human evolution), 37 with a dispute line. Still open: pictures and their rights for every animal record, more species, and domestications with no date in their own article (yak, reindeer, Bactrian camel, rabbit, ferret, honey bee).
+Closed 2026-12-29: 438 events on life, from sponges to modern rescues, with fossil ranges given as ranges, 37 domestications and recorded extinctions, and pictures. Reindeer, carp, ferret and yam are missing because their articles give no date (kind_robots#8013).
+<!-- note:end t-014 -->
