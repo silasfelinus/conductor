@@ -733,7 +733,8 @@ class Reader:
             # Alexandria is asked less often, so that its disks can sleep.
             rest = 600 if place["id"].startswith("share-") and ready.get(place["id"]) else 50
             if self.clock() - self.ready_at.get(place["id"], -1e9) >= rest:
-                ready[place["id"]] = fx.scan(place["root"]) is not None
+                away = place["root"].startswith("\\\\") and not any(map(_answers, SHARE_HOSTS))
+                ready[place["id"]] = not away and fx.scan(place["root"]) is not None
                 self.ready_at[place["id"]] = self.clock()
         with self.lock:
             if [(p["id"], p["name"], p["change"]) for p in places] != [
