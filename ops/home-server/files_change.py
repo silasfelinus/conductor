@@ -61,6 +61,8 @@ def real_target(folder, relative, new=False):
            or WINDOWS_NAMES.match(part) for part in parts):
         raise No("That isn't a name a file can have.")
     path = os.path.join(folder, *parts)
+    if fx.left_out(path):
+        raise No("You've kept that away from me, so I left it alone.")
     above = os.path.dirname(path) if parts else path
     while new and not os.path.lexists(fx.io_path(above)) and inside(above, folder):
         above = os.path.dirname(above)
@@ -74,6 +76,17 @@ def real_target(folder, relative, new=False):
     if inside(path, HERE):
         raise No("That folder holds the program that checks what I may do, so I can't change it.")
     return path
+
+
+def holds_left_out(path):
+    """Whether something he keeps away from her lies inside this folder."""
+    if not os.path.isdir(fx.io_path(path)):
+        return False
+    return any(
+        fx.left_out(os.path.join(path, os.path.relpath(here, fx.io_path(path)), name))
+        for here, folders, files in os.walk(fx.io_path(path))
+        for name in folders + files
+    )
 
 
 class Changes:
@@ -320,6 +333,8 @@ class Changes:
         def work():
             if not all(PLAIN_ARGUMENT.fullmatch(argument) for argument in arguments):
                 raise No("Those extra words have characters I won't pass to a program.")
+            if any(fx.left_out(argument) for argument in arguments):
+                raise No("You've kept that away from me, so I left it alone.")
             if script is not None:
                 npm = shutil.which("npm.cmd") or shutil.which("npm")
                 listed = json.loads(Path(fx.io_path(path)).read_text(encoding="utf-8")).get("scripts", {})

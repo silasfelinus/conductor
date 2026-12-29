@@ -142,7 +142,7 @@ def test_a_place_that_was_taken_back_or_kept_from_someone(box):
     allow(made, read=READ[1:])
     assert ask(made, "look", words=["lease"])["matches"] == []
     assert ask(made, "look", within=[spot("Users", "drive-c")]) == {"state": "denied"}
-    assert ask(made, "browse", spot=spot("Users", "drive-c")) == {"state": "denied"}
+    assert ask(made, "read", spot=spot("Users/me/Downloads/lease.txt", "drive-c")) == {"state": "denied"}
     allow(made, read=[{"id": "drive-d", "except": ["companion:sabrina"]}])
     assert ask(made, "look", persona="companion:sabrina", words=["vents"]) == {"state": "denied"}
     assert ask(made, "look", words=["vents"])["matches"]
@@ -186,6 +186,90 @@ def test_keys_and_passwords_are_found_but_not_opened(box):
         assert fx.private(name), name
     for name in ("Plan/monkey.md", "keyboard notes.txt", "Key West trip.md"):
         assert not fx.private(name), name
+
+
+def test_names_kept_away_from_her(box, monkeypatch):
+    tmp, made = box
+    monkeypatch.setattr(fx, "APART_WORDS", frozenset({fx.apart_digest("qix")}))
+    monkeypatch.setattr(fx, "APART_PIECES", {fx.apart_digest("zorbl"): 5})
+    fx._apart.cache_clear()
+    apart = ("S/shop/zorbles/index.txt", "D/Plan/My Zorbles Ltd/plan.txt", "D/Plan/QIX-notes.md", "D/Plan/ideas/QixPlan.md")
+    for path in apart:
+        write(tmp / path, "pelican pelican")
+    write(tmp / "S/shop/radio/notes.txt", "pelican")
+    # Learned before the rule was there: gone from the map, words included.
+    made.file_map.store("drive-d", "Plan", [("QIX-notes.md", 15, 1)], 1)
+    made.file_map.db.execute("INSERT INTO body(rowid, words) VALUES(900, 'pelicanish')")
+    assert ask(made, "look", words=["pelican"])["matches"] == []
+    made.file_map.note("rules", "older")
+    fa.keep_map(once=True, pace=0)
+    assert not made.file_map.db.execute("SELECT 1 FROM body WHERE body MATCH 'pelicanish'").fetchall()
+    assert [row["file"] for row in ask(made, "look", words=["pelican"])["matches"]] == ["shop/radio/notes.txt"]
+    everything = str(made.file_map.db.execute("SELECT path FROM dirs UNION SELECT name FROM files").fetchall()).lower()
+    assert "zorbl" not in everything and "qix" not in everything
+    # Asked for by path or by name, listed, browsed, given or changed: no.
+    assert ask(made, "look", within=[spot("Plan/QIX-notes.md")])["kept"]
+    assert ask(made, "look", within=[spot("shop/zorbles", "share-pc")], list=True)["kept"]
+    assert ask(made, "look", folders=["zorbles"], list=True)["kept"]
+    assert "QIX" not in json.dumps(ask(made, "look", within=[spot("Plan")], list=True))
+    assert ask(made, "browse", spot=spot("Plan"))["folders"] == ["ideas"]
+    assert ask(made, "browse", spot=spot("Plan/My Zorbles Ltd")) == {"state": "gone"}
+    assert ask(made, "read", spot=spot("Plan/QIX-notes.md")) == {"state": "gone"}
+    assert ask(made, "resolve", name="QIX-notes.md")["found"] == []
+    for number, (action, path, more) in enumerate((
+        ("delete", "Plan/QIX-notes.md", {}), ("add", "Plan/QIX-notes.md", {"text": "x"}),
+        ("copy", "Plan/QIX-notes.md", {"to": spot("Plan/free.md")}), ("create", "Plan/zorbles.txt", {}),
+        ("move", "Plan/list.txt", {"to": spot("Plan/My Zorbles Ltd/list.txt")}),
+    )):
+        assert "kept that away" in change(made, action, path, key=f"k{number}", **more)["why"]
+    allow(made, full=[{"id": "a", "place": "drive-d", "path": "Plan/My Zorbles Ltd"},
+                      {"id": "b", "place": "share-pc", "path": ""}])
+    assert made.report()["full"] == ["b"]
+    # A folder that holds some of it isn't copied, moved or deleted as a whole.
+    assert "all of it alone" in change(made, "delete", "shop", key="z", place="share-pc")["why"]
+    assert "kept that away" in made.changes.run("r1", str(tmp / "D/Plan/hello.py"), ["D:\\Qix\\a.txt"])["why"]
+    assert all((tmp / path).exists() for path in apart)
+    assert not any(map(fx.left_out, ("C:\\Users\\me\\glassqix\\a.txt", "E:\\quixote\\zorb.txt")))
+
+
+def test_a_closed_share_with_one_folder_opened(box):
+    tmp, made = box
+    write(tmp / "S/apps/radio/settings.txt", "The pelican station plays at nine.")
+    write(tmp / "S/apps/keysafe/users.txt", "pelican pelican")
+    fa.keep_map(once=True, pace=0)
+    assert len(ask(made, "look", words=["pelican"])["matches"]) == 2
+
+    def choose(opened, read=("drive-c", "drive-d"), full=()):
+        made.take_policy({"revision": 4, "read": [{"id": key, "except": []} for key in read], "full": list(full),
+                          "open": [{"id": key, "place": "share-pc", "path": path, "except": []} for key, path in opened]})
+        fa.keep_map(once=True, pace=0)
+
+    # Closed as a whole: she forgets it, and nothing in it opens.
+    choose([])
+    assert not made.file_map.db.execute("SELECT 1 FROM dirs WHERE place LIKE 'share%'").fetchall()
+    assert ask(made, "look", words=["pelican"])["matches"] == []
+    assert ask(made, "read", spot=spot("apps/radio/settings.txt", "share-pc")) == {"state": "denied"}
+    # He can still pick a folder in it on the page. That gives her nothing.
+    assert ask(made, "browse", spot=spot("apps", "share-pc"))["folders"] == ["keysafe", "radio"]
+    assert ask(made, "look", within=[spot("apps", "share-pc")], list=True) == {"state": "denied"}
+
+    choose([("open-1", "apps/radio"), ("open-2", "apps/gone"), ("open-3", "../D")])
+    report = made.report()
+    assert report["confirmed"] == ["drive-c", "drive-d", "open-1"] and report["opens"]
+    assert [row["id"] for row in report["refused"]] == ["open-2"]
+    found = ask(made, "look", words=["pelican"])["matches"]
+    assert [(row["place"], row["file"]) for row in found] == [("open-1", "settings.txt")]
+    assert report["places"][-1]["label"] == "Alexandria\\pc\\apps\\radio"
+    assert ask(made, "read", spot=spot("apps/keysafe/users.txt", "open-1")) == {"state": "gone"}
+    assert fa._spot(spot("../keysafe/users.txt", "open-1")) is None  # not even a question
+    # Full access works inside it, down from its top, and stops there.
+    choose([("open-1", "apps/radio")], full=[{"id": "w", "place": "open-1", "path": ""}])
+    assert change(made, "add", "settings.txt", place="open-1", text="And at ten.")["spot"] == spot("settings.txt", "open-1")
+    assert "don't have full access" in change(made, "delete", "apps/keysafe/users.txt", key="m2", place="share-pc")["why"]
+    # Taken back: gone at once, and off the map.
+    choose([])
+    assert ask(made, "read", spot=spot("settings.txt", "open-1")) == {"state": "denied"}
+    assert not made.file_map.db.execute("SELECT 1 FROM dirs WHERE place='open-1'").fetchall()
 
 
 def test_documents_give_their_words():
