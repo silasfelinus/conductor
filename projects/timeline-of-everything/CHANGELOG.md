@@ -14,3 +14,4 @@
 - 2026-12-28 PT: 1,322 historical states and Indigenous events and 170 migration and trade events added to the private atlas (kind_robots#7990, kind_robots#7993), 3,444 events in all. t-006 is done. Cliopatria names without a matching event are listed in research/cliopatria-coverage.md.
 - 2026-12-28 PT: Filters, better search, event addresses, and saved events that follow the account and play in order (kind_robots#7995). t-009 is done.
 - 2026-12-28 PT: Event reports, missing-event reports and their review queue (kind_robots#7996), with one additive migration. t-010 is done.
+- 2026-12-29 PT: The first full set is in the private atlas: 5,034 events, audited (kind_robots#8013, kind_robots#8015). Gap tables, error rate and known omissions are in research/corpus-audit.md. t-005, t-007, t-008, t-013 and t-014 are done.
