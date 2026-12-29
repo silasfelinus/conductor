@@ -396,17 +396,18 @@ tasks:
   - id: t-031
     milestone: m7
     title: "Account saves and statistics"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: bog-witch-t031-20261229T210251893Z-t73gkyl
     claimed_at: '2026-12-29T21:02:51.893Z'
-    updated: '2026-12-29T21:02:51.893Z'
+    updated: '2026-12-29T21:06:22.293Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
     acceptance: >-
       An unfinished match, settings, statistics and unlocks kept through the shared save service, with guests kept on
       the device.
+    note: 'Account-scoped local match/setup/progress, shared account save panel and cross-device envelope, local guest migration, and match stats/collection persistence. Branch worker/bog-witch-t031-t73gkyl, commit 98b945280c767f53c85ec51cdf52f8be0a63ad48. Focused Node tests passed (13 existing engine tests and two new progress tests). Cosmetic unlocks remain dependent on t-030; verify UI/CI before closure.'
   - id: t-032
     milestone: m7
     title: "Whole-game QA"
