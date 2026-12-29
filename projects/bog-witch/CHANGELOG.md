@@ -5,3 +5,5 @@
 - The rules engine, all thirty-six cards and five CPU witches are in Kind Robots (silasfelinus/kind_robots#7994, #8002).
   RULES.md records every rule the brief left open and why it went the way it did.
 - 14,300 automated matches measured against the brief's targets, in BALANCE.md.
+- The playtest version is live at /play/bog-witch and in the Arcade: a whole match against one to three CPU witches on
+  one screen, with every picture still to come (silasfelinus/kind_robots#8002, #8006).
