@@ -200,7 +200,7 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Missing-event and event-flag moderation"
-    status: claimed
+    status: done
     owner: worker
     passes: 0
     stakes: reversible
@@ -209,7 +209,15 @@ tasks:
       Implement missing-event report and event flag with optional comment, privacy and rate limiting, receipt and authenticated reviewer moderation queue; accept/reject/revise workflow, audit trail, no direct public mutation. Test spam/auth boundaries.
     claimed_by: 20261229T0700Z-toe-reports-2f8e
     claimed_at: '2026-12-29T06:52:37Z'
-    updated: '2026-12-29T06:52:37Z'
+    updated: '2026-12-29T07:18:33Z'
+    note: >-
+      Closed 2026-12-29 with kind_robots#7996: an event report and a missing-event report with
+      a receipt, own reports that can be changed or taken back, database-counted limits (10
+      new reports a day, 20 changes an hour), and an administrator queue on the moderation
+      page with accept, reject, ask for more and reopen, each with a trail. Reports never
+      change the atlas. Additive migration 20261229080000_timeline_reports. The queue has not
+      been opened against a live database (t-012).
+    implementation_pr: 'silasfelinus/kind_robots#7996'
   - id: t-011
     milestone: m5
     title: "Autoplay and reproducible private video export"
