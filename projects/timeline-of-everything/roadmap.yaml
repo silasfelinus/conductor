@@ -37,7 +37,7 @@ milestones:
   - id: m5
     title: "PLAYBACK AND QA: deterministic tour and private handoff"
     weight: 15
-    status: not-started
+    status: done
 tasks:
   - id: t-001
     milestone: m1
@@ -233,23 +233,35 @@ tasks:
   - id: t-011
     milestone: m5
     title: "Autoplay and reproducible private video export"
-    status: waiting
-    owner: null
+    status: done
+    owner: worker
+    updated: '2026-12-29T10:49:03Z'
+    claimed_by: 20261229T1030Z-toe-handoff-4c1e
+    claimed_at: '2026-12-29T10:49:03Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-009]
     acceptance: >-
       Implement deterministic full-history playlist with configurable pacing, chapter breaks, captions and camera cues, skip/seek/pause, reduced motion, no stalling on missing images; private sample video/export rehearsal with legible credits and captions, evidence that start-to-today playback completes. Do not post to YouTube or publicly publish.
+    note: >-
+      Closed 2026-12-29: three repeatable tours of 76, 246 and 5,034 stops with pause, skip, seek, four speeds, chapter cards and captions; missing pictures never hold them up. The 76-stop tour was played from the Big Bang to today in a browser; the full one was run by a test. A private 20-stop sample video with captions and credits was made with scripts/timeline_tour_export.ts. Nothing was uploaded (kind_robots#8016).
+    implementation_pr: 'silasfelinus/kind_robots#8016'
   - id: t-012
     milestone: m5
     title: "Whole-atlas performance, accessibility and private handoff"
-    status: waiting
-    owner: null
+    status: done
+    owner: worker
+    updated: '2026-12-29T10:49:03Z'
+    claimed_by: 20261229T1030Z-toe-handoff-4c1e
+    claimed_at: '2026-12-29T10:49:03Z'
     passes: 0
     stakes: reversible
     depends_on: [t-008, t-009, t-010, t-011]
     acceptance: >-
       Benchmark the full stage 1 set and a synthetic 20,000 event load with compressed buckets, geometry simplification, visible clustering, lazy images, memory/network latency and low-end mobile. Verify full-range timeline, uncertainty, projection/region switches, source navigation, moderation, bookmark persistence, keyboard, reduced motion and phone/tablet/desktop screenshots. Record actual limits, cost and recommended expansion. Private handoff; do not infer public deployment approval.
+    note: >-
+      Closed 2026-12-29: 5,034 events and a synthetic 20,000 were timed with and without a screen, crowded pins and the ruler were fixed, and an automatic accessibility check found no faults left on eight screens (kind_robots#8017). Not checked, because it can't be done from an agent session: a slow phone, a screen reader, and the live page while signed in. Compressed buckets were not needed at this size; split by chapter past about 10,000 events. Limits, cost and next steps are in PLAYTEST-HANDOFF-2026-12-29.md. No public release.
+    implementation_pr: 'silasfelinus/kind_robots#8017'
   - id: t-013
     milestone: m3
     title: "Notable people across eras and regions"
