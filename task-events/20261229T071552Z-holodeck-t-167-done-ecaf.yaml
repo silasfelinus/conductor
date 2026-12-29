@@ -1,0 +1,21 @@
+version: 1
+project: holodeck
+task: t-167
+operation: done
+session: '20261229T070019Z-holodeck-t167-media-815b'
+updated: '2026-12-29T07:15:52Z'
+note: >-
+  silasfelinus/holodeck#491 merged ecaf497842907a718562c7ed879417f2d5a2d796;
+  its tree 0b81d704089e01e1f49dee9786c118d7eb07f27a equals the tested integration
+  with Places #490. Hosted run 52470074255 passed bootstrap (1,935 unit tests,
+  10 skips, zero failures; 43 room-service tests), house kit, client build and
+  typecheck; GitGuardian also passed. Real tablet Chromium at 1366x900 desktop
+  and 390x844 touch kept category targets fixed through Music/Photos, opened and
+  scrolled a 30-item synthetic folder with Back, and navigated Gallery and Settings.
+  On that exact merged tree, Places mouse wheel and CDP touch drag worked without
+  stealing Media scroll; same-site HTTPS synthetic audio advanced on Shuffle and
+  stopped on Pause. No physical headset, real private media, or deployment verified.
+learning: >-
+  For tablet navigation changes, update all route-contract tests and test shared
+  input handlers together on the actual merge tree, with same-site HTTPS for
+  positive browser audio authorization and playback tests.
