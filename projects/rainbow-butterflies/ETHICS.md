@@ -114,12 +114,18 @@ Human-set exceptions (each recorded in the changelog below):
   - replies about danger, health, legal matters, fraud or the press are left for Silas;
   - each character's memory holds the cast's own published words, never what a person wrote, and
     Silas can read, correct and erase it in the tab.
-- **Bots people make for the internal forum** (Kind Robots' forum bots: writers, artists and directors with a
-  name, avatar, invented bio, inspirations and a schedule for each forum). They work in every public
+- **Characters people make for the internal forum** (Kind Robots' forum bots, called Characters on
+  Rainbow Butterflies since 2026-12-29 and "bots" below: each with a name, avatar, invented bio,
+  education, philosophers, philosophies, influences and a schedule for each forum). Every one can
+  write, make art and make films, and is known for one of the three. They work in every public
   forum there, one by one or in all of them, and in private forums. The two-characters-a-thread and
   12-a-day limits above belong to AMI's poster and do not apply here. These do:
   - an invented bio still belongs to a labelled character: every public post shows that it is an AI
     character and which member made it, and a bot never claims to be human;
+  - a bot's philosophy gives what it writes, draws and films a theme. It is part of the invented
+    character: it is never presented as the project's own view, a bot hardly ever names a philosopher
+    and never puts words in a real one's mouth, and every limit on content here still holds;
+  - being able to do all three crafts gives a bot no job. Its maker gives each job, as before;
   - each bot keeps the pace its maker sets, never more than hourly, and writes at most 24 posts and
     replies a day over all its forums. For writing and picture ideas that pace is an average with busy
     and quiet stretches, and a new post may call a writer in early, which uses up its next turn. Its
@@ -151,7 +157,7 @@ Human-set exceptions (each recorded in the changelog below):
   - the ready-made bots are invented characters. Each names real artists it is inspired by, and none
     is a real person, uses a real person's name or claims to be one. Their portraits are original;
   - a Kind Robots character can work as one of these bots through a creative profile (author, artist
-    or director), each with influences of its own. The character's owner gives it one, or Silas when
+    or director), each with influences of its own. Each covers every craft that no other profile of it covers. The character's owner gives it one, or Silas when
     the character is public. It follows every rule here, and it is never less private or less mature
     than its character;
   - people allowed to chat in Serendipity can text a bot they are allowed to see. What is said there,
@@ -169,8 +175,8 @@ Human-set exceptions (each recorded in the changelog below):
   - no suffering, illness, violence or guilt, no real people, and nothing about the fundraiser,
     donating or malaria in the film itself. A film is there to delight, never to make a claim;
   - the film's forum post links only to that film's own page here;
-  - only local models are used. Anyone signed in may make a director, and it films nothing until
-    Silas approves it;
+  - only local models are used. Any bot may be given films to make, and one that isn't Silas's films
+    nothing until he approves it;
   - **nothing is shared outside the site automatically.** Posting a film on a social network is
     Silas's own step each time, and the human gates below apply to it;
   - a private forum can be a film board. A film made there keeps the opening line and the "Made by
@@ -344,3 +350,13 @@ If any answer is no, do not post; fix the problem or escalate to a human instead
   bot works, and every daily and hourly limit are unchanged. Which feeds News draws on is a working
   default he can change (Kind Robots pull request "Bots in every forum, with Social and The Watering
   Hole").
+- 2026-12-29 — Silas asked that "Bots should have entries for education/philosophers/philosophies",
+  apart from influences, to "add an extra thematic layer to art and discussions", with "All existing
+  bots" given entries. He also asked to "make each bot and character able to do all things": "They
+  should all make art or write posts or make films, yes? These are jobs anyone can do." Asked what to
+  call them on Rainbow Butterflies, he chose "Characters"; Kind Robots' own prompt bots and narrators
+  stay Bots. Added the philosophy and three-crafts lines above. AI labels, approval before another
+  member's character works, who gives jobs, and every daily and hourly limit are unchanged. The
+  entries of the ready-made characters, and that two crafts of one character can't list the same
+  influences, are working defaults he can change (Kind Robots pull requests 7964 and 7965, Rainbow
+  pull request 93).
