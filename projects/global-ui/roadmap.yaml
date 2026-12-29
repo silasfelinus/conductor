@@ -523,6 +523,25 @@ tasks:
 
     Partial: hydration half merged in silasfelinus/kind_robots#7480 (squash aa4091a08e077f1e6e2318253e6e8fa0405c4a1c). Shell teleports moved from body to #teleports (boot-cover style was being deleted during hydration), plus /register missing adjective-flipper, /giving random text and header navigator pageStore ordering fixes. Post-deploy console recheck of the 15 audit pages still needed. Remaining scope: /play/arcade card blurbs, 'Riffs on...' captions and small 'Rate & read reviews' links move to the tutorial sidebar; cards become large illustrated console tiles. Lesson (moved from learning block; learning is only valid on done/blocked events): Content prepended to body by a Nitro render hook breaks SSR Teleport to body; Nuxt only supports SSR teleports to #teleports. A post-console.error MutationObserver pinpoints production hydration mismatches.
   updated: '2026-12-16T11:37:40+00:00'
+- id: t-035
+  milestone: m5
+  title: "Normalize visible icons in the Kind Robots shared header"
+  status: claimed
+  owner: worker
+  claimed_by: 20261229T233300Z-global-ui-t035-header-b174
+  claimed_at: '2026-12-29T23:32:57.511Z'
+  updated: '2026-12-29T23:32:57.511Z'
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  acceptance: >-
+    Give the workspace header radio, account avatar, Serendipity, art queue,
+    pinned icon and help controls consistent glyph boxes centered in equal tap
+    targets. Keep badges, touch access, compact layout, sign-in and role visibility,
+    and existing controls intact. Verify at phone, tablet and desktop widths.
+  note: >-
+    Direct owner request, 2026-12-29 PT, with a cropped tablet header screenshot.
+
 milestones:
 - id: m1
   title: Task language + presentation model
