@@ -10,3 +10,4 @@
 - 2026-12-28 PT: 275 discoveries and inventions added to the private atlas (kind_robots#7958), 1,629 events in all, 34 of the new ones with a dispute line. t-007 stays open for scientific and cultural events, and pictures.
 - 2026-12-28 PT: 323 cultural events added to the private atlas (kind_robots#7959), 1,952 events in all, 30 of the new ones with a dispute line, with a Culture layer beside Ideas. t-007 stays open for pictures and more events.
 - 2026-12-28 PT: Credited Wikimedia Commons pictures shown on all 323 cultural events in the private atlas (kind_robots#7961). t-007 stays open for pictures on the other layers and more events.
+- 2026-12-28 PT: Credited Wikimedia Commons pictures on all 374 famous people in the private atlas (kind_robots#7968). t-013 stays open for more people, South America and Oceania first.
