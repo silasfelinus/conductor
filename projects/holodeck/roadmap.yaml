@@ -2753,6 +2753,27 @@ tasks:
       Full history: projects/holodeck/HISTORY.md#t-153
     updated: '2026-12-24T04:30:43Z'
     implementation_pr: 'silasfelinus/holodeck#372'
+  - id: t-166
+    milestone: m9
+    title: "Fit the desktop tablet in side-by-side and tablet-only views"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      At a desktop 1262 by 822 viewport, enlarge and center the flat tablet
+      without distorting its face; keep the world the larger pane. Preserve
+      hit testing, expanded native sheets, launch controls, touch layouts
+      and the in-world XR tablet. The tablet-only view takes available space
+      without clipping the face. Verify the report viewport, a wider desktop
+      and a phone in a browser before merge.
+    note: >-
+      Owner follow-up to the flat layout, 2026-12-28 PT. Deliberately limited
+      to fit and readability, not navigation or asset work in the tablet.
+      Candidate silasfelinus/holodeck#489; browser checks passed at 1262x822,
+      1440x900 and 390x844. Verify exact head CI before merge. No production
+      deployment or physical Quest verification is implied.
+
   - id: t-154
     milestone: m9
     title: "The tablet worked by hand while it is open, with the free hand doing the moving"
