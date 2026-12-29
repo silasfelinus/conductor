@@ -150,8 +150,8 @@ tasks:
 - id: t-025
   milestone: m10
   title: Implement dedicated conversation mode and automatic reply delivery
-  status: review
-  updated: '2026-12-29T04:06:06.241Z'
+  status: ready
+  updated: '2026-12-29T04:12:08.059Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -241,9 +241,8 @@ tasks:
     Owner Dec 28 PT live conversation and Comfy video test: reply arrived after 23m52s waiting and 2.1s writing; ordinary reply delivery works for that turn, concurrent interactive performance does not meet acceptance. CPU fallback and safe GPU overlap still require authorized host measurements. No live settings changed.
 
     Candidate Conductor 8f6118e2b218d79ac5ce19e0672b17dff1a21bf4: overlap benchmark uses production CPU thread limit and RAM floor, accepts measured zero additional CPU VRAM, rejects invalid budgets, reports distinct admission rejection and supports offline inputs without contacting engines. Five direct synthetic regressions and compile passed; offline CLI rejected illustrative overlap with previous 1938 MiB free RAM; no hardware measurement, live setting change, real queue pause or inference. Ready after green merge; real host window still required.
-  owner: worker
-  claimed_by: serendipity-grounding-my86ldh7
-  claimed_at: '2026-12-29T04:04:07.783Z'
+
+    Conductor #9473 merged a3c97e9fb9961001649d069a5ed4ab8a0fc6d9ca at 8f6118e2b218d79ac5ce19e0672b17dff1a21bf4; all 17 latest distinct check names completed successfully including Python full suite and corrected PR handoff. Five focused benchmark regressions and ten direct existing CPU lane cases passed (fixture only). Offline CLI rejects insufficient RAM, limits CPU threads and respects production RAM floor; prior host snapshot 1938 MiB free would not meet default 10240 MiB CPU floor. No current hardware trials or settings changed; actual timed authorized CPU/GPU overlap commissioning remains ready.
 
 - id: t-065
   milestone: m10
