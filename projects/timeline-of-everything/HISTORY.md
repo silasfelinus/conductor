@@ -47,3 +47,9 @@ Closed 2026-12-29. kind_robots#7990 (855 states and Indigenous events) and kind_
 <!-- note:begin t-009 -->
 Closed 2026-12-29 with kind_robots#7995: filters by layer, region, era and kind, better search, stable event addresses, saved events that follow the account and play in order, empty states, and keyboard and touch controls. Seen in a browser at 390, 768, 1180 and 1440 px in a test build of the components. Account sync uses the shared game-save path and has not been tried against a live signed-in account (t-012).
 <!-- note:end t-009 -->
+
+## t-010 — Missing-event and event-flag moderation
+
+<!-- note:begin t-010 -->
+Closed 2026-12-29 with kind_robots#7996: an event report and a missing-event report with a receipt, own reports that can be changed or taken back, database-counted limits (10 new reports a day, 20 changes an hour), and an administrator queue on the moderation page with accept, reject, ask for more and reopen, each with a trail. Reports never change the atlas. Additive migration 20261229080000_timeline_reports. The queue has not been opened against a live database (t-012).
+<!-- note:end t-010 -->
