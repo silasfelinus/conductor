@@ -713,11 +713,8 @@ tasks:
   - id: t-035
     milestone: m9
     title: "Deepen Nuclear Sunset: music-led sky phases and rare spectacles"
-    status: review
-    owner: worker
-    claimed_by: 20261229T035429Z-resonance-sunset-35-8b9e
-    claimed_at: '2026-12-29T03:54:29Z'
-    updated: '2026-12-29T03:56:18Z'
+    status: ready
+    updated: '2026-12-29T21:02:29Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -729,7 +726,10 @@ tasks:
       Coordinate with the existing sky show and shared rare event controls, musical thresholds,
       cooldowns, brightness cap and reduced-effects settings; no duplicate analyser or music route.
       Add deterministic unit coverage and visual verification on desktop and emulated Quest.
-    note: 'Partial implementation: Holodeck branch worker/resonance-worlds-t035-phases-8b9e, head a1d8551b7bb410143db158137a9d0bd5e3fb1914. Six atmospheric phases with sustained musical thresholds, cooldown, gradual bounded color overlay, and off/reduced fade; preserves existing cabanas and rare events. New deterministic phase test passed locally. Remaining spectacle expansion is not implemented, return to ready after merge. Official browser verification outstanding.'
+    note: |-
+      Partial implementation: Holodeck branch worker/resonance-worlds-t035-phases-8b9e, head a1d8551b7bb410143db158137a9d0bd5e3fb1914. Six atmospheric phases with sustained musical thresholds, cooldown, gradual bounded color overlay, and off/reduced fade; preserves existing cabanas and rare events. New deterministic phase test passed locally. Remaining spectacle expansion is not implemented, return to ready after merge. Official browser verification outstanding.
+
+      Holodeck #486 merged at 18928e5605a2284f5c27703876973e674d435d00; phases shipped, remaining rare spectacles and official browser regression outstanding.
   - id: t-036
     milestone: m9
     title: "Deepen Nuclear Sunset: playable instruments, lounge and authored listening journey"
@@ -749,11 +749,8 @@ tasks:
   - id: t-037
     milestone: m9
     title: "Nuclear Sunset expansion: reusable character and scenery assets and polish verification"
-    status: review
-    owner: worker
-    claimed_by: 20261229T092026Z-resonance-t037-4b89ef
-    claimed_at: '2026-12-29T09:20:26Z'
-    updated: '2026-12-29T09:22:36Z'
+    status: ready
+    updated: '2026-12-29T21:02:29Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -765,7 +762,10 @@ tasks:
       procedural fallback and do not commit binary assets. Verify asset placement in Holodeck,
       desktop/mobile/emulated XR regression and reduced-effects behavior. Report physical Quest
       performance separately and do not claim simulated testing is hardware testing.
-    note: 'Partial scenery polish in Holodeck branch worker/resonance-worlds-t037-surface-4b89ef, head 5410a9c23e8a7035ccc11474ee4b5f9ad7ed9ae5. Silas reported overlapping textures on the beach. Removed duplicate bloom faces, separated river/ocean geometry at a common fixed edge, raised blankets above sand and eliminated overlap between bingo card and fabric border. 15 sunset tests passed locally, including three new regression tests. Browser and headset verification outstanding; return remaining asset/verification scope to ready after merge.'
+    note: |-
+      Partial scenery polish in Holodeck branch worker/resonance-worlds-t037-surface-4b89ef, head 5410a9c23e8a7035ccc11474ee4b5f9ad7ed9ae5. Silas reported overlapping textures on the beach. Removed duplicate bloom faces, separated river/ocean geometry at a common fixed edge, raised blankets above sand and eliminated overlap between bingo card and fabric border. 15 sunset tests passed locally, including three new regression tests. Browser and headset verification outstanding; return remaining asset/verification scope to ready after merge.
+
+      Holodeck #501 merged at 5e464ca1b90134d506daa791173808c43981473c; PR and merge Holodeck CI completed successfully. Surface overlaps fixed; remaining asset evaluation/polish and browser/Quest verification outstanding.
   - id: t-038
     milestone: m9
     title: "Use equipped Superfamous powers inside all Soundscapes"
