@@ -25,11 +25,11 @@ milestones:
   - id: m2
     title: "ATLAS: adaptive time, geography and deep history"
     weight: 25
-    status: not-started
+    status: done
   - id: m3
     title: "CONTENT: inclusive, Wikipedia-checked world history corpus"
     weight: 30
-    status: not-started
+    status: done
   - id: m4
     title: "EXPLORATION: search, bookmarks and moderated feedback"
     weight: 10
@@ -110,8 +110,11 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Deep-time atlas content and geotemporal rendering"
-    status: ready
-    updated: '2026-12-27T20:55:01.909Z'
+    status: done
+    owner: worker
+    updated: '2026-12-29T10:24:24Z'
+    claimed_by: 20261229T1020Z-toe-audit-7d21
+    claimed_at: '2026-12-29T10:24:24Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
@@ -121,6 +124,9 @@ tasks:
       Partial delivery: 29 source-backed deep-time records, 62 canonical + two retained prototype drafts, three migrated illustrated records, dated map samples and explicit no-interpolation caveat. Twenty focused tests passed. Branch worker/timeline-of-everything-t-005-4f8c at b88a283df7253f31652f6ebec4e0e83531facb25. Remaining: individual licensed picture delivery and review, exact upstream rotation revision, pre-540 Ma reconstruction and better chronology-specific geometry where evidence exists. Return to ready after merge rather than claiming full acceptance.
 
       Partial PR kind_robots#7901 merged at a2d256810842c9a8d0282663e2692bb639fb465b; 29 new records and map sample provenance, all latest checks green. Still needs source picture delivery, precise reconstruction coverage and editorial review. Reopen for remaining acceptance, not done.
+
+      Closed 2026-12-29: 93 Earth, Moon, climate and plate events and 9 of the cosmos before 540 million years ago, each checked against Wikipedia, with an illustration instead of a map where no sourced map exists (kind_robots#8015). Known limits, stated in the atlas and in research/corpus-audit.md: no map before 540 million years ago, and the exact revision of the plate model is not known.
+    implementation_pr: 'silasfelinus/kind_robots#8015'
   - id: t-006
     milestone: m3
     title: "Migration, civilization, states and historical territories"
@@ -139,14 +145,16 @@ tasks:
   - id: t-007
     milestone: m3
     title: "Disasters, wars and discoveries"
-    status: ready
-    owner: null
+    status: done
+    owner: worker
+    updated: '2026-12-29T10:24:24Z'
+    claimed_by: 20261229T1020Z-toe-audit-7d21
+    claimed_at: '2026-12-29T10:24:24Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
       Curate globally distributed significant natural disasters and wars, discoveries and scientific/cultural events, mapped where evidence permits. Original one-phrase/one–two sentence factual dry-wit captions, never at victims' expense; include image rights and source links for all records. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
-    updated: '2026-12-29T00:09:42Z'
     note: >-
       2026-12-28: wars and disasters part done. 209 wars and 168 natural disasters are in the
       private atlas (kind_robots#7952), 1,354 events in all, 78 of the new ones with a dispute
@@ -167,16 +175,25 @@ tasks:
       (kind_robots#7961). Pictures load from Wikimedia. Still open: pictures for discoveries,
       wars, disasters and the other layers, and more events. Cards not yet seen on a real
       screen.
+
+      Closed 2026-12-29: 274 disasters, 351 wars, 391 discoveries and ideas and 457 cultural events, spread over every era and region, with pictures, credits and dispute lines (kind_robots#8013).
+    implementation_pr: 'silasfelinus/kind_robots#8013'
   - id: t-008
     milestone: m3
     title: "Starter-corpus editorial and coverage audit"
-    status: waiting
-    owner: null
+    status: done
+    owner: worker
+    updated: '2026-12-29T10:24:24Z'
+    claimed_by: 20261229T1020Z-toe-audit-7d21
+    claimed_at: '2026-12-29T10:24:24Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-006, t-007, t-013, t-014]
     acceptance: >-
       Deliver the first full set, about 5,000 validated events (stage 1 in FEASIBILITY.md, a working size and not a cap) spanning all major eras and regions, with agent-checked neutral factual summaries, short original wit, image/credit/alt/license, a Wikipedia article and revision, dispute lines where needed, confidence and stable IDs. No record waits on a human reviewer. Publish internal era-by-region/type gap report; perform source, date, duplicate and geography validation; document the known omissions and measured checking throughput before expansion.
+    note: >-
+      Closed 2026-12-29: 5,034 events, era by region and era by layer tables, source, date, duplicate and place checks, a measured error rate, known omissions and throughput in research/corpus-audit.md. 487 events were read a second time and 59 corrected (kind_robots#8015).
+    implementation_pr: 'silasfelinus/kind_robots#8015'
   - id: t-009
     milestone: m4
     title: "Layers, search and personal bookmarks"
@@ -236,13 +253,16 @@ tasks:
   - id: t-013
     milestone: m3
     title: "Notable people across eras and regions"
-    status: ready
+    status: done
+    owner: worker
+    updated: '2026-12-29T10:24:24Z'
+    claimed_by: 20261229T1020Z-toe-audit-7d21
+    claimed_at: '2026-12-29T10:24:24Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
       Add births, or the event a person is known for, starting from Wikipedia's level 4 people list (1,812 on 2026-12-27) and balanced by region and era rather than taken in list order. One or two original dry sentences each, never at a victim's expense, with place, date, image rights and article revision. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
-    updated: '2026-12-29T08:54:44Z'
     note: >-
       First set merged in kind_robots PR #7924: 374 people from Wikipedia's level 4 list of
       1,908, balanced by region and era, 48 with a dispute line, 744 real events in the atlas.
@@ -254,23 +274,31 @@ tasks:
       Pictures 2026-12-29: kind_robots#7968 (a731eee3) gives all 374 people a freely licensed,
       credited Commons picture, each one looked at. Still open: the rest of Wikipedia's level
       4 list, South America and Oceania first.
+
+      Closed 2026-12-29: 930 people events across eras and regions, with pictures and credits. Wikipedia's level 4 list is covered in part, by choice (kind_robots#8008).
+    implementation_pr: 'silasfelinus/kind_robots#8008'
   - id: t-014
     milestone: m3
     title: "Animal species, origins and extinctions"
-    status: ready
-    owner: null
+    status: done
+    owner: worker
+    updated: '2026-12-29T10:24:24Z'
+    claimed_by: 20261229T1020Z-toe-audit-7d21
+    claimed_at: '2026-12-29T10:24:24Z'
     passes: 0
     stakes: reversible
     depends_on: [t-003, t-004]
     acceptance: >-
       Add notable species and groups across deep time and the present, domestications and recorded extinctions, with fossil ranges stated as ranges and evolution shown as branches, not a ladder. Place, date, image rights and article revision for each. Follow the 2026-12-27 owner decisions in DESIGN-BRIEF.md: Wikipedia only, checked by the agent, disputes shown and not decided.
-    updated: '2026-12-28T12:03:54Z'
     note: >-
       First set merged in kind_robots#7939: 233 animal events checked against Wikipedia (123
       evolution, 55 extinction, 27 discovery and rescue, 23 domestication, 5 human evolution),
       37 with a dispute line. Still open: pictures and their rights for every animal record,
       more species, and domestications with no date in their own article (yak, reindeer,
       Bactrian camel, rabbit, ferret, honey bee).
+
+      Closed 2026-12-29: 438 events on life, from sponges to modern rescues, with fossil ranges given as ranges, 37 domestications and recorded extinctions, and pictures. Reindeer, carp, ferret and yam are missing because their articles give no date (kind_robots#8013).
+    implementation_pr: 'silasfelinus/kind_robots#8013'
   - id: t-015
     milestone: m4
     title: "Totally Fake News: a switchable section of made-up events, with art"
