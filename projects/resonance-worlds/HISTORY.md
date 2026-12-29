@@ -274,3 +274,29 @@ Holodeck PR 483 (branch worker/nuclear-sunset, head 151d29b) has the whole world
 
 Nuclear Sunset is in Holodeck main as ba22b78 (PR 483), and the official browser regression passed on its exact head 68d3cca (run 52437749525): the page and the emulated Quest both walk the beach. Its picture for the guide boards is in Kind Robots (PR 7966). After t-034 and the first part of t-035 landed on top, the unit tests, the beach's page walk and its emulated Quest walk were run again on main, and two small faults seen in pictures of the new corner were fixed in PR 487 (b6b1377). Not tried on a physical headset, for frame rate on Quest 2, or with commercial recordings.
 <!-- note:end t-033 -->
+
+## t-034 — Deepen Nuclear Sunset: irradiated garden and atomic waterfront scenery
+
+<!-- note:begin t-034 -->
+Owner requested expansion and deeper implementation of the full Nuclear Sunset outline, not another baseline world. Existing procedural scene and access remain authoritative.
+
+Holodeck branch worker/resonance-worlds-t034-8b9e, head f2527b24c6a19ef7b876d212f78156c3525b22ad: twelve-note mutant garden, faceted crystals, Last Resort listening seats, distant atomic ruins, music-tinted Mercury Sea. All 12 sunset unit tests passed locally at exact source, including existing scene mesh budget and new placement tests. Browser regression and physical headset evidence outstanding.
+
+Holodeck #485 and #487 are merged. Exact integrated c6b29def desktop and emulated Quest 2 walked the mutant garden corridor and selected working seats at Last Resort. The optional official run 52616236304 passed the desktop Nuclear Sunset scenario before an unrelated-scope saved playlist timeout; exact focused browser coverage verified the garden acceptance. No full-suite success or physical headset claim.
+<!-- note:end t-034 -->
+
+## t-035 — Deepen Nuclear Sunset: music-led sky phases and rare spectacles
+
+<!-- note:begin t-035 -->
+Partial implementation: Holodeck branch worker/resonance-worlds-t035-phases-8b9e, head a1d8551b7bb410143db158137a9d0bd5e3fb1914. Six atmospheric phases with sustained musical thresholds, cooldown, gradual bounded color overlay, and off/reduced fade; preserves existing cabanas and rare events. New deterministic phase test passed locally. Remaining spectacle expansion is not implemented, return to ready after merge. Official browser verification outstanding.
+
+Holodeck #486 merged at 18928e5605a2284f5c27703876973e674d435d00; phases shipped, remaining rare spectacles and official browser regression outstanding.
+
+Partial scope in Holodeck branch worker/resonance-worlds-t035-spectacles-ff7820, head ce12299cca53eaf17184cafaede20b7969bc6018: Atomic Bloom, Crystal Rain, Reverse Fallout and Monument Awakening using the shared rare director, existing mote budget, gentle envelopes and spatial cues. Original three calls preserved. 17/17 targeted tests pass; syntax check on all six edited files passes after TypeScript transformation. Migration, Last Broadcast and Supernova Garden still outstanding (Second Sun already exists as Green Flash). Official desktop/emulated XR browser regression remains outstanding; return to ready after merge.
+
+Holodeck #505 merged at 90a56e432aad9a0b32fa14abda9b9d6a58a1a99e; client-build and bootstrap-tests both completed success at PR head. Four new spectacles implemented and tested. Migration, Last Broadcast, Supernova Garden and official browser regression remain. Deployment of this commit not yet verified.
+
+Holodeck candidate 5b6532269e2ae0db7083c6ca6e988bbaf9fab84c: Migration horizon rays, Last Broadcast on idle CRT channels only, and Supernova Garden shared chromatic bloom swell. Preserves all previous events and adjustable gentle envelopes, adds no particles or media, and keeps protected film channels. 19 focused tests and client typecheck/build passed; browser verification to be reported separately.
+
+Holodeck #507 merged at 6d22d1c180cf4201054dd5abb66f0c7138b1be16. Six phases and all requested spectacles are implemented; Green Flash already supplies Second Sun. Exact c6b29def hosted checks and 28 focused tests passed. Actual desktop Chrome and emulated Quest 2 rendered Migration, Last Broadcast, Supernova Garden in normal and reduced modes and preserved a playing synthetic CRT. Optional broader earlier-head run passed desktop Sunset, then timed out in a separate playlist-restore scenario; no full-suite pass or hardware/deployment claim.
+<!-- note:end t-035 -->
