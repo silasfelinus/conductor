@@ -420,7 +420,7 @@ tasks:
   milestone: m17
   title: "Confirmed actions as chat and notebook tools"
   status: ready
-  updated: '2026-12-25T20:30:00Z'
+  updated: '2026-12-29T02:21:00Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -432,6 +432,39 @@ tasks:
     existing route enforces role, expected state and audit. Never infer consent from a wake phrase, a
     note or model output. Keep proposed, confirmed, executed and failed apart in the receipt. Test
     replay, races, stale targets, role loss and duplicate GPU work.
+  note: |-
+    Kind Robots #7971 (4a7a6e1a): first action outside files. The owner texts a request for a
+    film, show or audiobook, sees the exact items, and the next text confirms one. Stored offer
+    with compare-and-set, looked up again before sending, 30 minute expiry, owner's typed text
+    only, no model decision. One additive table. Replay, race, stale item, role and expiry cases
+    passed on a scratch database with stand-in apps; no real request sent yet. The GitHub,
+    preset, ArtQueue and video actions in the acceptance remain.
+
+- id: t-074
+  milestone: m17
+  title: "Look-ups for the owner's Alexandria apps"
+  status: needs-human
+  soft_gate: true
+  updated: '2026-12-29T02:21:00Z'
+  passes: 0
+  stakes: reversible
+  gate_human: false
+  depends_on: [t-051]
+  acceptance: >-
+    Serendipity answers everyday questions from the useful apps on Alexandria for the owner's
+    account only, each app shows on Connections with a real check, and the owner's Copy results
+    shows each connected app as Working.
+  note: |-
+    FOR SILAS: run the one line in the Connections setup part, then press Check all and Copy
+    results. Nothing else is blocked on it.
+
+    Kind Robots #7969 (9a6a73d3): sixteen read-only look-ups, the setup part on Connections and
+    scripts/connect-alexandria-services.sh, which fills in settings on the server without
+    printing them. Tested with stand-ins only; real app versions may answer differently, so
+    expect small fixes from the first Copy results. Out by the owner's rule or for lack of a
+    look-up of their own: databases, sign-in and proxy parts, readers and file browsers, and
+    the owner's other websites. Do not add those.
+
 - id: t-042
   milestone: m13
   title: "Integrate Plex active playback summary"
@@ -483,7 +516,7 @@ tasks:
 - id: t-049
   milestone: m13
   title: "Integrate Alexandria host and container health"
-  status: claimed
+  status: done
   passes: 0
   stakes: reversible
   depends_on: []
@@ -497,24 +530,31 @@ tasks:
     Live receipt 2026-12-28 03:57 PT: owner opened Workspace > Connections on production and
     pasted the results. Alexandria: Working, but that check covers host load and memory
     only. Containers, storage pools and alarms still need a private source.
+
+    Kind Robots #7969 (9a6a73d3): bounded read-only Netdata (disks, alarms) and Dozzle
+    (container state) reads join the host and memory check. Fixture and outage cases pass;
+    a value that is missing is said to be missing. The container view starts from a list of
+    known apps, so websites and databases are never shown. Tested with stand-ins only. The
+    owner's live check is t-074.
   acceptance: >-
     Roadmap audit (2026-12-15 PT): Implement bounded read-only adapter contracts with
     fixture CPU, memory, disk, container and outage cases. Report unavailable fields
     rather than filling zeros; installed host and credentials remain distinct from
     implementation.
-  updated: '2026-12-29T01:43:02Z'
-  owner: worker
-  claimed_by: 2026-12-29T0205Z-serendipity-t049-alexandria-31qz
-  claimed_at: '2026-12-29T01:43:02Z'
+  updated: '2026-12-29T02:21:00Z'
+  owner: null
 
 - id: t-050
   milestone: m13
   title: "Surface actionable Alexandria errors and agent fix Todos"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
   depends_on: [t-049]
   note: >-
+    Owner rule 2026-12-29: the owner's websites and databases stay out of every Serendipity
+    view, logs included. Start from the known-app list in alexandriaServices.ts, never a list
+    of exceptions.
     Prefer installed Dozzle read-only alerts/log capability or existing private filtered log
     source; evaluate documented webhook or read-only MCP tools only when supported and
     authorized. Group significant errors by service and normalized signature, track first/last
