@@ -3255,7 +3255,7 @@ tasks:
   - id: t-171
     milestone: m9
     title: "Keep wide Infinite Gallery slideshows loading and moving"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3266,10 +3266,11 @@ tasks:
       continue rotating ordinary stills. Exercise synthetic 700-plus item
       fixtures, including maturity changes; do not expose private media,
       change the host or couple this to Live 3D.
-    note: >-
-      Direct owner bug report: only the center showed a still, the other
-      screens stayed loading with either GIFs or ordinary photos.
-    updated: '2026-12-29T08:57:58Z'
+    note: |-
+      Direct owner bug report: only the center showed a still, the other screens stayed loading with either GIFs or ordinary photos.
+
+      Scoped app review silasfelinus/holodeck#498 exact 5aacaf4d. One fixture used 739 synthetic private images, pinned across eight catalog pages and delayed thumbnails. Baseline rendered at most 9 of 16 JPEG and 9 of 32 GIF screens after 18 seconds, with no motion. Fixed browser runs populated all actual 16 and 32 screen textures, sampled visible pixel changes, advanced GIF texture frames, and cleared on maturity lock. Client typecheck and 23 gallery tests passed. Preview work remains bounded; full-length motion may be sampled/downscaled. No real media, physical headset or rollout verification.
+    updated: '2026-12-29T08:58:14Z'
     owner: worker
     claimed_by: 20261229T0858Z-holodeck-t171-dot-9490
     claimed_at: '2026-12-29T08:57:58Z'
