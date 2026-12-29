@@ -17,11 +17,11 @@ milestones:
   - id: m1
     title: "RULES: engine, cards and CPU witches"
     weight: 15
-    status: in-progress
+    status: done
   - id: m2
     title: "PROTOTYPE AND BALANCE: a whole match on one screen"
     weight: 15
-    status: not-started
+    status: in-progress
   - id: m3
     title: "ART: one chosen style, then every asset in it"
     weight: 25
@@ -58,8 +58,8 @@ tasks:
   - id: t-002
     milestone: m1
     title: "Deterministic rules engine"
-    status: claimed
-    owner: worker
+    status: done
+    owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -67,28 +67,28 @@ tasks:
       Seeded, plain JSON state, one move vocabulary, the complete lifecycle of six nights for two to four witches,
       hidden information kept apart from what each witch may see, and no page or renderer inside. Same seed and moves
       give the same match. Every rule the design left open is settled and written in RULES.md with its reason.
-    claimed_by: 2026-12-29T0637Z-bog-witch-build
-    claimed_at: '2026-12-29T06:33:47Z'
-    updated: '2026-12-29T06:33:47Z'
+    updated: '2026-12-29T07:32:47Z'
+    note: >-
+      Merged in silasfelinus/kind_robots#7994, with hexes moved after the brewing in #8002. Rules and reasons in RULES.md.
   - id: t-003
     milestone: m1
     title: "Thirty-six cards as data"
-    status: claimed
-    owner: worker
+    status: done
+    owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-002]
     acceptance: >-
       Thirty-six distinct cards, the six in the brief kept, each with a clear effect and humorous flavor text. Numbers
       and words are data. No filler.
-    claimed_by: 2026-12-29T0637Z-bog-witch-build
-    claimed_at: '2026-12-29T06:33:50Z'
-    updated: '2026-12-29T06:33:50Z'
+    updated: '2026-12-29T07:32:47Z'
+    note: >-
+      Merged in silasfelinus/kind_robots#7994. Two of his six changed after measuring; RULES.md says which and why.
   - id: t-004
     milestone: m1
     title: "Five CPU witches"
-    status: claimed
-    owner: worker
+    status: done
+    owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-002, t-003]
@@ -96,9 +96,9 @@ tasks:
       Granny Rot, Mad Mabel, Auntie Newt, Petunia the Petty and Mother Mire, told apart by risk and drafting taste.
       They see only what a person in their seat sees and draw from the same deck. Difficulty changes decision quality
       only.
-    claimed_by: 2026-12-29T0637Z-bog-witch-build
-    claimed_at: '2026-12-29T06:33:53Z'
-    updated: '2026-12-29T06:33:53Z'
+    updated: '2026-12-29T07:32:47Z'
+    note: >-
+      Merged in silasfelinus/kind_robots#7994.
   - id: t-005
     milestone: m2
     title: "A whole match on one screen"
@@ -112,22 +112,22 @@ tasks:
       scrolling in play and card text readable before choosing. Every picture comes from one manifest with a plain
       stand-in. Labelled as an unillustrated playtest version.
     claimed_by: 2026-12-29T0637Z-bog-witch-build
-    claimed_at: '2026-12-29T06:33:55Z'
-    updated: '2026-12-29T06:33:55Z'
+    claimed_at: '2026-12-29T07:32:47Z'
+    updated: '2026-12-29T07:32:47Z'
   - id: t-006
     milestone: m2
     title: "Balance: at least 10,000 automated matches"
-    status: claimed
-    owner: worker
+    status: done
+    owner: null
     passes: 0
     stakes: reversible
     depends_on: [t-004]
     acceptance: >-
       Measured against the targets in the brief: Bogburst rate, seat advantage, card strength, dominant strategies,
       decisions per match. What simulation cannot show (learning time, minutes, fun) is said plainly.
-    claimed_by: 2026-12-29T0637Z-bog-witch-build
-    claimed_at: '2026-12-29T06:33:58Z'
-    updated: '2026-12-29T06:33:58Z'
+    updated: '2026-12-29T07:32:47Z'
+    note: >-
+      14,300 matches, rerun after #8002. Results against each target in BALANCE.md.
   - id: t-007
     milestone: m3
     title: "Style bible: three candidate art styles"

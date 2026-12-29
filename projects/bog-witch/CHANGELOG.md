@@ -2,3 +2,6 @@
 
 ## 2026-12-29
 - Registered from Silas's pitch of 2026-12-28 PT, with the whole design, a roadmap of 35 tasks and the scope limits.
+- The rules engine, all thirty-six cards and five CPU witches are in Kind Robots (silasfelinus/kind_robots#7994, #8002).
+  RULES.md records every rule the brief left open and why it went the way it did.
+- 14,300 automated matches measured against the brief's targets, in BALANCE.md.
