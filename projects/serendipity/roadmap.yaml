@@ -276,8 +276,8 @@ tasks:
 - id: t-068
   milestone: m17
   title: "Actionable notebook: freeform notes become tracked actions"
-  status: ready
-  updated: '2026-12-28T01:08:59.258Z'
+  status: claimed
+  updated: '2026-12-29T09:20:34.799Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -302,6 +302,9 @@ tasks:
     Kind Robots worker/serendipity-t068-voice-5b29d209 at 5b29d2098ebd80195e44ef1e1b7466dc6d8862f8: explicit Add text to notebook button on owned Holodeck voice conversations; server resolves the original signed-in administrator transcript with companion maturity, original client-ID/thread identity, and stable private deduplication. Copies no pictures or assistant messages and forces allowDelegate false; uses existing durable note runner and preserves conversation. Eleven Node notebook tests and mocked voice-source ownership, role, maturity, identity and retry checks passed. No actual database, device, deployment or live voice import tested. Partial scope, return ready after merge for attachment/memory/project linkage and live commissioning.
 
     Kind Robots #7903 merged 939c4a1516499c5b3874fe21ec214e391730a838 at checked head 6493ed0919711339ade7deb8b7f079769e0a13f5. All TypeScript, contract, schema parity and changed-file formatting workflows passed and branch janitor succeeded. Explicit saved voice transcript import on main; no production device or database commissioning. Return ready for reviewed memory, project linkage and attachments.
+  owner: worker
+  claimed_by: serendipity-notebook-my8hx23z
+  claimed_at: '2026-12-29T09:20:34.799Z'
 - id: t-051
   milestone: m17
   title: "Tool registry: Serendipity uses each working service in chat as it becomes ready"
@@ -334,8 +337,8 @@ tasks:
 - id: t-073
   milestone: m17
   title: "Show real work steps for multi-step companion requests"
-  status: review
-  updated: '2026-12-29T04:18:39.046Z'
+  status: ready
+  updated: '2026-12-29T09:20:34.799Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -371,9 +374,8 @@ tasks:
     Owner Dec 28 PT screenshot of ordinary reply to Holodeck build notes claimed unsupported release blockers. Current main already routes that exact wording to scoped folder_files and catches fabricated look claims; candidate Kind Robots caeb564a444101955539ee4826ce42dacf17bdc9 additionally routes named project blocker questions to existing admin-only project_status tool and returns actual synced roadmap statuses prioritized by unresolved state, explicitly not live release verification. Unsupported explicit lookups avoid extra model choice, retain honest no-lookup response, and ordinary chatter/mutations retain existing routing. 18 Node regressions passed plus actual server projectStatus with isolated scoped/unknown/unavailable projection fixture. No real file or service retrieval, permission change, host settings or deployment. Partial, return ready after green merge and retain live acceptance.
 
     Kind Robots #7986 open; latest head d21887b6d0d453307bec197740028243fb8e5864 is formatting-only bot fix, re-read and 18 focused tests rerun green. Actual ordinary Send entry isolated fixture also passed scoped project lookup, clear unsupported lookup, normal chat and original build-notes folder route with zero model chooser calls. Schema parity, contract verifiers, changed-file formatting and GitGuardian green; TypeScript still running when checked. Active main ruleset verified, squash auto-merge enabled and verified. Return ready only after verified green merge; do not claim live commissioning.
-  owner: worker
-  claimed_by: serendipity-grounding-my86ldh7
-  claimed_at: '2026-12-29T04:07:10.433Z'
+
+    Kind Robots #7986 merged f30771657103fc725ac589df13191efb123d76b4 at d21887b6d0d453307bec197740028243fb8e5864; all six applicable checks successful, autofix skipped, branch prune green. Grounded ordinary project-state read on main; 18 focused regressions and isolated Send fixture, no live service or deployment tested. Return ready for parameterized scoped evidence handoff and actual host tests.
 - id: t-069
   milestone: m17
   title: "Connections and permissions: one honest settings page for every service"
