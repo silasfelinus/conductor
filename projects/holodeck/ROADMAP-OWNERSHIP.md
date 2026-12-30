@@ -1,0 +1,15 @@
+# Holodeck roadmap ownership
+
+Use the live roadmap status for scheduling, and this map to find the owner of a request. A game using Holodeck is not automatically a new Holodeck game task. An implementation merge is not a rollout or a physical-headset result.
+
+| Concern | Canonical owner | Holodeck handoff |
+| --- | --- | --- |
+| Shared runtime, rooms, permissions, tablet, spatial input, model/media delivery, and Quest performance | [Holodeck roadmap](roadmap.yaml) | Keep work shared instead of cloning it into each game or world. Live 3D playback is t-163; the approved 3D asset gallery is t-168. They are different features. |
+| Music-reactive world content, cast, performance, the Nuclear Sunset creatures, and Kaiju | [Resonance Worlds](../resonance-worlds/roadmap.yaml) | Holodeck supplies the common runtime, audio player, input and entitled assets. World cast plans, rig wiring, in-scene behavior and physical validation are distinct milestones. |
+| Original rhythm games, song catalogue, training and authored performances | [Kind Band](../kind-band/roadmap.yaml) | The parent roadmap retains shared Hero/flat support and existing named assignments explicitly referenced by Kind Band, including t-130 and t-131. Cancelled transferred tasks in the parent are history, not a second work queue. |
+| Browser arcade games, source controls, scores, and cabinet content | [Kind Arcade](../kr-arcade/roadmap.yaml) | Keep t-045 for the wider shared bridge and t-047 for physical cabinet interaction/coverage. Mounted models, side panels and a focused game launch are not proof of per-game VR control and score parity. |
+| Space Princess campaign, game rules and giant bosses | [Rainbow Bullet Hell: Space Princess](../rainbow-bullet-hell-space-princess/roadmap.yaml), t-070–t-073 | Holodeck t-181 owns the native launch, focused flat mode, comfort/input and return path. Reuse the game-side t-071 vertical slice when its contract is available; no second campaign, save or score implementation. The game-side t-070 audit can inform the bridge before the playable slice exists. |
+| Reusable character authoring, avatars, transformations, and NPCs | [Holodeck Character Foundry](CHARACTER-FOUNDRY.md) and [Population Expansion](POPULATION-EXPANSION.md) | t-176 audits evidence first; t-177 extends existing authoring/storage. t-182–t-185 cover private avatar modules, transformations, Monstrique performers, and animal companions. Exported meshes are not approved catalog entries, animated scene actors, or public assets. |
+| WizBattle, Finders Keepers, Alien Midwife and other standalone experiences | Their named Conductor roadmaps | Keep design, saves and playtest acceptance with the game; put only a genuinely shared bridge, rendering change or input contract here. |
+
+When reconciling a task, retain its stable ID, dependency and genuine remaining acceptance. Close only with exact implementation receipts and record any separate rollout or hardware handoff. Avoid duplicate tasks when a child project already owns the request, and leave private reference photos, asset locations and identifying details out of public project notes.

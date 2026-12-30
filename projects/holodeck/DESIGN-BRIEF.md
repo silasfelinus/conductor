@@ -2,6 +2,8 @@
 
 Owner direction 2026-12-12 PT; master issue [kind_robots#7258](https://github.com/silasfelinus/kind_robots/issues/7258). A finite software project, not a new main game. Goal: a persistent shared immersive space, hosted on Ferngrotto, accessible from multiple VR and non-VR screens, built from Kind Robots locations and characters. Target two Meta Quest 2 headsets, a Meta Quest 3 (owner note 2026-12-18 PT) and a desktop browser in the same room; Quest 2 remains the performance floor. The ultimate experience is verbally directing an LLM to rewrite the shared world in real time.
 
+For project and task ownership, see [Holodeck roadmap ownership](ROADMAP-OWNERSHIP.md).
+
 ## Owner requirements
 - Ferngrotto hosts the persistent authoritative room service; reuse Kind Robots identity, local text generation and chat, not a parallel account or agent system.
 - People can meet, talk and interact together; character-backed chatbot avatars use existing character identity, art and lore.
