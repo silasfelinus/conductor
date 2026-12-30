@@ -1858,8 +1858,8 @@ tasks:
   - id: t-081
     milestone: m3
     title: "Build independent flat procedural avatar editor and preview"
-    status: review
-    updated: '2026-12-30T02:09:23.825Z'
+    status: ready
+    updated: '2026-12-30T02:16:51.737Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1873,9 +1873,8 @@ tasks:
       Holodeck #259 merged 63ad008bf21c6584fcc532058cb0e510fb07284e after all three latest-head checks passed. Partial original scope remains; no deployment.
 
       Holodeck worker/holodeck-t081-reset-fd06 at 331d017d4231653d33f557c4421abef0ef3e9e91 adds explicit scoped browser/account avatar reset confirmation via existing AvatarDraft revisioned reset, hides the reset for sisters, and extends guest browser regression for cancel, confirm and reload. Local Node syntax parsing passed for two TypeScript files and browser test; full CI not yet run. Partial t-081; accessibility/device verification remains; no deployment or production writes.
-    owner: worker
-    claimed_by: character-foundry-t081-20261229-fd06
-    claimed_at: '2026-12-30T02:07:05.150Z'
+
+      Holodeck #516 merged dbc58ca71a5c4b6c5a43e26387c9e0c9bfdf2fc3 at latest head 51775f9d3048f3c131fe03d58d667e67f3251d7e; Holodeck CI client-build and bootstrap-tests completed successfully. New revision-scoped guest/account reset test also passed locally against exact fetched sources; browser cancel/accept/persistence regression is included, broad physical/device accessibility still unverified. Partial original t-081 scope; release claim for remaining acceptance. No deployment.
 
   - id: t-082
     milestone: m4
