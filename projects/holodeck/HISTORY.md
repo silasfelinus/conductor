@@ -1010,3 +1010,13 @@ Holodeck 85f83c79091bb5b50a5e4149db321fea1685f0cc restores the existing authoriz
 
 Holodeck #519 merged as 15f8e7f4 after exact green checks. Real HTTPS browser and disposable service verified a signed-in Family user can recover the assigned room picker, use an authorized ordinary library, and loses access on revoke; guest and adult/admin-only boundaries retained. No real household account, permission or live rollout was verified. Broader policy remains separate.
 <!-- note:end t-186 -->
+
+## t-187 — Keep adult-gated Holodeck media private to the unrestricted owner
+
+<!-- note:begin t-187 -->
+Direct owner clarification 2026-12-29 PT. Prioritize fail-closed room isolation; enabling ordinary guest presentation is separate.
+
+Exact Holodeck a0763a4ff419a4aaaef3ec9bc61183020b3de426 rejects adult room media, requires explicit active admin owner plus prior ACL and consent for direct use. Full synthetic room suite 44/44 and 58 focused catalog checks passed; two optional dependency cases skipped. No host configuration or deployment.
+
+Merged Holodeck #520 at 7df7b21bca6f9aae2bf45784816c59caaaa8cc5b from exact hosted-green head ca7e0354ba10c26ad8ee8845a4d67fa01ba0006f (run 52688193853). Direct adult playback now requires one configured admin owner and stored consent; catalog-driven Watch Together and Soundscape reject adult audio, video and photos even across owner sockets. Ordinary signed-in sharing unchanged. Verified with synthetic catalog, full room, client and provisioner tests. No deployment or host configuration; owner mapping remains a separate required rollout check. Desktop screen sharing not covered.
+<!-- note:end t-187 -->
