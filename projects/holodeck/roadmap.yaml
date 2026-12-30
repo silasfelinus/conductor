@@ -3565,7 +3565,7 @@ tasks:
   - id: t-187
     milestone: m7
     title: "Keep adult-gated Holodeck media private to the unrestricted owner"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3579,13 +3579,14 @@ tasks:
       same owner. Retain ordinary shared paths, destination ACLs and explicit
       private playback for the eligible owner. Test synthetic media and role
       revocation, no actual account or host changes.
-    note: >-
-      Direct owner clarification 2026-12-29 PT. Prioritize fail-closed room
-      isolation; enabling ordinary guest presentation is separate.
+    note: |-
+      Direct owner clarification 2026-12-29 PT. Prioritize fail-closed room isolation; enabling ordinary guest presentation is separate.
+
+      Exact Holodeck a0763a4ff419a4aaaef3ec9bc61183020b3de426 rejects adult room media, requires explicit active admin owner plus prior ACL and consent for direct use. Full synthetic room suite 44/44 and 58 focused catalog checks passed; two optional dependency cases skipped. No host configuration or deployment.
     owner: worker
     claimed_by: holodeck-t187-isolation-4d91
     claimed_at: '2026-12-30T05:14:49Z'
-    updated: '2026-12-30T05:14:49Z'
+    updated: '2026-12-30T05:19:25Z'
 
   - id: t-188
     milestone: m7
