@@ -1020,3 +1020,13 @@ Exact Holodeck a0763a4ff419a4aaaef3ec9bc61183020b3de426 rejects adult room media
 
 Merged Holodeck #520 at 7df7b21bca6f9aae2bf45784816c59caaaa8cc5b from exact hosted-green head ca7e0354ba10c26ad8ee8845a4d67fa01ba0006f (run 52688193853). Direct adult playback now requires one configured admin owner and stored consent; catalog-driven Watch Together and Soundscape reject adult audio, video and photos even across owner sockets. Ordinary signed-in sharing unchanged. Verified with synthetic catalog, full room, client and provisioner tests. No deployment or host configuration; owner mapping remains a separate required rollout check. Desktop screen sharing not covered.
 <!-- note:end t-187 -->
+
+## t-189 — Expose eligible public browsing and local asset interaction to guests
+
+<!-- note:begin t-189 -->
+Direct owner clarification 2026-12-29 PT. No automatic publication or private-to-public asset changes; preserve existing asset and rights gates.
+
+Exact Holodeck fc221f34f2f2b7c51424c843759886d5f4994019 verifies explicit public non-adult rights plus exact model SHA before bounded static self-contained GLB delivery. Guest local rotate and close preserve existing Effects, public art/classic and ordinary browse-only rules. Six focused service/manifest/tablet tests, typecheck and actual built desktop/touch Chrome and tablet interactions pass; no production publications or physical headset testing. Dry merge with #521 is clean.
+
+Holodeck #522 merged 9e4a3bd97092a88d9190b7b60545587f7e3db3db at verified head fc221f34f2f2b7c51424c843759886d5f4994019. Six focused tests, typecheck and built guest desktop/mobile Chromium plus synthetic tablet actions verify exact authorized public GLB, local effects and no writes, with revoked/changed/private/unknown/malformed and regular playback denied. No production model publication or physical Quest test.
+<!-- note:end t-189 -->

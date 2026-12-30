@@ -3615,7 +3615,7 @@ tasks:
   - id: t-189
     milestone: m7
     title: "Expose eligible public browsing and local asset interaction to guests"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3629,14 +3629,13 @@ tasks:
       mutations. Preserve verified Public Art and Classic Shuffle exceptions.
       Test synthetic ordinary, adult, private, unknown and malformed rows,
       local effects and 3D behavior, and mobile/desktop/tablet affordances.
-    note: |-
-      Direct owner clarification 2026-12-29 PT. No automatic publication or private-to-public asset changes; preserve existing asset and rights gates.
+    note: >-
+      Direct owner clarification 2026-12-29 PT.
 
-      Exact Holodeck fc221f34f2f2b7c51424c843759886d5f4994019 verifies explicit public non-adult rights plus exact model SHA before bounded static self-contained GLB delivery. Guest local rotate and close preserve existing Effects, public art/classic and ordinary browse-only rules. Six focused service/manifest/tablet tests, typecheck and actual built desktop/touch Chrome and tablet interactions pass; no production publications or physical headset testing. Dry merge with #521 is clean.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-189
     claimed_by: 20261230T053815Z-holodeck-t189-guest-model-46bf
     claimed_at: '2026-12-30T05:59:06Z'
-    updated: '2026-12-30T06:07:37Z'
+    updated: '2026-12-30T06:43:33Z'
 
   - id: t-190
     milestone: m7
@@ -3661,7 +3660,7 @@ tasks:
   - id: t-191
     milestone: m7
     title: "Add a playable rainbow butterfly robot toy"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3671,11 +3670,15 @@ tasks:
       prop discovery and interaction path. Test visible actions and cleanup on
       desktop and emulated XR, and preserve existing prop permissions and budgets.
     note: "Owner requested a rainbow butterfly robot Dec 29 PT. No paid art, host change or deployment."
+    owner: worker
+    claimed_by: 20261230-holodeck-t191-91b7ce
+    claimed_at: '2026-12-30T06:43:05Z'
+    updated: '2026-12-30T06:43:05Z'
 
   - id: t-192
     milestone: m7
     title: "Fly by flapping tracked butterfly wings"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3686,4 +3689,11 @@ tasks:
       a seated or reduced-range option, accessible desktop control, and correct
       restoration on unequip and exit. Test genuine input paths on desktop and
       emulated XR. Keep Flight and Jetpack behavior and tablet controls intact.
-    note: "Owner requested actual arm flaps Dec 29 PT. Emulator proof is separate from physical headset testing."
+    note: |-
+      Owner requested actual arm flaps Dec 29 PT. Emulator proof is separate from physical headset testing.
+
+      Distinct Butterfly Wings wearable, tracked-arm gesture and desktop access; no deployment.
+    owner: worker
+    claimed_by: holodeck-t192-butterfly-wings-4d91
+    claimed_at: '2026-12-30T06:43:05.7832736Z'
+    updated: '2026-12-30T06:43:05.7832736Z'
