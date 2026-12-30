@@ -102,6 +102,18 @@ fixtures; actual authorized library access and headset compatibility require
 verified host evidence. No media files or metadata from personal directories
 belong in Git.
 
+### Household viewing policy (owner clarification, 2026-12-29 PT)
+
+Separate **what an account can browse or start** from **what an authorized host can share in a room**. Do not infer adult content from a movie rating, theme, genre, or the age of a viewer. R-rated movies are permitted as ordinary media unless a source independently places them behind the adult gate. Preserve existing explicit library grants and fail closed on unknown privacy/adult classification rather than silently making old private assets public.
+
+| Viewer | Direct catalog and playback | In-room experience |
+| --- | --- | --- |
+| Guest | May browse media explicitly both non-private and not adult-gated. May interact with eligible 3D assets and effects. No new direct access to private libraries, playback of ordinary ungranted titles, or administrator tools; existing Public Art and Classic Shuffle exceptions stay scoped. | May see and hear ordinary media an authorized host chooses to share while present; this does not grant catalog access, control, durable URLs, or replay rights. |
+| Family or restricted admin | May browse and play ordinary media that account is authorized to access, including R-rated ordinary titles. Adult-gated catalogs and media remain unavailable. | May see and hear ordinary shared media, never an adult video, audio, poster, subtitle, or preview belonging to another user. |
+| Explicitly unrestricted owner-admin | May browse and play adult-gated media in their private view. An admin role alone is not an adult entitlement. | Adult playback is personal only, whether the owner is alone or others are present. Never relay its metadata, audio, video frames, or playable grants to other peers. Ordinary room playback stays available under its usual controls. |
+
+For ordinary room presentation, reuse existing shared playback where possible. A guest presentation grant must be limited to the active share and current participant, expire on leave or revocation, and allow neither private catalog discovery nor replay. For adult content, validate the explicit entitlement at every sensitive server boundary, not just in a toggle. Do not change account roles, library grants, or classifications merely to repair the room chooser. Validate with synthetic ordinary R-rated, adult-gated, private and public media on separate guest/Family/restricted-admin/owner sessions; verify media bytes and shared messages as well as UI visibility.
+
 ### Endless Gallery (owner follow-up, 2026-12-14 PT)
 
 A dedicated room type, not merely a slideshow: walk through a pseudo-endless
