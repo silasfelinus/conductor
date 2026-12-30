@@ -110,3 +110,13 @@ Kind Robots 98aadf5d413187dd299f33cb483435e77270176e draws licensed approximate 
 
 Kind Robots #8037 merged to main as 66c8b6ca74300418fa525ac28e5a71b3ac8b565b after all applicable hosted checks passed. 37 focused tests and synthetic-auth desktop/mobile browser fixtures verified the default licensed historical outlines, distinct 1500 and 1991 map pixels, and no-data messages before 3400 BCE and after 2024 CE. Production rollout and physical devices were not part of this code handoff.
 <!-- note:end t-017 -->
+
+## t-018 — Make Timeline entries art-first and editorial at every orientation
+
+<!-- note:begin t-018 -->
+Owner-directed entry presentation. Make existing art prominent and left-aligned in landscape, art first in portrait, and improve caption typography without rewriting facts or changing dates, credits, sources, map, or entry controls. Verify real phone, tablet and landscape browser views. No new art jobs or rollout.
+
+Exact integrated Kind Robots app passed 39 focused tests and the actual admin route in isolated Chromium at four orientations. Verified big left artwork, portrait first, credited same-entry fallback after 404, no overflow, map flip, save and source affordances. No live edits.
+
+Kind Robots #8038 merged with required hosted checks green. Actual entry passed isolated Chromium at four orientations and 39 focused tests; no direct rollout or replacement of missing originals.
+<!-- note:end t-018 -->
