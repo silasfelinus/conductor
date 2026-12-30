@@ -1313,7 +1313,7 @@ tasks:
 - id: t-073
   milestone: m2
   title: Restore audible Captain Canopy theme playback on mobile
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   acceptance: >-
@@ -1321,8 +1321,11 @@ tasks:
     same-origin mobile-compatible media; synchronize karaoke to actual playback,
     support retry, Stop, replay and scene seeking without a false playing state,
     and test the public guest route on desktop and mobile-sized browsers.
-  note: "Owner reported silent playback from the iPhone in-app Facebook browser. No new music, publication, or host changes."
+  note: |-
+    Owner reported silent playback from the iPhone in-app Facebook browser. No new music, publication, or host changes.
+
+    Rainbow app 4b2b1599 passes the actual production guest Cartoon route on desktop and phone Chromium, including blocked Play and successful retry, scene/timed lyric synchronization, stop, replay and navigation cleanup. The existing original score decodes to a non-silent 25.6-second native MP3, with two-byte 206, HEAD and invalid 416 verified. No physical iPhone/Facebook test or deployment.
   owner: worker
   claimed_by: 20261230-rb-t073-4f2c3a
   claimed_at: '2026-12-30T07:51:46Z'
-  updated: '2026-12-30T07:51:46Z'
+  updated: '2026-12-30T07:57:46Z'
