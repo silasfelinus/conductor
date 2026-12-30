@@ -2278,8 +2278,8 @@ tasks:
   - id: t-109
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
-    status: review
-    updated: '2026-12-30T22:12:15.368Z'
+    status: ready
+    updated: '2026-12-30T22:18:21.196Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -2301,9 +2301,8 @@ tasks:
       PR 256 landed persistent authorized previews, but Silas on Dec 30 reproduced slow ordinary 2D image opening and reopening in a six-photo gallery. Continue baseline client/server latency diagnosis; live-device targets remain open.
 
       Server-only warm-photo path reads cached candidate before the last live grant-bound catalog check, avoiding one redundant share/ACL probe. Six-photo synthetic HTTP A/B with 20 ms identity delay reduces warm preview p50/p95 from 123/126 ms to 62/63 ms and identity reads from four to two. Cold, source change, account switch, expiry, revoke races and cancelled requests exercised. No live-device timing, deployment or full t-109 completion.
-    owner: worker
-    claimed_by: dot-holodeck-photo-warm-dec30-f1
-    claimed_at: '2026-12-30T22:09:30.268Z'
+
+      Warm-photo preview no longer repeats its source probe; a final existing authorization and source-version check remains. Exact green merged, six-photo synthetic A/B reduced warmed preview median from 92 ms to 46 ms with production-style identity coalescing. No production latency or physical headset result; broader task remains open.
 
   - id: t-098
     milestone: m12
