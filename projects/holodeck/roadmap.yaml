@@ -3406,7 +3406,7 @@ tasks:
   - id: t-177
     milestone: m3
     title: "Complete reusable Character Foundry for NPC and player authoring"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3414,6 +3414,10 @@ tasks:
       Extend t-069/t-070/t-081 and existing shared catalog, not a second identity or store. Modular humanoid, animal, robot and creature families; compatible body/head/wardrobe parts, stable IDs, seeded generation, preview, animation, explicit save/export, authorized deployment to scenes and Quest LOD. Separate authored NPC records from account avatars; test ownership, validation and fit. Existing tasks retain their acceptance.
     note: >-
       Direct owner direction 2026-12-29 PT; see POPULATION-EXPANSION.md.
+    owner: worker
+    claimed_by: 20261230T064728Z-holodeck-t177-tablet-maker-71c6
+    claimed_at: '2026-12-30T06:44:03Z'
+    updated: '2026-12-30T06:44:03Z'
 
   - id: t-178
     milestone: m4
@@ -3617,7 +3621,7 @@ tasks:
   - id: t-188
     milestone: m7
     title: "Let co-present guests see and hear ordinary host-shared media"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-187]
@@ -3630,14 +3634,13 @@ tasks:
       permanent asset access or adult content. Verify two participants, late
       join, pause/seek, stale receipt, switching media and shutdown. No live
       grant or setting changes.
-    note: |-
-      Direct owner clarification 2026-12-29 PT. Independent account browse/play is not the same as following a host's ordinary room presentation.
+    note: >-
+      Direct owner clarification 2026-12-29 PT.
 
-      Exact Holodeck e56ad8a26e9919d3854c43606e7777a0d46e20cf: 45 room tests, Chromium touch fixture, client typecheck and build passed. Synthetic only; no live settings or deployment.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-188
     claimed_by: holodeck-t188-guest-media-4d91
     claimed_at: '2026-12-30T05:43:42Z'
-    updated: '2026-12-30T05:57:32.5636290Z'
+    updated: '2026-12-30T06:43:05.7832736Z'
 
   - id: t-189
     milestone: m7
@@ -3667,7 +3670,7 @@ tasks:
   - id: t-190
     milestone: m7
     title: "Add automatic and handheld bubble toys to Holodeck"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3678,11 +3681,14 @@ tasks:
       system; prevent gameplay hits and unbounded network or render effects.
       Verify actual controls, cooldown, release, stop and room-exit cleanup in
       desktop and emulated XR. Preserve prop permissions and input mappings.
-    note: "Owner requested both toys Dec 29 PT. No paid art, host change or deployment."
+    note: |-
+      Owner requested both toys Dec 29 PT. No paid art, host change or deployment.
+
+      Scoped bubble toy pair at Holodeck bc516599b7b95435882883633dd71cc1bd5807ba, using the existing Party shelf and harmless local batched bubbles. Desktop actual tablet playback, place cleanup, focused toy tests and client build passed; emulated Quest reached the placement, auto-stop and deliberate trigger checks, and unattended XR exit is being retested after HMR interrupted the first run. No live or physical Quest test, no deploy.
     owner: worker
     claimed_by: hd-bubble-pair-4e1c
     claimed_at: '2026-12-30T06:42:41Z'
-    updated: '2026-12-30T06:42:41Z'
+    updated: '2026-12-30T06:50:52Z'
 
   - id: t-191
     milestone: m7
