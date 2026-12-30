@@ -1061,7 +1061,7 @@ tasks:
 - id: t-066
   milestone: m2
   title: "Accept human-origin community ideas and reserve official status for a human administrator"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -1078,15 +1078,14 @@ tasks:
     reversible additive storage, actual API authorization and route tests, and
     preserve existing generic forum routes, bot art queues and visibility.
     No production migration or activation.
-  note: >-
-    Owner request: people may propose ideas without signing in, community input
-    can be weighted, but only an administrator makes an idea official. Rainbow
-    UI wiring is separate. Existing bot-owned ForumArtIdea intentionally remains
-    untouched because its ranking drives production queues.
+  note: |-
+    Owner request: people may propose ideas without signing in, community input can be weighted, but only an administrator makes an idea official. Rainbow UI wiring is separate. Existing bot-owned ForumArtIdea intentionally remains untouched because its ranking drives production queues.
+
+    Kind Robots candidate 286baa38c758e417373d1e0ed72f45bf0564de4e on worker/rainbow-butterflies-t066-ideas-a810. Narrow two-board API separates guest quarantine and explicit admin publication from one human vote per idea and independently audited official marking. Film God Mode requires a separate currently disabled scheduled director capability; API does not enqueue. Real loopback HTTP contract with synthetic accounts/store passed, additive schema parity passed, and clean Prisma regeneration showed no drift. Draft and production held: no real identity, database migration, routing, rollout, existing bot queue changes, or scheduled director integration.
   owner: worker
   claimed_by: 2026-12-30T013823Z-rb-community-ideas-a810
   claimed_at: '2026-12-30T01:38:23Z'
-  updated: '2026-12-30T01:38:23Z'
+  updated: '2026-12-30T01:43:03Z'
 
 - id: t-060
   milestone: m2
