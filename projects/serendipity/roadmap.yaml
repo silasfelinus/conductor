@@ -1861,3 +1861,20 @@ tasks:
     FROM GITHUB ISSUE silasfelinus/kind_robots#7733 (https://github.com/silasfelinus/kind_robots/issues/7733), opened by @silasfelinus on 2026-12-21.
 
     Full history: projects/serendipity/HISTORY.md#t-001
+- id: t-077
+  milestone: m10
+  title: Replace the Messages token field with reply length presets
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  acceptance: >-
+    In the existing admin Messages reply row, replace the numeric input with
+    Quick, Standard and Detailed. Standard uses the existing per-origin
+    default; an existing custom cap is displayed and kept until a choice
+    is made. Keep the same reply model, permission and persistence paths.
+    Verify accessible control labels, no write on open, exact patches for
+    selection and failed-save recovery at phone and desktop sizes.
+  note: >-
+    Direct owner follow-up Dec 29 PT: reasonable reply lengths in a dropdown
+    to mirror ordinary conversation; separate from t-065 and t-076.
