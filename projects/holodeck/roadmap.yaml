@@ -29,6 +29,26 @@ notes_from_silas: >-
   Owner note 2026-12-18 PT: a Meta Quest 3 arrives 2026-12-19; support Quest 3 alongside the two Quest 2 headsets. Quest 2 stays the performance floor (72 FPS budget); Quest 3 is an additional supported target for WebXR entry, controllers, comfort and media playback, including mixed Quest 2/Quest 3 sessions. Record physical evidence per device; emulator results do not count as either headset.
   Owner-approved assessment 2026-12-18 PT (Unreal asset import recovery): give the acquired Fab/Unreal vault (264 pack groups) its own milestone m11, separate from AI mesh generation; both feed the same Kind Robots catalog. Turn the vault into a searchable, curated, reusable private library without recreating Unreal in Babylon. Every pack accounted for; not every asset converted. Build on the merged Holodeck tools and docs/unreal-import.md, no new importer or repository. Five lanes (Vault Librarian, Unreal Export, Material & Mesh, Character & Environment, Catalog & Runtime); Librarian and Export start in parallel. See UNREAL-LIBRARY.md and t-087–t-094.
   Owner direction 2026-12-19 PT: Holodeck is Silas's private, noncommercial hobby space, not a planned commercial release. Reuse permitted acquired assets, installed engine examples/templates and compatible open assets before generating replacements; prioritize essential hands/rigs, animations, furnishings, architecture, tools and materials. Default to private intake/staging of lawfully available assets where copying/conversion is permitted; unresolved public-distribution rights alone must not block permitted private use. Record pack-level provenance and asset-level exceptions, private-use permission, public clearance and confirm-or-replace-before-public flags. Unknown private-use or conversion rights remain staged/held pending confirmation; known engine-only or other incompatible rights must not be bypassed. No third-party asset is publicly exposed or redistributed without verified rights and explicit owner approval. Public release audit is conditional on a future release decision, not a private playtest gate. No new purchases, account changes, disclosure of private files or deployment authorized.
+  Owner-directed Kind Universe Playground expansion, 2026-12-29 PT: build one original,
+  private, family-friendly persistent playground, not another game engine or roadmap.
+  Prioritize reusable interaction, shared toys/powers, repeatable Imaginarium discovery,
+  account inventory, functional wearables, living Soundscapes and asymmetric play.
+  Audit baseline: Holodeck main 92f7aa5dfe2da3dd427824a0c8974d8d4903d960, source inspection
+  only. packages/toys/items.ts, hold.ts and apps/client/src/toyBox.ts already implement
+  13 toys, grabbing, throwing, bounded local physics and party effects; toyBox explicitly
+  says peers cannot see them yet. docs/interactions.md documents authorized revisioned
+  static object movement, not dynamic shared toys. packages/superfamous/powers.ts and
+  soundscapePowers.ts already implement powers and selected world-specific locomotion;
+  docs/player-avatar-account.md documents existing Kind Robots account wardrobe bridge.
+  Existing holodeck t-039/t-042/t-068–t-070/t-081/t-158/t-160/t-177/t-179/t-185/t-190–t-193
+  remain authoritative for their original scope. resonance-worlds t-004/t-008/t-011/t-017/
+  t-022/t-024/t-025/t-030/t-031/t-036–t-038/t-042 already cover profiles, sandbox, local
+  encounters, shared visits, performance, party toys, Sunset, cast and power parity.
+  Do not reopen completed tasks or duplicate pending ones; integrate their receipts.
+  Examples beyond the initial task slices (circus, garden, home, zero-G, cooking,
+  impossible museum, more powers, construction toys and AI-created assets) are an
+  optional backlog, not new mandatory rooms or queues. No paid credits, live host
+  settings, deployment, new public exposure or privacy changes authorized.
 milestones:
   - id: m1
     title: "FOUNDATION — private shell and engine proof"
@@ -82,6 +102,10 @@ milestones:
     title: "KIND BAND HEROES — single-player instrument hero games, flat on Play and in VR"
     weight: 10
     status: in-progress
+  - id: m15
+    title: "KIND UNIVERSE PLAYGROUND — shared play, personal toys and living worlds"
+    weight: 12
+    status: not-started
 tasks:
   - id: t-001
     milestone: m1
@@ -3738,3 +3762,196 @@ tasks:
     claimed_by: holodeck-t192-butterfly-wings-4d91
     claimed_at: '2026-12-30T06:43:05.7832736Z'
     updated: '2026-12-30T07:02:23.2072857Z'
+
+  - id: t-194
+    milestone: m15
+    title: "Unify interaction capabilities and bounded shared toy state"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005, t-007, t-008, t-158]
+    acceptance: >-
+      Extend existing scene protocol, toy registry, physics and controller routing,
+      not a parallel engine. Define typed grab, throw, activate, attach, inspect,
+      release and reset capabilities, room allowlists and per-action authority.
+      Preserve private local toys and editor-only durable placement; add opt-in
+      shared ephemeral toy spawn/hold/action/state with ownership, leases, rate
+      limits, finite transforms, bounded lifetimes and late join snapshots.
+      Reuse existing Babylon/WebXR, authorized catalog and room service.
+      Prove two synthetic accounts see the same held/dropped bubble machine and
+      butterfly release/recall; reject guest writes, cross-room IDs, replay,
+      competing grabs and malformed values. Cover disconnect, transition,
+      revocation, tablet priority, touch, desktop and emulated XR; no remote
+      forced movement or competitive-game rule changes.
+    note: >-
+      First priority. Existing toys are local-only (toyBox.ts); existing shared
+      object moves are revisioned proxy placement (docs/interactions.md).
+
+  - id: t-195
+    milestone: m15
+    title: "Make powers and toys composable across compatible recreational rooms"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-194, t-160]
+    acceptance: >-
+      Extend existing Superfamous and toy registries with a capability/compatibility
+      matrix for room, input hand, target, effects, locomotion and comfort.
+      Build a focused cross-world slice: distance pull and rotation of permitted
+      toy objects, scale manipulation of a toy with collision bounds, and a
+      localized low-gravity toy field that never forces another user's movement.
+      Demonstrate at least three meaningful combinations using existing objects,
+      e.g. low gravity plus bubbles, pull plus construction blocks, rainbow
+      brush plus sound. Preserve existing musical bubble/poi interactions;
+      test room transitions, incompatible game modes, occupied hand, tablet
+      input, seated/one-hand fallback, cleanup and shared state caps.
+    note: >-
+      Do not redo t-190/t-191/t-192 or resonance-worlds/t-038; consume the
+      existing bubble, robot, flight and Soundscape locomotion implementations.
+
+  - id: t-196
+    milestone: m15
+    title: "Persist personal toy inventory, favorites and safe saved placements"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-194]
+    acceptance: >-
+      Reuse Kind Robots account identity and authorized stable asset IDs;
+      negotiate a versioned account save contract (Kind Robots owns preferences,
+      Holodeck room service owns room placement). No new identity or catalog.
+      Equip, stow, favorite and recall toys with tablet/belt shortcuts; preserve
+      eligible favorites and selected loadout across devices and rooms.
+      Owners/editors may save deliberate room arrangements using existing
+      revisioned scene state, undo/reset and scoped reset confirmation.
+      Validate CAS conflict, restart/rejoin, guest session-only behavior, logout,
+      revoked assets, mismatched schema version and private inventory isolation.
+      No automatic saving of temporary effects or private media grant URLs.
+    note: >-
+      Existing toyBox stores side and projectile limit locally; shared scene
+      move and wardrobe account receipts are not a portable toy inventory.
+
+  - id: t-197
+    milestone: m15
+    title: "Open The Imaginarium as a playful tutorial and reusable toy workshop"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-195, t-196]
+    acceptance: >-
+      Add one original, walkable, illustrated destination in existing Places
+      and hub, using the shared registries rather than room-specific copies.
+      Include accessible grab/throw/recall stations, party/music corner,
+      construction blocks with a domino or marble-run demonstration,
+      a safe power-combination station, and a companion toy perch.
+      Provide optional three-step physical discovery tutorial, reset, clear
+      interaction cues, comfortable seating and non-VR point/click controls.
+      Use original procedural or already authorized curated assets, no paid
+      generation. A scripted ten-minute visit must show discover, touch,
+      change, create and surprise without tablet or required quests after
+      entry; verify all imported interactables and destinations actually work.
+    note: >-
+      Flagship reference environment for subsequent toys, not a second
+      application or clone of a named commercial VR experience.
+
+  - id: t-198
+    milestone: m15
+    title: "Bind functional wearables to saved wardrobe transformations"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-195, t-196, t-068, t-069, t-192]
+    acceptance: >-
+      Integrate the existing avatar/account, equipment bindings, Character
+      Foundry and tracked butterfly wing work. Define validated wearable
+      attachments, functional ability grant and removal, mutually exclusive
+      locomotion slots, preview/mirror and saved outfit plus power presets.
+      Demonstrate butterfly wings as an existing power attachment and two
+      distinct original wearables, e.g. musical gloves and a miniature robot
+      backpack. No forced avatar identity changes or duplicate wardrobe.
+      Verify switching, cancel/save, peer appearance, private asset access,
+      controller and seated alternatives, tracking loss, and clean restoration
+      across rooms. Do not duplicate t-070/t-177/t-179 transformation/creator
+      scope; coordinate those implementations and preserve canonical IDs.
+    note: >-
+      Functional attachment and ability lifecycle are the gap, not another
+      character editor or standalone wing implementation.
+
+  - id: t-199
+    milestone: m15
+    title: "Bring shared playful interactions into the existing Soundscapes"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-195, t-197]
+    acceptance: >-
+      Consume existing resonance-worlds/t-004, t-008, t-024, t-025, t-030,
+      t-031, t-036 through t-038 and t-042; verify their live status before
+      integrating and leave their original scope in that project. Add new
+      shared physical affordances only: underwater creature conducting or
+      musical coral, collaborative glen planting, Neon concert direction,
+      and Sunset beach toy play. One distinct playable action per world,
+      visible to two participants when explicitly shared. Offer optional
+      serenity, playground, performance and discovery presets by extending
+      existing effect profiles; preserve reduced flashing and audio controls,
+      no compulsory quests. Actions remain delightful with no song playing.
+      Tests cover device-local comfort, shared consent, late join, no media
+      grant leakage, power compatibility and teardown. Unfinished individual
+      Soundscape tasks are not counted as delivered by this integration.
+    note: >-
+      Faerie hands and toys already respond locally; shared visits synchronize
+      a song/world/event, not all physical toy actions. Do not rebuild the
+      Resonance Engine, music player, DJ cast or existing world-specific effects.
+
+  - id: t-200
+    milestone: m15
+    title: "Deliver asymmetric family multiplayer and reusable optional activities"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-194, t-197]
+    acceptance: >-
+      Build permission-scoped participant roles atop existing presence and
+      room authority: XR player, touch/desktop director and ordinary flat
+      participant. Prove two cooperative activities, e.g. a flat director
+      adjusts approved concert effects while XR players perform, and a flat
+      builder lays out a small toy obstacle challenge that XR players try.
+      Add explicit invite, role revoke, disconnect, reset, spectator and
+      local opt-out; never allow arbitrary scene commands, admin elevation,
+      remote forced motion, private media queue access or source-game rule
+      changes. Verify desktop, mobile/touch and emulated XR mixed sessions,
+      simultaneous input, stale role receipts and recovery. Reuse existing
+      authorized media, game and room systems, not another social platform.
+    note: >-
+      Presence and shared room editing exist; distinct collaborative player
+      roles and activities are the new slice.
+
+  - id: t-201
+    milestone: m15
+    title: "Measure Playground performance, comfort and private playtest readiness"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-197, t-198, t-199, t-200]
+    acceptance: >-
+      Extend existing worldSpeedTest and manual Holodeck Browser Regression,
+      not additional CI jobs. On an actual Quest 2 maintain 72 FPS target
+      (13.89 ms frame budget; p95 app frame time within budget) and on actual
+      Quest 3 at least 72 FPS, with 90 FPS optional only when measured.
+      Record per-device build SHA, render mode, refresh, frame percentiles,
+      missed frames, draw calls, live meshes, particles, physics bodies,
+      memory and network rate. Start with existing 12 loose toy and 24 default
+      projectile bounds; explicitly cap shared replicas, transient particles
+      and simulation/update rates; lower detail first, never remove consent
+      or safety checks. Run ten-minute mixed Quest 2/Quest 3/desktop session
+      with music, four shared toys, power combination and costume, then
+      repeated spawn/reset/room transitions; no unbounded growth, stale
+      state, stuck hands or recurrent media interruption. Verify seated,
+      one-hand, reduced motion, no more than three flashes per second,
+      independent volume and no forced movement. Capture desktop and
+      emulated XR results separately; physical device receipts are required
+      to assert headset readiness. No deployment or live setting changes.
+    note: >-
+      Proposed measurable expansion budget based on the existing Quest 2
+      72 FPS floor, not a claim that current runtime meets it. Keep existing
+      holodeck/t-023 and resonance-worlds/t-025 benchmark scope intact.
