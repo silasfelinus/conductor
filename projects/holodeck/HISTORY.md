@@ -1060,3 +1060,17 @@ Holodeck head 89092262 passed 15 focused tests, client typecheck and Vite produc
 
 Holodeck #525 merged at 92f7aa5d with all hosted checks green. Production desktop Chrome and simulated Quest 2 verified the actual Party shelf, both bubble toys, robot release/recall, switching toys and cleanup. The final label-only change passed all 28 focused tests including the tablet catalog contract. No deployment or physical headset test.
 <!-- note:end t-191 -->
+
+## t-193 — Carry a private handheld video player in Holodeck
+
+<!-- note:begin t-193 -->
+Direct owner request for grab-and-go video, following the main screen or supplemental. Stationary mirrored screens t-172 and t-174 are evidence for reuse, not proof of a handheld. Mirror-first patch is partial until independent supplemental playback is verified.
+
+Holodeck mirror-first candidate 02be4bdfa31953cdd744ccc6870189dc60aa71f0 adds the eligible local Pocket screen Media action, borrowed existing frame with no player/grant/audio, tracked grip and stow/scope cleanup, flat fallback for stationary stereo. Three tests, client typecheck and fixture syntax pass. Targeted real Chromium remains pending; headset hardware and independent supplemental playback are not done. No host or rollout.
+
+Mirror-first partial merged in Holodeck #527 at d76674bbad69a85207e4279b30b8cbb21ada24d9. Exact head 457ed03e passed hosted bootstrap and client build (52701772980), GitGuardian, and loopback HTTPS browser tests for the unchanged decoder and playback, Quest 2 emulated grip and release, signed-out browse restrictions, and owner-only Mature toggle/stow. Supplemental clip, independent controls, and physical headset playtest remain. No deployment, paid media, or host changes.
+
+Holodeck candidate 6f260d3ce8206f88a5c19baf0fde2d0be2a68660 adds private supplemental Pocket playback to merged mirror #527. Explicit clip selection uses the current signed-in, room-scoped media catalog. One separate muted playback grant closes on stop, stow, release or authorization loss; main playback is unchanged. Typecheck and production build passed. Loopback Chromium verified independent playback and revocation in the first fixture; exact video-only picker and owner-only Mature revocation rerun are underway. No production or physical headset work.
+
+Mirror and supplemental Pocket screen are merged in Holodeck #527 and #528. Supplemental merge ee64920eabced8a5f36cab7de46c552682427cee, exact ab9b999e hosted bootstrap/build and GitGuardian green. Real isolated Chromium verified one separate muted grant and decoder, pause/resume/stop, unaffected main playback, grant revocation, no signed-out private catalog or Pocket, and owner-only Mature stow/revoke on disable. The same handheld renderer and grip/release paths passed in the Quest 2 emulator; no physical Quest, rollout, spend or host changes.
+<!-- note:end t-193 -->
