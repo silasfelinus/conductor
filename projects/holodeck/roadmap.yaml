@@ -3419,10 +3419,12 @@ tasks:
       Direct owner direction 2026-12-29 PT; see POPULATION-EXPANSION.md.
 
       Exact Holodeck f68f0bb9ad2f4611c71e00337d76f815b6c0bcc4 adds Character Maker as a main tablet tab opening the existing own-avatar draft with a visible preview. Preserves sister drafts, Settings/Looks and revisioned account and browser-only storage. 26 focused tests and actual built desktop and 390x844 touch Chrome verify visible preview and guest save/reload; actual IWER Quest 2 left-stick and trigger opens maker. No physical headset, schema, permission, host or deployment change. Partial t-177 only; broader Foundry work remains.
+
+      Holodeck #524 repaired exact head a5c9c9d81ff74af4cd588221964e447d2a3984d7 supersedes f68f0bb9. Hosted bootstrap run 52698435122 showed two stale position assumptions (Sky and six-tab order); both contracts now prove the new order and preserved Settings hit, gap and controls. Existing invalid-pointer Y rejection is preserved and tested. Exact affected 27 tests pass serially; wider focused serial run 52 pass. Prior built desktop/touch and IWER Quest 2 verification applies to unchanged valid-input flow. Waiting exact hosted checks. Partial Foundry scope remains, no deploy.
     owner: worker
     claimed_by: 20261230T064728Z-holodeck-t177-tablet-maker-71c6
     claimed_at: '2026-12-30T06:44:03Z'
-    updated: '2026-12-30T06:53:18Z'
+    updated: '2026-12-30T07:02:24Z'
 
   - id: t-178
     milestone: m4
@@ -3697,7 +3699,7 @@ tasks:
   - id: t-191
     milestone: m7
     title: "Add a playable rainbow butterfly robot toy"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3706,16 +3708,19 @@ tasks:
       interaction such as perch and hover or release and recall. Use the existing
       prop discovery and interaction path. Test visible actions and cleanup on
       desktop and emulated XR, and preserve existing prop permissions and budgets.
-    note: "Owner requested a rainbow butterfly robot Dec 29 PT. No paid art, host change or deployment."
+    note: |-
+      Owner requested a rainbow butterfly robot Dec 29 PT. No paid art, host change or deployment.
+
+      Holodeck head 89092262 passed 15 focused tests, client typecheck and Vite production build. Production desktop Chrome and simulated Quest 2 verified Assets / Party equip, release, held press without repeating, recall and put away. Physical headset and live deployment not tested.
     owner: worker
     claimed_by: 20261230-holodeck-t191-91b7ce
     claimed_at: '2026-12-30T06:43:05Z'
-    updated: '2026-12-30T06:43:05Z'
+    updated: '2026-12-30T06:56:27Z'
 
   - id: t-192
     milestone: m7
     title: "Fly by flapping tracked butterfly wings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3730,7 +3735,9 @@ tasks:
       Owner requested actual arm flaps Dec 29 PT. Emulator proof is separate from physical headset testing.
 
       Distinct Butterfly Wings wearable, tracked-arm gesture and desktop access; no deployment.
+
+      Candidate c0b5e5ab3f8d97d5f4e2961e93e5bb705f4eee64. Built desktop Sunset Tablet equip, real Space and native Flap button lift, land and unequip passed; 14 focused checks, client typecheck and build passed. Emulated headset smoke in progress; draft, not ready to merge until XR evidence.
     owner: worker
     claimed_by: holodeck-t192-butterfly-wings-4d91
     claimed_at: '2026-12-30T06:43:05.7832736Z'
-    updated: '2026-12-30T06:43:05.7832736Z'
+    updated: '2026-12-30T07:02:23.2072857Z'
