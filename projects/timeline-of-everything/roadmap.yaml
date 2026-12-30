@@ -38,6 +38,10 @@ milestones:
     title: "PLAYBACK AND QA: deterministic tour and private handoff"
     weight: 15
     status: done
+  - id: m6
+    title: "PLAYTEST: map and event readability follow-ups"
+    weight: 0
+    status: in-progress
 tasks:
   - id: t-001
     milestone: m1
@@ -333,3 +337,21 @@ tasks:
     note: >-
       4,547 events read, 796 corrected (kind_robots#8032). A third reading of 120 random events puts what is left at
       about 3 wrong details in 100. Method and figures in research/corpus-audit.md.
+
+  - id: t-017
+    milestone: m6
+    title: Show time-appropriate historical polity borders by default
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      The map shows neutral approximate historical outlines for the selected date by
+      default, using exact licensed geodata and documented uncertainty. Source intervals
+      and gaps are respected; prehistory and unsourced modern years do not borrow
+      modern outlines. Label known coverage and attribution; separate event narrative
+      sources and avoid endorsing claims. Verify desktop/mobile date changes and fallback.
+    note: >-
+      Direct owner report 2026-12-30: expected national boundaries by default once
+      viewing human history. Independent of stand-alone event visual work.
