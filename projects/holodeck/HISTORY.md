@@ -1030,3 +1030,13 @@ Exact Holodeck fc221f34f2f2b7c51424c843759886d5f4994019 verifies explicit public
 
 Holodeck #522 merged 9e4a3bd97092a88d9190b7b60545587f7e3db3db at verified head fc221f34f2f2b7c51424c843759886d5f4994019. Six focused tests, typecheck and built guest desktop/mobile Chromium plus synthetic tablet actions verify exact authorized public GLB, local effects and no writes, with revoked/changed/private/unknown/malformed and regular playback denied. No production model publication or physical Quest test.
 <!-- note:end t-189 -->
+
+## t-188 — Let co-present guests see and hear ordinary host-shared media
+
+<!-- note:begin t-188 -->
+Direct owner clarification 2026-12-29 PT. Independent account browse/play is not the same as following a host's ordinary room presentation.
+
+Exact Holodeck e56ad8a26e9919d3854c43606e7777a0d46e20cf: 45 room tests, Chromium touch fixture, client typecheck and build passed. Synthetic only; no live settings or deployment.
+
+Reviewed exact head e56ad8a26e9919d3854c43606e7777a0d46e20cf, merged f7c01072d1e5736c52c030bbddfc1a89cd7282f0. 45 room tests, Chromium touch fixture, client typecheck/build and hosted checks; no deploy.
+<!-- note:end t-188 -->
