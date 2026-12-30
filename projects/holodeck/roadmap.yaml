@@ -1858,8 +1858,8 @@ tasks:
   - id: t-081
     milestone: m3
     title: "Build independent flat procedural avatar editor and preview"
-    status: claimed
-    updated: '2026-12-30T02:07:05.150Z'
+    status: review
+    updated: '2026-12-30T02:09:23.825Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1871,6 +1871,8 @@ tasks:
       Holodeck worker/holodeck-t081-geometry-preview-91284a at 3bc6433502eabc9eea4750e2ca710a67127631d1 replaces the main flat portrait with a rotatable full-body projection of the same costume mesh and palette (no new renderer, rig, storage or fields). Four geometry tests passed, browser rotate and hat preview regression added. Partial t-081: explicit reset confirmation and full browser accessibility acceptance remain; no deployment.
 
       Holodeck #259 merged 63ad008bf21c6584fcc532058cb0e510fb07284e after all three latest-head checks passed. Partial original scope remains; no deployment.
+
+      Holodeck worker/holodeck-t081-reset-fd06 at 331d017d4231653d33f557c4421abef0ef3e9e91 adds explicit scoped browser/account avatar reset confirmation via existing AvatarDraft revisioned reset, hides the reset for sisters, and extends guest browser regression for cancel, confirm and reload. Local Node syntax parsing passed for two TypeScript files and browser test; full CI not yet run. Partial t-081; accessibility/device verification remains; no deployment or production writes.
     owner: worker
     claimed_by: character-foundry-t081-20261229-fd06
     claimed_at: '2026-12-30T02:07:05.150Z'
