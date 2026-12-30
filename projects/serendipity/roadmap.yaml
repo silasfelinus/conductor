@@ -906,6 +906,26 @@ tasks:
     First cache-only slice Kind Robots worker/serendipity-t063-cached-news-a0c9 at 92ce70eb98d97947afc88ec0a7f46089adda72a0. Search news sources is manual, read-only, limited to articles already cached through the existing approved newsfeed, with timestamp and safe outlet link. No new outbound URL or tool authority. Synthetic cache, freshness, injection-as-text and bad-link tests passed. General web search still needs an approved provider; do not close t-063 as done on this PR.
 
     Kind Robots #7752 merged at 8318f271ad7b07f8724d2b75d5b9d53ae26367b9 after all exact-head checks passed. Explicit cached news only; actual H3 route with synthetic auth/cache, Vue/Pinia Chromium fixture at 390/768/1440, and mock RSS safety checks passed. No new egress/provider or deployment verification. Existing Unraid Node cache can be cold; return to ready for owner's approved general public web provider decision and further host/phone acceptance. No credentials or spend authorized by this slice.
+- id: t-078
+  milestone: m17
+  title: Attach images and files privately in Serendipity Messages
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  acceptance: >-
+    Add a prominent mobile and desktop Messages Attach control with pending
+    preview and remove, send with optional text, and owner-only durable read
+    after reopen. Reuse the private normalized ChatMessagePicture route and
+    unchanged local-only vision gates. Support bounded non-executable document
+    file types only after a narrow storage and access contract is reviewed;
+    prepare any needed schema separately for explicit approval before applying
+    it. Verify authorization, MIME and size, deletion, malformed inputs, and
+    account/thread isolation. Unsupported model input must be stated, not
+    silently sent elsewhere. Do not close t-070/t-071, upload real user files
+    in tests, start live jobs or change production settings.
+  note: "Direct owner request Dec 29 PT. The independent image slice can land before generic files."
+
 - id: t-070
   milestone: m17
   title: "Image understanding: screenshots, errors, artwork and asset thumbnails"
