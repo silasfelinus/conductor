@@ -1250,3 +1250,22 @@ tasks:
   claimed_by: 20261230-rb-t069-fbcd28
   claimed_at: '2026-12-30T05:20:27Z'
   updated: '2026-12-30T05:21:35Z'
+
+- id: t-071
+  milestone: m2
+  title: Open direct Malaria pitch links without skipping staged discovery
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  acceptance: >-
+    Opening an ordinary Malaria pitch URL reveals that pitch to any visitor, including
+    signed-out and crawler requests. The root gallery continues showing account-based
+    stages and real visits; opening a direct URL neither records unvisited prerequisites
+    nor changes guest progress. Signed-out and unknown slug behavior remains truthfully
+    bounded. Earned Club invitees or members may share a short-lived read-only link
+    after existing checks; the link cannot grant the clue, eligibility, membership or
+    badge and does not expose an identity. Keep disabled Club behavior and no rollout.
+  note: >-
+    Direct owner clarification. Reuse existing stage rosters and Club eligibility;
+    preview art and public share controls are tracked separately in t-070.
