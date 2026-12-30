@@ -3513,6 +3513,21 @@ tasks:
       characters. Stage lineup and era variants are lore-aware, not automatic
       duplicate Meshy generations.
 
+  - id: t-186
+    milestone: m7
+    title: "Restore the signed-in family media access path"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Test the real Holodeck sign-in and Media Room with a synthetic family account.
+      Distinguish sign-in failure, no room membership, and a joined room with
+      account-authorized media. Never silently call a valid family session a guest.
+      Make the existing room and library sharing path actionable; restore playback
+      only where current room and library authorization already grant it. Preserve
+      unassigned-room, guest, account revocation, mature, and admin-only boundaries.
+      No live account changes or deployment.
   - id: t-185
     milestone: m4
     title: "Household pets: four feline and one reptile companion models"
