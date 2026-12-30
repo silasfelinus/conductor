@@ -191,10 +191,12 @@ def test_emperor_of_dust_back_in_playtest_after_remaining_art():
     assert overrides["emperor-of-dust"]["priority"] == "normal"
 
 
-def test_rainbow_space_princess_graduated_to_playtest_normal():
+def test_rainbow_space_princess_reopened_for_guided_vr_at_normal_priority():
     """Silas 2026-10-21 put Rainbow Space Princess in the creative focus tier; in the 2026-11-28 PT
     session he directed finishing its roadmap for human playtests. The finite roadmap is verified
-    complete (projects/rainbow-bullet-hell-space-princess/READINESS-DOSSIER-2026-11-28.md)."""
+    complete (projects/rainbow-bullet-hell-space-princess/READINESS-DOSSIER-2026-11-28.md).
+    On 2026-12-29 PT Silas explicitly reopened development for the on-rails VR/flat revival;
+    the prior 2D handoff is retained and priority remains normal."""
     priority = yaml.safe_load(PRIORITY.read_text(encoding="utf-8")) or {}
     order = priority.get("order") or []
     assert order.count("rainbow-bullet-hell-space-princess") == 1
@@ -202,7 +204,7 @@ def test_rainbow_space_princess_graduated_to_playtest_normal():
 
     raw = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8")) or {}
     overrides = {item["slug"]: item for item in raw.get("overrides", [])}
-    assert overrides["rainbow-bullet-hell-space-princess"]["status"] == "playtest"
+    assert overrides["rainbow-bullet-hell-space-princess"]["status"] == "active"
     assert overrides["rainbow-bullet-hell-space-princess"]["priority"] == "normal"
 
 
@@ -246,13 +248,15 @@ def test_creative_focus_projects_all_graduated_to_playtest():
     overrides = {row["slug"]: row for row in raw.get("overrides", [])}
     for slug in (
         "emperor-of-dust",
-        "rainbow-bullet-hell-space-princess",
         "save-the-plumber",
         "zuzu-gamebook",
         "zuzu-shifting-lands",
     ):
         assert overrides[slug]["status"] == "playtest", slug
         assert overrides[slug]["priority"] == "normal", slug
+    # 2026-12-29 PT: explicit owner reopening is normal-priority, not creative-focus elevation.
+    assert overrides["rainbow-bullet-hell-space-princess"]["status"] == "active"
+    assert overrides["rainbow-bullet-hell-space-princess"]["priority"] == "normal"
     # 2026-12-10 PT: owner-directed reconciliation reopened the outstanding original scope;
     # the same day the verified t-048 finish-line audit handed it back to playtest.
     assert overrides["shifting-desks"]["status"] == "playtest"
