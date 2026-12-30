@@ -909,7 +909,7 @@ tasks:
 - id: t-078
   milestone: m17
   title: Attach images and files privately in Serendipity Messages
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -924,11 +924,14 @@ tasks:
     account/thread isolation. Unsupported model input must be stated, not
     silently sent elsewhere. Do not close t-070/t-071, upload real user files
     in tests, start live jobs or change production settings.
-  note: "Direct owner request Dec 29 PT. The independent image slice can land before generic files."
+  note: |-
+    Direct owner request Dec 29 PT. The independent image slice can land before generic files.
+
+    Partial: Kind Robots worker/serendipity-t078-message-pictures-88e8 exact 49f15ac8e43adba479f3e9f7505a8104a7182ede adds local picture picker, preview/remove and optional caption, then reuses the private ChatMessagePicture with the existing Admin and ready local vision model gates. Real Messages at 390px and 1440px passed picker, preview/removal, MIME and size feedback, attachment-only/caption sends, page reopen and account switch. Actual HTTP route fixtures with synthetic data and real sharp verified authentication/thread ownership, Admin and maturity gates, malformed payload, no model, successful owner-only read; streaming body HTTP tests passed. Generic files still need a separate reviewed storage/schema plan; do not close t-078 after this PR. No host or production changes.
   owner: worker
   claimed_by: 2026-12-30T074324455Z-serendipity-t078-pictures
   claimed_at: '2026-12-30T07:43:24.455Z'
-  updated: '2026-12-30T07:43:24.455Z'
+  updated: '2026-12-30T07:44:20.721Z'
 
 - id: t-070
   milestone: m17
