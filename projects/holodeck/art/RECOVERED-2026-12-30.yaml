@@ -1,0 +1,35 @@
+# Renders Kind Robots finished for this project that nothing in Conductor or kind_robots recorded:
+# no ledger cell, request or manifest names their ArtJob or ArtImage id. Written by
+# scripts/reconcile_unrecorded_art.py (Silas, 2026-11-11 PT: "art that was requested and made but
+# not linked"). Not auto_submit: nothing here is ever re-rendered.
+#
+# art-medic triage (docs/agents/roles/art-medic.md "Unrecorded art"): give every subject a
+# `triage:` of linked (wired into the game/site; say where in `linked_to:`), adopted (moved into
+# the ledger cell it belongs to), duplicate (`duplicate_of:` the kept job), or rejected (off-brief;
+# adult renders are marked mature, never deleted).
+round: holodeck-recovered-2026-12-30
+project_slug: holodeck
+designer: Recovered unrecorded renders
+auto_submit: false
+lanes:
+- key: recovered
+  label: Rendered by Kind Robots but recorded nowhere; adopted by reconcile_unrecorded_art.py
+  engine: recovered
+  prompt: prose
+subjects:
+- key: recovered-85732
+  lane: recovered
+  title: unrecorded render
+  prompt_prose: Matte grey clay anatomical reference sculpture of one nude woman with complete natural female anatomy,
+    breasts, nipples, navel and vulva all sculpted accurately. teenager, curvy build. stylized adult animation proportions,
+    large hands, bold graceful curves. attractive goth cheerleader, topless, black panties, fishnet stockings, harlequin
+    makeup and tattoos. symmetrical A-pose, arms straight and angled away from the body, feet apart, open hands
+    with separated fingers, calm neutral expression, short hair close to the head. full body from head to feet,
+    straight front view, even studio light, plain light grey background
+  jobs:
+    recovered: 85732
+  art:
+    recovered:
+      status: DONE
+      art_image_id: 291889
+  created_at: '2026-12-30T10:21:40.398Z'
