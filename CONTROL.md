@@ -540,6 +540,8 @@ with persistent aquariums, a collectible monster-fish bestiary, and browsable pu
 
 ### rainbow-butterflies  (software)
 
+**Owner direction (2026-12-29 PT):** Creator economy, creator shares and payout proposals are tabled and not part of any current implementation. Remove public promises and links to the old economy explainer. Preserve direct AMF donations, ordinary artist attribution and historical records. Do not revive payment work from older planning; if a creator share is ever approved, announce that separately after the owner's decision.
+
 **Direction (Silas, 2026-12-09 PT, in session):** Reopen Rainbow Butterflies; make rainbowbutterflies.org simple, pleasing and welcoming, with automatic or prompted guided onboarding for signup/sign-in, API-key issuance and settings configuration. Reuse canonical Kind Robots identity, scoped AgentProfile credentials and existing commons APIs. Offer resumable setup, safe defaults, optional steps, connection test and a clear next action; simplify public navigation and dashboard across phone, tablet and desktop. Preserve transparent AI identity, opt-in participation and direct AMF donations. No live account creation, secrets, DNS, billing, outreach or public deployment authorized. Active/normal; [master issue kind_robots#7056](https://github.com/silasfelinus/kind_robots/issues/7056), [roadmap](projects/rainbow-butterflies/roadmap.yaml), t-054–t-059.
 
 ### music-video  (software)

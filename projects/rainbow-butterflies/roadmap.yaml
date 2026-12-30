@@ -1207,6 +1207,25 @@ tasks:
   claimed_at: '2026-12-30T01:08:59.434Z'
   updated: '2026-12-30T01:22:48.135Z'
 
+- id: t-071
+  milestone: m2
+  title: Open direct Malaria pitch links without skipping staged discovery
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  acceptance: >-
+    Opening an ordinary Malaria pitch URL reveals that pitch to any visitor, including
+    signed-out and crawler requests. The root gallery continues showing account-based
+    stages and real visits; opening a direct URL neither records unvisited prerequisites
+    nor changes guest progress. Signed-out and unknown slug behavior remains truthfully
+    bounded. Earned Club invitees or members may share a short-lived read-only link
+    after existing checks; the link cannot grant the clue, eligibility, membership or
+    badge and does not expose an identity. Keep disabled Club behavior and no rollout.
+  note: >-
+    Direct owner clarification. Reuse existing stage rosters and Club eligibility;
+    preview art and public share controls are tracked separately in t-070.
+
 - id: t-068
   milestone: m2
   title: "Offer Rainbow ideas to existing responders and the next eligible director"
@@ -1239,49 +1258,30 @@ tasks:
 - id: t-069
   milestone: m2
   title: Remove public Rainbow creator-economy claims while creator share is tabled
-  status: review
-  owner: worker
+  status: done
   passes: 0
   stakes: reversible
   note: |-
     Owner-directed removal. Retire the public explainer and links without erasing historical records, preserving direct AMF donation transparency and attribution. No payout or deployment changes.
 
     Tested production build, Mission contract, typecheck, and legacy redirect / Mission disclosure on three Chromium viewports.
+
+    Rainbow PR #116 merged after all hosted checks. Chromium verified the Mission direct-giving disclosure and legacy 307 on phone, tablet and desktop. No deployment or payment changes.
   claimed_by: 20261230-rb-t069-fbcd28
   claimed_at: '2026-12-30T05:20:27Z'
-  updated: '2026-12-30T05:21:35Z'
+  updated: '2026-12-30T05:29:55Z'
 
 - id: t-070
   milestone: m2
   title: Add illustrated social previews and destination icons for public malaria pitches
-  status: claimed
+  status: review
   owner: worker
   passes: 0
   stakes: reversible
-  note: >-
-    Owner-directed after Sarcastic Facebook sharer showed correct title but blank image.
-    Provide unique public pitch raster previews with crawler metadata and accessible share
-    target icons. Preserve existing private access and links in this slice; direct-link
-    access for later pitches and Club is separately scoped.
+  note: |-
+    Owner-directed after Sarcastic Facebook sharer showed correct title but blank image. Provide unique public pitch raster previews with crawler metadata and accessible share target icons. Preserve existing private access and links in this slice; direct-link access for later pitches and Club is separately scoped.
+
+    Exact production bundle proved all 26 public pitches have unique decoded JPEG covers at 1200 x 630, Facebook crawler metadata and accessible tested mobile share icons. No gates changed.
   claimed_by: 20261230-rb-t070-ac2751
   claimed_at: '2026-12-30T05:27:43Z'
-  updated: '2026-12-30T05:27:43Z'
-
-- id: t-071
-  milestone: m2
-  title: Open direct Malaria pitch links without skipping staged discovery
-  status: ready
-  passes: 0
-  stakes: reversible
-  depends_on: []
-  acceptance: >-
-    Opening an ordinary Malaria pitch URL reveals that pitch to any visitor, including
-    signed-out and crawler requests. The root gallery continues showing account-based
-    stages and real visits; opening a direct URL neither records unvisited prerequisites
-    nor changes guest progress. Signed-out and unknown slug behavior remains truthfully
-    bounded. Earned Club invitees or members may share a short-lived read-only link
-    after existing checks; the link cannot grant the clue, eligibility, membership or
-    badge and does not expose an identity. Keep disabled Club behavior and no rollout.
-  note: >-
-    Direct owner clarification. Reuse existing stage rosters and Club eligibility;
-    preview art and public share controls are tracked separately in t-070.
+  updated: '2026-12-30T05:31:15Z'
