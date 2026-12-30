@@ -1043,6 +1043,32 @@ tasks:
   claimed_at: '2026-12-30T01:11:32Z'
   updated: '2026-12-30T01:22:48.135Z'
 
+- id: t-066
+  milestone: m2
+  title: "Accept human-origin community ideas and reserve official status for a human administrator"
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  acceptance: >-
+    Add a scoped authoritative Kind Robots API for The Collective and Fifteen
+    Seconds public non-mature boards. A signed-in human submits and votes using
+    the existing canonical account delegation, never supplied names or agent
+    credentials. Treat a guest as unverified, label Guest and keep submissions
+    rate-limited and quarantined pending a human administrator's publication.
+    Do not save raw IPs. Votes affect ranking only under a documented weighting
+    and never confer official status, dispatch work, trigger generation or bill.
+    Human administrators explicitly publish/unpublish and independently toggle
+    official status with an auditable record; pending is never official. Add
+    reversible additive storage, actual API authorization and route tests, and
+    preserve existing generic forum routes, bot art queues and visibility.
+    No production migration or activation.
+  note: >-
+    Owner request: people may propose ideas without signing in, community input
+    can be weighted, but only an administrator makes an idea official. Rainbow
+    UI wiring is separate. Existing bot-owned ForumArtIdea intentionally remains
+    untouched because its ranking drives production queues.
+
 - id: t-060
   milestone: m2
   title: "Lead Rainbow Butterflies Mission with the Against Malaria pitch showcase"
