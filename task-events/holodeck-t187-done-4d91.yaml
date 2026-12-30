@@ -1,0 +1,12 @@
+version: 1
+project: holodeck
+task: t-187
+operation: done
+owner: worker
+session: holodeck-t187-isolation-4d91
+updated: '2026-12-30T05:42:47Z'
+verify_pr: 'silasfelinus/holodeck#520'
+note: >-
+  Merged Holodeck #520 at 7df7b21bca6f9aae2bf45784816c59caaaa8cc5b from exact hosted-green head ca7e0354ba10c26ad8ee8845a4d67fa01ba0006f (run 52688193853). Direct adult playback now requires one configured admin owner and stored consent; catalog-driven Watch Together and Soundscape reject adult audio, video and photos even across owner sockets. Ordinary signed-in sharing unchanged. Verified with synthetic catalog, full room, client and provisioner tests. No deployment or host configuration; owner mapping remains a separate required rollout check. Desktop screen sharing not covered.
+learning: >-
+  The provisioning check must preserve only an explicitly configured adult owner; using the first shelf ACL entry silently mixes catalog grants with room presentation policy.
