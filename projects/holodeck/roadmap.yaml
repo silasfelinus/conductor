@@ -2957,7 +2957,7 @@ tasks:
   - id: t-161
     milestone: m9
     title: "One universal Holodeck tablet and optional compact header"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -2973,27 +2973,12 @@ tasks:
       but the logical pages and actions must be available in XR and flat clients. Verify
       phone, iPad landscape/portrait, desktop and emulated XR; physical headset evidence
       is separate.
-    note: >-
-      Owner 2026-12-24 PT reports that hiding Tablet leaves Places or Chat & voice visible
-      on the side (build 3451167); tablet is one screen with tabs, same on VR, desktop,
-      mobile, with only screen/tablet and optional header. Existing Holodeck PR #391
-      referenced t-161 before the task was recorded on main. Follow-up head
-      0fc0218d755e7bd3a09f5553cf2b65be322981dd reconciles latest runtime main, makes
-      the entire tablet including sheets stow, restores the previous page on reopen, and
-      adds browser regression coverage. Local typecheck, build and 16 targeted tests
-      passed; bootstrap CI green, browser CI pending. Partial only: remaining native
-      XR parity for desktop-only sheet actions (especially chat and voice) is not delivered.
-      Return ready after merging if those requirements remain; do not close on the layout
-      fix alone. No deployment or physical headset verification.
+    note: |-
+      Owner 2026-12-24 PT reports that hiding Tablet leaves Places or Chat & voice visible on the side (build 3451167); tablet is one screen with tabs, same on VR, desktop, mobile, with only screen/tablet and optional header. Existing Holodeck PR #391 referenced t-161 before the task was recorded on main. Follow-up head 0fc0218d755e7bd3a09f5553cf2b65be322981dd reconciles latest runtime main, makes the entire tablet including sheets stow, restores the previous page on reopen, and adds browser regression coverage. Local typecheck, build and 16 targeted tests passed; bootstrap CI green, browser CI pending. Partial only: remaining native XR parity for desktop-only sheet actions (especially chat and voice) is not delivered. Return ready after merging if those requirements remain; do not close on the layout fix alone. No deployment or physical headset verification.
+      2026-12-25: the page part is in main (holodeck#391, merged 2026-12-24 23:30Z after a full browser and emulated Quest run on eafe8ee): a bar of five, full screen, layout by the window's shape with an override, sign-in as the tablet's first screen, an account icon and More in its corner, and every sheet put away with the tablet. Left for this task: the pages that need typing or a player (Music, Chat & voice, Watch together, All settings) open from More on the page only; a headset has no page of its own for them yet. Not tried on a real iPad, phone or headset.
 
-      2026-12-25: the page part is in main (holodeck#391, merged 2026-12-24 23:30Z after a
-      full browser and emulated Quest run on eafe8ee): a bar of five, full screen, layout by
-      the window's shape with an override, sign-in as the tablet's first screen, an account
-      icon and More in its corner, and every sheet put away with the tablet. Left for this
-      task: the pages that need typing or a player (Music, Chat & voice, Watch together, All
-      settings) open from More on the page only; a headset has no page of its own for them
-      yet. Not tried on a real iPad, phone or headset.
-    updated: '2026-12-30T10:37:33.576Z'
+      Partial regression repair on worker/holodeck-t161-dot-holodeck-shell-mya03wnc, exact 3b0a7f6d9dabe79bed1006190bc1524a21d1b6ee. The newer main contains a literal placeholder HTML and the dormant Scenes helper accesses position on an untyped root. Restore the last complete tablet shell byte for byte, narrow the dormant helper's node type, and do not enable Scenes or touch live hosts. Client typecheck and 4216-module build passed. Actual built desktop 1366x900 and phone-sized 390x844 Chromium boot into the scene with world canvas and tablet, no page errors. Use Ready after merge; existing t-161 parity work is not closed.
+    updated: '2026-12-30T10:39:19.623Z'
     implementation_pr: 'silasfelinus/holodeck#391'
     owner: worker
     claimed_by: dot-holodeck-shell-mya03wnc
@@ -3501,7 +3486,7 @@ tasks:
   - id: t-182
     milestone: m4
     title: "Priority private household avatar pack: four modular Meshy characters"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3514,14 +3499,14 @@ tasks:
       never in Git or public galleries. Reuse existing Character Foundry catalog and account
       permissions; no public personal identifiers, private image URLs or new permissions.
       Prioritize this pack alongside t-176 and before discretionary batch t-178.
-    note: >-
-      Direct owner follow-up 2026-12-29 PT. See PRIVATE-AVATAR-PACK.md for alias-only
-      gameplay scope and conditional cost estimates; actual reference mapping remains private.
-      Paid action and reference upload require explicit approval.
+    note: |-
+      Direct owner follow-up 2026-12-29 PT. See PRIVATE-AVATAR-PACK.md for alias-only gameplay scope and conditional cost estimates; actual reference mapping remains private. Paid action and reference upload require explicit approval.
+
+      Partial Holodeck worker/holodeck-t182-dot-private-dance-mya01v7g exact 878637554e2674ff8572ed4a33a83c6298b77183: opt-in FamilyDance action through existing authorized private ModelViewer in desktop and tablet. 20 focused tests pass, with Chromium fixture testing bearer range reads from one private authoring GLB and select, stop, locomotion and grant loss. Current unrelated main index is a placeholder and Scenes wire has a Node.position type error; fixture reused last intact HTML only for testing. No family bytes committed, no scene enrollment, public exposure, settings, deployment or paid work. Leave broader household scope open.
     owner: worker
     claimed_by: dot-private-dance-mya01v7g
     claimed_at: '2026-12-30T10:35:58.396Z'
-    updated: '2026-12-30T10:35:58.396Z'
+    updated: '2026-12-30T10:38:48.144Z'
 
   - id: t-183
     milestone: m3
