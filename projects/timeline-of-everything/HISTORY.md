@@ -120,3 +120,11 @@ Exact integrated Kind Robots app passed 39 focused tests and the actual admin ro
 
 Kind Robots #8038 merged with required hosted checks green. Actual entry passed isolated Chromium at four orientations and 39 focused tests; no direct rollout or replacement of missing originals.
 <!-- note:end t-018 -->
+
+## t-019 — Restore four missing Timeline event illustrations with archival sources
+
+<!-- note:begin t-019 -->
+Four credited, reviewed archival WebP previews verified on the isolated existing admin Timeline route in Chromium at 390×844, 768×1024 and 1440×900. All 41 focused Atlas tests and formatting passed; no event text, layout, credentials or live changes.
+
+Kind Robots #8041 merged f33959373f67b90c4ebb1980c1f25b772db80587 after four hosted checks succeeded. The four credited, source-linked WebPs were verified on the existing admin route in isolated Chromium at phone, tablet, and desktop sizes. 41 focused tests passed. No live host action or deployment.
+<!-- note:end t-019 -->
