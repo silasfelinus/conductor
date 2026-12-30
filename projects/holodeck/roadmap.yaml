@@ -3559,3 +3559,65 @@ tasks:
       Direct owner direction 2026-12-29 PT; references supplied privately,
       with remaining reference set to be confirmed. Live quote 105 credits for five
       textured and conditionally rigged candidates, not an authorization to spend.
+
+  - id: t-187
+    milestone: m7
+    title: "Keep adult-gated Holodeck media private to the unrestricted owner"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Enforce direct adult catalog, preview, playback and depth access using
+      authenticated active admin, explicit owner entitlement and current opt-in;
+      default closed without all signals. Do not infer adult from R ratings.
+      Reject adult sources before Watch Together video/photo/overlay queue or
+      Soundscape Listen Together announces or grants them, including existing
+      sessions at revalidation, current/next swaps, and multiple peers of the
+      same owner. Retain ordinary shared paths, destination ACLs and explicit
+      private playback for the eligible owner. Test synthetic media and role
+      revocation, no actual account or host changes.
+    note: >-
+      Direct owner clarification 2026-12-29 PT. Prioritize fail-closed room
+      isolation; enabling ordinary guest presentation is separate.
+
+  - id: t-188
+    milestone: m7
+    title: "Let co-present guests see and hear ordinary host-shared media"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-187]
+    acceptance: >-
+      Reuse existing supervised host share for ordinary video/photo/music,
+      including R-rated ordinary media. Allow the actual current invited room
+      guest to receive only the active presentation; bind a short-lived grant
+      to the participant and share, revoke on leave/end/expiry, and expose no
+      direct-play permission, library identifiers, durable URLs, prior queue,
+      permanent asset access or adult content. Verify two participants, late
+      join, pause/seek, stale receipt, switching media and shutdown. No live
+      grant or setting changes.
+    note: >-
+      Direct owner clarification 2026-12-29 PT. Independent account browse/play
+      is not the same as following a host's ordinary room presentation.
+
+  - id: t-189
+    milestone: m7
+    title: "Expose eligible public browsing and local asset interaction to guests"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Audit and use the existing public guest catalog and its intended coverage
+      for explicitly non-private, non-adult media. Never derive public status
+      from a rating, file extension or missing flag, or expose private mount
+      metadata. Permit safe local interaction with eligible public self-contained
+      3D assets and existing effects, without administrator placement,
+      download rights to private assets, direct regular playback or persistent
+      mutations. Preserve verified Public Art and Classic Shuffle exceptions.
+      Test synthetic ordinary, adult, private, unknown and malformed rows,
+      local effects and 3D behavior, and mobile/desktop/tablet affordances.
+    note: >-
+      Direct owner clarification 2026-12-29 PT. No automatic publication or
+      private-to-public asset changes; preserve existing asset and rights gates.
