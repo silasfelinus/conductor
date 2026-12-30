@@ -1002,3 +1002,11 @@ Paired draft candidates: Kind Robots #8001 (5cc1f5dfc814cc35826cd7e45c4e5c329214
 
 Kind Robots #8001 merged and the compatible production catalogue route still returns signed-out 401 with private/no-store. Holodeck #492 merged after browser fixture verified paged placement and protected binary reads were verified separately. This is source closeout, not Holodeck rollout or physical headset verification. Prior completion event was rejected for a differently formatted session ID; this event matches the exact canonical claim.
 <!-- note:end t-168 -->
+
+## t-186 — Restore the signed-in family media access path
+
+<!-- note:begin t-186 -->
+Holodeck 85f83c79091bb5b50a5e4149db321fea1685f0cc restores the existing authorized family room picker/retry from Public Media, separates signed-in no-room and missing-library guidance, and removes stale choices on sign-out. 21 focused tests, 4 room-service cases, typecheck, build and actual HTTPS Chrome pass with Family room/media access, private photo decode, and guest/admin-only/mature/role-revocation denials. No grant, live account or deployment changes.
+
+Holodeck #519 merged as 15f8e7f4 after exact green checks. Real HTTPS browser and disposable service verified a signed-in Family user can recover the assigned room picker, use an authorized ordinary library, and loses access on revoke; guest and adult/admin-only boundaries retained. No real household account, permission or live rollout was verified. Broader policy remains separate.
+<!-- note:end t-186 -->

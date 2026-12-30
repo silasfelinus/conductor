@@ -3516,7 +3516,7 @@ tasks:
   - id: t-186
     milestone: m7
     title: "Restore the signed-in family media access path"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3528,11 +3528,13 @@ tasks:
       only where current room and library authorization already grant it. Preserve
       unassigned-room, guest, account revocation, mature, and admin-only boundaries.
       No live account changes or deployment.
-    owner: worker
     claimed_by: 20261230T050035Z-holodeck-t186-family-244c
     claimed_at: '2026-12-30T05:00:17Z'
-    updated: '2026-12-30T05:08:26Z'
-    note: 'Holodeck 85f83c79091bb5b50a5e4149db321fea1685f0cc restores the existing authorized family room picker/retry from Public Media, separates signed-in no-room and missing-library guidance, and removes stale choices on sign-out. 21 focused tests, 4 room-service cases, typecheck, build and actual HTTPS Chrome pass with Family room/media access, private photo decode, and guest/admin-only/mature/role-revocation denials. No grant, live account or deployment changes.'
+    updated: '2026-12-30T05:14:27.502Z'
+    note: >-
+      Holodeck 85f83c79091bb5b50a5e4149db321fea1685f0cc restores the existing authorized family room picker/retry from Public Media, separates signed-in no-room and missing-library guidance, and removes stale choices on sign-out.
+
+      Full history: projects/holodeck/HISTORY.md#t-186
   - id: t-185
     milestone: m4
     title: "Household pets: four feline and one reptile companion models"
@@ -3563,7 +3565,7 @@ tasks:
   - id: t-187
     milestone: m7
     title: "Keep adult-gated Holodeck media private to the unrestricted owner"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3580,6 +3582,10 @@ tasks:
     note: >-
       Direct owner clarification 2026-12-29 PT. Prioritize fail-closed room
       isolation; enabling ordinary guest presentation is separate.
+    owner: worker
+    claimed_by: holodeck-t187-isolation-4d91
+    claimed_at: '2026-12-30T05:14:49Z'
+    updated: '2026-12-30T05:14:49Z'
 
   - id: t-188
     milestone: m7
