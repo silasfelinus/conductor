@@ -1074,3 +1074,15 @@ Holodeck candidate 6f260d3ce8206f88a5c19baf0fde2d0be2a68660 adds private supplem
 
 Mirror and supplemental Pocket screen are merged in Holodeck #527 and #528. Supplemental merge ee64920eabced8a5f36cab7de46c552682427cee, exact ab9b999e hosted bootstrap/build and GitGuardian green. Real isolated Chromium verified one separate muted grant and decoder, pause/resume/stop, unaffected main playback, grant revocation, no signed-out private catalog or Pocket, and owner-only Mature stow/revoke on disable. The same handheld renderer and grip/release paths passed in the Quest 2 emulator; no physical Quest, rollout, spend or host changes.
 <!-- note:end t-193 -->
+
+## t-192 — Fly by flapping tracked butterfly wings
+
+<!-- note:begin t-192 -->
+Owner requested actual arm flaps Dec 29 PT. Emulator proof is separate from physical headset testing.
+
+Distinct Butterfly Wings wearable, tracked-arm gesture and desktop access; no deployment.
+
+Candidate c0b5e5ab3f8d97d5f4e2961e93e5bb705f4eee64. Built desktop Sunset Tablet equip, real Space and native Flap button lift, land and unequip passed; 14 focused checks, client typecheck and build passed. Emulated headset smoke in progress; draft, not ready to merge until XR evidence.
+
+Merged tracked Butterfly Wings after exact green checks and repeatable desktop and simulated Quest acceptance. Three real-frame XR runs rejected a one-arm gesture and reproduced 0.38 m lift, landing and exit cleanup. The test-only timing fix persisted; no physical headset verification or live rollout.
+<!-- note:end t-192 -->
