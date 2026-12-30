@@ -3123,7 +3123,7 @@ tasks:
   - id: t-163
     milestone: m7
     title: "Watch ordinary photos and movies in live 3D from Ferngrotto"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3166,10 +3166,9 @@ tasks:
       Direct Dec 30 live feedback: preserve the selected flat photo and viewer while 3D prepares, avoid unsolicited gallery help at playback handoff, and test stale/cancel behavior on synthetic authorized photos. No host, authorization, policy, or asset-limit changes.
 
       Holodeck worker/holodeck-t163-photo-continuity-mya2wvk3 at 06021823e7e4939909b77f2fb5a17d204060ddda. A pending still-photo conversion holds the exact current 2D frame and then swaps in place; Busy is retryable; automatic XR help defers while preparing/displaying photo 3D while manual help remains available. Verified local Chromium delayed synthetic grant, same still after former deadline, fresh dwell, Busy retry, next/cancel, restricted next item, GIF and headless synthetic XR help events. Client typecheck/build passed. No physical Quest, real render speed, live validation or deployment.
-    updated: '2026-12-30T22:16:56.151Z'
-    owner: worker
-    claimed_by: dot-holodeck-t163-photo-continuity-mya2wvk3
-    claimed_at: '2026-12-30T22:11:51.150Z'
+
+      Photo depth continuity merged after exact green checks and targeted Chromium A/B. Same flat photo remains during pending, then fresh dwell after in-place SBS; Busy allows immediate retry and automatic help no longer interrupts. Manual help and existing authorization remain. Live 3D timing and physical headset verification still open.
+    updated: '2026-12-30T22:22:51.697Z'
 
   - id: t-165
     milestone: m9
