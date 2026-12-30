@@ -2278,8 +2278,8 @@ tasks:
   - id: t-109
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
-    status: review
-    updated: '2026-12-22T03:50:31Z'
+    status: ready
+    updated: '2026-12-30T22:08:22.733Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -2297,9 +2297,8 @@ tasks:
       Holodeck #256 initial bootstrap passed but browser smoke hit microphone disconnect status, already fixed on main. Merged current main into the worker branch without dropping independent changes. Added bounded next-private-image prewarming, cancellation on click/leave, live authorization and skip known irrelevant-file stats. Latest head c661e53cbd160b046ef915bd21c29945365a1208; 15/15 targeted catalog and photo tests passed locally, real FFmpeg; latest full CI queued. No deployment; deeper incremental crawling and live host measurement remain.
 
       Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the photo did not show. Inferred cause: the 20-30 second photo opens the owner reported the same day; tested on fabe4dc, before #252 and #256. Needs one live photo after the next pull.
-    owner: worker
-    claimed_by: holodeck-t109-photo-20261221-0507-9d3c
-    claimed_at: '2026-12-21T05:07:41.477Z'
+
+      PR 256 landed persistent authorized previews, but Silas on Dec 30 reproduced slow ordinary 2D image opening and reopening in a six-photo gallery. Continue baseline client/server latency diagnosis; live-device targets remain open.
 
   - id: t-098
     milestone: m12
