@@ -3124,7 +3124,7 @@ tasks:
   - id: t-163
     milestone: m7
     title: "Watch ordinary photos and movies in live 3D from Ferngrotto"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3165,7 +3165,9 @@ tasks:
       Release stale launcher review: the exact 7a49d515 head merged in Holodeck #494 (e443ebc8); related viewer entrypoints #497 and #499 also merged. Remains partial: Silas reported slow normal stills, a pending live-depth interruption and a tutorial reappearing in a six-photo gallery on Dec 30. Continuity and follow-up validation are not done.
 
       Direct Dec 30 live feedback: preserve the selected flat photo and viewer while 3D prepares, avoid unsolicited gallery help at playback handoff, and test stale/cancel behavior on synthetic authorized photos. No host, authorization, policy, or asset-limit changes.
-    updated: '2026-12-30T22:11:51.150Z'
+
+      Holodeck worker/holodeck-t163-photo-continuity-mya2wvk3 at 06021823e7e4939909b77f2fb5a17d204060ddda. A pending still-photo conversion holds the exact current 2D frame and then swaps in place; Busy is retryable; automatic XR help defers while preparing/displaying photo 3D while manual help remains available. Verified local Chromium delayed synthetic grant, same still after former deadline, fresh dwell, Busy retry, next/cancel, restricted next item, GIF and headless synthetic XR help events. Client typecheck/build passed. No physical Quest, real render speed, live validation or deployment.
+    updated: '2026-12-30T22:16:56.151Z'
     owner: worker
     claimed_by: dot-holodeck-t163-photo-continuity-mya2wvk3
     claimed_at: '2026-12-30T22:11:51.150Z'
