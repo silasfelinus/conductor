@@ -1040,3 +1040,13 @@ Exact Holodeck e56ad8a26e9919d3854c43606e7777a0d46e20cf: 45 room tests, Chromium
 
 Reviewed exact head e56ad8a26e9919d3854c43606e7777a0d46e20cf, merged f7c01072d1e5736c52c030bbddfc1a89cd7282f0. 45 room tests, Chromium touch fixture, client typecheck/build and hosted checks; no deploy.
 <!-- note:end t-188 -->
+
+## t-190 — Add automatic and handheld bubble toys to Holodeck
+
+<!-- note:begin t-190 -->
+Owner requested both toys Dec 29 PT. No paid art, host change or deployment.
+
+Scoped bubble toy pair at Holodeck bc516599b7b95435882883633dd71cc1bd5807ba, using the existing Party shelf and harmless local batched bubbles. Desktop actual tablet playback, place cleanup, focused toy tests and client build passed; emulated Quest reached the placement, auto-stop and deliberate trigger checks, and unattended XR exit is being retested after HMR interrupted the first run. No live or physical Quest test, no deploy.
+
+Holodeck #523 merged as 57505742806d76c4902a59356c187944cedd19f7 after all hosted checks. Exact tested head bc516599b7b95435882883633dd71cc1bd5807ba passed 29 focused/existing toy tests, client build, and the built-preview desktop and emulated Quest 2 entrypoint checks. The placed machine starts, stops and restarts; the handheld toy requires a fresh deliberate trigger. Put away, drop and Place/XR exits were exercised. No production deployment or physical headset testing.
+<!-- note:end t-190 -->
