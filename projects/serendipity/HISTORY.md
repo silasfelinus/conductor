@@ -509,3 +509,13 @@ Exact Kind Robots 25d1169da682b87ca34c65b8bdfa31ae342a8d4f uses the existing adm
 
 Kind Robots #8040 merged as 4a4a183b9b3345dec7c5c2838e27636c660b1819 after all applicable checks. Real browser fixture at 390 px and 1440 px verified named presets, no save when opening or refreshing a legacy 337 cap, exact 96/512/null patches, rollback after rejected save, and preserved voice-note defaults. Existing texting fixture and 3 API tests passed. No production deployment or configuration change.
 <!-- note:end t-077 -->
+
+## t-079 — Nest Art settings and wire default private video format
+
+<!-- note:begin t-079 -->
+Direct owner follow-up Dec 29 PT requested nested 3D and video settings. Existing private video workflow permits the two vetted WAN startup formats.
+
+Exact Kind Robots 5c4f77055f6a7554f2c716cc3eb91127978b13ab nests Image, 3D and Video without a fake mesh control. Actual Vue and Pinia settings and private clip fixture passed at 390 and 1440: WebP saved and reached a synthetic queued request, a deliberate WebM override defeated late defaults, image still worked. Seven focused contracts plus the existing texting regressions passed. No real requests, jobs, live deployment, or host changes. t-080 separately tracks missing authorized mesh admission and capability wiring.
+
+Kind Robots #8045 merged as 2bac89061d16dac565ed21ae40c97ddf968660d1 after all required hosted checks. Real desktop/mobile fixtures verified nested controls and preference reaching the exact intercepted private WebP request, a deliberate WebM override, and image/text regressions. t-080 alone tracks the missing confirmed 3D model path. No real job submission, host change, or verified deployment.
+<!-- note:end t-079 -->
