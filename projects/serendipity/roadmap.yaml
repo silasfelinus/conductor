@@ -276,8 +276,8 @@ tasks:
 - id: t-068
   milestone: m17
   title: "Actionable notebook: freeform notes become tracked actions"
-  status: claimed
-  updated: '2026-12-30T01:10:45.165Z'
+  status: review
+  updated: '2026-12-30T01:14:29.773Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -306,6 +306,8 @@ tasks:
     Kind Robots candidate 53a683913f94451ca3a11e681cefe19b20a9d11e: freeform notebook batches consisting entirely of unambiguous single-service read questions now run the existing chat router plus current account/persona tool offers and note plan validator, with no local planner TextJob. Each line keeps its original query and durable action. Mixed, compound, unsupported or mutation-bearing batches fall back intact to normal local planning; existing queued planner jobs, role/permission/dispatch gates and CAS remain unchanged. 16 focused Node regressions green; actual isolated runner functions with synthetic database and adapter proved no planner calls, duplicate poller CAS and persisted read receipts, plus mixed-note and existing job fallback. No real service, physical timing, production data or rollout. Partial, return ready after green merge.
 
     Kind Robots #8012 merged 8a5345e8f901a206b82888dcb30d6aebc137c68d at 53a683913f94451ca3a11e681cefe19b20a9d11e. TypeScript, contract verifiers, verify, changed-file Prettier, GitGuardian and prune succeeded; autofix skipped. Ten independent synthetic notebook reads produced durable results with no planner jobs; 16 focused tests passed. No host rollout or live acceptance. Return ready for remaining scope.
+
+    Kind Robots candidate 491c1099aaa5c0eaa8f50afd80bee0a280cf6fc8 refreshes signed-in account authority for each notebook plan/action rather than caching it across the whole batch; checks exact role/account/persona after obtaining a read lease and after its result, before persisting or generating a repair. Also checks again before project work dispatch and blocks a now-family account from dispatching a previously admin-scoped project action. Existing dispatch/confirmation gates, tool registry and lease CAS unchanged. Two Node unit tests and seven isolated actual runner scenarios against synthetic DB/adapters passed, including revoked role before and after read, no stale receipt or repair, role loss between actions, and project dispatch. No live account, host or configuration change. Partial; return ready after green merge.
   owner: worker
   claimed_by: serendipity-notebook-my9fuzl9-g3f2
   claimed_at: '2026-12-30T01:10:45.165Z'
