@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-161
+operation: review
+session: dot-holodeck-shell-mya03wnc
+updated: '2026-12-30T10:39:19.623Z'
+note: >-
+  Partial regression repair on worker/holodeck-t161-dot-holodeck-shell-mya03wnc, exact 3b0a7f6d9dabe79bed1006190bc1524a21d1b6ee. The newer main contains a literal placeholder HTML and the dormant Scenes helper accesses position on an untyped root. Restore the last complete tablet shell byte for byte, narrow the dormant helper's node type, and do not enable Scenes or touch live hosts. Client typecheck and 4216-module build passed. Actual built desktop 1366x900 and phone-sized 390x844 Chromium boot into the scene with world canvas and tablet, no page errors. Use Ready after merge; existing t-161 parity work is not closed.
