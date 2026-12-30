@@ -3,10 +3,9 @@
 This is an alias-only implementation brief. The four personal reference
 sets and identity mapping must be resolved in the owner's authorized
 private storage; no photos, personal account records or private IDs
-belong in this public repository. No reference was located with
-sufficient certainty in the initial title search. Do not guess from
-other generated portraits. No paid generation or cloud upload is
-authorized by this document. Maintain owner-controlled sharing and
+belong in this public repository. Reference identity mapping was subsequently confirmed privately.
+Do not guess from other generated portraits. No additional paid
+generation or cloud upload is authorized by this document. Maintain owner-controlled sharing and
 age-appropriate avatars, including family-safe clothing, effects and
 non-graphic target practice.
 
@@ -15,9 +14,14 @@ non-graphic target practice.
 - Cat: ordinary avatar, reversible cat-person form with detachable ears
   and tail on the shared base, and a separate quadruped feline if no
   usable authorized existing model fits.
-- Rainbow Princess: ordinary avatar with modular recolorable hair and
-  a magical rainbow princess costume transformation, animated ribbons,
-  sparkles and a comfort-adjustable rainbow flourish.
+- Rainbow Princess: mature, full-figured character with a rainbow-goth
+  everyday wardrobe, dark clothing with vivid rainbow accents and modular
+  recolorable hair. Preserve the same face, maturity and full figure in
+  the magical rainbow princess costume transformation; add two short
+  spiral unicorn-like horns on either side of the forehead as independent
+  removable accessories, animated ribbons, sparkles and a comfort-adjustable
+  rainbow flourish. Reject the first base candidate's overly youthful,
+  slim interpretation; revise the reference before any paid replacement.
 - Shadow Samurai: ordinary avatar, transformed samurai outfit and hair
   compatibility; shadow dash, arc/point-confirmed shadow teleport,
   virtual sword and throwing stars, moving-target practice minigame.
@@ -55,4 +59,7 @@ actually required, price/approve it separately rather than silently using
 the reserve. The earlier population batch is capped at 366, so both
 ceilings total 612 of 1,210, leaving at least 598 if fully used.
 Family wave first, then reassess remaining named cast after asset audit.
-No new paid call has been submitted. All budget numbers are conditional.
+The first four base candidates were generated and rigged for 84 credits
+(total; 1,126 credits remaining at receipt). Rigged files and walk/run
+clips are stored privately; modular hair, transformations and in-headset
+verification remain open. All further paid work requires a fresh approval.
