@@ -3238,11 +3238,11 @@ tasks:
   - id: t-193
     milestone: m9
     title: "Carry a private handheld video player in Holodeck"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-172, t-174]
-    updated: '2026-12-30T07:03:30Z'
+    updated: '2026-12-30T07:22:11Z'
     acceptance: >-
       From the media controls, call and grab a local handheld player. Default
       to mirroring the current eligible main display without another decoder,
@@ -3260,9 +3260,8 @@ tasks:
       Direct owner request for grab-and-go video, following the main screen or supplemental. Stationary mirrored screens t-172 and t-174 are evidence for reuse, not proof of a handheld. Mirror-first patch is partial until independent supplemental playback is verified.
 
       Holodeck mirror-first candidate 02be4bdfa31953cdd744ccc6870189dc60aa71f0 adds the eligible local Pocket screen Media action, borrowed existing frame with no player/grant/audio, tracked grip and stow/scope cleanup, flat fallback for stationary stereo. Three tests, client typecheck and fixture syntax pass. Targeted real Chromium remains pending; headset hardware and independent supplemental playback are not done. No host or rollout.
-    owner: worker
-    claimed_by: 2026-12-30T065706Z-holodeck-portable-234a
-    claimed_at: '2026-12-30T06:57:06Z'
+
+      Mirror-first partial merged in Holodeck #527 at d76674bbad69a85207e4279b30b8cbb21ada24d9. Exact head 457ed03e passed hosted bootstrap and client build (52701772980), GitGuardian, and loopback HTTPS browser tests for the unchanged decoder and playback, Quest 2 emulated grip and release, signed-out browse restrictions, and owner-only Mature toggle/stow. Supplemental clip, independent controls, and physical headset playtest remain. No deployment, paid media, or host changes.
 
   - id: t-174
     milestone: m9
