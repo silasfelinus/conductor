@@ -1,0 +1,8 @@
+version: 1
+project: serendipity
+task: t-068
+operation: review
+session: serendipity-notebook-my9fuzl9-g3f2
+updated: '2026-12-30T01:14:29.773Z'
+note: >-
+  Kind Robots candidate 491c1099aaa5c0eaa8f50afd80bee0a280cf6fc8 refreshes signed-in account authority for each notebook plan/action rather than caching it across the whole batch; checks exact role/account/persona after obtaining a read lease and after its result, before persisting or generating a repair. Also checks again before project work dispatch and blocks a now-family account from dispatching a previously admin-scoped project action. Existing dispatch/confirmation gates, tool registry and lease CAS unchanged. Two Node unit tests and seven isolated actual runner scenarios against synthetic DB/adapters passed, including revoked role before and after read, no stale receipt or repair, role loss between actions, and project dispatch. No live account, host or configuration change. Partial; return ready after green merge.
