@@ -8,7 +8,9 @@ param(
     [string[]]$ExtraRepos = @(),
     # Use ONLY after confirming no active ArtJob, TextJob, mesh or delivery work.
     [switch]$RestartIdleRelay,
-    [switch]$Preview
+    [switch]$Preview,
+    [switch]$AlexandriaOnly,
+    [switch]$SkipAlexandria
 )
 
 $ErrorActionPreference = 'Stop'
@@ -17,6 +19,19 @@ $PSNativeCommandUseErrorActionPreference = $false
 $failed = @()
 $pulled = @()
 $skipped = @()
+
+if ($AlexandriaOnly -and $SkipAlexandria) { throw 'Choose AlexandriaOnly or SkipAlexandria, not both.' }
+if (-not $SkipAlexandria) {
+    Write-Host "`n== Alexandria ==" -ForegroundColor Cyan
+    . (Join-Path $PSScriptRoot 'reup-alexandria.ps1')
+    $failed += @(Test-ReupAlexandria -Preview:$Preview)
+    if ($AlexandriaOnly) {
+        if ($failed.Count) { Write-Warning ('Incomplete: ' + ($failed -join ', ')); exit 1 }
+        if ($Preview) { Write-Host 'Preview only: no network requests or deployment.' }
+        exit 0
+    }
+}
+
 
 function Write-Step([string]$Message) {
     Write-Host "`n== $Message ==" -ForegroundColor Cyan
@@ -251,5 +266,5 @@ if ($failed.Count) {
     Write-Warning ('Incomplete: ' + ($failed -join ', '))
     exit 1
 }
-Write-Host 'Maintenance completed.' -ForegroundColor Green
+Write-Host 'Maintenance checks completed.' -ForegroundColor Green
 exit 0
