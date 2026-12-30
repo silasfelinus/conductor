@@ -1027,6 +1027,21 @@ tasks:
 
     Handoff merged abc319002ba2043b4d63ab781ff245f3fce30577 with all seven exact-head checks successful. Verified readiness dossier projects/rainbow-butterflies/READINESS-2026-12-10.md on main; application commit 295c82cb85e8 passed eight main workflows, 21 routes at three widths, fixture screenshot review and immutable GHCR release plus rollback candidate. Owner confirmed ready to close on 2026-12-10 PT. Paused/normal lifecycle verified; older outreach gates t-009, t-010 and t-014 remain deferred and unexecuted. No public rollout or live account changes.
 
+- id: t-065
+  milestone: m2
+  title: Give Collective and Five Seconds illustrated entrances and distinct boards
+  status: review
+  owner: worker
+  passes: 0
+  stakes: reversible
+  note: |-
+    Owner-directed. Put two illustrated board doors at bottom left. Give Collective and Five Seconds distinct compact styling, keep primary navigation intact and preserve existing routes and permissions. Idea submission and admin weighting are separate scoped work. Verify both routes on phone and desktop. No production rollout.
+
+    Illustrated links and two tailored board presentations complete for review; existing discussion rights untouched. No deploy. Browser verification is tracked on implementation head.
+  claimed_by: 20261230-rb-t065-66c29f
+  claimed_at: '2026-12-30T01:39:37Z'
+  updated: '2026-12-30T01:39:59Z'
+
 - id: t-064
   milestone: m2
   title: Simplify the You dashboard into focused tabs
@@ -1046,7 +1061,7 @@ tasks:
 - id: t-066
   milestone: m2
   title: "Accept human-origin community ideas and reserve official status for a human administrator"
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -1063,15 +1078,34 @@ tasks:
     reversible additive storage, actual API authorization and route tests, and
     preserve existing generic forum routes, bot art queues and visibility.
     No production migration or activation.
-  note: >-
-    Owner request: people may propose ideas without signing in, community input
-    can be weighted, but only an administrator makes an idea official. Rainbow
-    UI wiring is separate. Existing bot-owned ForumArtIdea intentionally remains
-    untouched because its ranking drives production queues.
+  note: |-
+    Owner request: people may propose ideas without signing in, community input can be weighted, but only an administrator makes an idea official. Rainbow UI wiring is separate. Existing bot-owned ForumArtIdea intentionally remains untouched because its ranking drives production queues.
+
+    Kind Robots candidate 286baa38c758e417373d1e0ed72f45bf0564de4e on worker/rainbow-butterflies-t066-ideas-a810. Narrow two-board API separates guest quarantine and explicit admin publication from one human vote per idea and independently audited official marking. Film God Mode requires a separate currently disabled scheduled director capability; API does not enqueue. Real loopback HTTP contract with synthetic accounts/store passed, additive schema parity passed, and clean Prisma regeneration showed no drift. Draft and production held: no real identity, database migration, routing, rollout, existing bot queue changes, or scheduled director integration.
   owner: worker
   claimed_by: 2026-12-30T013823Z-rb-community-ideas-a810
   claimed_at: '2026-12-30T01:38:23Z'
-  updated: '2026-12-30T01:38:23Z'
+  updated: '2026-12-30T01:43:03Z'
+
+- id: t-067
+  milestone: m2
+  title: Add the human idea box and official toggle to both featured Rainbow forums
+  status: claimed
+  owner: worker
+  passes: 0
+  stakes: reversible
+  acceptance: >-
+    Add a compact ideas panel on the existing Collective and film boards.
+    Respect signed-in bylines, accept guest proposals through the moderated
+    intake, show community votes apart from admin-only official status, and
+    expose the admin moderation and official actions without broadening forum
+    access or triggering art or film jobs. Verify mobile and keyboard usage.
+  note: >-
+    Rainbow interface consumes the authoritative Kind Robots community-ideas
+    contract. Keep integration draft until the backend is compatible and live.
+  claimed_by: 20261230T013140Z-rb-t067-ideas-059d
+  claimed_at: '2026-12-30T01:43:33.773Z'
+  updated: '2026-12-30T01:43:33.773Z'
 
 - id: t-060
   milestone: m2
