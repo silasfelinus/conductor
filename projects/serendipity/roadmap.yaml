@@ -909,7 +909,7 @@ tasks:
 - id: t-078
   milestone: m17
   title: Attach images and files privately in Serendipity Messages
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -930,7 +930,9 @@ tasks:
     Partial: Kind Robots worker/serendipity-t078-message-pictures-88e8 exact 49f15ac8e43adba479f3e9f7505a8104a7182ede adds local picture picker, preview/remove and optional caption, then reuses the private ChatMessagePicture with the existing Admin and ready local vision model gates. Real Messages at 390px and 1440px passed picker, preview/removal, MIME and size feedback, attachment-only/caption sends, page reopen and account switch. Actual HTTP route fixtures with synthetic data and real sharp verified authentication/thread ownership, Admin and maturity gates, malformed payload, no model, successful owner-only read; streaming body HTTP tests passed. Generic files still need a separate reviewed storage/schema plan; do not close t-078 after this PR. No host or production changes.
 
     Partial slice: Kind Robots #8043 merged at 1ceeeda832ec65e2ee1b0582356bc596986a184c; exact reviewed head 49f15ac8e43adba479f3e9f7505a8104a7182ede passed all hosted checks, actual 390px/1440px Messages fixture and synthetic owner-only HTTP/sharp checks. This adds private image attachment preview/remove, caption or picture-only send, reopening and existing local vision gates with no production edits. Generic PDF/TXT/Markdown storage remains separately gated on explicit approval of schema draft #8044 and later runtime tests; do not apply its migration or advance analysis tasks.
-  updated: '2026-12-30T09:36:21.669Z'
+
+    Partial image enablement slice. Kind Robots worker/serendipity-t078-dot-vision-menu-my9xx7dx exact 2602c3d995b11cb500267cb030ce69f725576094 adds reviewed local Qwen3-VL 2B and 4B alongside existing 8B. Parser verified against both official manifests, including projector layers, with two focused picker/readiness tests. No weights downloaded, no jobs or server settings changed, and document migration remains separate and gated.
+  updated: '2026-12-30T09:37:53.523Z'
   owner: worker
   claimed_by: dot-vision-menu-my9xx7dx
   claimed_at: '2026-12-30T09:36:21.669Z'
