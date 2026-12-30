@@ -487,3 +487,15 @@ request app stood in for; the card passed in a simulated page. Model: Qwen3 8B i
 workspace used the line in every chat that asked for a choice, and also in some everyday
 chat. Device: not yet seen signed in, on the iPad or with Ferngrotto's model.
 <!-- note:end t-075 -->
+
+## t-076 — Add optional checkpoint and prompt presets to Messages art requests
+
+<!-- note:begin t-076 -->
+Direct owner request Dec 29 PT; keep this separate from the texting receipts roadmap.
+
+Kind Robots worker/serendipity-t076-message-art-settings-23bd at 84067c71a7717461aac4ee2795095a1c71b2a1ba adds account-owned opt-in Messages art settings. Existing art enqueue, private outputs, free-account rules and Krea 2 fallback are retained; explicit phrasing overrides the saved checkpoint. Structured LoRA groups order the model stack. Three focused actual drawing and payload composition tests, synthetic account route and enqueue payload tests, and exact phone 390/desktop 1440 Chromium Messages control save passed. No generation, production account edit, host change or migration.
+
+Kind Robots #8039 exact revised head ec37d37dba9207c0daf6210f01bbc1349fc94832 recognizes an isolated Krea 2 question after an actual drawing request even when followed by additional visual detail. It preserves the garden question as caption detail, ignores incidental Krea 2 mentions and unrelated/non-art questions, and passes three focused actual-parser/selection tests. The previous exact browser-verified head 84067c71 differs only in the parser and its focused tests; browser UI is unchanged. No live jobs, deploy or host writes.
+
+Kind Robots #8039 merged to main at 90616a9028b8cf8469e579cd2074e514745a4a4a. Hosted checks passed on final PR head ec37d37dba9207c0daf6210f01bbc1349fc94832; focused drawing parser, synthetic enqueue and preference authorization passed, plus the unchanged Art settings UI was exercised in actual Messages at 390px and 1440px. No live render, user-setting change, or manual deployment.
+<!-- note:end t-076 -->
