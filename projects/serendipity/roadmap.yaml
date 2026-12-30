@@ -276,8 +276,8 @@ tasks:
 - id: t-068
   milestone: m17
   title: "Actionable notebook: freeform notes become tracked actions"
-  status: claimed
-  updated: '2026-12-30T04:10:52Z'
+  status: review
+  updated: '2026-12-30T04:16:34Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -310,6 +310,8 @@ tasks:
     Kind Robots candidate 491c1099aaa5c0eaa8f50afd80bee0a280cf6fc8 refreshes signed-in account authority for each notebook plan/action rather than caching it across the whole batch; checks exact role/account/persona after obtaining a read lease and after its result, before persisting or generating a repair. Also checks again before project work dispatch and blocks a now-family account from dispatching a previously admin-scoped project action. Existing dispatch/confirmation gates, tool registry and lease CAS unchanged. Two Node unit tests and seven isolated actual runner scenarios against synthetic DB/adapters passed, including revoked role before and after read, no stale receipt or repair, role loss between actions, and project dispatch. No live account, host or configuration change. Partial; return ready after green merge.
 
     Kind Robots #8030 merged c2271d5ad685fdf03ce26459acc983e64ef0920e at 491c1099aaa5c0eaa8f50afd80bee0a280cf6fc8; all five latest-head checks passed (TypeScript, Contract verifiers, verify, Changed-file Prettier, GitGuardian; autofix skipped). 18 focused regressions and seven synthetic runner cases passed. No live commissioning or permission expansion; return ready for approved memory, project linkage, attachments and actual overnight test.
+
+    Narrow source-return slice for existing imported voice notes, no schema change. Verified focused tests and isolated notebook browser flow. Broader project-note binding, real local runs and overnight acceptance remain open; return task to ready after this slice merges.
   owner: worker
   claimed_by: 20261230-serendipity-t068-2686df
   claimed_at: '2026-12-30T04:10:52Z'
