@@ -23,11 +23,20 @@ t-010 conversations, t-014 catalog and t-150 art work, not a parallel authority.
   server/api/comfy/krea2/utils/workflow.ts, configured for
   Krea-2-Turbo-Q5_K_S.gguf, qwen3vl_4b_fp8_scaled.safetensors and
   qwen_image_vae.safetensors; actual Ferngrotto installation unverified.
-- Calamity Jane appears in existing Kind Robots narrator seeds. Jokebot
-  appears in comment data; these hits do not establish canonical art.
-  Fetch authoritative Character records, private reference IDs, and local
-  catalog receipts for every name before making a new design. Don't infer
-  Zuzu's sibling count, species, names, or existing model identity.
+- Kind Robots stores/seeds/narrators.ts establishes Calamity as a pale teenage
+  Weird West gunslinger and sardonic narrator (/images/bots/hanged-calamity.webp);
+  preserve age-appropriate clothing and the signature accessory without hanging
+  imagery. Barkeep Vox is **a humanoid tardigrade**, not a robot
+  (/images/bots/waterbear-vox.webp), a warm yarn-spinner with plump segmented
+  charm and small claws. Captain Fluke is already voiced as female, a
+  confidently wrong swashbuckling captain aboard the Improbability Starcruiser
+  (/images/bots/captain-fluke.webp). Squiddy Coltrane is a tentacled eldritch
+  jazz bandleader, mellow and improvisational, with deep teal/neon coral art
+  (/images/bots/squiddy-coltrane.webp). Narrator seeds remain narrators;
+  playable NPC manifestations use linked identity but do not rewrite source
+  framing behavior. Jokebot appears in comment data; art remains unverified.
+  Fetch authoritative Character records, reference IDs, binaries and local
+  catalog receipts; don't infer Zuzu's sibling count or existing model identity.
 
 ## Priority and reusable behavior
 
@@ -39,9 +48,9 @@ t-010 conversations, t-014 catalog and t-150 art work, not a parallel authority.
 | Zuzu and established siblings | Species-compatible shared rigs, unique silhouettes | Zuzu games, wasteland, social hub |
 | Serendipity Space Bar | Canon sister rig, new outfit, bartender animations | Space Bar, general companion |
 | Female Captain Fluke | Canon female variant, costume and mission dialogue | Space Bar, ship missions |
-| Barkeeper Vox | Modular service chassis, gestures | Space Bar and future vendors |
+| Barkeeper Vox | Distinct tardigrade body, modular bartender gestures | Space Bar and future vendors |
 | Squiddy Coltrane | Distinct tentacle rig, instruments and beat-reactive motions | Bar, Soundscape, musical encounters |
-| Jokebot | Shared robot chassis with distinct face and comedy props | Comedy stage and social hubs |
+| Jokebot | Modular robot chassis with distinct face and comedy props | Comedy stage and social hubs |
 
 Private authored references first. No existing film/game character replicas.
 Noose is a stylized accessory only; no hanging depiction or animation. All
@@ -49,7 +58,7 @@ transformations preserve stable Character identity and player-owned progress.
 Ami swarm uses a bounded instanced particle/mesh effect; catgirl ears/tail
 are modular, crow a separate form; no paid duplicate full bodies. Keep
 existing sisters' appearances. Kickline's tentacle animation may inform Squiddy,
-not replace his identity. Vox and Jokebot share rig/parts where compatible.
+not replace his identity. Vox is not robotic; share bartender animation where compatible, not his anatomy. Jokebot can establish the reusable robot chassis.
 
 ## Costed first batch — proposal, not an authorization
 
@@ -66,11 +75,11 @@ Do not authorize Meshy uploads or paid retries implicitly.
 | --- | ---: | ---: |
 | One princess, Ami, Jane, female Captain Fluke (if no compatible existing model) | 4 | 144 |
 | Zuzu pilot reference/one compatible sibling archetype, conditional on inventory | 2 | 72 |
-| Vox/Jokebot shared chassis, Squiddy, crow | 3 | 90 |
+| Vox, Jokebot, Squiddy, crow | 4 | 120 |
 | Repair/remesh/resize reserve (only on demonstrated need, separate approval) | | 30 |
-| **Maximum** | **9 candidates** | **336** |
+| **Maximum** | **10 candidates** | **366** |
 
-At 1,210 credits that leaves at least 874 if every proposed ceiling credit
+At 1,210 credits that leaves at least 844 if every proposed ceiling credit
 is used. Existing Serendipity rig and procedural swarm/catgirl pieces cost
 zero Meshy credits. Remaining siblings and other hero bodies have separate
 conditional quantities after inventory; do not guess the family count.
