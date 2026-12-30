@@ -1050,3 +1050,13 @@ Scoped bubble toy pair at Holodeck bc516599b7b95435882883633dd71cc1bd5807ba, usi
 
 Holodeck #523 merged as 57505742806d76c4902a59356c187944cedd19f7 after all hosted checks. Exact tested head bc516599b7b95435882883633dd71cc1bd5807ba passed 29 focused/existing toy tests, client build, and the built-preview desktop and emulated Quest 2 entrypoint checks. The placed machine starts, stops and restarts; the handheld toy requires a fresh deliberate trigger. Put away, drop and Place/XR exits were exercised. No production deployment or physical headset testing.
 <!-- note:end t-190 -->
+
+## t-191 — Add a playable rainbow butterfly robot toy
+
+<!-- note:begin t-191 -->
+Owner requested a rainbow butterfly robot Dec 29 PT. No paid art, host change or deployment.
+
+Holodeck head 89092262 passed 15 focused tests, client typecheck and Vite production build. Production desktop Chrome and simulated Quest 2 verified Assets / Party equip, release, held press without repeating, recall and put away. Physical headset and live deployment not tested.
+
+Holodeck #525 merged at 92f7aa5d with all hosted checks green. Production desktop Chrome and simulated Quest 2 verified the actual Party shelf, both bubble toys, robot release/recall, switching toys and cleanup. The final label-only change passed all 28 focused tests including the tablet catalog contract. No deployment or physical headset test.
+<!-- note:end t-191 -->
