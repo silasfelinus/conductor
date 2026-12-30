@@ -1,8 +1,0 @@
-version: 1
-project: holodeck
-task: t-109
-operation: review
-session: dot-holodeck-photo-warm-dec30-f1
-updated: '2026-12-30T22:12:15.368Z'
-note: >-
-  Server-only warm-photo path reads cached candidate before the last live grant-bound catalog check, avoiding one redundant share/ACL probe. Six-photo synthetic HTTP A/B with 20 ms identity delay reduces warm preview p50/p95 from 123/126 ms to 62/63 ms and identity reads from four to two. Cold, source change, account switch, expiry, revoke races and cancelled requests exercised. No live-device timing, deployment or full t-109 completion.

@@ -2278,8 +2278,8 @@ tasks:
   - id: t-109
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
-    status: claimed
-    updated: '2026-12-30T22:09:30.268Z'
+    status: review
+    updated: '2026-12-30T22:12:15.368Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -2299,6 +2299,8 @@ tasks:
       Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the photo did not show. Inferred cause: the 20-30 second photo opens the owner reported the same day; tested on fabe4dc, before #252 and #256. Needs one live photo after the next pull.
 
       PR 256 landed persistent authorized previews, but Silas on Dec 30 reproduced slow ordinary 2D image opening and reopening in a six-photo gallery. Continue baseline client/server latency diagnosis; live-device targets remain open.
+
+      Server-only warm-photo path reads cached candidate before the last live grant-bound catalog check, avoiding one redundant share/ACL probe. Six-photo synthetic HTTP A/B with 20 ms identity delay reduces warm preview p50/p95 from 123/126 ms to 62/63 ms and identity reads from four to two. Cold, source change, account switch, expiry, revoke races and cancelled requests exercised. No live-device timing, deployment or full t-109 completion.
     owner: worker
     claimed_by: dot-holodeck-photo-warm-dec30-f1
     claimed_at: '2026-12-30T22:09:30.268Z'
@@ -3122,7 +3124,7 @@ tasks:
   - id: t-163
     milestone: m7
     title: "Watch ordinary photos and movies in live 3D from Ferngrotto"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3161,7 +3163,12 @@ tasks:
       Separate Infinite Gallery 16/32 entry point worker/holodeck-t163-gallery-depth-2145 at ccaa6aed7f22ff27a16133504d4389b2bb778cb5: authorized eligible individual screen may open one private projected movie or same-library photo slideshow. No group or wall conversion, original wall untouched. Gates reuse room, admin, maturity and canonical live-depth grants. Client TypeScript and 17 Gallery tablet tests passed; no deployed or physical Quest verification. Retains #497 as slideshow continuity prerequisite and remaining live host/throughput acceptance.
 
       Release stale launcher review: the exact 7a49d515 head merged in Holodeck #494 (e443ebc8); related viewer entrypoints #497 and #499 also merged. Remains partial: Silas reported slow normal stills, a pending live-depth interruption and a tutorial reappearing in a six-photo gallery on Dec 30. Continuity and follow-up validation are not done.
-    updated: '2026-12-30T22:10:32.626Z'
+
+      Direct Dec 30 live feedback: preserve the selected flat photo and viewer while 3D prepares, avoid unsolicited gallery help at playback handoff, and test stale/cancel behavior on synthetic authorized photos. No host, authorization, policy, or asset-limit changes.
+    updated: '2026-12-30T22:11:51.150Z'
+    owner: worker
+    claimed_by: dot-holodeck-t163-photo-continuity-mya2wvk3
+    claimed_at: '2026-12-30T22:11:51.150Z'
 
   - id: t-165
     milestone: m9
