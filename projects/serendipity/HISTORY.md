@@ -499,3 +499,13 @@ Kind Robots #8039 exact revised head ec37d37dba9207c0daf6210f01bbc1349fc94832 re
 
 Kind Robots #8039 merged to main at 90616a9028b8cf8469e579cd2074e514745a4a4a. Hosted checks passed on final PR head ec37d37dba9207c0daf6210f01bbc1349fc94832; focused drawing parser, synthetic enqueue and preference authorization passed, plus the unchanged Art settings UI was exercised in actual Messages at 390px and 1440px. No live render, user-setting change, or manual deployment.
 <!-- note:end t-076 -->
+
+## t-077 — Replace the Messages token field with reply length presets
+
+<!-- note:begin t-077 -->
+Direct owner follow-up Dec 29 PT: reasonable reply lengths in a dropdown to mirror ordinary conversation; separate from t-065 and t-076.
+
+Exact Kind Robots 25d1169da682b87ca34c65b8bdfa31ae342a8d4f uses the existing administrator Messages reply controls and unmodified API. Actual Vue/Pinia browser fixture passed at 390 and 1440, including no PATCH for a 337 saved cap, exact 96/512/null PATCHes, rejected save restore and preserved voice-note default. Existing texting regression passed at both widths; API contract 3/3. No production or host changes.
+
+Kind Robots #8040 merged as 4a4a183b9b3345dec7c5c2838e27636c660b1819 after all applicable checks. Real browser fixture at 390 px and 1440 px verified named presets, no save when opening or refreshing a legacy 337 cap, exact 96/512/null patches, rollback after rejected save, and preserved voice-note defaults. Existing texting fixture and 3 API tests passed. No production deployment or configuration change.
+<!-- note:end t-077 -->

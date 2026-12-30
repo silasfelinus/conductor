@@ -1861,7 +1861,7 @@ tasks:
 - id: t-077
   milestone: m10
   title: Replace the Messages token field with reply length presets
-  status: review
+  status: done
   passes: 0
   stakes: reversible
   depends_on: []
@@ -1872,11 +1872,10 @@ tasks:
     is made. Keep the same reply model, permission and persistence paths.
     Verify accessible control labels, no write on open, exact patches for
     selection and failed-save recovery at phone and desktop sizes.
-  note: |-
+  note: >-
     Direct owner follow-up Dec 29 PT: reasonable reply lengths in a dropdown to mirror ordinary conversation; separate from t-065 and t-076.
 
-    Exact Kind Robots 25d1169da682b87ca34c65b8bdfa31ae342a8d4f uses the existing administrator Messages reply controls and unmodified API. Actual Vue/Pinia browser fixture passed at 390 and 1440, including no PATCH for a 337 saved cap, exact 96/512/null PATCHes, rejected save restore and preserved voice-note default. Existing texting regression passed at both widths; API contract 3/3. No production or host changes.
-  owner: worker
+    Full history: projects/serendipity/HISTORY.md#t-077
   claimed_by: kr-reply-length-4e1c
   claimed_at: '2026-12-30T07:15:42Z'
-  updated: '2026-12-30T07:16:28Z'
+  updated: '2026-12-30T07:32:48Z'
