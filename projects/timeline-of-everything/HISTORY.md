@@ -100,3 +100,13 @@ Closed 2026-12-29: 930 people events across eras and regions, with pictures and 
 First set merged in kind_robots#7939: 233 animal events checked against Wikipedia (123 evolution, 55 extinction, 27 discovery and rescue, 23 domestication, 5 human evolution), 37 with a dispute line. Still open: pictures and their rights for every animal record, more species, and domestications with no date in their own article (yak, reindeer, Bactrian camel, rabbit, ferret, honey bee).
 Closed 2026-12-29: 438 events on life, from sponges to modern rescues, with fossil ranges given as ranges, 37 domestications and recorded extinctions, and pictures. Reindeer, carp, ferret and yam are missing because their articles give no date (kind_robots#8013).
 <!-- note:end t-014 -->
+
+## t-017 — Show time-appropriate historical polity borders by default
+
+<!-- note:begin t-017 -->
+Direct owner report 2026-12-30: expected national boundaries by default once viewing human history. Independent of stand-alone event visual work.
+
+Kind Robots 98aadf5d413187dd299f33cb483435e77270176e draws licensed approximate boundaries for the selected source year from 51 bounded sharded files. 37 focused tests and two Chromium fixtures through the actual admin page with synthetic auth passed, including 1500 and 1991 canvas pixels and prehistory/2025 no-data behavior. Upstream v0.2.2 CC BY notice, pinned archive checksum and modifications recorded. No deployed or physical device test.
+
+Kind Robots #8037 merged to main as 66c8b6ca74300418fa525ac28e5a71b3ac8b565b after all applicable hosted checks passed. 37 focused tests and synthetic-auth desktop/mobile browser fixtures verified the default licensed historical outlines, distinct 1500 and 1991 map pixels, and no-data messages before 3400 BCE and after 2024 CE. Production rollout and physical devices were not part of this code handoff.
+<!-- note:end t-017 -->
