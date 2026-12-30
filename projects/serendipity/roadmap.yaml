@@ -247,7 +247,7 @@ tasks:
 - id: t-076
   milestone: m10
   title: Add optional checkpoint and prompt presets to Messages art requests
-  status: claimed
+  status: review
   passes: 0
   stakes: reversible
   depends_on: []
@@ -260,11 +260,14 @@ tasks:
     leave normal chat and drawing defaults unchanged. Verify phone and desktop,
     account isolation, unsupported choices and synthetic art enqueue without
     live jobs, paid generation, schema migration or production settings changes.
-  note: "Direct owner request Dec 29 PT; keep this separate from the texting receipts roadmap."
+  note: |-
+    Direct owner request Dec 29 PT; keep this separate from the texting receipts roadmap.
+
+    Kind Robots worker/serendipity-t076-message-art-settings-23bd at 84067c71a7717461aac4ee2795095a1c71b2a1ba adds account-owned opt-in Messages art settings. Existing art enqueue, private outputs, free-account rules and Krea 2 fallback are retained; explicit phrasing overrides the saved checkpoint. Structured LoRA groups order the model stack. Three focused actual drawing and payload composition tests, synthetic account route and enqueue payload tests, and exact phone 390/desktop 1440 Chromium Messages control save passed. No generation, production account edit, host change or migration.
   owner: worker
   claimed_by: 2026-12-30T070852201Z-serendipity-t076-art
   claimed_at: '2026-12-30T07:08:52.201Z'
-  updated: '2026-12-30T07:08:52.201Z'
+  updated: '2026-12-30T07:09:51.699Z'
 
 - id: t-065
   milestone: m10
