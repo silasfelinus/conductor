@@ -39,8 +39,8 @@ An automatic accessibility check found no faults left on eight screens.
 
 ## Known limits
 
-- About 2 in 100 events that were not read twice may still hold a wrong detail
-  (see `research/corpus-audit.md`).
+- Every event has been read against Wikipedia twice. About 3 in 100 may still hold
+  a wrong detail (see `research/corpus-audit.md`).
 - Oceania, Antarctica and the early Americas are thin, and 119 historical states
   have no event.
 - Deep-time map outlines come from a plate model whose exact revision is not

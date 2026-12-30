@@ -16,3 +16,4 @@
 - 2026-12-28 PT: Event reports, missing-event reports and their review queue (kind_robots#7996), with one additive migration. t-010 is done.
 - 2026-12-29 PT: The first full set is in the private atlas: 5,034 events, audited (kind_robots#8013, kind_robots#8015). Gap tables, error rate and known omissions are in research/corpus-audit.md. t-005, t-007, t-008, t-013 and t-014 are done.
 - 2026-12-29 PT: Guided tours and a private sample video (kind_robots#8016), then speed and accessibility work and the private handoff in PLAYTEST-HANDOFF-2026-12-29.md (kind_robots#8017). t-011, t-012 and milestone m5 are done. No public release.
+- 2026-12-29 PT: Quality pass that the owner asked for. All 5,034 events have been read against Wikipedia twice, 796 of the last 4,547 were corrected (kind_robots#8032), and a third reading of 120 puts what is left at about 3 wrong details in 100 events. t-016 is done.
