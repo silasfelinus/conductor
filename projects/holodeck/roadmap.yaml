@@ -2278,8 +2278,8 @@ tasks:
   - id: t-109
     milestone: m7
     title: "Fix media browser latency: indexed navigation and cached image previews"
-    status: ready
-    updated: '2026-12-30T22:08:22.733Z'
+    status: claimed
+    updated: '2026-12-30T22:09:30.268Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -2299,6 +2299,9 @@ tasks:
       Owner walkthrough kind_robots#7733 (Quest, 2026-12-20/21 PT): the photo did not show. Inferred cause: the 20-30 second photo opens the owner reported the same day; tested on fabe4dc, before #252 and #256. Needs one live photo after the next pull.
 
       PR 256 landed persistent authorized previews, but Silas on Dec 30 reproduced slow ordinary 2D image opening and reopening in a six-photo gallery. Continue baseline client/server latency diagnosis; live-device targets remain open.
+    owner: worker
+    claimed_by: dot-holodeck-photo-warm-dec30-f1
+    claimed_at: '2026-12-30T22:09:30.268Z'
 
   - id: t-098
     milestone: m12
