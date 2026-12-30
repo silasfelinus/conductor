@@ -1,0 +1,27 @@
+name: Alexandria updater fixtures
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'ops/alexandria-reup/**'
+      - 'scripts/reup*.ps1'
+      - 'scripts/test-reup-alexandria*.ps1'
+      - '.github/workflows/alexandria-updater-fixtures.yml'
+permissions:
+  contents: read
+jobs:
+  dispatcher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -B -m unittest discover -s ops/alexandria-reup -v
+  reup-entry:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - shell: powershell
+        run: |
+          & powershell.exe -NoProfile -File .\scripts\test-reup-alexandria.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & powershell.exe -NoProfile -File .\scripts\test-reup-alexandria-update.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
