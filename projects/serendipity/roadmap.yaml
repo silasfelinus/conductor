@@ -1906,3 +1906,41 @@ tasks:
   claimed_by: kr-reply-length-4e1c
   claimed_at: '2026-12-30T07:15:42Z'
   updated: '2026-12-30T07:32:48Z'
+- id: t-079
+  milestone: m10
+  title: Nest Art settings and wire default private video format
+  status: ready
+  passes: 0
+  stakes: reversible
+  depends_on: []
+  acceptance: >-
+    Nest Image, 3D and Video inside existing Messages Art settings. Preserve
+    image model and permission behavior. Save only supported private clip
+    presets, apply the default in the existing confirmed video workbench,
+    preserve explicit per-job choices and retries, and verify both viewports.
+    The 3D section states the current limitation until t-080 can wire a real
+    confirmation path. This slice does not finish the 3D request.
+  note: >-
+    Direct owner follow-up Dec 29 PT requested nested 3D and video settings.
+    Existing private video workflow permits the two vetted WAN startup formats.
+- id: t-080
+  milestone: m10
+  title: Add confirmed 3D references and supported mesh models to Messages
+  status: waiting
+  passes: 0
+  stakes: reversible
+  depends_on: [t-079]
+  acceptance: >-
+    In the Art settings 3D section, use an authorized catalog ArtImage picker
+    with explicit admin confirmation via the existing versioned Art Queue mesh
+    admission. Only offer approved profile choices the existing capability
+    path can support, honor reference access and maturity rules, and consume
+    an optional saved default unless overridden for this job. Keep outputs
+    private, no direct provider calls, no new implicit chat intent, no
+    privileged impersonation or access expansion. Synthetic tests cover
+    disabled admission, inadequate relay capability, reference denial,
+    invalid profile, explicit override and exact job contract.
+  note: >-
+    The existing mesh route has no Messages or confirmed browser caller and
+    requires admin, an authorized reference by ID, and lease-aware admission.
+    Separate from video so it cannot silently ship a dead checkpoint dropdown.
