@@ -233,6 +233,15 @@ levels are built (t-004).
 
 The heroine jumps between the furniture. The player never does.
 
+**First gameplay demo (Silas, 2026-12-31 PT): a movement playground.** One fully animated 3D heroine moves through
+a jungle gym shaped by the room: tables, wall bounces, virtual platforms, a trapeze, climbable poles and a virtual
+pool. The animations carry the feel: a visible turn and skid, double-jump and flip, dive, swing release and pole
+dismount. She can enter and exit through a virtual door on any wall, a floor trapdoor, or a ceiling hatch with
+surface-specific animation in each direction. The person can stay on the couch throughout. Prototype the rig
+(t-052) and free-play course (t-053) in synthetic rooms, then map the same course onto the real room (t-054).
+Enemies, stories and a full campaign follow the playground rather than holding it up. The cats remain a separate
+effects demo.
+
 **Rainbow Space Princess.** Silas: a "3d dogfight game (can use the vr assets we're making for space princess vr)",
 "played over any space like an empty room or above a table". The battle measures the space it has and fills it. Real
 walls and furniture become the terrain.
