@@ -81,7 +81,17 @@ tasks:
       t-001 rather than creating a second capability system. On supported
       headsets use an explicit press to start a transparent, no-locomotion
       passthrough session; never hide the real room behind the VR sky or
-      start an incompatible session automatically. If a headset requires
+      start an incompatible session automatically. Passthrough replaces the
+      virtual backdrop, not the interactive layer: keep all authorized
+      in-world interactive assets, held and placed toys (including the
+      confetti gun), effects and the tablet visible and usable. Preserve
+      existing ownership and room access; never reveal restricted items.
+      Retain the active world and toy state on exit and re-entry. If absolute
+      room placement is uncalibrated, keep objects reachable via local
+      placement; never imply alignment with real furniture. Hide the opaque
+      world shell and disable artificial movement, not the interactables.
+      Verify a held toy, a placed object and its effect in AR, then
+      confirm normal VR visibility and interactions return unchanged. If a headset requires
       exiting VR before entering AR, give the user a clear second press,
       retain their Holodeck place and do not chain permission requests.
       Unsupported or denied sessions show a useful status without breaking
