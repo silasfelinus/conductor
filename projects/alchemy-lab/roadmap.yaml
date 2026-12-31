@@ -208,7 +208,7 @@ tasks:
   - id: t-014
     milestone: m5
     title: "Owner-only content and artwork review workflow"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
@@ -217,7 +217,12 @@ tasks:
       Reuse Slime City review surface linked from launcher; owner/admin authorization on server, stable element/asset IDs, per-item comments, submit-and-continue, review status and deduplicated Conductor Todos; no client-only authorization.
     claimed_by: 20261231T155200Z-alchemy-t014-c7e0
     claimed_at: '2026-12-31T15:41:30Z'
-    updated: '2026-12-31T15:41:30Z'
+    updated: '2026-12-31T15:55:49Z'
+    note: >-
+      Owner globe review at /admin/alchemy-lab-art: admin-only GET/POST /api/alchemy-
+      lab/admin-review, stable element ids, per-globe notes, submit-and-continue, review
+      receipts and OPEN Todo reuse. Local tests/alchemyLabReview.test.ts 3/3, vue-tsc passed.
+      Implementation on kind_robots branch cursor/alchemy-lab-t014-review-c7e0 at 7d2040d6.
   - id: t-015
     milestone: m6
     title: "Full game adversarial QA and playtest readiness"
