@@ -102,7 +102,7 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Versioned global account autosave and shared progression"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
@@ -111,7 +111,11 @@ tasks:
       Use existing game save registry/service or validated equivalent; versioned account-isolated discovery IDs, recipes, stats, hints, settings, favorites and scrapbook. Atomic/idempotent merges avoid losing unlocks, explicit reset confirmation and conflict choice, guest offline fallback, reconnect and device A-to-B browser/VR tests; server validates ingredients and results.
     claimed_by: 2026-12-31T06:20:00Z-alchemy-engine-7f3c
     claimed_at: '2026-12-31T09:37:29Z'
-    updated: '2026-12-31T09:37:29Z'
+    updated: '2026-12-31T09:37:32Z'
+    note: >-
+      Merged and live - /api/alchemy-lab/progress plus stores/alchemyLabStore.ts. Guest saves
+      seen working live. Still owed - a signed-in save seen live, and the VR half with t-010.
+    implementation_pr: 'silasfelinus/kind_robots#8067'
   - id: t-006
     milestone: m2
     title: "Achievements, quests, settings and scrapbook"
