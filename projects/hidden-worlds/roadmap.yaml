@@ -391,7 +391,7 @@ tasks:
   - id: t-025
     milestone: m6
     title: "The room as a level: what can be reached from where"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -402,13 +402,14 @@ tasks:
       player may set the start and the goal, and the level is made between them. A wall can have its own gravity, so
       that a hero runs up it. Same room, points and seed, same level. Tested on rooms that are empty, cluttered and
       floor only.
-    note: >-
-      Can start as soon as the room model is there. Shared by every game here. The maker's route check in
-      kind_robots (utils/arcade/games/savePlumberMakerCheck.ts) is flat and is the example to learn from.
+    note: |-
+      Can start as soon as the room model is there. Shared by every game here. The maker's route check in kind_robots (utils/arcade/games/savePlumberMakerCheck.ts) is flat and is the example to learn from.
+
+      First course increment at 9863060b454c15f59a84f95f45c303fe06aa7b64: size-aware floor, furniture, wall and ceiling anchors, collision-swept links, deterministic route search, lift/bridge fallback and trajectory replay. Five new tests, 26 total pass; scoped strict TypeScript passes. Partial: scan aggregation, physical movement proof, more gadgets and runtime wall gravity remain; return ready after merge.
     owner: worker
     claimed_by: hidden-worlds-course-mybhua7i
     claimed_at: '2026-12-31T11:41:43.854Z'
-    updated: '2026-12-31T11:41:43.854Z'
+    updated: '2026-12-31T11:44:40.064Z'
   - id: t-026
     milestone: m6
     title: "Save the Plumber at room size: the first level"
