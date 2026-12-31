@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "task": "rainbow-bullet-hell-space-princess/t-070",
+  "doc": "projects/rainbow-bullet-hell-space-princess/GUIDED-3D-ADAPTATION.md",
+  "audit": "projects/rainbow-bullet-hell-space-princess/GUIDED-3D-AUDIT.md",
+  "sourceRoute": "projects/rainbow-bullet-hell-space-princess/rainbowRoute.json",
+  "kindRobotsCommit": "28c745cd5f7cc24666688b5365a34993de38c23c",
+  "preserve": {
+    "campaign2d": true,
+    "hangar": true,
+    "localCoopSeats": 4,
+    "onlineMultiplayer": false,
+    "publicPlay": false,
+    "saveNamespace2d": "rainbow-bullet-hell-space-princess",
+    "saveNamespaceGuided3d": "rainbow-bullet-hell-space-princess-guided3d"
+  },
+  "cast": {
+    "pilots": [
+      { "key": "maribel", "name": "Maribel Rowan", "ship": "Petal Wing", "copilot": "Biscuit" },
+      { "key": "azure", "name": "Azure Lin", "ship": "Prism Lance", "copilot": "Comet" },
+      { "key": "solenne", "name": "Solenne Adisa", "ship": "Halo Fin", "copilot": "Butter" },
+      { "key": "vivi", "name": "Vivi Reyes", "ship": "Comet Crown", "copilot": "Glitch" }
+    ],
+    "squadron": "C.A.T.S.",
+    "liaison": "Lilt-7",
+    "withdrawn": ["DOGS"]
+  },
+  "simulation": {
+    "hz": 60,
+    "path": "fixed-timestep spline",
+    "aim": "independent of flight heading",
+    "weapons": ["tap", "charge", "intercept"],
+    "comfort": [
+      "speed-limit",
+      "horizon-stabilize",
+      "seated",
+      "standing",
+      "reduced-flashes",
+      "non-color-cues",
+      "optional-telegraphed-dodge",
+      "optional-shield",
+      "no-forced-room-scale"
+    ],
+    "flatInput": ["mouse", "keyboard", "gamepad", "touch"],
+    "aimAssist": true
+  },
+  "rescues": [
+    { "id": "rescuedStation", "node": "S01", "guided3d": "Break the station collar without destroying the trapped life." },
+    { "id": "rescuedNemi", "node": "S02", "guided3d": "Reach Nemi's distress lane and free the translator pod." },
+    { "id": "securedSalvage", "node": "S03", "guided3d": "Fly the vault current or the safe trench; vault salvage stays optional." },
+    { "id": "rescuedCourier", "node": "S04", "guided3d": "Escort the courier pod to the end of the rails." },
+    { "id": "freedDepot", "node": "S05", "guided3d": "Reach the survivor depot pods; armory remains the other fork." },
+    { "id": "stoppedRelay", "node": "S06", "guided3d": "Silence every relay pylon on the reef route." },
+    { "id": "rescuedNavigator", "node": "S07", "guided3d": "Reach the Lost Navigator before the Glass Eel arena." },
+    { "id": "captivesFreed", "node": "S08", "guided3d": "Break every captive collar on the palace armada." }
+  ],
+  "allegiance": {
+    "node": "S05",
+    "when": "Act V memorial aftermath",
+    "rebel": "high current",
+    "loyal": "low current",
+    "tie": "loyal"
+  },
+  "paths": [
+    { "node": "S01", "kind": "act", "act": 1, "name": "Pinkwake Estuary", "boss": "B01", "thesis": "On-rails shoal with a gentle S-curve; teach independent aim on seahorse pickets.", "branches": [] },
+    { "node": "S02", "kind": "act", "act": 2, "name": "Moonjelly Fields", "boss": "B02", "thesis": "Vertical bell towers; safe-gap ribbons become 3D rings around the rail.", "branches": [{ "to": "X1", "unlock": "rescuedNemi" }] },
+    { "node": "X1", "kind": "alt", "name": "Kelp Nebula Bypass", "boss": "X1-guardian", "thesis": "Optional kelp tunnel; five Choir pods sit off the main rail.", "branches": [] },
+    { "node": "S03", "kind": "act", "act": 3, "name": "Chromatic Trench", "boss": "B03", "thesis": "Fork: winding safe trench versus salvage vault gauntlet.", "branches": [{ "to": "vault", "unlock": "in-act-fork" }, { "to": "safe", "unlock": "in-act-fork" }] },
+    { "node": "S04", "kind": "act", "act": 4, "name": "Rosefin Express", "boss": "B04", "thesis": "Accelerating convoy rails; escort the courier without friendly fire.", "branches": [{ "to": "X2", "unlock": "rescuedCourier" }] },
+    { "node": "X2", "kind": "alt", "name": "Coral Comet Trail", "boss": "X2-guardian", "thesis": "Comet-tail pursuit; four cadet trainers ride offset rails.", "branches": [] },
+    { "node": "S05", "kind": "act", "act": 5, "name": "Blossom Wreckyard", "boss": "B05", "thesis": "Wreck slabs as moving cover; depot or armory fork, then the memorial allegiance current.", "branches": [{ "to": "depot", "unlock": "in-act-fork" }, { "to": "armory", "unlock": "in-act-fork" }] },
+    { "node": "S06", "kind": "act", "act": 6, "name": "Crown Reef", "boss": "B06", "thesis": "Living coral arches; relay pylons or shield cache.", "branches": [{ "to": "X3", "unlock": "stoppedRelay" }, { "to": "relay", "unlock": "in-act-fork" }, { "to": "cache", "unlock": "in-act-fork" }] },
+    { "node": "X3", "kind": "alt", "name": "Sunken Lighthouse Ring", "boss": "X3-guardian", "thesis": "Ring of drowned lamps around a vertical lighthouse spine.", "branches": [] },
+    { "node": "S07", "kind": "act", "act": 7, "name": "Glass Current", "boss": "B07", "thesis": "Mirrored canyon; outlined real threats versus harmless afterimages.", "branches": [{ "to": "X4", "unlock": "noContinue" }, { "to": "X4", "unlock": "rescuedNavigator" }] },
+    { "node": "X4", "kind": "alt", "name": "Mirror Shoal", "boss": "X4-guardian", "thesis": "Still-water skill detour; clean flight is the medal.", "branches": [] },
+    { "node": "S08", "kind": "act", "act": 8, "name": "Eclipse Palace", "boss": "B08", "thesis": "Captive armada climb; collar-breaking is the rescue verb.", "branches": [] },
+    { "node": "S09", "kind": "finale", "act": 9, "name": "Eclipse Crown", "boss": "B09", "thesis": "Giant Crown or Motherland flagship, then a shrinking-gap escape rail.", "branches": [] }
+  ],
+  "bosses": [
+    {
+      "id": "B01",
+      "name": "Pearl Seahorse",
+      "node": "S01",
+      "source": "utils/arcade/games/rainbowPinkwakeBoss.ts",
+      "baseHp": 150,
+      "phases": [
+        { "phase": 1, "play": "Giant coil fills the vista; three-shot aimed fan after a 36-frame charge pulse." },
+        { "phase": 2, "play": "Five-shot fan; the trapped pearl pod becomes a readable rescue weakpoint." },
+        { "phase": 3, "play": "Seven-shot tighter fan; collar break frees the seahorse instead of killing the animal." }
+      ],
+      "rescue": "Free the trapped pod; never depict animal death."
+    },
+    {
+      "id": "B02",
+      "name": "Aurelia Array",
+      "node": "S02",
+      "source": "utils/arcade/games/rainbowMoonjellyBoss.ts",
+      "baseHp": 210,
+      "phases": [
+        { "phase": 1, "play": "Orbiting bell segments; pulsed rings with one large gap." },
+        { "phase": 2, "play": "Relay lightning between bells; leave the lit corridor." },
+        { "phase": 3, "play": "Colony core opens; intercept falling beads and free the swarm." }
+      ],
+      "rescue": "Free the Aurelia colony; Nemi's rescue remains the Act II flag."
+    },
+    {
+      "id": "B03",
+      "name": "Clawburst",
+      "node": "S03",
+      "source": "utils/arcade/games/rainbowClawburst.ts",
+      "baseHp": 180,
+      "phases": [
+        { "phase": 1, "play": "Rail shot locks a 3D lane for the whole warning, then fires." },
+        { "phase": 2, "play": "Alternating armored claws; shoot the glowing fist, not the hull." },
+        { "phase": 3, "play": "Charge punch, then the joint socket cracks for a double-damage rescue window." }
+      ],
+      "rescue": "Extract the pilot sealed in the joint socket."
+    },
+    {
+      "id": "B04",
+      "name": "Delphion",
+      "node": "S04",
+      "source": "utils/arcade/games/rainbowDelphion.ts",
+      "baseHp": 195,
+      "phases": [
+        { "phase": 1, "play": "Twin interceptors cross the rail; fly the stagger between them." },
+        { "phase": 2, "play": "Leapfrog lane swap; marked destination lanes fire after the warning." },
+        { "phase": 3, "play": "Link core exposed; break the coupling and let the dolphins choose freedom." }
+      ],
+      "rescue": "Sever the coupling; the dolphin fleet is freed, not destroyed."
+    },
+    {
+      "id": "B05",
+      "name": "Sawtooth Regent",
+      "node": "S05",
+      "source": "utils/arcade/games/rainbowSawtooth.ts",
+      "baseHp": 205,
+      "phases": [
+        { "phase": 1, "play": "Jaw opens for 48 frames, then a straight charge down the locked lane." },
+        { "phase": 2, "play": "Hammerhead escorts and fin missiles; destroy one pod to open a lane." },
+        { "phase": 3, "play": "Return from a charge leaves the jaw hinge exposed." }
+      ],
+      "rescue": "Disable the destroyer and recover the living crew; memorial allegiance follows."
+    },
+    {
+      "id": "B06",
+      "name": "Lantern Ray",
+      "node": "S06",
+      "source": "utils/arcade/games/rainbowLanternRay.ts",
+      "baseHp": 215,
+      "phases": [
+        { "phase": 1, "play": "Wing shadows become 3D lanes; light between them stays safe." },
+        { "phase": 2, "play": "Two removable nurseries launch interceptors." },
+        { "phase": 3, "play": "Underside beacon ring with a walking gap, then an exposed window." }
+      ],
+      "rescue": "Liberate the manta nursery; Lilt-7's Act VI reveal stays mandatory."
+    },
+    {
+      "id": "B07",
+      "name": "Glass Eel",
+      "node": "S07",
+      "source": "utils/arcade/games/rainbowGlassEel.ts",
+      "baseHp": 220,
+      "phases": [
+        { "phase": 1, "play": "Outlined real eel versus harmless ghost copy; only solid pellets hit." },
+        { "phase": 2, "play": "Wall ricochets split after a delay; track the fuse." },
+        { "phase": 3, "play": "True core stays outlined among afterimages and moves between heights." }
+      ],
+      "rescue": "Free the Glass Eel; Lost Navigator remains optional."
+    },
+    {
+      "id": "B08",
+      "name": "Prism Leviathan",
+      "node": "S08",
+      "source": "utils/arcade/games/rainbowPrismLeviathan.ts",
+      "baseHp": 230,
+      "phases": [
+        { "phase": 1, "play": "Tidal wall with one marked gap across the rail." },
+        { "phase": 2, "play": "Four removable spire locks on the back." },
+        { "phase": 3, "play": "Forehead gem exposed after paired rings that share one gap." }
+      ],
+      "rescue": "Break captive collars; free the leviathan rather than slaughter it."
+    },
+    {
+      "id": "B09",
+      "name": "Eclipse Crown",
+      "node": "S09",
+      "source": "utils/arcade/games/rainbowEclipseCrown.ts",
+      "baseHp": 240,
+      "phases": [
+        { "phase": 1, "play": "Loyal/unsworn: six spokes with wide wedges. Rebel: Motherland flagship lane lances." },
+        { "phase": 2, "play": "Heart or clamp core drifts free; rings keep one walking gap. Loyal crews get the plea window." },
+        { "phase": 3, "play": "Escape rail through shrinking prism gaps; restore, evacuate or sever stays a flown choice." }
+      ],
+      "rescue": "The finale target follows allegiance; animal cruelty remains forbidden."
+    }
+  ],
+  "replay": {
+    "hooks": ["sortie-cleared-node", "allegiance-road", "medal-rank"],
+    "checkpoints": "Act start, authored section, boss; continue rewinds the guided clock.",
+    "separateFrom2dSaves": true
+  },
+  "verticalSlice": {
+    "task": "t-071",
+    "node": "S01",
+    "boss": "B01",
+    "requires": ["guided-path", "independent-aim", "charge", "intercept", "comfort", "rescue-outcome", "retry-checkpoint"]
+  }
+}

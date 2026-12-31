@@ -68,6 +68,11 @@ force room-scale motion. Existing local 1–4 co-op remains available in flat.
 One complete boss starts the vertical slice; complete campaign and all promised
 content follow before playtest graduation.
 
+The verified 2D audit and guided-path adaptation live in
+[GUIDED-3D-AUDIT.md](GUIDED-3D-AUDIT.md) and
+[GUIDED-3D-ADAPTATION.md](GUIDED-3D-ADAPTATION.md). t-071 implements that
+slice; this file remains the owner direction.
+
 Existing Pearl Seahorse, Aurelia Array, Clawburst, Delphion, Sawtooth Regent,
 Lantern Ray, Glass Eel, Prism Leviathan and Eclipse Crown retain their identity
 and narrative function; reimagine at enormous scale with environmental attacks,
