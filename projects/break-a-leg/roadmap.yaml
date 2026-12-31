@@ -107,7 +107,7 @@ tasks:
   - id: t-007
     milestone: m2
     title: "Connect the first bounce-to-pad route"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -116,11 +116,12 @@ tasks:
     owner: worker
     claimed_by: dot-stunt-presets-f381
     claimed_at: '2026-12-31T21:08:42Z'
-    updated: '2026-12-31T21:08:42Z'
+    updated: '2026-12-31T21:14:43Z'
+    note: 'Holodeck head c0f924196a9959a9ffe0bc387a5dbc898403fa76 adds one-wall and two-wall practice presets with proven built-browser pad landings, quick retry and free floor recovery. Crash pad squash is visual only, reduced-motion aware and does not alter controller timing. Both authored routes exercise actual controller collision; 69 focused tests, client typecheck and build, plus actual-bundled-Debbie Chromium route flow and existing editor passed. Simulated fixed room only; no AR/session hardware verification or deployment.'
   - id: t-008
     milestone: m2
     title: "Add original sound cues to the live movement demo"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -129,7 +130,11 @@ tasks:
     owner: worker
     claimed_by: stunt-audio-74df
     claimed_at: '2026-12-31T21:08:37Z'
-    updated: '2026-12-31T21:08:37Z'
+    updated: '2026-12-31T21:17:54Z'
+    note: |-
+      Exact Holodeck head 9137edce293eebd8490f0bd55d7bf01f461e758a adds five original, short non-musical stunt sounds at real accepted jump, ground reversal, wall contact, kick-off, and crash-pad landing edges. Guarded user-gesture Web Audio startup, volume and mute. Built Chromium measured nonzero mixed output for gameplay, exercised all five cues, and verified no initial, preview, muted or volume-zero output plus recovery. 71 Hidden Worlds tests, client typecheck and production build passed. No rollout, physical Quest test, assets or spend.
+
+      Holodeck #563 final reviewed head 2706c4a2495427589225596aa1b598769b3a5f74 adds a crash-only landing tolerance fix and a real wall-bounce-to-pad 90 Hz regression, which emits jump, wall contact and crash cues exactly once. All 72 Hidden Worlds tests, client typecheck and production build passed; reran the full new actual Web Audio Chromium integration on this version. No deployment, physical device test, or paid/protected audio.
   - id: t-009
     milestone: m3
     title: "Add playable stunt cannon and skates"
