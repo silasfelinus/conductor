@@ -208,18 +208,19 @@ def test_rainbow_space_princess_reopened_for_guided_vr_at_normal_priority():
     assert overrides["rainbow-bullet-hell-space-princess"]["priority"] == "normal"
 
 
-def test_save_the_plumber_graduated_to_playtest_normal():
+def test_save_the_plumber_closed_and_break_a_leg_active():
     """Silas 2026-10-21 put Save the Plumber in the creative focus tier; on 2026-12-24 he directed
     its last four roadmap tasks, ending in the playtest handoff ("Run all four in order"). The
     finite roadmap is verified complete (projects/save-the-plumber/PLAYTEST-HANDOFF-2026-12-25.md)."""
     priority = yaml.safe_load(PRIORITY.read_text(encoding="utf-8")) or {}
     order = priority.get("order") or []
-    assert order.count("save-the-plumber") == 1
-    assert order.index("save-the-plumber") > order.index("rainbow-bullet-hell-space-princess")
+    assert "save-the-plumber" not in order
+    assert order.count("break-a-leg") == 1
 
     raw = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8")) or {}
     overrides = {item["slug"]: item for item in raw.get("overrides", [])}
-    assert overrides["save-the-plumber"]["status"] == "playtest"
+    assert overrides["save-the-plumber"]["status"] == "finished"
+    assert overrides["break-a-leg"]["status"] == "active"
     assert overrides["save-the-plumber"]["priority"] == "normal"
 
 
@@ -248,7 +249,6 @@ def test_creative_focus_projects_all_graduated_to_playtest():
     overrides = {row["slug"]: row for row in raw.get("overrides", [])}
     for slug in (
         "emperor-of-dust",
-        "save-the-plumber",
         "zuzu-gamebook",
         "zuzu-shifting-lands",
     ):
