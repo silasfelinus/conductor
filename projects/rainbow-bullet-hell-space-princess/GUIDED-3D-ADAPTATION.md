@@ -4,7 +4,8 @@
 **Implements next:** t-071 vertical slice, then t-072 campaign  
 **Machine spec:** [guided3dRoute.json](guided3dRoute.json)  
 **Audit:** [GUIDED-3D-AUDIT.md](GUIDED-3D-AUDIT.md)  
-**Owner direction:** [VR-REVIVAL.md](VR-REVIVAL.md)
+**Owner direction:** [VR-REVIVAL.md](VR-REVIVAL.md)  
+**3D / VR assets:** [GUIDED-3D-ASSETS.md](GUIDED-3D-ASSETS.md)
 
 The existing 2D cabinet stays the campaign of record. Guided 3D is a second flight mode with the same identity, plot and bosses, not a replacement.
 
@@ -73,4 +74,4 @@ Sortie any cleared guided node, fly the other allegiance road, and chase medals.
 
 ## Out of scope here
 
-Art-tournament scoring (t-069), playable 3D combat (t-071), full giant campaign (t-072), device QA (t-073), Holodeck shell/return (Holodeck t-181), publication.
+Art-tournament scoring (t-069), playable 3D combat (t-071), full giant campaign (t-072), device QA (t-073), Holodeck shell/return (Holodeck t-181), publication. The 3D generation roster lives in [GUIDED-3D-ASSETS.md](GUIDED-3D-ASSETS.md); this outline does not enqueue meshes.
