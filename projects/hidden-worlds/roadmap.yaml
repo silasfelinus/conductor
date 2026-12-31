@@ -4,8 +4,8 @@ kind: software
 goal: >-
   Turn whatever room somebody is in into another reality on Quest 3 passthrough: playful room-wide effects, a shared
   toybox, movable media screens, summoned characters, room-sized games, and Hidden Worlds that place themselves on
-  the real surfaces and are still there tomorrow, all on Holodeck's runtime and playable in a made-up room without
-  AR.
+  the real surfaces, all on Holodeck's runtime and playable in a made-up room without AR. A space may remember its
+  chosen effect mix; full room persistence is deferred.
 notes_from_silas: >-
   2026-12-30 PT: "Our AR based project focus does not yet have a dedicated roadmap, and we need to change that. The
   name will be hidden worlds." Wanted: AR themed boundaries and effects; AR objects to interact with; experiential
@@ -21,7 +21,10 @@ notes_from_silas: >-
   dioramas. The whole design, the audit, and what a Quest 3 browser can and cannot do: DESIGN-BRIEF.md. Spatial Twin
   owns the AR entry, the capability report and the private home; Holodeck owns the tablet, media player, rigs and
   shared toy contract. Point to their tasks, never copy them. Real rooms, names, photographs and measurements stay
-  out of Git; tests use made-up rooms.
+  out of Git; tests use made-up rooms. 2026-12-31 PT: full room persistence is deferred. Saving an effect mix for a
+  space is worth keeping: theme, active effects, and optionally screen poses and hand-set tags. Worlds regenerate
+  from the current room. Discoveries that survive a reload, villages that stay put, and worlds that live on while
+  you are away are not first-release work.
 milestones:
   - id: m1
     title: "ROOM: read the real room, and the first thing to play"
@@ -56,7 +59,7 @@ milestones:
     weight: 12
     status: not-started
   - id: m9
-    title: "PERSISTENCE: discoveries, field guide and familiars"
+    title: "SAVE: keep an effect mix for a space"
     weight: 5
     status: not-started
   - id: m10
@@ -612,24 +615,27 @@ tasks:
       host and theme, and the same tomorrow.
   - id: t-040
     milestone: m9
-    title: "Rooms that remember"
+    title: "Save this space's effect mix"
     status: waiting
     passes: 0
     stakes: reversible
     depends_on: [t-004, t-033]
     acceptance: >-
-      A room's seed, tags, layouts and discoveries are kept in the account and return on the next visit, placed from
-      one or two anchors that survive a reload. When an anchor is lost, lining up by hand with one real corner
-      brings everything back. Private to the owner, with a way to delete a room.
+      From the tablet, save the current mix for this space: the active theme, the active effects, and optionally
+      media-screen poses and hand-set tags. The next visit offers to restore that mix. Room-filling effects
+      regenerate from the current geometry, so approximate alignment is enough. Screens may be nudged. Nothing
+      stores creature positions, discoveries, or a village that must still be there tomorrow. Private to the owner,
+      with a way to delete a saved space.
     note: >-
-      The browser keeps eight lasting anchors for a site, so things are never anchored one by one.
+      Silas, 2026-12-31 PT: full room persistence is deferred. Quest's saved room setup already returns planes.
+      Spatial Twin keeps calibrated anchors for a surveyed home.
   - id: t-041
     milestone: m9
     title: "Field guide and discoveries"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-035, t-040]
+    depends_on: [t-035]
     acceptance: >-
       Every creature met gets a page: a drawn portrait, where it lives, what it does and how rare it is. Across all
       worlds, and readable on Kind Robots. Cryptid Club's photographs are portraits, because a page cannot save the
@@ -640,10 +646,13 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-022, t-040]
+    depends_on: [t-022]
     acceptance: >-
       Eggs, hatching, feeding and growth, and settlements that change by the time that has passed. Nobody dies of
       neglect. A familiar can come along into Holodeck and back.
+    note: >-
+      Deferred 2026-12-31 PT. Silas: persistence adds significant overhead. Do not start this until he asks for
+      worlds that live on while you are away.
   - id: t-043
     milestone: m10
     title: "Rich tags and secret places for a private surveyed home"
@@ -663,7 +672,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-040]
+    depends_on: [t-004]
     acceptance: >-
       Two headsets line up by touching the same real corner and see the same creatures, toys and effects in the same
       place. The browser's experimental shared spaces are used only where already switched on. Private rooms by
@@ -685,7 +694,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-042, t-038]
+    depends_on: [t-038]
     acceptance: >-
       One of the larger experiences from brief sections 13 and 14, complete from start to end in any room. The
       Littlest Adventure, on the room graph of t-025, unless Silas has picked another.
