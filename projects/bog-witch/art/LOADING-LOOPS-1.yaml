@@ -1,0 +1,165 @@
+# Bog Witch loading loops (three scenes), 2026-12-31 PT. Each scene is a still (A), a Kontext edit of it (B) and two
+# WAN clips (A to B, B to A), chained with source_from / last_from so each step submits once the one before is DONE.
+# Silas, 2026-12-31 PT: "Queue them" (Bog Witch and Alchemy Lab), then "break a leg is a new game, it needs loading
+# animations". His 2026-12-27 rule still holds: "our loops have been a bit complicated. Things like time and mood
+# changes are great." So only light, weather or time of day changes.
+round: bog-witch-loading-loops-1
+project_slug: bog-witch
+designer: Bog Witch loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Old pen and wash illustration from a country witch''s recipe book: scratchy wobbly dark brown dip-pen
+    ink with loose hatching, thin transparent watercolor puddles with dark dried rims, bare aged cream paper showing
+    through and dissolving the picture on all four sides, moss green, raw umber, bruised purple and amber, square
+    composition, eye-level view held still. Surfaces, signs and props carry plain unlettered faces.'
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry
+subjects:
+- key: bog-witch-loading-crooked-hut-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The crooked hut at nightfall'
+  size: 1024x1024
+  seed: 99801
+  prompt_prose: A crooked little wooden hut on tall leaning stilts stands in the middle of a still green bog, its
+    round window dark, a bent tin chimney, reeds and a rotten jetty at its feet, pale daylight washed thinly over
+    cream paper.
+- key: bog-witch-loading-crooked-hut-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The crooked hut at nightfall'
+  size: 1024x1024
+  seed: 99821
+  source_from: bog-witch-loading-crooked-hut-a
+  prompt_prose: 'Change only the time of day: a bruised purple night wash fills the sky behind the same crooked
+    hut, a pale moon hangs above it, the round window glows warm amber and its reflection lies on the dark bog water,
+    with the paper edges still bare cream. Keep every object, the layout, the camera, the framing and the art style
+    exactly as they are.'
+- key: bog-witch-loading-crooked-hut-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The crooked hut at nightfall'
+  size: 640x640
+  seed: 99841
+  source_from: bog-witch-loading-crooked-hut-a
+  last_from: bog-witch-loading-crooked-hut-b
+  duration: 2
+  prompt_prose: Bruised purple watercolor blooms slowly across the pale sky, a moon fades in and the round window
+    of the hut warms to amber, its reflection brightening on the still bog. The camera does not move. Hand-drawn
+    pen and watercolor animation on cream paper.
+- key: bog-witch-loading-crooked-hut-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The crooked hut at nightfall'
+  size: 640x640
+  seed: 99861
+  source_from: bog-witch-loading-crooked-hut-b
+  last_from: bog-witch-loading-crooked-hut-a
+  duration: 2
+  prompt_prose: The purple wash dries away to pale daylight, the moon fades, the amber window goes dark and the
+    bog lies green and still again. The camera does not move. Hand-drawn pen and watercolor animation on cream paper.
+- key: bog-witch-loading-cauldron-embers-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The cauldron catches'
+  size: 1024x1024
+  seed: 99802
+  prompt_prose: A fat black iron cauldron sits on three stones on a muddy bank among reeds and toadstools, a few
+    dull embers under it, its brew flat and dark, a wooden ladle resting on the rim, grey morning light on cream
+    paper.
+- key: bog-witch-loading-cauldron-embers-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The cauldron catches'
+  size: 1024x1024
+  seed: 99822
+  source_from: bog-witch-loading-cauldron-embers-a
+  prompt_prose: 'Change only the light: lively amber fire now burns under the same cauldron, the brew inside glows
+    turquoise, soft turquoise smoke curls up from it and warm amber light falls over the stones, reeds and toadstools,
+    with the paper edges still bare cream. Keep every object, the layout, the camera, the framing and the art style
+    exactly as they are.'
+- key: bog-witch-loading-cauldron-embers-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The cauldron catches'
+  size: 640x640
+  seed: 99842
+  source_from: bog-witch-loading-cauldron-embers-a
+  last_from: bog-witch-loading-cauldron-embers-b
+  duration: 2
+  prompt_prose: The dull embers catch into amber flame, the brew slowly lights up turquoise and soft smoke curls
+    upward while warm light spreads over the stones and toadstools. The camera does not move. Hand-drawn pen and
+    watercolor animation on cream paper.
+- key: bog-witch-loading-cauldron-embers-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The cauldron catches'
+  size: 640x640
+  seed: 99862
+  source_from: bog-witch-loading-cauldron-embers-b
+  last_from: bog-witch-loading-cauldron-embers-a
+  duration: 2
+  prompt_prose: The flame sinks to dull embers, the turquoise glow fades out of the brew, the last smoke drifts
+    away and grey morning light returns. The camera does not move. Hand-drawn pen and watercolor animation on cream
+    paper.
+- key: bog-witch-loading-bog-fog-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Fog lifts off the bog'
+  size: 1024x1024
+  seed: 99803
+  prompt_prose: A quiet bog pool ringed with reeds, a mossy stump and a cluster of toadstools in the foreground,
+    thick pale fog lying over the water and hiding the far bank, soft grey wash on cream paper.
+- key: bog-witch-loading-bog-fog-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Fog lifts off the bog'
+  size: 1024x1024
+  seed: 99823
+  source_from: bog-witch-loading-bog-fog-a
+  prompt_prose: 'Change only the weather and light: the fog has lifted from the same bog pool, a low amber evening
+    sun shines between the reeds, the far bank of bent willows is clear and gold light lies on the dark water, with
+    the paper edges still bare cream. Keep every object, the layout, the camera, the framing and the art style exactly
+    as they are.'
+- key: bog-witch-loading-bog-fog-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Fog lifts off the bog'
+  size: 640x640
+  seed: 99843
+  source_from: bog-witch-loading-bog-fog-a
+  last_from: bog-witch-loading-bog-fog-b
+  duration: 2
+  prompt_prose: The pale fog thins and drifts off the water, bent willows appear on the far bank and low amber sunlight
+    spreads over the pool and the toadstools. The camera does not move. Hand-drawn pen and watercolor animation
+    on cream paper.
+- key: bog-witch-loading-bog-fog-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Fog lifts off the bog'
+  size: 640x640
+  seed: 99863
+  source_from: bog-witch-loading-bog-fog-b
+  last_from: bog-witch-loading-bog-fog-a
+  duration: 2
+  prompt_prose: The amber light cools to grey and pale fog rolls softly back over the water until the far bank is
+    hidden again. The camera does not move. Hand-drawn pen and watercolor animation on cream paper.

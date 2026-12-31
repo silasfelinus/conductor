@@ -1,0 +1,158 @@
+# Break a Leg! loading loops (three scenes), 2026-12-31 PT. Each scene is a still (A), a Kontext edit of it (B) and two
+# WAN clips (A to B, B to A), chained with source_from / last_from so each step submits once the one before is DONE.
+# Silas, 2026-12-31 PT: "Queue them" (Bog Witch and Alchemy Lab), then "break a leg is a new game, it needs loading
+# animations". His 2026-12-27 rule still holds: "our loops have been a bit complicated. Things like time and mood
+# changes are great." So only light, weather or time of day changes.
+round: break-a-leg-loading-loops-1
+project_slug: break-a-leg
+designer: Break a Leg! loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: 'Break a Leg!: bold theatrical 3D cartoon circus art, rounded exaggerated shapes, black and white diamond
+    patterns with cherry red, cream and gold, clean soft shading, square composition with one continuous full-bleed
+    scene, eye-level camera held still. Surfaces, signs and props carry plain unlettered faces.'
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry
+subjects:
+- key: break-a-leg-loading-big-top-lights-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The big top lights up'
+  size: 1024x1024
+  seed: 100001
+  prompt_prose: An empty round circus ring seen from the front row inside a tall red and cream striped tent, sawdust
+    floor, a thick round crash pad with a black and white diamond pattern in the middle, strings of round bulbs
+    hanging dark from the canvas, dim blue light.
+- key: break-a-leg-loading-big-top-lights-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The big top lights up'
+  size: 1024x1024
+  seed: 100021
+  source_from: break-a-leg-loading-big-top-lights-a
+  prompt_prose: 'Change only the lighting: every string of round bulbs in the same tent now shines warm gold and
+    one bright white spotlight falls on the diamond crash pad, with rich red light glowing through the canvas. Keep
+    every object, the layout, the camera, the framing and the art style exactly as they are.'
+- key: break-a-leg-loading-big-top-lights-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The big top lights up'
+  size: 640x640
+  seed: 100041
+  source_from: break-a-leg-loading-big-top-lights-a
+  last_from: break-a-leg-loading-big-top-lights-b
+  duration: 2
+  prompt_prose: The strings of round bulbs light up in a wave from the edge of the tent to the top, then a bright
+    spotlight fades in on the diamond crash pad. The camera does not move. Bold 3D cartoon circus animation.
+- key: break-a-leg-loading-big-top-lights-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The big top lights up'
+  size: 640x640
+  seed: 100061
+  source_from: break-a-leg-loading-big-top-lights-b
+  last_from: break-a-leg-loading-big-top-lights-a
+  duration: 2
+  prompt_prose: The spotlight fades off the crash pad and the strings of bulbs go dark in a wave from the top of
+    the tent to its edge, leaving dim blue light. The camera does not move. Bold 3D cartoon circus animation.
+- key: break-a-leg-loading-stunt-cannon-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The cannon at sundown'
+  size: 1024x1024
+  seed: 100002
+  prompt_prose: A big red and gold striped stunt cannon on wooden wheels stands on a grassy hill in bright afternoon,
+    pointing up over a small striped circus tent in the distance, fluffy white clouds in a clear blue sky.
+- key: break-a-leg-loading-stunt-cannon-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The cannon at sundown'
+  size: 1024x1024
+  seed: 100022
+  source_from: break-a-leg-loading-stunt-cannon-a
+  prompt_prose: 'Change only the time of day: a deep violet starry night over the same hill, the distant striped
+    tent glowing warm from inside, and a string of gold bulbs shining along the barrel of the cannon. Keep every
+    object, the layout, the camera, the framing and the art style exactly as they are.'
+- key: break-a-leg-loading-stunt-cannon-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The cannon at sundown'
+  size: 640x640
+  seed: 100042
+  source_from: break-a-leg-loading-stunt-cannon-a
+  last_from: break-a-leg-loading-stunt-cannon-b
+  duration: 2
+  prompt_prose: The blue sky melts through orange into deep violet, stars fade in, the distant tent begins to glow
+    from inside and gold light runs along the barrel of the cannon. The camera does not move. Bold 3D cartoon circus
+    animation.
+- key: break-a-leg-loading-stunt-cannon-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The cannon at sundown'
+  size: 640x640
+  seed: 100062
+  source_from: break-a-leg-loading-stunt-cannon-b
+  last_from: break-a-leg-loading-stunt-cannon-a
+  duration: 2
+  prompt_prose: The stars fade, the violet sky warms through orange back to clear blue afternoon and the distant
+    tent and the cannon lights go dark. The camera does not move. Bold 3D cartoon circus animation.
+- key: break-a-leg-loading-dressing-mirror-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Five minutes to showtime'
+  size: 1024x1024
+  seed: 100003
+  prompt_prose: A scuffed white stunt helmet with one black diamond painted on it rests on a small backstage dressing
+    table, a round mirror behind it reflecting only a plain red curtain, round bulbs around the mirror frame all
+    dark, a pair of black gloves beside the helmet, soft grey light.
+- key: break-a-leg-loading-dressing-mirror-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Five minutes to showtime'
+  size: 1024x1024
+  seed: 100023
+  source_from: break-a-leg-loading-dressing-mirror-a
+  prompt_prose: 'Change only the lighting: every round bulb around the same mirror now glows warm gold, the scuffed
+    helmet shines with small bright highlights and the red curtain in the mirror is rich and warm. Keep every object,
+    the layout, the camera, the framing and the art style exactly as they are.'
+- key: break-a-leg-loading-dressing-mirror-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Five minutes to showtime'
+  size: 640x640
+  seed: 100043
+  source_from: break-a-leg-loading-dressing-mirror-a
+  last_from: break-a-leg-loading-dressing-mirror-b
+  duration: 2
+  prompt_prose: The bulbs around the mirror light up one after another in a circle until warm gold light fills the
+    dressing table and shines on the scuffed helmet. The camera does not move. Bold 3D cartoon circus animation.
+- key: break-a-leg-loading-dressing-mirror-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Five minutes to showtime'
+  size: 640x640
+  seed: 100063
+  source_from: break-a-leg-loading-dressing-mirror-b
+  last_from: break-a-leg-loading-dressing-mirror-a
+  duration: 2
+  prompt_prose: The bulbs around the mirror go dark one after another in a circle and soft grey light settles over
+    the helmet and gloves. The camera does not move. Bold 3D cartoon circus animation.

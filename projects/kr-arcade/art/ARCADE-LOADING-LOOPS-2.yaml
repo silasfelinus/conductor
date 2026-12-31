@@ -1,0 +1,63 @@
+# Kind Robots Arcade loading loop, one redo, 2026-12-31 PT. Silas said "Queue them" to redoing the cabinet by the window:
+# round 1's night picture painted garbled lettering on the cabinet screen. Same approved day still (ArtImage 291509),
+# a new night edit with a bare glowing screen, and two new clips. The first version stays in the pool until this one
+# is approved in the Startup Manager.
+round: kr-arcade-hall-loading-loops-2
+project_slug: kr-arcade
+designer: Kind Robots Arcade loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry, writing on the screen, logo on the screen, title screen, pixels,
+    game graphics
+subjects:
+- key: kr-arcade-hall-loading-window-cabinet-plain-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: One cabinet by the window, plain screen'
+  size: 1024x1024
+  seed: 100101
+  source_image_id: 291509
+  prompt_prose: 'Change only the time of day: night outside the same window with a purple sky and candy-coloured
+    rooftops full of lit windows, and the room dark. The cabinet screen stays one smooth, even sheet of pale teal
+    light, bare like a lampshade, and its soft glow falls on the joystick, palm and carpet. Keep every object, the
+    layout, the camera, the framing and the art style exactly as they are.'
+- key: kr-arcade-hall-loading-window-cabinet-plain-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: One cabinet by the window, plain screen'
+  size: 640x640
+  seed: 100102
+  source_image_id: 291509
+  last_from: kr-arcade-hall-loading-window-cabinet-plain-b
+  duration: 2
+  prompt_prose: The golden sun slides away across the carpet, the sky outside deepens to purple night and small
+    windows light up on the rooftops, while the cabinet screen stays one smooth, even sheet of pale teal light.
+    The camera does not move. Bright 1980s cartoon cel animation.
+- key: kr-arcade-hall-loading-window-cabinet-plain-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: One cabinet by the window, plain screen'
+  size: 640x640
+  seed: 100103
+  source_from: kr-arcade-hall-loading-window-cabinet-plain-b
+  last_image_id: 291509
+  duration: 2
+  prompt_prose: The purple sky outside brightens smoothly to blue afternoon and golden sunlight slides back over
+    the cabinet and carpet, while the cabinet screen stays one smooth, even sheet of pale teal light. The camera
+    does not move. Bright 1980s cartoon cel animation.
