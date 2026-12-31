@@ -672,7 +672,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -710,7 +710,14 @@ tasks:
       Reviewer 2026-12-31 PT: cinema, private viewing, slideshow, captions and transport
       slices merged; remaining formats, live-host and physical verification stay open. No open
       implementation PR. Returned to ready.
-    updated: '2026-12-31T17:29:47Z'
+
+      Holodeck cursor/holodeck-t029-embedded-subs-837c at
+      331a365ca95ece5a85b0945d0bdfaf5e762c5e82 lists and extracts embedded text subtitle
+      tracks from authorized MKV/MP4 files and indexes HEIC/HEIF photos as JPEG previews.
+      Local npm test 2057 pass / 12 skip, room-service 45 pass, client typecheck clean.
+      Remaining: mixed .gltf/.obj companions, live-host and physical headset verification.
+      Partial; return ready after merge unless remaining acceptance is verified.
+    updated: '2026-12-31T17:37:03Z'
     owner: worker
     claimed_by: 2026-12-31T173000Z-holodeck-t029-837c
     claimed_at: '2026-12-31T17:29:47Z'
