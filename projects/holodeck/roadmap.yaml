@@ -4057,3 +4057,52 @@ tasks:
     claimed_by: dot-holodeck-t203-unreal-studio-fa31
     claimed_at: '2026-12-31T00:20:17Z'
     updated: '2026-12-31T01:24:42Z'
+
+  - id: t-205
+    milestone: m15
+    title: "Play with loose decks of cards in Holodeck"
+    status: ready
+    passes: 0
+    stakes: reversible
+    acceptance: >-
+      Assets offers a classic 52-card deck and a separate Kind Robots illustrated
+      52-card deck with two Jokers. Choose exact cards for a reusable deck recipe.
+      A random draw removes just one copy; Take all moves remaining cards to hand;
+      Lay all out visibly spreads the entire set; Reset explicitly rebuilds it.
+      Use the same card handling for tablet and grabbable in-world deck/hand
+      interactions, with seated, desktop, touch and controller paths. Check pile,
+      hand, table, pagination, empty/reset, room isolation and bounded rendering.
+    note: >-
+      Direct owner request 2026-12-30 PT. This is free play, not a new game:
+      no rules, effects, readings, battle actions or spawning what is on a card.
+      Procedural prototype faces are not final illustrated art.
+
+  - id: t-206
+    milestone: m15
+    title: "Use canonical Tarot and game decks in Holodeck free play"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-205]
+    acceptance: >-
+      Offer all three approved Kind Tarot deck variants and Slime City/game decks
+      from their existing canon, using stable identifiers and authorized art.
+      Register additional eligible game decks through the same adapter; do not
+      duplicate rules, progression, readings or saved inventories. Match source
+      counts and retain repeated card copies. Do not expose any account-only
+      deck or art to guests. Verify source revocation, failure and empty decks.
+
+  - id: t-207
+    milestone: m15
+    title: "Build Holodeck decks from Kind Robots resources"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-205]
+    acceptance: >-
+      Select authorized Kind Robots bots, characters and facet categories as
+      deck sources or pick exact entries, mixed or singular. Reuse existing
+      catalog identity, filtering and art access instead of duplicating the
+      catalog. Keep private recipes and cards isolated to their owners, resolve
+      saved selections against current access, and reject stale/revoked assets.
+      A card is inspectable data only; no entity is spawned by drawing it.
