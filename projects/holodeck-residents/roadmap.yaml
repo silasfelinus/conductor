@@ -1,0 +1,74 @@
+project: holodeck-residents
+kind: software
+goal: >-
+  Make the existing Debbie Danger the first persistent, autonomous resident of the
+  cat-room launch hub, with simple takeover controls on both Holodeck tablets.
+notes_from_silas: >-
+  2026-12-31 PT: Separate project, no intermediate room and no standalone front page.
+  Put the same Debbie directly in the cat-room hub, reuse available animations, and
+  keep the resident experience small rather than duplicating her game.
+milestones:
+  - id: m1
+    title: "Debbie lives in the hub"
+    weight: 60
+    status: not-started
+  - id: m2
+    title: "Tablet takeover and persistence"
+    weight: 40
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Put the existing Debbie in the cat-room launch hub"
+    status: ready
+    owner: worker
+    passes: 0
+    stakes: reversible
+    updated: '2026-12-31T23:39:16Z'
+    depends_on: []
+    note: >-
+      Use the exact existing Break a Leg! Debbie mesh, rig and animation loader. Integrate with the existing cat-room launch path and retain normal hub fallback if it is unavailable. Resolve the hub's configured movement area, or a small virtual square for stationary or unset mode; the square constrains Debbie only and is not a headset safety boundary. Verify one Debbie, no extra room, and no resident on the fallback hub.
+  - id: t-002
+    milestone: m1
+    title: "Give Debbie bounded autonomous roaming"
+    status: waiting
+    owner: worker
+    passes: 0
+    stakes: reversible
+    updated: '2026-12-31T23:39:16Z'
+    depends_on: [t-001]
+    note: >-
+      Start autonomous by default. Walk, turn, pause and occasionally play a cartwheel or roll where the current clearance allows it. Reuse existing movement and collision where available; avoid furniture and props represented by the hub, stop or reroute when blocked, and idle safely when there is nowhere to go. Test island, blocked path and stationary fallback.
+  - id: t-003
+    milestone: m1
+    title: "Finish the idle and roaming animation set"
+    status: ready
+    owner: worker
+    passes: 0
+    stakes: reversible
+    updated: '2026-12-31T23:39:16Z'
+    depends_on: []
+    note: >-
+      Audit and reuse Debbie's available idle, walk, turn, cartwheel and roll clips or motion logic. Verify an idle loop, clean start/stop and a return to idle after each optional flourish on the shipped rig. Fill only idle/transition gaps that are actually visible in the hub; skip unavailable optional flourishes gracefully. No second rig, no duplicate animation pack and no paid generation.
+  - id: t-004
+    milestone: m2
+    title: "Add one Residents page to both Holodeck tablets"
+    status: waiting
+    owner: worker
+    passes: 0
+    stakes: reversible
+    updated: '2026-12-31T23:39:16Z'
+    depends_on: [t-002]
+    note: >-
+      Expose the same page and Control Debbie checkbox on the VR and non-VR tablets. Checking it stops autonomy immediately and sends movement to Debbie, not the player camera. Unchecking it resumes autonomy from her valid current position without respawning. Verify toggle, input handoff, tab close, session exit and device input; document whether headset verification was physical or simulated.
+  - id: t-005
+    milestone: m2
+    title: "Save Debbie with the hub and verify the full loop"
+    status: waiting
+    owner: worker
+    passes: 0
+    stakes: reversible
+    updated: '2026-12-31T23:39:16Z'
+    depends_on: [t-001, t-002, t-003, t-004]
+    note: >-
+      Reuse existing owner/room storage to keep one Debbie associated with the saved hub and restore a valid location after a reload. Do not restore controller ownership or publish room data. Invalid or out-of-bounds position resets to a valid spawn. Verify access isolation and reloading, launch-to-roaming, take over and return on both tablets; use real Quest hardware if available and report any unverified path. Plan additional residents only after Debbie works.
