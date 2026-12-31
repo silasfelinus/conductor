@@ -46,7 +46,7 @@ milestones:
   - id: m6
     title: "GAMES: Save the Plumber and Rainbow Space Princess at room size"
     weight: 16
-    status: not-started
+    status: in-progress
   - id: m7
     title: "ENGINE: habitats, seeded placement and the unseen"
     weight: 11
@@ -768,11 +768,11 @@ tasks:
   - id: t-052
     milestone: m6
     title: "Priority demo: one fully animated Save the Plumber traversal rig"
-    status: ready
+    status: waiting
     updated: '2026-12-31T14:09:54Z'
     passes: 0
     stakes: reversible
-    depends_on: []
+    depends_on: [t-055, t-056, t-057, t-058, t-059, t-060]
     acceptance: >-
       A single playable, rigged 3D heroine, using an approved existing character or an editable 3D stand-in before
       final art. Provide and exercise authored clips for idle variations, run, turn, slide, skid to stop, wall
@@ -825,6 +825,11 @@ tasks:
 
       Holodeck #554 merged at dfbfd77621371102f7632a1dcf821433ac0fe64e; exact head 93d50d9642df6356d597a2a7cbc6d39eb046649b passed bootstrap, client build and GitGuardian. Owner-requested wall run with real practice-room wall contact, bounded along-wall travel and jump kick-off now follows the four floor stunts #553. 47 focused tests, typecheck, build, actual Debbie keyboard and simulated standard gamepad run/release in Chromium passed. No physical Quest, real-room wall mapping, live rollout, or spend. Partial rig scope: exact visual hand/foot contact and integrated routes remain outstanding.
 
+
+      Owner-directed granularity split: t-055 through t-058 record independently verified merged deliverables;
+      t-059 and t-060 isolate unfinished portal and contact work. This stable parent retains every original
+      acceptance criterion and is the final uninterrupted traversal/rig integration check, not a second implementation.
+
   - id: t-053
     milestone: m6
     title: "Priority demo: a freely traversable room-sized jungle gym"
@@ -866,3 +871,95 @@ tasks:
     note: >-
       Deps also include the verified Spatial Twin t-022 Holodeck AR entry; check it on main before integration.
       The cats demo is still planned but is not an implementation dependency for this prototype.
+
+  - id: t-055
+    milestone: m6
+    title: "Playable 3D heroine, animation gallery and Debbie asset binding"
+    status: done
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A rendered articulated heroine with a repeatable authored clip gallery and direct floor controls;
+      the verified Debbie model loads automatically for Floor, with an offline stand-in fallback and
+      no generated mesh committed to Git. Gait follows movement speed and pose transitions blend.
+    note: >-
+      Extracted from t-052 per Silas. Verified merged Holodeck #539, #541, #548 and #550; exact-head CI
+      green and Chromium exercise of the real bundled Debbie rig. See t-052 receipts; no deployment.
+
+  - id: t-056
+    milestone: m6
+    title: "Playable floor acrobatics and wall rebound practice"
+    status: done
+    passes: 0
+    stakes: reversible
+    depends_on: [t-055]
+    acceptance: >-
+      Synthetic practice controller exercises run, turn, skid, slide, crouch, jump, double jump, flip,
+      timed grounded triple jump, crouching backflip, wall rebound, wall run with kick-off, somersault,
+      cartwheel and front/back handsprings; gameplay collision remains separate from poses.
+    note: >-
+      Extracted from t-052. Verified merged Holodeck #542, #546, #553 and #554; exact-head CI green,
+      controller tests and Chromium keyboard/gamepad exercise. Detailed evidence retained in t-052.
+      Exact contact alignment and actual room integration remain separate.
+
+  - id: t-057
+    milestone: m6
+    title: "Playable balance rope and rope-to-rope flip practice"
+    status: done
+    passes: 0
+    stakes: reversible
+    depends_on: [t-055]
+    acceptance: >-
+      A synthetic two-rope station permits balance walking and a live rope-to-rope flip with a bounded
+      landing. A placeable balance rope is saved and crossed in the movement studio; stand-in poses
+      are acceptable for this practice increment.
+    note: >-
+      Extracted from t-052. Verified Holodeck #542 and #551 merged with green CI and browser playtest.
+      Debbie-specific contact calibration and transfer within an authored course remain open.
+
+  - id: t-058
+    milestone: m6
+    title: "Playable trapeze, climbing pole and swimming practice"
+    status: done
+    passes: 0
+    stakes: reversible
+    depends_on: [t-055]
+    acceptance: >-
+      Independent rendered synthetic stations exercise trapeze grab, pendulum swing and momentum release;
+      pole grab, climb, slide and dismount; and bounded swim, dive and surface controls on an articulated
+      stand-in. Verify simulation and browser exercise.
+    note: >-
+      Extracted from t-052. Verified Holodeck #544 merged with exact-head CI green, 21 focused tests and
+      Chromium smoke. Full course transfer and exact Debbie contact remain outstanding.
+
+  - id: t-059
+    milestone: m6
+    title: "Live orientation-aware doors, floor trapdoors and ceiling hatches"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-055]
+    acceptance: >-
+      Exercise entry and exit animations through live virtual wall doors, floor trapdoors and ceiling
+      hatches, including dangling then dropping from a hatch and climbing back out. Align to local
+      anchor orientation, validate safe landing clearance and keep collision separate from cosmetic
+      animation. Exercise every eligible wall direction and floor/ceiling anchors in a synthetic room.
+    note: >-
+      Unfinished portal acceptance extracted from t-052; existing gallery clips are not a live portal proof.
+
+  - id: t-060
+    milestone: m6
+    title: "Calibrate Debbie's stunt and equipment contact poses"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-055, t-056, t-057, t-058]
+    acceptance: >-
+      Retarget and visually exercise Debbie-specific rope, trapeze, pole, swim/dive and other authored
+      traversal poses. Calibrate hand and foot contact for wall rebounds/runs, handsprings, balance
+      ropes, trapeze and pole; no generic idle substitutions, floating or obvious penetration.
+      Verify transitions and collision/visual offset separation using the approved rig in synthetic practice.
+    note: >-
+      Remaining contact and advanced-animation acceptance extracted from t-052. Do not buy assets;
+      full continuous rig verification remains t-052, connected room remains t-053 and real AR remains t-054.
