@@ -1096,3 +1096,13 @@ Paired implementation ready for review. Holodeck exact local commit 0af95e2f9a9e
 
 Kind Robots #8061 merged at 7be5863e6479a06efd262c3a0384a357da51a88f and that exact production version and Animator Studio HTTP 200 were verified before merging Holodeck #535 at 1e27831e3e178aa88ba0c2800b137d9fbda55b32. Exact Holodeck head passed bootstrap, client build, and GitGuardian; local targeted route/tablet and room-service tests, TypeScript and synthetic Chromium passed. The consumer's private owner confirmation and negative receipt tests passed. Closes the software scope only; no Holodeck restart, live user model registration, licensing change or queue submission occurred.
 <!-- note:end t-203 -->
+
+## t-204 — Queue selected Unreal Vault packs from the Holodeck tablet
+
+<!-- note:begin t-204 -->
+Direct follow-up to the owner's selectable Vault batch request; Studio intake and release remain separate and go first.
+
+Holodeck worker/holodeck-t204-vault-batch at 883879b8fcba179e6e436ed4937524f545bcf356 implements bounded, confirmed selections on the admin tablet. Verified 24 focused protocol/tablet/converter tests, two loopback room tests, actual synthetic CLI invocation, client typecheck, and real desktop/phone Chromium fixture. Studio producer #535 has no merge conflict; release order stays Studio first. No live queue, worker change, or deployment.
+
+Holodeck #536 merged after Studio #535 as 171c00c9c0c271db949159eaa5263e3d09ec5927. Exact 4b0240941694162fb9cfd2d1ca502d30200b9b9a tested on top of the Studio merge: 37 focused synthetic tests, two room Vault integration cases, TypeScript, hosted bootstrap and client build, and GitGuardian passed. Earlier desktop/phone Chromium fixture verified explicit review and confirmation. No real packs queued, license changes, or deployment.
+<!-- note:end t-204 -->

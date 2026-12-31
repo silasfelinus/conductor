@@ -2144,7 +2144,7 @@ tasks:
   - id: t-204
     milestone: m11
     title: "Queue selected Unreal Vault packs from the Holodeck tablet"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     acceptance: >-
@@ -2157,14 +2157,13 @@ tasks:
       Preserve private room/admin access, host and license rules, worker/resource
       throttling and the single-pack route. Verify with temporary data and focused
       room/tablet fixtures; do not queue real packs, enable workers or deploy.
-    note: |-
+    note: >-
       Direct follow-up to the owner's selectable Vault batch request; Studio intake and release remain separate and go first.
 
-      Holodeck worker/holodeck-t204-vault-batch at 883879b8fcba179e6e436ed4937524f545bcf356 implements bounded, confirmed selections on the admin tablet. Verified 24 focused protocol/tablet/converter tests, two loopback room tests, actual synthetic CLI invocation, client typecheck, and real desktop/phone Chromium fixture. Studio producer #535 has no merge conflict; release order stays Studio first. No live queue, worker change, or deployment.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-204
     claimed_by: dot-holodeck-vault-batch-45ded005
     claimed_at: '2026-12-31T00:29:15Z'
-    updated: '2026-12-31T00:34:10Z'
+    updated: '2026-12-31T01:28:42Z'
 
   - id: t-095
     milestone: m10
