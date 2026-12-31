@@ -672,7 +672,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -717,10 +717,15 @@ tasks:
       Local npm test 2057 pass / 12 skip, room-service 45 pass, client typecheck clean.
       Remaining: mixed .gltf/.obj companions, live-host and physical headset verification.
       Partial; return ready after merge unless remaining acceptance is verified.
-    updated: '2026-12-31T17:37:03Z'
+
+      Holodeck #555 merged 403643f8b769def3c7b2e19793ffbe55b5abe3d8 from
+      331a365ca95ece5a85b0945d0bdfaf5e762c5e82 after bootstrap-tests, client-build and
+      GitGuardian passed. Embedded MKV/MP4 text subtitles and HEIC/HEIF JPEG previews on main.
+      Conductor review handoff #9588 merged. Partial t-029: mixed gltf/obj companions, live-
+      host and physical headset verification remain. Returned to ready.
+    updated: '2026-12-31T17:42:15Z'
     owner: worker
-    claimed_by: 2026-12-31T173000Z-holodeck-t029-837c
-    claimed_at: '2026-12-31T17:29:47Z'
+    implementation_pr: 'silasfelinus/holodeck#555'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
