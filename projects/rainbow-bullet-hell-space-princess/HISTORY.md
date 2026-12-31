@@ -1209,3 +1209,11 @@ Follow-up worker/space-princess-t068-flight-conflicts-9fb2 at 4bf5b467e88bee6e83
 
 Merged silasfelinus/kind_robots#7931 (a562a7e698876255a7794f628e98b45868e7fd81): four daily, four weekly and five evergreen quests, real campaign receipts, portable shared quest backup, account and practice isolation. Merged silasfelinus/kind_robots#7932 (2e41c28a16e3bf3b4b8bd3ef2f88b3003c520ff9) after all normal checks passed at 7501f1a83ea73eb0443e3c7ec5751946af2f58e4: existing native flight/Hangar slots restore cross-device; divergent dirty copies are protected, both choices are account/revision-fenced, and portable flight files can be downloaded and explicitly restored. Nine focused tests and actual play-page, Arcade store and quest store fixtures passed with synthetic account APIs in Chromium at 390, 768, and 1440 px. Verified keep-device CAS, portable native backup restore, shared quest transfer, and unrelated campaign-cache compatibility. No production account or deployment tested; project remains in playtest.
 <!-- note:end t-068 -->
+
+## t-070 — Audit and adapt existing campaign for a guided 3D shooter
+
+<!-- note:begin t-070 -->
+Direct owner direction 2026-12-29 PT; see VR-REVIVAL.md.
+Audited Kind Robots 28c745cd against the live 2D campaign and wrote GUIDED-3D-AUDIT.md plus GUIDED-3D-ADAPTATION.md / guided3dRoute.json for t-071. 2D cabinet, local co-op and saves stay; online multiplayer remains waived.
+Merged conductor#9580 after latest-head CI passed. Audit and guided 3D adaptation spec are on main; t-071 owns the playable S01/B01 slice.
+<!-- note:end t-070 -->
