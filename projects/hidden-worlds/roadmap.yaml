@@ -22,6 +22,9 @@ notes_from_silas: >-
   owns the AR entry, the capability report and the private home; Holodeck owns the tablet, media player, rigs and
   shared toy contract. Point to their tasks, never copy them. Real rooms, names, photographs and measurements stay
   out of Git; tests use made-up rooms.
+  The 3D stunt game is Break a Leg! (break-a-leg); its gameplay, rig polish and presentation have a separate
+  roadmap. Shared Quest setup, room geometry and the actual AR integration stay here. The original 2D
+  Save the Plumber is a separate finished campaign.
 milestones:
   - id: m1
     title: "ROOM: read the real room, and the first thing to play"
@@ -44,7 +47,7 @@ milestones:
     weight: 8
     status: not-started
   - id: m6
-    title: "GAMES: Save the Plumber and Rainbow Space Princess at room size"
+    title: "GAMES: Break a Leg! and Rainbow Space Princess at room size"
     weight: 16
     status: in-progress
   - id: m7
@@ -436,7 +439,7 @@ tasks:
     claimed_at: '2026-12-31T20:32:36Z'
   - id: t-026
     milestone: m6
-    title: "Save the Plumber at room size: the first level"
+    title: "Break a Leg! at room size: the first level"
     status: waiting
     passes: 0
     stakes: reversible
@@ -454,7 +457,7 @@ tasks:
       heroine waits for the player, and nothing asks them to hurry or walk backward.
   - id: t-027
     milestone: m6
-    title: "Save the Plumber in the real room"
+    title: "Break a Leg! in the real room"
     status: waiting
     passes: 0
     stakes: reversible
@@ -466,7 +469,7 @@ tasks:
       The size dial uses the physical Quest playtest findings from t-054.
   - id: t-028
     milestone: m6
-    title: "Save the Plumber: a whole adventure through the room"
+    title: "Break a Leg!: a whole adventure through the room"
     status: waiting
     passes: 0
     stakes: reversible
@@ -770,7 +773,7 @@ tasks:
 
   - id: t-052
     milestone: m6
-    title: "Priority demo: one fully animated Save the Plumber traversal rig"
+    title: "Priority demo: one fully animated Break a Leg! traversal rig"
     status: waiting
     updated: '2026-12-31T14:09:54Z'
     passes: 0
@@ -938,31 +941,25 @@ tasks:
 
   - id: t-059
     milestone: m6
-    title: "Live orientation-aware doors, floor trapdoors and ceiling hatches"
-    status: ready
+    title: "Integration receipt: Break a Leg portal animations"
+    status: blocked
     passes: 0
     stakes: reversible
     depends_on: [t-055]
     acceptance: >-
-      Exercise entry and exit animations through live virtual wall doors, floor trapdoors and ceiling
-      hatches, including dangling then dropping from a hatch and climbing back out. Align to local
-      anchor orientation, validate safe landing clearance and keep collision separate from cosmetic
-      animation. Exercise every eligible wall direction and floor/ceiling anchors in a synthetic room.
+      This is an integration dependency, not a second implementation task.
+      Unblock after break-a-leg/t-005 is done and the shared runtime can use its result.
     note: >-
-      Unfinished portal acceptance extracted from t-052; existing gallery clips are not a live portal proof.
-
+      Silas split the projects on 2026-12-31 PT. The original acceptance belongs to break-a-leg/t-005.
   - id: t-060
     milestone: m6
-    title: "Calibrate Debbie's stunt and equipment contact poses"
-    status: ready
+    title: "Integration receipt: Break a Leg equipment contact poses"
+    status: blocked
     passes: 0
     stakes: reversible
     depends_on: [t-055, t-056, t-057, t-058]
     acceptance: >-
-      Retarget and visually exercise Debbie-specific rope, trapeze, pole, swim/dive and other authored
-      traversal poses. Calibrate hand and foot contact for wall rebounds/runs, handsprings, balance
-      ropes, trapeze and pole; no generic idle substitutions, floating or obvious penetration.
-      Verify transitions and collision/visual offset separation using the approved rig in synthetic practice.
+      This is an integration dependency, not a second implementation task.
+      Unblock after break-a-leg/t-006 is done and the shared runtime can use its result.
     note: >-
-      Remaining contact and advanced-animation acceptance extracted from t-052. Do not buy assets;
-      full continuous rig verification remains t-052, connected room remains t-053 and real AR remains t-054.
+      Silas split the projects on 2026-12-31 PT. The original acceptance belongs to break-a-leg/t-006.
