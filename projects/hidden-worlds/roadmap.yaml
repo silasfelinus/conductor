@@ -411,7 +411,7 @@ tasks:
   - id: t-025
     milestone: m6
     title: "The room as a level: what can be reached from where"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -452,7 +452,9 @@ tasks:
       Holodeck bf1a11ec06021a9816270e5da84647705011b973 excludes detected solid rectangles covering labeled openings. An existing approval is revoked; another clear wall remains available, including when an unrelated door is at a different depth. 83 Hidden Worlds tests and client typecheck passed. Partial geometry step only; no active XR plane connection, Debbie AR gameplay, headset run or deployment.
 
       Holodeck #572 merged at 05a1f4ba68c514939bd383bc077972cb7955f134 after all three exact-head checks passed. 83 local tests; conservative opening-overlap filter delivered. Active XR confirmation and playable integration remain.
-    updated: '2026-12-31T23:11:29Z'
+
+      Holodeck f49d0db3314b58877d11692f1c9b2fd2ffc50382 connects optional plane detection and an explicit one-wall confirmation from Settings in immersive AR. Built Chromium/IWER tests cover unsupported/denied, no room data, detected synthetic wall preview, confirmation, source loss, clear and AR/VR transitions. 102 collision and tablet tests, typecheck and client build pass. No room storage, camera access, deployment, physical Quest or Debbie gameplay claim; scoped preview only.
+    updated: '2026-12-31T23:14:29Z'
     owner: worker
     claimed_by: dot-quest-wall-preview-9d32
     claimed_at: '2026-12-31T23:11:29Z'
