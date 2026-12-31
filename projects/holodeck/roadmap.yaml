@@ -1280,7 +1280,7 @@ tasks:
   - id: t-045
     milestone: m9
     title: "Build authorized spatial surface and game session bridge"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1294,10 +1294,12 @@ tasks:
       Holodeck PR #412 merged (55b3946e9cce60264bc56c806e9ad970896d1536); latest-head client-build and bootstrap-tests passed, branch removed. 34 exact allowlisted cabinet source sessions are on main. Wider bridge coverage, real source and physical XR verification remain outstanding; return ready, not done.
 
       Owner requested real focused non-VR game pages with a return to map. Partial t-045 implementation: Holodeck worker/holodeck-t045-flat-game-dot at 4433772173c0d4fd7a5c3bdc20ae3cbdde64c486; Kind Robots worker/holodeck-game-return-c7e4 at 2993068e1f25b8657c1038916323e969221f49e8. Existing allowlisted games open their actual front end in the same tab only on Play, restoring map position on Back. Native Holodeck games/VR/account and room permissions unchanged. Local 18 protocol and surface tests, client typecheck/build, desktop and phone with a stubbed canonical page, and Quest 2 emulator flat-launch suppression passed. Companion native return URL tests passed. Hosted CI/live rollout unverified; keep remaining surface inventory open.
-    updated: '2026-12-25T02:29:26Z'
+
+      Reviewer 2026-12-31 PT: first game-surface slices merged; remaining inventory coverage,
+      signed-in save and physical XR verification stay open. No open implementation PR.
+      Returned to ready.
+    updated: '2026-12-31T15:40:26Z'
     owner: worker
-    claimed_by: 20261225T022334Z-holodeck-t045-focused-dot-7fa2
-    claimed_at: '2026-12-25T02:23:34Z'
 
   - id: t-046
     milestone: m9
