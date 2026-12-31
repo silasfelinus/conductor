@@ -409,7 +409,7 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -426,10 +426,12 @@ tasks:
       Partial cross-repo scope: Kind Robots private import receipts, review preview/approval panel, catalog registration using existing ArtJob, admin-only runtime serving; Holodeck forwards actor bearer, lists approved imported assets and permits private imports in owner-only rooms. Two focused receipt tests and five adapter/tablet tests passed; room-service integration fixture added, CI and visual verification pending. No deployment or host environment changes. Catalog window pagination, automatic prepare/ledger handoff and external CC0 intake remain.
 
       Owner report 2026-12-20 PT: no Eidoverse or fern asset was reachable in Holodeck. Cause: #223 recorded the inventory only and the #218 Poly Haven script ran only in a worker sandbox, so no bytes reached Alexandria. Holodeck #246 (merged ee55069b) adds tools/open-assets.mjs: one host command fetches the 59 CC0 Eidoverse models and four CC0 Poly Haven props (fern included) into the private 3D assets media library as Eidoverse and Poly Haven folders, hash-checked, for single-viewer playback from the tablet Library. This is not catalogue admission: runtime copies of 10k triangles or fewer and approval for room placement remain here and in t-015. The host run and physical headset check remain unverified.
-    updated: '2026-12-20T23:52:16Z'
+
+      Reviewer 2026-12-31 PT: partial catalog slices merged earlier; remaining private import
+      lifecycle, host run and physical headset check are unfinished. No open implementation
+      PR. Returned to ready.
+    updated: '2026-12-31T15:40:20Z'
     owner: worker
-    claimed_by: 20261220T234421Z-holodeck-t014-import-catalog-67ea
-    claimed_at: '2026-12-20T23:44:21Z'
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
