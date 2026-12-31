@@ -5,7 +5,8 @@ kind: software
 goal: >-
   Deliver an owner-scoped, meter-accurate spatial twin workflow in Holodeck,
   from measured capture through editable VR scenes, living Soundscapes and
-  calibrated Quest 3 mixed-reality instrument practice, verified on hardware.
+  calibrated Quest 3 mixed-reality instrument practice, with interactive
+  inhabitants and rare memorial encounters, verified on hardware.
 notes_from_silas: >-
   Build a true-scale, clean architectural representation from reference photos,
   measured survey and Quest 3 spatial capture. The VR, Soundscape and MR modes
@@ -15,24 +16,32 @@ notes_from_silas: >-
   room before property-wide work. Use only synthetic fixtures in this public
   repository. Real source material, names, geometry, measurements, transforms,
   precise location and instrument data stay in private owner-authorized storage.
-  No public release, paid generation, host changes, new permissions or
-  deployment authorized.
+  Owner-directed follow-up: inhabited twins include authorized existing or
+  planned human and companion-animal character meshes, plus rare, gentle
+  memorial-animal encounters based on owner-supplied references when available.
+  Preserve private identities, source photographs and asset mappings; reuse
+  existing character and animation infrastructure. No public release, paid
+  generation, host changes, new permissions or deployment authorized.
 milestones:
   - id: m1
     title: "SURVEY — capture, coordinates and private ingestion"
-    weight: 20
+    weight: 15
     status: not-started
   - id: m2
     title: "TWIN — pilot, editable reconstruction and optimized VR"
-    weight: 30
+    weight: 25
     status: not-started
   - id: m3
     title: "SOUNDSCAPE — living spatial interactions and MR alignment"
-    weight: 20
+    weight: 15
     status: not-started
   - id: m4
     title: "MUSIC — calibrated instrument guidance and physical QA"
-    weight: 30
+    weight: 25
+    status: not-started
+  - id: m5
+    title: "LIVING INHABITANTS & MEMORIES — animated household presences and rare encounters"
+    weight: 20
     status: not-started
 tasks:
   - id: t-001
@@ -201,13 +210,133 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-006, t-007, t-008, t-009, t-010, t-011]
+    depends_on: [t-006, t-007, t-008, t-009, t-010, t-011, t-019]
     note: >-
       Verify actual Quest 3 MR and VR, Quest 2 VR, desktop fallback,
       repeat-session alignment, independent survey accuracy, performance,
-      interrupted tracking, MIDI disconnect and denied-source access.
+      interrupted tracking, MIDI disconnect, animated inhabitants and
+      denied-source access.
       Aim for sustained 72 FPS Quest 2 and 72/90 FPS Quest 3 where supported;
       record p95 frame times and memory on physical devices. Perform
       owner-scope asset/export adversarial tests with synthetic fixtures.
       No raw scan or source-photo retention in logs or repository; no
       deployment, publishing or expanded sharing without owner approval.
+  - id: t-013
+    milestone: m5
+    title: "Audit reusable character, rig and private inhabitant binding contracts"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Audit the existing Kind Robots private character/3D asset catalog,
+      Holodeck avatar and interaction registry, Animator Studio, rigging,
+      animation retargeting, and current household mesh work. Reuse stable
+      authorized IDs, provenance and existing job/rig pipelines; distinguish
+      delivered, planned and missing assets. Define an owner-only roster
+      binding and per-instance behavior configuration with synthetic humans
+      and animals for public fixtures. Never put real identities, references,
+      asset IDs, private URLs, precise placements or meshes in Git. Missing
+      assets are explicit local work receipts, not automatic paid requests.
+  - id: t-014
+    milestone: m5
+    title: "Integrate authorized household human characters as interactive presences"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013, t-004]
+    note: >-
+      Bind existing or planned owner-approved rigged human meshes as
+      recognizable virtual inhabitants, retaining character identity,
+      animations and optional avatar embodiment through existing account
+      and animation systems. Use bounded navigation, idle and seated
+      behaviors, greetings, gestures and room-object interactions. Never
+      claim a real person is present or imitate their voice without consent.
+      Show unavailable assets honestly; use synthetic placeholders only
+      for development, not final acceptance. Verify rig/skin/motion,
+      interaction, privacy and accessible controls with authorized assets.
+  - id: t-015
+    milestone: m5
+    title: "Integrate current companion-animal meshes and individual behavior"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013, t-004]
+    note: >-
+      Reuse existing or planned owner-approved rigged companion meshes,
+      individual locomotion and species-appropriate animations, with
+      configurable rest spots, idle, wandering, greeting, petting and
+      playful sound reactions. Keep virtual animals distinct from live
+      physical animals. Implement collision-aware room navigation and
+      safe bounded interactions; verify individual recognizable meshes,
+      animation and behavior using private assets without duplicating
+      existing generation or rigging tasks.
+  - id: t-016
+    milestone: m5
+    title: "Build rare, affectionate memorial-animal encounters"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013, t-004]
+    note: >-
+      Build configurable, low-frequency, individually authored memorial
+      animal appearances at owner-selected locations, with subtle ethereal
+      visuals, gentle optional purr or sound cues and petting interactions.
+      No compulsory encounter, intrusive notification, scare effect or
+      claim of real presence. Support deterministic seeded tests for
+      rarity, eligibility, cooldowns, re-entry and disabling encounters.
+      Prototype with synthetic assets independently of reference delivery;
+      final recognizable likenesses use separately supplied private
+      reference photos and owner-authorized meshes. Never invent missing
+      identities or likenesses or spend generation credits.
+  - id: t-017
+    milestone: m5
+    title: "Connect inhabitants to living Soundscape and Kind Band participation"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-014, t-015, t-016]
+    note: >-
+      Use existing Resonance and Kind Band events for human dance,
+      gestures and optional performance, and animal-appropriate musical
+      responses and rare memorial flourishes. Reuse available rigs,
+      animation libraries and interaction registry; avoid a second audio,
+      animation or game engine. Bound simultaneous effects and animation
+      work, support mute/disable and non-flashing comfort settings.
+      Test with original exercises and owner-authorized music only.
+  - id: t-018
+    milestone: m5
+    title: "Place interactive inhabitants in registered Quest 3 mixed reality"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-014, t-015, t-016]
+    note: >-
+      Reuse measured scene anchors, authorized shared scene state and
+      existing animation/interaction systems for inhabitants in passthrough.
+      Honor occlusion, tracking-loss suppression, safe virtual paths,
+      physical people and pets, user comfort and private room boundaries;
+      never encourage physical contact with a virtual animal or obscure
+      real hazards. Verify resident and memorial behavior at re-entry and
+      after recentering, with VR/desktop fallback and disable controls.
+  - id: t-019
+    milestone: m5
+    title: "Verify inhabited twin quality, privacy and physical headset performance"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-017, t-018]
+    note: >-
+      Verify all approved household human and current companion meshes
+      are recognizable and interactive in VR, Soundscape and supported MR;
+      rare memorial encounters have reference-backed likenesses once
+      available, individual behavior and deterministic rarity tests.
+      Test rig loading, traversal, collision, music reactions, petting,
+      relocalization, opt-out, unauthorized roster/asset access and missing
+      or denied references. Measure multiple animated inhabitants on physical
+      Quest 2 VR and Quest 3 VR/MR against the existing frame-time budget,
+      with desktop fallback and graceful LOD/culling; do not equate emulator
+      results with device evidence. Report unmet reference/hardware evidence
+      rather than declaring final acceptance prematurely. No public asset
+      disclosure, paid generation, new permissions or live host changes.
