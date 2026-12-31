@@ -34,3 +34,9 @@ Reviewer 2026-12-31 PT: merged kind_robots#8077 at 8f46682d3afd75fc22caeeac71b51
 2026-12-31: the room is built on holodeck worker/alchemy-lab-t010-room-r9, its set in kind_robots#8082. Root tests, room service and house kit pass; browser and emulated Quest 2 run in progress. Not measured on a physical headset.
 On main in holodeck#559 with its baked set in kind_robots#8082. Real browser and emulated Quest 2 (run 53036672086): in by the list and on foot through the gate, brewed by mouse, keyboard and controller, at most 14 draws and 177k triangles with all 300 found. A physical Quest 2 is not measured.
 <!-- note:end t-010 -->
+
+## t-009 — Illustrations and original lab UI art delivered
+
+<!-- note:begin t-009 -->
+All 300 globe insides, twelve honor medals, ten finished-shelf scenes, the cauldron, the wall and the laboratory picture are painted (free local painter, no paid credits) and merged in kind_robots #8073, #8076, #8078 and #8090. Checked live 2026-12-31: all 324 pictures answer on the public site, and the flat room and the lectern show them. Not seen: the 3D-drawn room in a browser with WebGL 2, and a finished shelf in play. No skins were painted, because the game has no skin setting yet; paint them with t-006. Five more pictures (grimoire, lectern, scrapbook, workbench, cauldron on black) are painted but not used in the game.
+<!-- note:end t-009 -->

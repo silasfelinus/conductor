@@ -42,3 +42,11 @@ Holodeck 6046f8728925867f69804cb1425f8d50e0787d75 defines stable move codes and 
 
 Holodeck #567 merged at f34133f300311304f2c5598c8e8cb235c13b4866 after all three exact-head checks passed. Stable stunt codes and deterministic accepted event receipts are complete; no live score, deployment or Quest verification is implied.
 <!-- note:end t-043 -->
+
+## t-047 — Variety and combo-chain score engine
+
+<!-- note:begin t-047 -->
+Holodeck 43972ccca71fa1a105962bdca4b5e32f755ca3ef implements a tested deterministic score reducer: variety, diminishing repetitions, landing-banked airborne chains, cooldown, rebuffed duplicate events, and wipeout/reset. All 87 local Hidden Worlds tests, strict reducer TypeScript and client typecheck passed. This work is the engine only, not runtime/HUD integration.
+
+Holodeck #573 merged at 03b3a7e1fbd3e0928a8edb2a6969dfe1c8e87c36 after bootstrap-tests, client-build and GitGuardian completed successfully on exact head 43972ccca71fa1a105962bdca4b5e32f755ca3ef. Review verified deterministic score reducer, variety, cooldown, repetition, landed credit and interruption regressions. Worker reports 87 Hidden Worlds tests and scoped strict typecheck. Engine acceptance complete; runtime and HUD wiring separate. No deployment.
+<!-- note:end t-047 -->
