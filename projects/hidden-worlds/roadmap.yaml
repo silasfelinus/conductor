@@ -103,7 +103,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "A register of everything drawn, comfort settings and Clear all"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
@@ -113,11 +113,13 @@ tasks:
       effects empties it within one frame, also in the middle of an effect. Settings for reduced motion, creature
       density, horror intensity (off, eerie, frightening) and flashes (at most three a second) hold for everything.
       Tracking lost fades effects out. Effects thin out near the feet. Unit tested.
-    note: >-
+    note: |-
       Brief section 16. Can start now.
+
+      Exact Holodeck head 890fd487e4307a06ebbcbafbf680ed26fb83ff2e implements the shared pure effect registry: ownership, budget, immediate hide/dispose, global comfort and rolling flash limit, foot exclusion, tracking fade and fault isolation. Six focused tests and strict TypeScript pass. Partial until actual effect renderers and tablet are bound; AR entry #538 remains draft. Return ready after merge.
     claimed_by: hidden-worlds-registry-mybz0zws
     claimed_at: '2026-12-31T19:42:50.573Z'
-    updated: '2026-12-31T19:42:50.573Z'
+    updated: '2026-12-31T19:45:03.133Z'
   - id: t-004
     milestone: m1
     title: "First playable: cats land on the real furniture"
