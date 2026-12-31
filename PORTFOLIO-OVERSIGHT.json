@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30T19:42:48.108965+00:00",
+  "generated_at": "2026-12-31T06:47:27.495053+00:00",
   "summary": {
-    "status": "semantic-review-due",
-    "roadmap_errors": 0,
-    "roadmap_warnings": 25,
+    "status": "action-needed",
+    "roadmap_errors": 2,
+    "roadmap_warnings": 24,
     "project_forward_drift": 0,
     "project_reverse_orphans": 0,
     "project_unresolved": null,
@@ -15,7 +15,7 @@
   "openai_scheduled_agent": {
     "overdue": true,
     "last_activity": "2026-12-30T05:37:04+00:00",
-    "hours_since": 14.1,
+    "hours_since": 25.17,
     "stale_hours": 6.0,
     "marker": "openai-scheduled-",
     "note": "Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness."
@@ -24,8 +24,8 @@
     "due": true,
     "upcoming": false,
     "last_report": "INTENT-AUDIT-2026-12-16.md",
-    "days_since": 14,
-    "days_until_due": -11.0,
+    "days_since": 15,
+    "days_until_due": -12.0,
     "stale_days": 3.0,
     "failed_attempt": null
   },
@@ -35,23 +35,38 @@
     "unresolved": null
   },
   "roadmap_audit": {
-    "generated_at": "2026-12-30T19:42:48.108970+00:00",
+    "generated_at": "2026-12-31T06:47:27.495058+00:00",
     "summary": {
-      "roadmaps": 118,
-      "active_projects": 11,
+      "roadmaps": 121,
+      "active_projects": 14,
       "continuous_projects": 14,
       "playtest_projects": 25,
-      "tasks": 4218,
-      "ready": 220,
-      "waiting": 234,
+      "tasks": 4318,
+      "ready": 238,
+      "waiting": 314,
       "needs_human": 34,
-      "in_progress": 15,
-      "done": 3514,
-      "errors": 0,
-      "warnings": 25,
+      "in_progress": 11,
+      "done": 3520,
+      "errors": 2,
+      "warnings": 24,
       "info": 145
     },
-    "errors": [],
+    "errors": [
+      {
+        "severity": "error",
+        "code": "WAITING_WITH_SATISFIED_DEPS",
+        "project": "alchemy-lab",
+        "task": "t-003",
+        "message": "All dependencies are satisfied; resolver should promote this task to ready."
+      },
+      {
+        "severity": "error",
+        "code": "READY_WITH_UNMET_DEPS",
+        "project": "alchemy-lab",
+        "task": "t-008",
+        "message": "Ready task has unmet dependencies: t-003."
+      }
+    ],
     "warnings": [
       {
         "severity": "warning",
@@ -79,28 +94,28 @@
         "code": "STALE_IN_PROGRESS",
         "project": "holodeck",
         "task": "t-014",
-        "message": "Task has remained review for 9 days."
+        "message": "Task has remained review for 10 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "holodeck",
         "task": "t-029",
-        "message": "Task has remained review for 10 days."
+        "message": "Task has remained review for 11 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "holodeck",
         "task": "t-039",
-        "message": "Task has remained review for 10 days."
+        "message": "Task has remained review for 11 days."
       },
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
         "project": "holodeck",
         "task": "t-045",
-        "message": "Task has remained review for 5 days."
+        "message": "Task has remained review for 6 days."
       },
       {
         "severity": "warning",
@@ -112,16 +127,9 @@
       {
         "severity": "warning",
         "code": "STALE_IN_PROGRESS",
-        "project": "holodeck",
-        "task": "t-109",
-        "message": "Task has remained review for 8 days."
-      },
-      {
-        "severity": "warning",
-        "code": "STALE_IN_PROGRESS",
         "project": "interface-vision",
         "task": "t-105",
-        "message": "Task has remained review for 14 days."
+        "message": "Task has remained review for 15 days."
       },
       {
         "severity": "warning",
