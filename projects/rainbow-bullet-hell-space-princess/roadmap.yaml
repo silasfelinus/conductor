@@ -1186,7 +1186,7 @@ tasks:
   - id: t-070
     milestone: m7
     title: "Audit and adapt existing campaign for a guided 3D shooter"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1198,10 +1198,14 @@ tasks:
       Audited Kind Robots 28c745cd against the live 2D campaign and wrote GUIDED-3D-AUDIT.md
       plus GUIDED-3D-ADAPTATION.md / guided3dRoute.json for t-071. 2D cabinet, local co-op and
       saves stay; online multiplayer remains waived.
+
+      Merged conductor#9580 after latest-head CI passed. Audit and guided 3D adaptation spec
+      are on main; t-071 owns the playable S01/B01 slice.
     owner: worker
     claimed_by: 2026-12-31T132833Z-rainbow-princess-t070-d778
     claimed_at: '2026-12-31T13:28:34Z'
-    updated: '2026-12-31T13:31:09Z'
+    updated: '2026-12-31T13:36:33Z'
+    implementation_pr: 'silasfelinus/conductor#9580'
 
   - id: t-071
     milestone: m7
