@@ -70,11 +70,8 @@ tasks:
   - id: t-022
     milestone: m1
     title: "Put a primary AR entry on the Holodeck tablet"
-    status: review
-    owner: worker
-    claimed_by: dot-spatial-twin-ar-682f
-    claimed_at: '2026-12-31T02:52:29.456Z'
-    updated: '2026-12-31T02:57:04.630Z'
+    status: ready
+    updated: '2026-12-31T21:08:48Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -82,6 +79,8 @@ tasks:
       Owner direction 2026-12-30 PT: AR is a labeled primary tablet control, visible without opening Settings, with a clear exit. Feature-detect immersive-ar separately from immersive-vr and share that result with t-001 rather than creating a second capability system. On supported headsets use an explicit press to start a transparent, no-locomotion passthrough session; never hide the real room behind the VR sky or start an incompatible session automatically. Passthrough replaces the virtual backdrop, not the interactive layer: keep all authorized in-world interactive assets, held and placed toys (including the confetti gun), effects and the tablet visible and usable. Preserve existing ownership and room access; never reveal restricted items. Retain the active world and toy state on exit and re-entry. If absolute room placement is uncalibrated, keep objects reachable via local placement; never imply alignment with real furniture. Hide the opaque world shell and disable artificial movement, not the interactables. Verify a held toy, a placed object and its effect in AR, then confirm normal VR visibility and interactions return unchanged. If a headset requires exiting VR before entering AR, give the user a clear second press, retain their Holodeck place and do not chain permission requests. Unsupported or denied sessions show a useful status without breaking ordinary VR or flat mode. Keep recorded imagery, spatial meshes and persistent anchors out of this entry slice; t-008 retains calibrated room alignment and t-018 retains interactive inhabitants. Test direct entry, denial, exit, re-entry and independent VR fallback. Report simulated and physical Quest 3 verification separately.
 
       Holodeck prototype exact head 5850a9fc29ca63a3157d6ac9b9dea2c92c5d4bad passed three focused tests, client typecheck/build, and real Chromium with emulated unsupported, denied, and available Quest cases (including AR exit, unchanged place, and VR entry). Draft pending toy/effect visibility and control acceptance on physical hardware; no real capture, deployment, or room calibration.
+
+      Silas explicitly directed moving the prototype out of draft on Dec 31 PT because physical testing requires a test build. Holodeck #538 merged at a2866bdb6313e6f887abece50dda2cfd86b9ab03 after exact ec5d072ca72f5213b8f1350c8301edc8e4b49964 passed bootstrap, client build and GitGuardian. Existing emulator proof covers explicit AR/VR transitions, unsupported/denied fallback and cleanup. Partial: no deployment; physical Quest passthrough comfort and held/placed toy and effect acceptance remain unverified. Real-wall alignment and plunger gameplay are separate.
   - id: t-002
     milestone: m1
     title: "Define private metric survey manifest and validation fixtures"

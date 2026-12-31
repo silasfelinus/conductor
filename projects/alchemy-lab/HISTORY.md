@@ -27,3 +27,10 @@ checked offline only.
 Owner globe review at /admin/alchemy-lab-art: admin-only GET/POST /api/alchemy- lab/admin-review, stable element ids, per-globe notes, submit-and-continue, review receipts and OPEN Todo reuse. Local tests/alchemyLabReview.test.ts 3/3, vue-tsc passed. Implementation on kind_robots branch cursor/alchemy-lab-t014-review-c7e0 at 7d2040d6.
 Reviewer 2026-12-31 PT: merged kind_robots#8077 at 8f46682d3afd75fc22caeeac71b513aa7bb5eacb after latest-head TypeScript, Contract verifiers, verify, Prettier and GitGuardian succeeded. Follow-up notes now stay on the same OPEN Todo. Local tests/alchemyLabReview.test.ts 5/5. Live signed-in production review not claimed; merge is not deploy.
 <!-- note:end t-014 -->
+
+## t-010 — Holodeck room, navigation and globe shelf layout
+
+<!-- note:begin t-010 -->
+2026-12-31: the room is built on holodeck worker/alchemy-lab-t010-room-r9, its set in kind_robots#8082. Root tests, room service and house kit pass; browser and emulated Quest 2 run in progress. Not measured on a physical headset.
+On main in holodeck#559 with its baked set in kind_robots#8082. Real browser and emulated Quest 2 (run 53036672086): in by the list and on foot through the gate, brewed by mouse, keyboard and controller, at most 14 draws and 177k triangles with all 300 found. A physical Quest 2 is not measured.
+<!-- note:end t-010 -->
