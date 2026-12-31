@@ -83,11 +83,10 @@ tasks:
   - id: t-002
     milestone: m1
     title: "One room model from planes, furniture boxes and the scan mesh"
-    status: review
-    owner: worker
+    status: done
     claimed_by: hidden-worlds-room-mybg70ho
     claimed_at: '2026-12-31T10:55:38.556Z'
-    updated: '2026-12-31T10:59:42.954Z'
+    updated: '2026-12-31T11:05:59.201Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -97,10 +96,10 @@ tasks:
       `under` (packages/toys/world.ts), including on furniture. A saved set of made-up test rooms that every level,
       effect and theme is run against: tidy, cluttered, long and narrow, floor only, and one whose scan has missed a
       table and a chair. An empty, partial or changed room degrades to the floor and never throws.
-    note: |-
-      Brief section 5. Can start now, with no headset and no AR entry. No real room data in Git.
+    note: >-
+      Brief section 5.
 
-      Pure normalized bounded planes, yaw-oriented furniture boxes and optional indexed scan triangles, shared World trace/under contracts, spatial broad-phase, seeded metadata and five invented fixtures. Six new focused tests and all 18 Hidden Worlds tests passed, strict scoped TypeScript passed. No headset or real room data.
+      Full history: projects/hidden-worlds/HISTORY.md#t-002
   - id: t-003
     milestone: m1
     title: "A register of everything drawn, comfort settings and Clear all"
@@ -325,7 +324,7 @@ tasks:
   - id: t-020
     milestone: m5
     title: "Creatures that know the room"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -392,7 +391,7 @@ tasks:
   - id: t-025
     milestone: m6
     title: "The room as a level: what can be reached from where"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-002]
