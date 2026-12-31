@@ -951,6 +951,7 @@ tasks:
       Unblock after break-a-leg/t-005 is done and the shared runtime can use its result.
     note: >-
       Silas split the projects on 2026-12-31 PT. The original acceptance belongs to break-a-leg/t-005.
+
   - id: t-060
     milestone: m6
     title: "Integration receipt: Break a Leg equipment contact poses"
@@ -963,3 +964,27 @@ tasks:
       Unblock after break-a-leg/t-006 is done and the shared runtime can use its result.
     note: >-
       Silas split the projects on 2026-12-31 PT. The original acceptance belongs to break-a-leg/t-006.
+
+  - id: t-061
+    milestone: m2
+    title: "Plunger Pop: seated virtual target toy foundation"
+    status: claimed
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Implement a private, virtual-only arcade toy using Holodeck spatial collision conventions. Equipping
+      shows varied round targets in seated view. A hit removes both target and plunger, adds exactly one
+      point and respawns elsewhere. A miss attaches only to a confirmed finite wall, or to an explicitly
+      virtual practice panel in fallback. Automatically refill on each shot; cap flying and attached plungers
+      together at twenty and evict the oldest first. Clear all removes plungers, and drop, exit or tracking
+      loss clear active target/projectile state. Verify deterministic synthetic rooms and no recording.
+      Live passthrough, real headset proof and art/controller integration remain separately gated.
+    note: >-
+      Silas requested this first-playtest toy on 2026-12-31 PT; use a single wall confirmed by the player,
+      preserve the system boundary and keep the player stationary. Existing AR integration still follows
+      t-004, t-007 and the Holodeck tablet entry in #538.
+    owner: worker
+    claimed_by: dot-plunger-c741
+    claimed_at: '2026-12-31T20:55:51Z'
+    updated: '2026-12-31T20:55:51Z'
