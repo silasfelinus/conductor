@@ -519,3 +519,18 @@ Exact Kind Robots 5c4f77055f6a7554f2c716cc3eb91127978b13ab nests Image, 3D and V
 
 Kind Robots #8045 merged as 2bac89061d16dac565ed21ae40c97ddf968660d1 after all required hosted checks. Real desktop/mobile fixtures verified nested controls and preference reaching the exact intercepted private WebP request, a deliberate WebM override, and image/text regressions. t-080 alone tracks the missing confirmed 3D model path. No real job submission, host change, or verified deployment.
 <!-- note:end t-079 -->
+
+## t-080 — Add confirmed 3D references and supported mesh models to Messages
+
+<!-- note:begin t-080 -->
+The existing mesh route has no Messages or confirmed browser caller and requires admin, an authorized reference by ID, and lease-aware admission. Separate from video so it cannot silently ship a dead checkpoint dropdown.
+
+Kind Robots 75432c6c90a8279f2141710d86eb87089ec32e6e connects the direct administrator Messages 3D section to authorized own stills and existing shared versioned mesh admission. Existing private completion and fresh relay preflight gate the model list; saved defaults and explicit overrides remain independent of confirmation. Browser fixtures passed 390 and 1440 through closed and waiting, owned preview, expiry and denial handling, explicit review/confirmation, and idempotent retry. Thirteen targeted mesh/art tests and the relay registry verifier passed; no actual generation, config, or live verification.
+
+Reviewer 2026-12-31 PT: Kind Robots #8046 merged 2026-12-30T08:32:23Z with latest-head
+Contract verifiers, TypeScript, Prettier, verify and GitGuardian green. Messages Art
+settings 3D section, owned-reference confirmation, capability-gated profiles, saved
+default/override and synthetic denial tests match t-080 acceptance. Re-ran
+tests/chatMeshPreferences.test.ts: 3 passed. Live generation was not required by the
+written acceptance.
+<!-- note:end t-080 -->

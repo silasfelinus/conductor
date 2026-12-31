@@ -20,3 +20,10 @@ Public playtest at /play/alchemy-lab since 2026-12-31 (Silas: yes). kind_robots 
 #8069, #8070. Played live as a guest in a browser without WebGL 2; the drawn room was
 checked offline only.
 <!-- note:end t-004 -->
+
+## t-014 — Owner-only content and artwork review workflow
+
+<!-- note:begin t-014 -->
+Owner globe review at /admin/alchemy-lab-art: admin-only GET/POST /api/alchemy- lab/admin-review, stable element ids, per-globe notes, submit-and-continue, review receipts and OPEN Todo reuse. Local tests/alchemyLabReview.test.ts 3/3, vue-tsc passed. Implementation on kind_robots branch cursor/alchemy-lab-t014-review-c7e0 at 7d2040d6.
+Reviewer 2026-12-31 PT: merged kind_robots#8077 at 8f46682d3afd75fc22caeeac71b513aa7bb5eacb after latest-head TypeScript, Contract verifiers, verify, Prettier and GitGuardian succeeded. Follow-up notes now stay on the same OPEN Todo. Local tests/alchemyLabReview.test.ts 5/5. Live signed-in production review not claimed; merge is not deploy.
+<!-- note:end t-014 -->
