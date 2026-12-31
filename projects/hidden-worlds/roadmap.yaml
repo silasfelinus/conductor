@@ -391,7 +391,7 @@ tasks:
   - id: t-025
     milestone: m6
     title: "The room as a level: what can be reached from where"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -418,10 +418,9 @@ tasks:
       Holodeck PR #551 merged at cdbb479e4e6cc731d88496cebac20d1fcfdd59de after bootstrap-tests, client-build and GitGuardian completed green on effbb5baeada7ef50e3b6142c52d241d429210e7. Added a saveable, rotatable balance rope with visible posts and a narrow contact lane: jump up, balance at a slower pace, and step or jump off. 24 focused tests, strict typecheck, production build and Chromium save/reload/rope playtest passed. Existing articulated stand-in supplies ropeIdle and ropeBalance; Debbie-specific rope animation, rope transfer on authored ropes, cannon and skates remain. Remote branch cleanup verified. No live deployment or headset test.
 
       Holodeck head c6d6f2af434a5467c2166c8c89dcdcbd614c17b3 maps the existing stunt layout and movement into one confirmed tabletop, fits piece footprints to a bounded surface and rejects wrong hits. 42 Hidden Worlds tests and scoped strict TypeScript pass; the actual controller ran, jumped and landed on a projected pad in a synthetic furnished room. Partial course-engine work only. No Quest surface selection, live AR, camera, rollout or full t-025 completion.
-    updated: '2026-12-31T13:50:11Z'
-    owner: worker
-    claimed_by: dot-tabletop-2d6c
-    claimed_at: '2026-12-31T13:48:31Z'
+
+      Holodeck #552 merged at 4096cd5403a6044b08928d16fede2b83c4224c0b after exact head c6d6f2af434a5467c2166c8c89dcdcbd614c17b3 passed bootstrap-tests, client-build and GitGuardian. Forty-two focused tests and scoped strict TypeScript verified a controller run, jump and pad landing on simulated tabletop geometry. Partial work: no passthrough surface selection, deployment or physical Quest verification.
+    updated: '2026-12-31T13:57:15Z'
   - id: t-026
     milestone: m6
     title: "Save the Plumber at room size: the first level"
@@ -759,8 +758,8 @@ tasks:
   - id: t-052
     milestone: m6
     title: "Priority demo: one fully animated Save the Plumber traversal rig"
-    status: claimed
-    updated: '2026-12-31T13:51:57Z'
+    status: review
+    updated: '2026-12-31T13:56:49Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -807,6 +806,8 @@ tasks:
       First motion-feel pass on the approved Debbie rig: actual movement speed selects the gait, turns carry stride phase, rapid pose changes blend, and slide/crouch retain the local height compression without moving the collision root. Tested intended clip transitions with the actual GLB in Chrome. Other equipment and custom signature animation remain open; no deployment.
 
       Holodeck #550 merged at 8cc4a87c58af10651b026bb168ec22a906fc294c. Exact head 38ad90daa281fa4063e3f04f051228fa39fdd3d0 passed bootstrap-tests, client-build and GitGuardian. Locally 25 focused tests, client typecheck/build, real bundled Debbie Chrome gait and stunt animation smoke, and designer tests passed. Floor walking/running use speed and shared stride phase, transitions blend, and slide compression is cosmetic while gameplay owns world movement. Debbie-specific rope, cartoon cannon, skate, portal and wipeout clips and physical Quest validation remain open. No deployment.
+
+      Holodeck b5a885cae84b5f343152226cd49f8b5ae3c37e50 adds collision-bounded somersault, cartwheel and front/back handsprings with authored poses applied to the loaded Debbie rig. 41 focused tests and client typecheck/build; built Chromium exercised all four keyboard actions and touchscreen-style cartwheel control while Debbie remained active, plus existing movement, layout and mobile width. Partial only: requested wall run and contact-calibrated hand plants remain; no physical headset run, deployment, or spend.
     owner: worker
     claimed_by: dot-acrobatics-a7e4
     claimed_at: '2026-12-31T13:51:57Z'
