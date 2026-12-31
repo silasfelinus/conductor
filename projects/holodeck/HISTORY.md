@@ -1106,3 +1106,13 @@ Holodeck worker/holodeck-t204-vault-batch at 883879b8fcba179e6e436ed4937524f545b
 
 Holodeck #536 merged after Studio #535 as 171c00c9c0c271db949159eaa5263e3d09ec5927. Exact 4b0240941694162fb9cfd2d1ca502d30200b9b9a tested on top of the Studio merge: 37 focused synthetic tests, two room Vault integration cases, TypeScript, hosted bootstrap and client build, and GitGuardian passed. Earlier desktop/phone Chromium fixture verified explicit review and confirmation. No real packs queued, license changes, or deployment.
 <!-- note:end t-204 -->
+
+## t-208 — Priority VR toy: returning boomerang
+
+<!-- note:begin t-208 -->
+Silas's highest-priority new VR toy, 2026-12-30 PT. Start with existing local toy plumbing, so this need not wait on a room scan, AR or shared inventory; conform to t-194 when sharing is added. The magic return is designed for fun, not real-world fidelity.
+
+First local boomerang slice on worker/holodeck-t208-boomerang-85ab. Assets entry, bounded return and recall, one active toy, room/input cleanup, short-motion alternative. Client typecheck and build passed; 31 targeted toy tests passed. Browser and simulated headset checks remain under verification, no live or physical Quest proof.
+
+Holodeck #540 merged at a2915fd388fcce7edfd00a751423a9fc249b0b69 after all three hosted checks passed on 79bc819db81b69de36899a93c2e7e2a21a04fcdf. Assets > Toys offers a local returning boomerang. Thirty-one targeted tests, typecheck/build, desktop Chromium and emulated Quest verified repeated throws, catches, recall or cleanup. Physical Quest and deployment were not tested.
+<!-- note:end t-208 -->
