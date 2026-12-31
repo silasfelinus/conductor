@@ -1,0 +1,189 @@
+# Owner-directed 2026-12-30 PT. Master issue kind_robots#8065.
+project: alchemy-lab
+kind: software
+goal: >-
+  A persistent atmospheric alchemy puzzle laboratory: discover 300 collectible globes through logical two-ingredient combinations,
+  riddles and playful late-game secrets, with shared Kind Robots and Holodeck progress in VR and flat modes.
+notes_from_silas: >-
+  Witches cauldron, breakable snowglobe-size glass spheres with title plaques and a miniature representation inside; start with
+  pictures then upgrade to meshes. Permanent physical space for all 300, riddle at each undiscovered location indicating two ingredients.
+  VR and non-VR, Kind Robots Play, Holodeck room and tablet/front-end navigation, achievements, moody music and global user autosaves.
+  Full design in DESIGN-BRIEF.md; no paid generation credits or live host changes without explicit approval.
+milestones:
+  - id: m1
+    title: "Foundation and 300-element graph"
+    weight: 20
+    status: in-progress
+  - id: m2
+    title: "Browser, shared account and cooperative play"
+    weight: 25
+    status: not-started
+  - id: m3
+    title: "Original illustration and art assets"
+    weight: 20
+    status: not-started
+  - id: m4
+    title: "Holodeck VR and mesh integration"
+    weight: 20
+    status: not-started
+  - id: m5
+    title: "Atmosphere, review and polish"
+    weight: 10
+    status: not-started
+  - id: m6
+    title: "Verification and release"
+    weight: 5
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Project registration and canonical master issue"
+    status: done
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Dedicated active/normal project, priority entry, canonical roadmap and design brief, one indexed master issue. Kind Robots Project presentation and projection verification are handled by t-004.
+    note: >-
+      Registration delivered by onboarding PR; master issue https://github.com/silasfelinus/kind_robots/issues/8065.
+  - id: t-002
+    milestone: m1
+    title: "Shared deterministic recipe and discovery engine"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Pure TypeScript data contract with immutable element IDs, two ingredient IDs (including self-pairs), canonical unordered key, unique mapping per pair, alternate pairs allowed; reject unknown and locked inputs, non-destructive failures, idempotent repeats, graph validator detects unreachable elements, duplicate slots and conflicting pairs. Behaviour tests for all edge cases; no UI, paid assets or persistence dependencies.
+  - id: t-003
+    milestone: m1
+    title: "Author complete 300-element catalog and riddles"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Exactly 300 stable IDs across ten named categories of 30, four starter Earth/Air/Fire/Water, 296 authored riddles and at least one two-input recipe each; closure from starters reaches all 300 with no dependency deadlocks. Each riddle plausibly indicates both ingredients, optional tiered hints, canonical recipes reviewed for logic, difficulty curve and original playful references; all 44,850 distinct unordered non-self pairs plus 300 self-pairs deterministic. Manifest includes unique fixed shelf position and illustration/mesh keys.
+  - id: t-004
+    milestone: m2
+    title: "Register Kind Robots project and art-first browser laboratory"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      One Project record joined by conductorSlug, slug-specific presentation placement, title/Continue/Settings/Scrapbook/Achievements launcher, admin preview and authorized Play entry, optional persistent dashboard icon; one screen playable by drag/drop or keyboard ingredient selection, same engine, searchable collection, grimoire, riddle slots and three-step tutorial. All 300 slots accessible after t-003; no surprise public release.
+  - id: t-005
+    milestone: m2
+    title: "Versioned global account autosave and shared progression"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Use existing game save registry/service or validated equivalent; versioned account-isolated discovery IDs, recipes, stats, hints, settings, favorites and scrapbook. Atomic/idempotent merges avoid losing unlocks, explicit reset confirmation and conflict choice, guest offline fallback, reconnect and device A-to-B browser/VR tests; server validates ingredients and results.
+  - id: t-006
+    milestone: m2
+    title: "Achievements, quests, settings and scrapbook"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005]
+    acceptance: >-
+      12+ real slug-prefixed achievements, deduplicated award/display and original badges; shared daily/weekly/evergreen quests, persistent grimoire/collection scrapbook, progress count, tutorial, selectable visual skins, original settings (music/SFX, text size, contrast, reduced motion), durable completion rewards and alternate collection milestones, cosmetic alchemist identity/customization; replay hooks in discovery, secrets and favorites.
+  - id: t-007
+    milestone: m2
+    title: "Asynchronous cooperative laboratory"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      Shared discovery sessions with friend invites, turn/discovery notifications, resume, privacy, server validation and replay/rematch; cooperative contributions reconcile into participant personal collections only with authorized identity. CPU helper where appropriate, no artificial combat. Test adversarial invitations, concurrency, account isolation and reconnect.
+  - id: t-008
+    milestone: m3
+    title: "Original art direction and reusable globe asset manifest"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    acceptance: >-
+      Style bible, original raster globe interior illustrations and thematic UI art/icon plan, coherent gothic lab palette and readable plaques; one stable per-element asset record, shared shell/base, effect/mesh reuse plan; inventory existing suitable art first, no SVG art or paid generation without approval.
+  - id: t-009
+    milestone: m3
+    title: "Illustrations and original lab UI art delivered"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      All 300 interiors plus splash, laboratory, skins, badges, icons and relevant completion plates rendered via authorized original art pipeline with concrete receipts; every manifest runtime image loads and decodes, no stock or SVG art and no placeholder acceptance. No paid generation without explicit approval.
+  - id: t-010
+    milestone: m4
+    title: "Holodeck room, navigation and globe shelf layout"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003]
+    acceptance: >-
+      Discoverable room in Holodeck tabletop/front-end and tablet navigation; same shared recipes and account state in VR and desktop, central interactive cauldron, ten alcoves of five rows by six permanent slots, locked riddle plaques, unlocked labels, legibility, seated reach/summon/recent/favorites/teleport, no inaccessible slots. Quest performance budget and culling/LOD documented and tested.
+  - id: t-011
+    milestone: m4
+    title: "Breakable regenerating globe physics and cauldron"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-005]
+    acceptance: >-
+      Reusable globe shell/base, grip/release/shake/throw/break/regen; no permanent loss, no double-spend, bounded debris, cauldron accepts exactly two globes, repeats/failures animate safely, accessibility alternative to throwing, VR and flat controls. Test duplicate collisions, interrupted animations, room reload, shared discovery and physics budget.
+  - id: t-012
+    milestone: m4
+    title: "Illustration-to-mesh upgrade and procedural interiors"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-011]
+    acceptance: >-
+      Initial raster display on every globe; progressively replace with optimized miniature meshes or meaningful procedural VFX; reuse compatible approved assets and shared GLB shell, independently version art without changing IDs or saves. Every globe has verified renderable interior with raster fallback, asset budget and LOD, no paid credit spending without approval.
+  - id: t-013
+    milestone: m5
+    title: "Moody original soundtrack, effects and environmental secrets"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-011]
+    acceptance: >-
+      Rights-safe original moody music and cues, browser gesture unlock, looping, mute and persisted volumes, restrained effects and reduced-motion alternatives; collection-completion lighting/animation, magical lab secrets and lore, optional playful original Easter eggs. No protected music, unauthorized generation or public release.
+  - id: t-014
+    milestone: m5
+    title: "Owner-only content and artwork review workflow"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-008]
+    acceptance: >-
+      Reuse Slime City review surface linked from launcher; owner/admin authorization on server, stable element/asset IDs, per-item comments, submit-and-continue, review status and deduplicated Conductor Todos; no client-only authorization.
+  - id: t-015
+    milestone: m6
+    title: "Full game adversarial QA and playtest readiness"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003, t-006, t-007, t-009, t-012, t-013, t-014]
+    acceptance: >-
+      Automated complete 300-unlock playthrough, repeat/invalid/self pairs, save/load/account reset isolation, multiplayer/CPU helper, responsive phone/tablet/desktop, WCAG keyboard/focus/4.5:1 body contrast and screen reader, VR/flat controls, 300 asset delivery checks, Quest budget and accessible settings. Document actual evidence, fix critical/high issues; no prototype graduation. Transition playtest/normal and flag/close master issue only when all finite acceptance met; manual physical-device observations separate, no deployment/publication.
