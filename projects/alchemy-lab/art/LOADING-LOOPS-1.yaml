@@ -1,0 +1,163 @@
+# Alchemy Lab loading loops (three scenes), 2026-12-31 PT. Each scene is a still (A), a Kontext edit of it (B) and two
+# WAN clips (A to B, B to A), chained with source_from / last_from so each step submits once the one before is DONE.
+# Silas, 2026-12-31 PT: "Queue them" (Bog Witch and Alchemy Lab), then "break a leg is a new game, it needs loading
+# animations". His 2026-12-27 rule still holds: "our loops have been a bit complicated. Things like time and mood
+# changes are great." So only light, weather or time of day changes.
+round: alchemy-lab-loading-loops-1
+project_slug: alchemy-lab
+designer: Alchemy Lab loading loops
+is_public: false
+is_mature: false
+cast_loras: false
+auto_submit: true
+lanes:
+- key: krea2-frames
+  label: Krea 2 loading loop frame A stills
+  engine: krea2
+  prompt: prose
+  suffix: Close photograph of a handmade stop-motion miniature set, painted clay, carved walnut, aged brass, cut
+    paper and felted wool with visible brushwork and tool marks, tiny practical light, soft shadows, shallow depth
+    of field, cozy and slightly gothic, square composition with one continuous full-bleed scene, eye-level camera
+    held still. Surfaces, signs and props carry plain unlettered faces.
+- key: kontext-frames
+  label: Flux Kontext dev (fp8), loading loop frame B from frame A
+  engine: kontext
+  prompt: prose
+  steps: 20
+  guidance: 2.5
+- key: wan-clips
+  label: WAN 2.2 image-to-video (14B), first frame to last frame
+  engine: wan
+  prompt: prose
+  fps: 16
+  output_format: webp
+  negative: camera movement, camera pan, zoom, cut, scene change, morphing objects, new objects appearing, people,
+    flicker, text, letters, watermark, logo, blurry
+subjects:
+- key: alchemy-lab-loading-globe-shelf-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The shelf lights up'
+  size: 1024x1024
+  seed: 99901
+  prompt_prose: A carved walnut shelf holding a neat row of small round glass globes on brass and walnut stands,
+    each globe holding a tiny dark handmade landscape, the room dim, one small candle burning at the far end of
+    the shelf.
+- key: alchemy-lab-loading-globe-shelf-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The shelf lights up'
+  size: 1024x1024
+  seed: 99921
+  source_from: alchemy-lab-loading-globe-shelf-a
+  prompt_prose: 'Change only the light: every glass globe on the same shelf now glows from within in its own colour,
+    amber, blue, green, rose and violet, and soft coloured light falls over the carved walnut. Keep every object,
+    the layout, the camera, the framing and the art style exactly as they are.'
+- key: alchemy-lab-loading-globe-shelf-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The shelf lights up'
+  size: 640x640
+  seed: 99941
+  source_from: alchemy-lab-loading-globe-shelf-a
+  last_from: alchemy-lab-loading-globe-shelf-b
+  duration: 2
+  prompt_prose: The globes light up softly from within one after another along the shelf, amber, blue, green, rose
+    and violet, and coloured light spreads over the walnut. The camera does not move. Handmade stop-motion miniature
+    animation.
+- key: alchemy-lab-loading-globe-shelf-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The shelf lights up'
+  size: 640x640
+  seed: 99961
+  source_from: alchemy-lab-loading-globe-shelf-b
+  last_from: alchemy-lab-loading-globe-shelf-a
+  duration: 2
+  prompt_prose: The globes dim softly one after another until only the candle at the end of the shelf lights the
+    dark walnut. The camera does not move. Handmade stop-motion miniature animation.
+- key: alchemy-lab-loading-cauldron-glow-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: The cauldron wakes'
+  size: 1024x1024
+  seed: 99902
+  prompt_prose: A round hammered iron cauldron stands on a small stone hearth in the middle of a miniature walnut
+    laboratory, its surface of clear resin dark and still, shelves of dim bottles behind it, faint blue evening
+    light.
+- key: alchemy-lab-loading-cauldron-glow-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: The cauldron wakes'
+  size: 1024x1024
+  seed: 99922
+  source_from: alchemy-lab-loading-cauldron-glow-a
+  prompt_prose: 'Change only the light: the resin in the same cauldron now glows bright potion green, thin cotton
+    smoke rises from it and green light washes over the hearth, the bottles and the walnut shelves. Keep every object,
+    the layout, the camera, the framing and the art style exactly as they are.'
+- key: alchemy-lab-loading-cauldron-glow-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: The cauldron wakes'
+  size: 640x640
+  seed: 99942
+  source_from: alchemy-lab-loading-cauldron-glow-a
+  last_from: alchemy-lab-loading-cauldron-glow-b
+  duration: 2
+  prompt_prose: A potion green glow rises slowly from deep inside the dark cauldron, thin cotton smoke curls up
+    and green light spreads over the bottles and shelves. The camera does not move. Handmade stop-motion miniature
+    animation.
+- key: alchemy-lab-loading-cauldron-glow-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: The cauldron wakes'
+  size: 640x640
+  seed: 99962
+  source_from: alchemy-lab-loading-cauldron-glow-b
+  last_from: alchemy-lab-loading-cauldron-glow-a
+  duration: 2
+  prompt_prose: The green glow sinks away into the cauldron, the cotton smoke settles and faint blue evening light
+    returns to the laboratory. The camera does not move. Handmade stop-motion miniature animation.
+- key: alchemy-lab-loading-stained-window-a
+  lane: krea2-frames
+  entity: loading-loop
+  title: 'Loading loop frame A: Day to night at the stained glass'
+  size: 1024x1024
+  seed: 99903
+  prompt_prose: A tall pointed stained glass window of plain coloured panes above a walnut workbench with unlit
+    candles, brass scales and a stack of plain leather books, bright daylight throwing soft coloured patches over
+    the bench.
+- key: alchemy-lab-loading-stained-window-b
+  lane: kontext-frames
+  entity: loading-loop
+  title: 'Loading loop frame B: Day to night at the stained glass'
+  size: 1024x1024
+  seed: 99923
+  source_from: alchemy-lab-loading-stained-window-a
+  prompt_prose: 'Change only the time of day: it is night behind the same stained glass window with a pale moon
+    glowing through the panes, and every candle on the workbench is lit, warm candlelight shining on the brass scales
+    and leather books. Keep every object, the layout, the camera, the framing and the art style exactly as they
+    are.'
+- key: alchemy-lab-loading-stained-window-a-to-b
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip A to B: Day to night at the stained glass'
+  size: 640x640
+  seed: 99943
+  source_from: alchemy-lab-loading-stained-window-a
+  last_from: alchemy-lab-loading-stained-window-b
+  duration: 2
+  prompt_prose: The daylight behind the coloured panes sinks into deep blue night, a pale moon glows through the
+    glass and the candles on the workbench light up one after another. The camera does not move. Handmade stop-motion
+    miniature animation.
+- key: alchemy-lab-loading-stained-window-b-to-a
+  lane: wan-clips
+  entity: loading-loop
+  title: 'Loading loop clip B to A: Day to night at the stained glass'
+  size: 640x640
+  seed: 99963
+  source_from: alchemy-lab-loading-stained-window-b
+  last_from: alchemy-lab-loading-stained-window-a
+  duration: 2
+  prompt_prose: The candles go out one after another, the moon fades and bright daylight returns through the panes,
+    laying soft coloured patches over the workbench. The camera does not move. Handmade stop-motion miniature animation.
