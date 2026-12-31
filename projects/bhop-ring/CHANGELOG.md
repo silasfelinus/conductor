@@ -11,3 +11,6 @@
 - Ronin's sixth round: five new assists and evenly matched enemies
 - Ronin's seventh round: the ring grows every other round, no speed limit, full screen
 - Ronin's eighth round: three keys, everything spread out, sky hunters, bigger cards, new font, speed-ups times 1.5
+
+## 2026-12-31
+- Family workshop note: removed the three keys. The middle is open from the start.
