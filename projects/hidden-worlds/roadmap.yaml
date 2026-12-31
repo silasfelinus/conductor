@@ -1,0 +1,666 @@
+# Owner-directed independent project, 2026-12-30 PT. Holodeck is the runtime. Master issue https://github.com/silasfelinus/conductor/issues/9563.
+project: hidden-worlds
+kind: software
+goal: >-
+  Turn whatever room somebody is in into another reality on Quest 3 passthrough: playful room-wide effects, a shared
+  toybox, movable media screens, summoned characters, room-sized games, and Hidden Worlds that place themselves on
+  the real surfaces and are still there tomorrow, all on Holodeck's runtime and playable in a made-up room without
+  AR.
+notes_from_silas: >-
+  2026-12-30 PT: "Our AR based project focus does not yet have a dedicated roadmap, and we need to change that. The
+  name will be hidden worlds." Wanted: AR themed boundaries and effects; AR objects to interact with; experiential
+  effects inspired by the Xbox Kinect lab and the Quest 3 AR demo; lava, underwater animals (reuse the
+  soundscape's), floods of crazy creatures, a room full of cats, and many more; prebuilt assets such as the confetti
+  gun, "but we need more"; media screens that are added, customized and moved from the tablet; 3D characters
+  summoned into the room. The named feature: a Hidden Worlds view that adds "algorithmically generated objects to
+  the world that fit the space", with themes for different spaces and materials. Added the same evening: people
+  recognized by face; our games in AR, first Save the Plumber, where "flat surfaces become algorithmically generated
+  platform levels", and the Rainbow Space Princess 3D dogfight with the VR version's assets, "over any space like an
+  empty room or above a table"; and scale: AR work "tend to be diorama sized rather than large set pieces", so use
+  the entire room, with "grippable walls, trampolines, catapults and cannons, flying?". Think in rooms, not
+  dioramas. The whole design, the audit, and what a Quest 3 browser can and cannot do: DESIGN-BRIEF.md. Spatial Twin
+  owns the AR entry, the capability report and the private home; Holodeck owns the tablet, media player, rigs and
+  shared toy contract. Point to their tasks, never copy them. Real rooms, names, photographs and measurements stay
+  out of Git; tests use made-up rooms.
+milestones:
+  - id: m1
+    title: "ROOM: read the real room, and the first thing to play"
+    weight: 14
+    status: in-progress
+  - id: m2
+    title: "PLAYGROUND: the toybox and themed boundaries in a real room"
+    weight: 10
+    status: not-started
+  - id: m3
+    title: "EFFECTS: lava, tide, cats, creatures and the shared effects rack"
+    weight: 13
+    status: not-started
+  - id: m4
+    title: "MEDIA: screens that stay where you put them"
+    weight: 7
+    status: not-started
+  - id: m5
+    title: "INHABITANTS: characters, creatures and people in the room"
+    weight: 8
+    status: not-started
+  - id: m6
+    title: "GAMES: Save the Plumber and Rainbow Space Princess at room size"
+    weight: 16
+    status: not-started
+  - id: m7
+    title: "ENGINE: habitats, seeded placement and the unseen"
+    weight: 11
+    status: not-started
+  - id: m8
+    title: "FLAGSHIP WORLDS: Fae Beneath, Drowned World, Unseen, Borrowed Kingdom"
+    weight: 12
+    status: not-started
+  - id: m9
+    title: "PERSISTENCE: discoveries, field guide and familiars"
+    weight: 5
+    status: not-started
+  - id: m10
+    title: "PRIVATE HOME: the surveyed room as the richest room"
+    weight: 2
+    status: not-started
+  - id: m11
+    title: "TOGETHER AND ONWARD: shared rooms, more worlds, readiness"
+    weight: 2
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Project registration, whole design, audit and roadmap"
+    status: done
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      The brief holds Silas's design, what Holodeck already has, who owns what, and what a Quest 3 browser can and
+      cannot do, with sources. The project is registered and has one master issue.
+    note: >-
+      Master issue https://github.com/silasfelinus/conductor/issues/9563.
+  - id: t-002
+    milestone: m1
+    title: "One room model from planes, furniture boxes and the scan mesh"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A pure, tested package in Holodeck turns saved room planes, labelled boxes and an optional scan mesh into one
+      description: surfaces with size, direction and label, tags, and a seed. It answers the toys' `trace` and
+      `under` (packages/toys/world.ts), including on furniture. Three made-up rooms as fixtures: tidy, cluttered,
+      and floor only. An empty, partial or changed room degrades to the floor and never throws.
+    note: >-
+      Brief section 5. Can start now, with no headset and no AR entry. No real room data in Git.
+  - id: t-003
+    milestone: m1
+    title: "A register of everything drawn, comfort settings and Clear all"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Every AR effect, toy, creature and screen signs in with its cost and how to remove it. Clear all virtual
+      effects empties it within one frame, also in the middle of an effect. Settings for reduced motion, creature
+      density, horror intensity (off, eerie, frightening) and flashes (at most three a second) hold for everything.
+      Tracking lost fades effects out. Effects thin out near the feet. Unit tested.
+    note: >-
+      Brief section 16. Can start now.
+  - id: t-004
+    milestone: m1
+    title: "First playable: cats land on the real furniture"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003]
+    acceptance: >-
+      From the tablet's AR button, with a saved room: cats fired from the bazooka land on the real couch and table,
+      stroll and climb home; superballs and lasers come off the real walls; confetti settles on real surfaces. With
+      no saved room there is an offer to start the headset's room setup, once, and the floor still works. Clear all
+      works. Checked in the emulated Quest 3 with planes and meshes, with VR and the page unchanged.
+    note: >-
+      Needs the AR entry on main: spatial-twin t-022, Holodeck pull request 538. Check first; if it is not merged,
+      leave this task ready and take another. Planes, meshes, depth and anchors are asked for as optional features,
+      and what the headset grants comes from spatial-twin t-001's report rather than a second probe. New things join
+      that entry's AR drawing layer. A try on a physical Quest 3 is reported separately and is not claimed from an
+      emulator.
+  - id: t-005
+    milestone: m1
+    title: "The made-up room, and the way in from the Holodeck hub"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003]
+    acceptance: >-
+      A synthetic living room with its own entrance in the hub and a row in Places, where every effect, toy and
+      theme runs with no AR: on a desktop, on Quest 2 and in VR. From there one press leads to AR where it exists.
+      It uses the same room model and register, so what works there works in a real room.
+    note: >-
+      Holodeck owns the city plan: ask for the entrance there. This is also the test bench for m2, m3, m6 and m7.
+  - id: t-006
+    milestone: m1
+    title: "Admin art room for Hidden Worlds"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      /admin/hidden-worlds in Kind Robots, for the owner only: every picture the project needs, its request, its
+      state and the finished picture, with comments that become Todos, by the pattern of the existing art rooms
+      (pages/admin/bog-witch.vue). It starts with the project's icon, card and banner, the eight worlds, the tablet
+      pictures of effects and toys, and the boundaries.
+    note: >-
+      Repo silasfelinus/kind_robots. Original art only; no request names a living artist.
+  - id: t-007
+    milestone: m2
+    title: "The whole toybox against real surfaces"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      All thirteen existing toys work with the real room: bubbles rest and burst on it, the trampoline opens on the
+      real floor and moves nobody, paint and sparks are hidden behind real things where depth allows. Each toy is
+      listed as works, works simply, or stays in VR, with the reason.
+    note: >-
+      Shares the toy contract of holodeck t-194 and t-195. No second one.
+  - id: t-008
+    milestone: m2
+    title: "Six themed boundaries"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      Enchanted hedges, force fields, creeping fog, bubble curtains, rainbow barriers and dimensional rifts grow
+      along the scanned walls, inside the headset's own safety boundary, which stays untouched. They leave doors
+      open, thin out when approached and follow the active theme.
+    note: >-
+      Brief section 9.
+  - id: t-009
+    milestone: m2
+    title: "First new toys: gravity gun, growth ray, freeze ray, seed launcher, magic chalk"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      Five toys on the shared shelf that work in AR, in the made-up room and in Holodeck. Seeds grow plants on
+      whatever surface they hit. Each has a tablet picture, a sound and a limit on how much it leaves behind.
+  - id: t-010
+    milestone: m2
+    title: "The rest of the toybox"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      Portal gun, creature wand, paint gun, weather wand, puppet strings, marble kit, RC vehicles, domino builder,
+      musical wand, creature vacuum, time remote and dimensional fishing rod, in small merged slices.
+    note: >-
+      The reality magnifier is t-039, because it needs habitats to look into. New toys Silas picks from brief
+      section 14 join here.
+  - id: t-011
+    milestone: m3
+    title: "The effects rack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      Reusable pieces with budgets: a rising surface, a flowing floor, growth over surfaces, a stream of creatures
+      from one shared pool, particles, room-aware collisions, spatial sound and hiding behind real things. Any
+      effect can follow music through the Resonance Engine and be combined with a theme. Each piece reports its
+      cost.
+    note: >-
+      Brief section 5.
+  - id: t-012
+    milestone: m3
+    title: "The Floor Is Lava"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011]
+    acceptance: >-
+      Lava flows round the real furniture, which stays an island. Heat, light and sound. A calm mode, a game that
+      counts time off the floor by standing on made-up stones, and nothing that invites climbing on real furniture.
+  - id: t-013
+    milestone: m3
+    title: "Rising Tide, with the soundscape's sea creatures"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011]
+    acceptance: >-
+      Water climbs the real walls to a chosen height and drains again. Fish, turtles, mantas and jellyfish from
+      packages/abyssal swim routes refitted to the room, pass behind furniture where depth allows, and come to a
+      hand.
+    note: >-
+      The shapes and swimming are reused; the routes there are for a sea tens of metres wide.
+  - id: t-014
+    milestone: m3
+    title: "Catastrophe: a room full of cats"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-011]
+    acceptance: >-
+      Dozens of cats come in, land on the real furniture, nap, knock made-up things off the table and ask for
+      attention. They can be petted. By the bazooka's own rule nothing can hurt a cat.
+  - id: t-015
+    milestone: m3
+    title: "Creature Deluge"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-011]
+    acceptance: >-
+      A portal opens on a real wall and pours out creatures that get steadily more ridiculous, from Holodeck's own
+      cast. They spread over the furniture, react to toys and leave when the portal is closed. Nothing opens near
+      the floor.
+  - id: t-016
+    milestone: m3
+    title: "Ten more room effects"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012, t-013, t-014, t-015]
+    acceptance: >-
+      Indoor Blizzard, Butterfly Bloom, Jungle Takeover, Disco Dimension, Slime Infestation, Bubble Universe, Indoor
+      Aurora, Jellyfish Migration, Firefly Night and Reality Fracture, built from the rack, in small merged slices.
+    note: >-
+      Reality Fracture looks into the existing music worlds. Bubbles cannot refract the real room, so their
+      highlights are painted.
+  - id: t-017
+    milestone: m3
+    title: "The remaining sixteen room effects"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-016]
+    acceptance: >-
+      Zero Gravity, Meteor Shower, Ghost Parade, Dragon Nursery, Pocket Tornado, The Upside Down, Paper World,
+      Rainbow Rain, Mushroom Season, Musical Architecture, Clockwork Invasion, Candy Dimension, Miniature Carnival,
+      Cosmic Visitors, Living Graffiti and Seasonal Time Machine.
+    note: >-
+      New effects Silas picks from brief section 14 may replace or join these.
+  - id: t-018
+    milestone: m4
+    title: "Media screens you can put anywhere in the room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      From the tablet: call up a screen, put it on a real wall or leave it floating, move, resize, turn and curve
+      it. It plays from the existing library through the one existing player, with its private grants. Hands and
+      controllers.
+    note: >-
+      Holodeck's player, portable screen and theatre screens are extended, not copied.
+  - id: t-019
+    milestone: m4
+    title: "Several screens, saved layouts, art walls and music visuals"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018]
+    acceptance: >-
+      Several screens at once, the same film on more than one, layouts saved for each room and restored on return, a
+      wall as an art gallery, and visuals that follow music. A second film at the same time only within the measured
+      video budget.
+  - id: t-020
+    milestone: m5
+    title: "Creatures that know the room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      A pure, tested package: walk, climb, hop, perch, hide and fly over the room model at any size, from a mouse to
+      a visiting giant, without passing through furniture. Dozens at once inside the frame budget.
+    note: >-
+      Can start as soon as the room model is there.
+  - id: t-021
+    milestone: m5
+    title: "Summon a character into the room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-020]
+    acceptance: >-
+      From the tablet: choose a character the visitor is entitled to, and they stand on the real floor, look at
+      whoever speaks, talk and dance. Companion, performer and host modes. Serendipity, Sabrina and Monstrique by
+      their existing identities, rigs and conversation.
+    note: >-
+      Rigs and identities belong to Holodeck; household people and pets to spatial-twin t-013 to t-019.
+  - id: t-022
+    milestone: m5
+    title: "Resident, ambient, miniature, giant and familiar modes"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021]
+    acceptance: >-
+      A character can live in a room, wander, be tiny on a shelf, visit as a giant beyond the wall, or be a familiar
+      that answers gestures, feeding and affection.
+  - id: t-023
+    milestone: m5
+    title: "Know who is in the room, without a face scan"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021]
+    acceptance: >-
+      A character greets the right person by the account the headset is signed in to, by a second headset in the
+      same shared room, or by being introduced on the tablet. Each person chooses their own effects, such as horns,
+      wings or an entourage, and can switch all of it off. Guests stay guests.
+    note: >-
+      Silas asked for recognition by face, 2026-12-30 PT. What that would take, and the open decision: brief section
+      11. This gives the same moment without a camera.
+  - id: t-024
+    milestone: m5
+    title: "Headset camera trial: what the browser really gives in AR"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      A private page, off unless switched on, that measures on a physical Quest 3 whether camera pictures keep
+      arriving during AR, how late they are, and how closely a face found on the device lines up with the room,
+      tried by putting horns on whoever is in view. Finds that a face is there, never whose it is. Nothing is kept
+      or sent. Reports numbers, or that it cannot be done.
+    note: >-
+      The browser asks for a separate headset camera permission, which only the wearer gives. Published reports
+      disagree on whether pictures keep coming in AR. Recognizing a particular person is not part of this task.
+  - id: t-025
+    milestone: m6
+    title: "The room as a level: what can be reached from where"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      A pure, tested package reads a room model as a course for a hero of any chosen size: ledges, gaps, climbable
+      walls, ceilings, flight space, and which of them a run, jump, climb, bounce or launch connects. It adds
+      bridges, pipes, lifts and launchers until there is a way through, and proves the way with a played run. Same
+      room and seed, same level. Tested on rooms that are empty, cluttered and floor only.
+    note: >-
+      Can start as soon as the room model is there. Shared by every game here. The maker's route check in
+      kind_robots (utils/arcade/games/savePlumberMakerCheck.ts) is flat and is the example to learn from.
+  - id: t-026
+    milestone: m6
+    title: "Save the Plumber at room size: the first level"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-025]
+    acceptance: >-
+      In the made-up room, one level that uses all of it: floor, furniture, walls and up to the ceiling, never a
+      tabletop. The heroine is about 18 inches tall, with a size dial. She runs, jumps, grips and climbs walls, and
+      uses trampolines, catapults and cannons. A start, a midpoint, a secret and an exit, foes from the game, and
+      always finishable. The heroine jumps; the player walks around her with a stick and two buttons.
+    note: >-
+      Silas, 2026-12-30 PT: "I want to challenge it to create game levels that leverage the entire room", "18 inches
+      main character maybe?". Brief section 12 has the arithmetic. Story, foes and powers belong to
+      save-the-plumber; its painted heroine may stand in until there is a model.
+  - id: t-027
+    milestone: m6
+    title: "Save the Plumber in the real room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-026]
+    acceptance: >-
+      The same on real furniture: the couch is a mountain, the table an island. She passes behind real things where
+      depth allows. A new level from the same room on request, another after furniture moves, and an empty room gets
+      built up with pipes and platforms. The size dial is tried at 12, 15 and 18 inches and the result written down.
+  - id: t-028
+    milestone: m6
+    title: "Save the Plumber: a whole adventure through the room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-027]
+    acceptance: >-
+      Several worlds with their own mechanics, flying and gliding, moving machines, powers, a boss that comes out of
+      a wall, a daily level for your room, and progress that is kept. Every level is finishable by the played check.
+  - id: t-029
+    milestone: m6
+    title: "Rainbow Space Princess: a dogfight for any space"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      A 3D dogfight that sizes itself to the space it is given, from the air over a table to a whole empty room.
+      Third person ship on two sticks, wingmates, waves, asteroids, stations and a giant boss, with a full match in
+      the made-up room. Ship, cast and combat rules come from the game's VR version.
+    note: >-
+      Reuses the models and combat of rainbow-bullet-hell-space-princess t-071 and holodeck t-181 as they arrive;
+      plain stand-ins until then. packages/space-couch/dogfight.ts already has pure waves, shots and pilots to learn
+      from. The player stays still or walks; only ships fly.
+  - id: t-030
+    milestone: m6
+    title: "Rainbow Space Princess in the real room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-029]
+    acceptance: >-
+      Real walls and furniture are the terrain: ships bank round the lamp, hide behind the couch and come out of
+      portals in the walls. Works in an empty room and over one table, seated or standing.
+  - id: t-031
+    milestone: m6
+    title: "A real table for the games we already have"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      A game that has a Holodeck table stands on the real one, at a readable size, starting with Slime City. Rules,
+      saves and hidden cards stay with the game. A big setting lets the board fill the floor.
+    note: >-
+      Uses holodeck t-049 and t-052. Bog Witch and Checkmate Chaos follow when their own tables exist.
+  - id: t-032
+    milestone: m7
+    title: "Habitats, and tagging what the headset cannot recognize"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      Every surface becomes a set of hosts: under, on, along, behind, corner, overhead. Pointing at a real thing and
+      choosing wood, plant, mirror, shelf, screen, carpet, instrument or grass on the tablet tags it for good. A
+      room with no tags still gives every theme enough to work with.
+    note: >-
+      The browser reports labels for walls and some furniture and nothing about materials. Brief section 4.
+  - id: t-033
+    milestone: m7
+    title: "Seeded placement, with themes as data"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-032]
+    acceptance: >-
+      The same room, theme and seed always give the same world, tested on the made-up rooms. Placement weighs
+      direction, size, tags, free space, distance, time of day and rarity. A theme is a data file: inhabitants,
+      places, numbers, sounds, effects, behavior. Two themes can be mixed. Nothing is placed in a doorway or in a
+      walking path at head height.
+    note: >-
+      The heart of the project. A placement view shows why each thing is where it is.
+  - id: t-034
+    milestone: m7
+    title: "The director: unseen changes, stillness and rare events"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-033]
+    acceptance: >-
+      Things may move, appear or vanish only while outside the view, with a margin; some come only to somebody who
+      holds still; some are rare or take days. Uses Resonance's rare calendar, so two worlds never crowd each other.
+      Tested with recorded head movement.
+    note: >-
+      Quest 3 has no eye tracking, so unseen means outside the view.
+  - id: t-035
+    milestone: m8
+    title: "The Fae Beneath"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020, t-034]
+    acceptance: >-
+      A complete world: original goblins, gnomes, mushroom houses and forest spirits with their own places, habits,
+      sounds and rare encounters. Offerings are remembered. Reuses packages/faerie. Works in an untagged room and is
+      richer in a tagged one, with a grass mode for a shaded yard placed by live depth.
+    note: >-
+      The first flagship, and the pattern for the others.
+  - id: t-036
+    milestone: m8
+    title: "The Drowned World"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013, t-035]
+    acceptance: >-
+      Coral and kelp on the furniture, reefs on the shelves, schools through the room, a large animal that now and
+      then passes through a wall. Reuses packages/abyssal. A calm place to listen to music as well.
+  - id: t-037
+    milestone: m8
+    title: "The Unseen"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-035]
+    acceptance: >-
+      Horror by uncertainty: added shadows that move on their own, doors that were not there, things that change
+      while you look away. Off, eerie and frightening. No jump scares in eerie, and one press ends it.
+    note: >-
+      A real shadow cannot be erased; only added ones can move.
+  - id: t-038
+    milestone: m8
+    title: "The Borrowed Kingdom"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-035]
+    acceptance: >-
+      Tiny people make use of the furniture: bridges between tables, streets on shelves, a neighborhood behind a
+      drawer front, all going about a day of their own that follows the clock.
+  - id: t-039
+    milestone: m8
+    title: "The reality magnifier"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-033, t-009]
+    acceptance: >-
+      Held over a surface or a tagged thing, it shows a small world that is invisible otherwise, different for each
+      host and theme, and the same tomorrow.
+  - id: t-040
+    milestone: m9
+    title: "Rooms that remember"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-033]
+    acceptance: >-
+      A room's seed, tags, layouts and discoveries are kept in the account and return on the next visit, placed from
+      one or two anchors that survive a reload. When an anchor is lost, lining up by hand with one real corner
+      brings everything back. Private to the owner, with a way to delete a room.
+    note: >-
+      The browser keeps eight lasting anchors for a site, so things are never anchored one by one.
+  - id: t-041
+    milestone: m9
+    title: "Field guide and discoveries"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-035, t-040]
+    acceptance: >-
+      Every creature met gets a page: a drawn portrait, where it lives, what it does and how rare it is. Across all
+      worlds, and readable on Kind Robots. Cryptid Club's photographs are portraits, because a page cannot save the
+      passthrough picture.
+  - id: t-042
+    milestone: m9
+    title: "Familiars, and worlds that live on while you are away"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-022, t-040]
+    acceptance: >-
+      Eggs, hatching, feeding and growth, and settlements that change by the time that has passed. Nobody dies of
+      neglect. A familiar can come along into Holodeck and back.
+  - id: t-043
+    milestone: m10
+    title: "Rich tags and secret places for a private surveyed home"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-033, t-040]
+    acceptance: >-
+      A registered private room from Spatial Twin is read as a room model with its materials, objects and measured
+      places already tagged, plus secret places its owner sets. It stays in private storage, and a test proves that
+      nothing of it reaches Git or another account.
+    note: >-
+      Needs spatial-twin t-008. Household people, pets and memorial encounters stay with spatial-twin.
+  - id: t-044
+    milestone: m11
+    title: "The same hidden world for two people in one room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-040]
+    acceptance: >-
+      Two headsets line up by touching the same real corner and see the same creatures, toys and effects in the same
+      place. The browser's experimental shared spaces are used only where already switched on. Private rooms by
+      invitation.
+  - id: t-045
+    milestone: m11
+    title: "Xenobiology, Echoes, The Circuit Below and The Infinite Interior"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-036, t-037, t-038]
+    acceptance: >-
+      The other four worlds, each complete by the pattern of the Fae Beneath.
+    note: >-
+      Echoes has original, gentle ghosts only. Worlds Silas picks from brief section 14 may go first.
+  - id: t-046
+    milestone: m11
+    title: "The first larger experience"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-042, t-038]
+    acceptance: >-
+      One of the larger experiences from brief sections 13 and 14, complete from start to end in any room. The
+      Littlest Adventure, on the room graph of t-025, unless Silas has picked another.
+    note: >-
+      Impossible Architecture reuses the entrances of spatial-twin t-024 and t-025. The Household Orchestra listens
+      to Kind Band.
+  - id: t-047
+    milestone: m11
+    title: "Theme workshop for making worlds without code"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-045]
+    acceptance: >-
+      An admin tool that edits a theme's data, previews it in the made-up rooms and shows its cost. Sharing with
+      other people is not part of it.
+  - id: t-048
+    milestone: m11
+    title: "Measured readiness and playtest handoff"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-010, t-017, t-019, t-022, t-023, t-024, t-028, t-030, t-031, t-039, t-041, t-043, t-044, t-046]
+    acceptance: >-
+      72 frames a second on Quest 3 passthrough and the Quest 2 floor in the made-up room, comfort, seated play,
+      privacy, lost tracking, denied permissions and Clear all, checked and written down with what was measured on a
+      headset and what was only emulated.

@@ -1168,3 +1168,15 @@ vendor API order fulfillment.
 - Three candidate styles, then Silas picks one, before any batch of art.
 - One rules engine in kind_robots `utils/bogWitch`, with no page or renderer inside. Holodeck uses the same rules.
 - Reference: projects/bog-witch/DESIGN-BRIEF.md. [Master issue kind_robots#7991](https://github.com/silasfelinus/kind_robots/issues/7991).
+
+### hidden-worlds  (software)
+**Direction (Silas, 2026-12-30 PT):** Augmented reality with a roadmap of its own, on Holodeck's runtime: themed boundaries and room-wide effects (lava, underwater animals, floods of creatures, a room full of cats and many more), a toybox that answers the real room, media screens moved from the tablet, characters summoned into the room, Save the Plumber and Rainbow Space Princess at room size, and the Hidden Worlds view, which places generated objects that fit the space, with themes such as horror and folklore.
+**Notes:**
+- First to play: cats that land on the real furniture (t-004). Foundation tasks t-002 and t-003 need neither a headset nor the AR button.
+- Not everything happens on demand. Some discoveries are rare, some happen only while nobody looks, some take days.
+- Spatial Twin owns the AR button, the headset capability report and the private home. Holodeck owns the tablet, media player and rigs. Ask there; do not copy.
+- Think in rooms, not dioramas (Silas): levels and set pieces use the whole space. Save the Plumber's heroine starts at about 18 inches, with a size dial.
+- Recognizing people by face is his wish and an open decision: Meta's policy bars it for its platform apps. Brief section 11. No task does it until he decides.
+- Made-up rooms only in Git. Clear all virtual effects always works.
+- The ideas in brief section 14 start nothing until Silas picks.
+- Reference: projects/hidden-worlds/DESIGN-BRIEF.md. [Master issue conductor#9563](https://github.com/silasfelinus/conductor/issues/9563).
