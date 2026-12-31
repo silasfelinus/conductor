@@ -121,20 +121,19 @@ tasks:
   - id: t-008
     milestone: m2
     title: "Add original sound cues to the live movement demo"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-002]
     acceptance: >-
       Play distinct cues for jump, intentional sharp reversal, wall contact, kick-off and crash-pad landing. Trigger only on real gameplay edges, not preview poses. Use gesture unlock, mute and volume; avoid repetitive chatter. Test audible output and silent/muted recovery in a built browser. No paid generation or protected music.
-    owner: worker
     claimed_by: stunt-audio-74df
     claimed_at: '2026-12-31T21:08:37Z'
-    updated: '2026-12-31T21:17:54Z'
-    note: |-
-      Exact Holodeck head 9137edce293eebd8490f0bd55d7bf01f461e758a adds five original, short non-musical stunt sounds at real accepted jump, ground reversal, wall contact, kick-off, and crash-pad landing edges. Guarded user-gesture Web Audio startup, volume and mute. Built Chromium measured nonzero mixed output for gameplay, exercised all five cues, and verified no initial, preview, muted or volume-zero output plus recovery. 71 Hidden Worlds tests, client typecheck and production build passed. No rollout, physical Quest test, assets or spend.
+    updated: '2026-12-31T21:20:41Z'
+    note: >-
+      Exact Holodeck head 9137edce293eebd8490f0bd55d7bf01f461e758a adds five original, short non-musical stunt sounds at real accepted jump, ground reversal, wall contact, kick-off, and crash-pad landing edges.
 
-      Holodeck #563 final reviewed head 2706c4a2495427589225596aa1b598769b3a5f74 adds a crash-only landing tolerance fix and a real wall-bounce-to-pad 90 Hz regression, which emits jump, wall contact and crash cues exactly once. All 72 Hidden Worlds tests, client typecheck and production build passed; reran the full new actual Web Audio Chromium integration on this version. No deployment, physical device test, or paid/protected audio.
+      Full history: projects/break-a-leg/HISTORY.md#t-008
   - id: t-009
     milestone: m3
     title: "Add playable stunt cannon and skates"

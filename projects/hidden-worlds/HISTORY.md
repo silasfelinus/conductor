@@ -28,3 +28,13 @@ Exact Holodeck head 94134c258019985ad4c672ea79d17b8ad00dd62f: original seated vi
 
 Holodeck #560 merged at 79ac51d691ba99b87fc253a26916d8fc518e5d28; exact reviewed 94134c258019985ad4c672ea79d17b8ad00dd62f passed bootstrap-tests, client-build and GitGuardian. 63 focused tests, scoped strict TS and 31 identical repeat runs with simultaneous shots passed. A real wall requires explicit confirmation; no synthetic wall is presented as physical. Completion is controller only. Live or emulated headset interaction, renderer, private prop integration, audio cues and rollout have not been verified; follow gated Hidden Worlds t-004 and t-007 for AR integration.
 <!-- note:end t-061 -->
+
+## t-062 — Plunger Pop: playable virtual rehearsal
+
+<!-- note:begin t-062 -->
+Owner-authorized first-playtest prep, ahead of the gated real-walls passthrough lane. No live deployment, shared leaderboard, physical toy, credits, or headset claims.
+
+Holodeck exact head a7ead1fb7daa97b246e5b1d80ca696b4b2b99aab adds an opt-in local build of the synthetic target booth, independent of Debbie's screen and the standard production entry. Focused strict TypeScript and separate Vite build pass; built Chromium tested real desktop aim and keyboard, 390 px touch, scoring and replacement, miss to virtual wall, Clear all and Drop. Procedural placeholder visuals; neither private Meshy prop is included. No XR integration, physical headset proof/audio, or deployment.
+
+Holodeck #565 merged at eef3bf140d69d16770493255c255e258762f1182 after all exact-head hosted checks succeeded. The independent local browser rehearsal passed desktop pointer/keyboard and phone touch tests for target scoring and replacement, virtual-panel misses, Clear all, and Drop. The shipped source uses procedural placeholders and no private art. No Quest integration or deployment was performed.
+<!-- note:end t-062 -->
