@@ -18,3 +18,11 @@ Holodeck #563 final reviewed head 2706c4a2495427589225596aa1b598769b3a5f74 adds 
 
 Holodeck #563 merged at 2ae15d429bc32c16bc0540f8fda4126700934549 after bootstrap-tests, client-build and GitGuardian all passed exact head 2706c4a2495427589225596aa1b598769b3a5f74. Original non-musical procedural jump, reversal, wall contact, kick-off and crash-pad cues with mute and volume; 72 local tests, typecheck/build, measured Web Audio in the built browser, desktop and mobile-touch movement, initial/preview/mute/zero-volume silence and recovery. 90 Hz crash landing tolerance and once-only cue verified. No physical Quest run or deployment.
 <!-- note:end t-008 -->
+
+## t-007 — Connect the first bounce-to-pad route
+
+<!-- note:begin t-007 -->
+Holodeck head c0f924196a9959a9ffe0bc387a5dbc898403fa76 adds one-wall and two-wall practice presets with proven built-browser pad landings, quick retry and free floor recovery. Crash pad squash is visual only, reduced-motion aware and does not alter controller timing. Both authored routes exercise actual controller collision; 69 focused tests, client typecheck and build, plus actual-bundled-Debbie Chromium route flow and existing editor passed. Simulated fixed room only; no AR/session hardware verification or deployment.
+
+Holodeck #564 merged at 0992f64499e48da1d0a6258ea2f4d713866a449e; exact head eff53899818d617494344963746f815d8e7a14e2 passed bootstrap, client build and GitGuardian. Wall-to-Pad and Two-Wall Rebound are selectable from Movement Studio, using the existing wall-rebound airtime and controller timing, quick retry, open floor, and reduced-motion-aware pad squash. Warm-up release tested 20-144 Hz. 75 focused tests, typecheck/build, and built Chromium with bundled Debbie verified both routes, existing editor, and merged sound cues. Fixed virtual room only; no Quest room mapping, real headset test or rollout.
+<!-- note:end t-007 -->
