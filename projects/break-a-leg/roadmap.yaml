@@ -515,18 +515,20 @@ tasks:
   - id: t-043
     milestone: m3
     title: "Canonical stunt event and move taxonomy"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-002]
     acceptance: >-
       Define deterministic move start/complete/invalid/landing events and stable IDs for existing moves and
       equipment; tests distinguish accepted input from animation preview, duplicate events and reset.
-    owner: worker
     claimed_by: dot-stunt-events-21e7
     claimed_at: '2026-12-31T21:35:30Z'
-    updated: '2026-12-31T21:36:39Z'
-    note: 'Holodeck 6046f8728925867f69804cb1425f8d50e0787d75 defines stable move codes and deterministic start/complete/invalid/landing receipts. Gameplay edges only; retry fences stale events. 79 Hidden Worlds tests plus scoped strict TypeScript passed. This is the scoring event contract, not a runtime collector or visible score. No deployment or headset claim.'
+    updated: '2026-12-31T21:53:12Z'
+    note: >-
+      Holodeck 6046f8728925867f69804cb1425f8d50e0787d75 defines stable move codes and deterministic start/complete/invalid/landing receipts.
+
+      Full history: projects/break-a-leg/HISTORY.md#t-043
   - id: t-044
     milestone: m3
     title: "Ground trick recognition and animation integration"
@@ -540,7 +542,7 @@ tasks:
   - id: t-045
     milestone: m3
     title: "Aerial axis spin and flip controls"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-043]
@@ -560,7 +562,7 @@ tasks:
   - id: t-047
     milestone: m7
     title: "Variety and combo-chain score engine"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-043]

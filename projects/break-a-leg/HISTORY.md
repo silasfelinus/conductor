@@ -34,3 +34,11 @@ Virtual Movement Studio cannon passed built Chromium acceptance, typecheck, buil
 
 Holodeck #568 merged b928c9072c3af729287340313a91df05b649fed6 with all three exact-head checks green. Compiled Chromium exercised Debbie enter, bounded aim, launch, crash pad, retry, floor control recovery and saved placement JSON. Pure tests covered wall impact and 24-144 Hz touchdowns. Virtual studio only; no deployment or headset verification.
 <!-- note:end t-009 -->
+
+## t-043 — Canonical stunt event and move taxonomy
+
+<!-- note:begin t-043 -->
+Holodeck 6046f8728925867f69804cb1425f8d50e0787d75 defines stable move codes and deterministic start/complete/invalid/landing receipts. Gameplay edges only; retry fences stale events. 79 Hidden Worlds tests plus scoped strict TypeScript passed. This is the scoring event contract, not a runtime collector or visible score. No deployment or headset claim.
+
+Holodeck #567 merged at f34133f300311304f2c5598c8e8cb235c13b4866 after all three exact-head checks passed. Stable stunt codes and deterministic accepted event receipts are complete; no live score, deployment or Quest verification is implied.
+<!-- note:end t-043 -->
