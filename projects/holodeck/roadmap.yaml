@@ -4109,3 +4109,40 @@ tasks:
       catalog. Keep private recipes and cards isolated to their owners, resolve
       saved selections against current access, and reject stale/revoked assets.
       A card is inspectable data only; no entity is spawned by drawing it.
+
+  - id: t-208
+    milestone: m15
+    title: "Priority VR toy: returning boomerang"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      From Assets, pick up a playful boomerang in either hand, release with a small motion,
+      watch a readable spinning curve, then catch it on return or gently recall it.
+      A missed catch never requires walking, turning quickly or reaching behind the player.
+      Supply seated and short-motion alternatives, forgiving catch assistance, left/right
+      parity and a desktop preview. Limit one active throw per player; clean up on loss of
+      tracking, changing rooms, stowing the toy and replacing it. Only interact with
+      virtual toy targets. Verify controller release, recovery and repeated throws in VR;
+      distinguish emulated tests from a physical Quest playtest.
+    note: >-
+      Silas's highest-priority new VR toy, 2026-12-30 PT. Start with existing local toy
+      plumbing, so this need not wait on a room scan, AR or shared inventory; conform to
+      t-194 when sharing is added. The magic return is designed for fun, not real-world fidelity.
+
+  - id: t-209
+    milestone: m15
+    title: "Toy target-play shelf: sling, slingshot and bow"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-208]
+    acceptance: >-
+      Add stylized, virtual-only sling/slingshot and bow-and-arrow toys with distinct
+      interactions, soft projectiles and stationary floating practice targets. Feedback
+      is visual and optional haptic; no player, animal or real-world target scoring.
+      Include seated short-reach and one-hand alternatives and verify input conflicts,
+      idle overhead, bounded effects and cleanup. Use the existing Assets and toy routes;
+      Hidden Worlds owns its separate perched or seated AR target game.
