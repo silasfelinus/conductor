@@ -672,7 +672,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -706,10 +706,12 @@ tasks:
       Owner approved guest media discovery, Family/Admin playback, Silas-only private libraries and public hub without Tailscale. worker/holodeck-t029-public-access-a500c317 at 9e1ce5ff07cc7a7d6b12106804f614c1ca7149a0 adds opt-in guest discovery and client browse mode, preserves authenticated streams, synthetic catalog/HTTP denial tests 15/15 locally. Public network ingress and actual private owner ACLs remain unverified and unchanged; return ready after merge for live verification and remaining task scope.
 
       Owner-confirmed live evidence 2026-12-19 PT: some media has transferred and Holodeck can access files stored on Alexandria. Positive real-host access evidence; specific format, device, playback, permissions, synchronization and extent of library coverage were not specified. Verify remaining format-specific and headset behavior; do not claim full t-029 or t-031 acceptance from this report.
-    updated: '2026-12-19T23:10:04.723Z'
+
+      Reviewer 2026-12-31 PT: cinema, private viewing, slideshow, captions and transport
+      slices merged; remaining formats, live-host and physical verification stay open. No open
+      implementation PR. Returned to ready.
+    updated: '2026-12-31T15:40:22Z'
     owner: worker
-    claimed_by: holodeck-t029-public-access-a500c317
-    claimed_at: '2026-12-19T23:05:22.693Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
