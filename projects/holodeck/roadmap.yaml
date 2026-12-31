@@ -409,7 +409,7 @@ tasks:
   - id: t-014
     milestone: m4
     title: "Build reusable Admin 3D asset catalog and job management"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -426,10 +426,12 @@ tasks:
       Partial cross-repo scope: Kind Robots private import receipts, review preview/approval panel, catalog registration using existing ArtJob, admin-only runtime serving; Holodeck forwards actor bearer, lists approved imported assets and permits private imports in owner-only rooms. Two focused receipt tests and five adapter/tablet tests passed; room-service integration fixture added, CI and visual verification pending. No deployment or host environment changes. Catalog window pagination, automatic prepare/ledger handoff and external CC0 intake remain.
 
       Owner report 2026-12-20 PT: no Eidoverse or fern asset was reachable in Holodeck. Cause: #223 recorded the inventory only and the #218 Poly Haven script ran only in a worker sandbox, so no bytes reached Alexandria. Holodeck #246 (merged ee55069b) adds tools/open-assets.mjs: one host command fetches the 59 CC0 Eidoverse models and four CC0 Poly Haven props (fern included) into the private 3D assets media library as Eidoverse and Poly Haven folders, hash-checked, for single-viewer playback from the tablet Library. This is not catalogue admission: runtime copies of 10k triangles or fewer and approval for room placement remain here and in t-015. The host run and physical headset check remain unverified.
-    updated: '2026-12-20T23:52:16Z'
+
+      Reviewer 2026-12-31 PT: partial catalog slices merged earlier; remaining private import
+      lifecycle, host run and physical headset check are unfinished. No open implementation
+      PR. Returned to ready.
+    updated: '2026-12-31T15:40:20Z'
     owner: worker
-    claimed_by: 20261220T234421Z-holodeck-t014-import-catalog-67ea
-    claimed_at: '2026-12-20T23:44:21Z'
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
@@ -670,7 +672,7 @@ tasks:
   - id: t-029
     milestone: m7
     title: "Deliver flat cinema screens and image-gallery viewings"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-027, t-028]
@@ -704,10 +706,12 @@ tasks:
       Owner approved guest media discovery, Family/Admin playback, Silas-only private libraries and public hub without Tailscale. worker/holodeck-t029-public-access-a500c317 at 9e1ce5ff07cc7a7d6b12106804f614c1ca7149a0 adds opt-in guest discovery and client browse mode, preserves authenticated streams, synthetic catalog/HTTP denial tests 15/15 locally. Public network ingress and actual private owner ACLs remain unverified and unchanged; return ready after merge for live verification and remaining task scope.
 
       Owner-confirmed live evidence 2026-12-19 PT: some media has transferred and Holodeck can access files stored on Alexandria. Positive real-host access evidence; specific format, device, playback, permissions, synchronization and extent of library coverage were not specified. Verify remaining format-specific and headset behavior; do not claim full t-029 or t-031 acceptance from this report.
-    updated: '2026-12-19T23:10:04.723Z'
+
+      Reviewer 2026-12-31 PT: cinema, private viewing, slideshow, captions and transport
+      slices merged; remaining formats, live-host and physical verification stay open. No open
+      implementation PR. Returned to ready.
+    updated: '2026-12-31T15:40:22Z'
     owner: worker
-    claimed_by: holodeck-t029-public-access-a500c317
-    claimed_at: '2026-12-19T23:05:22.693Z'
   - id: t-030
     milestone: m7
     title: "Implement immersive 180/360 and stereoscopic VR video playback"
@@ -1083,7 +1087,7 @@ tasks:
   - id: t-039
     milestone: m5
     title: "Build shared XR handheld toolkit and creator tablet"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
@@ -1131,10 +1135,11 @@ tasks:
       Holodeck #217 merged f558199b157b3b539c2eb74dec73941cdbf96d1f after exact 9cb914989ac8e13f46a8e48f644c675699475a44 passed bootstrap-tests, client-build and GitGuardian. Viewer-facing grip-bound tablet, near-field handoff and stow, rounded controller gloves, and tablet-only microphone state landed. Browser smoke verified the real routed Jukebox actions, synthetic voice gating and Quest 2/3 emulation. Remains ready for physical play, individual assets and remaining toolkit acceptance. No deployment or physical test.
 
       Holodeck worker/holodeck-t039-hub-dressing-access-3c52756c at 27936832473fa8d4724be62f1989fb6159a71a53 restores companions relative to launch-hub spawn, adds visible private dressing mirror with flat/XR wardrobe activation, and show/hide flat tablet controls. Seven focused Node tests passed; browser smoke added, CI pending. Partial t-039; true 3D reflection and headset verification remain. No deployment.
-    updated: '2026-12-20T05:56:40.084Z'
+
+      Reviewer 2026-12-31 PT: toolkit slices merged; remaining catalog browser, physical fit
+      and related toolkit acceptance stay open. No open implementation PR. Returned to ready.
+    updated: '2026-12-31T15:40:24Z'
     owner: worker
-    claimed_by: 2026-12-20T0558Z-holodeck-t039-hub-access-3c52756c
-    claimed_at: '2026-12-20T05:53:56.839Z'
 
   - id: t-040
     milestone: m7
@@ -1275,7 +1280,7 @@ tasks:
   - id: t-045
     milestone: m9
     title: "Build authorized spatial surface and game session bridge"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -1289,10 +1294,12 @@ tasks:
       Holodeck PR #412 merged (55b3946e9cce60264bc56c806e9ad970896d1536); latest-head client-build and bootstrap-tests passed, branch removed. 34 exact allowlisted cabinet source sessions are on main. Wider bridge coverage, real source and physical XR verification remain outstanding; return ready, not done.
 
       Owner requested real focused non-VR game pages with a return to map. Partial t-045 implementation: Holodeck worker/holodeck-t045-flat-game-dot at 4433772173c0d4fd7a5c3bdc20ae3cbdde64c486; Kind Robots worker/holodeck-game-return-c7e4 at 2993068e1f25b8657c1038916323e969221f49e8. Existing allowlisted games open their actual front end in the same tab only on Play, restoring map position on Back. Native Holodeck games/VR/account and room permissions unchanged. Local 18 protocol and surface tests, client typecheck/build, desktop and phone with a stubbed canonical page, and Quest 2 emulator flat-launch suppression passed. Companion native return URL tests passed. Hosted CI/live rollout unverified; keep remaining surface inventory open.
-    updated: '2026-12-25T02:29:26Z'
+
+      Reviewer 2026-12-31 PT: first game-surface slices merged; remaining inventory coverage,
+      signed-in save and physical XR verification stay open. No open implementation PR.
+      Returned to ready.
+    updated: '2026-12-31T15:40:26Z'
     owner: worker
-    claimed_by: 20261225T022334Z-holodeck-t045-focused-dot-7fa2
-    claimed_at: '2026-12-25T02:23:34Z'
 
   - id: t-046
     milestone: m9
@@ -1670,8 +1677,8 @@ tasks:
   - id: t-069
     milestone: m3
     title: "Implement globally user-linked player avatar and wardrobe persistence"
-    status: review
-    updated: '2026-12-21T09:25:14.457Z'
+    status: ready
+    updated: '2026-12-31T15:40:28Z'
     passes: 0
     stakes: reversible
     depends_on: [t-001, t-008]
@@ -1721,9 +1728,11 @@ tasks:
       Holodeck #258 merged 76be3b586a6be9fd3027016a255c895a98e91f41 after all three latest-head checks passed. Partial original scope remains; no deployment.
 
       Paired Kind Robots worker/holodeck-t069-head-schema-064208 at ed5cf125801bfe7de1c6e9138ffb94de9b44eb3a and Holodeck worker/holodeck-t069-head-geometry-064208 at 2ccdcfa67fcbabc38b4798d4a532b1c2888f83d4 add optional strict v1 head feature IDs to the existing revisioned store and shared rig (seven hairstyles, three eye/brow/nose/mouth shapes each, four facial hair styles, five iris colors); flat selectors/closeup and VR tablet Head & face page. Two Kind Robots persistence/parser tests and 23 Holodeck mesh, projection, wardrobe, protocol and companion tests passed locally. Added browser account profile round-trip. Merge the Kind Robots schema before Holodeck; no deployment or migration. Partial t-069: authorized external wearables, style outfits and physical playtest remain. Full CI pending.
+
+      Reviewer 2026-12-31 PT: account avatar persistence and Holodeck preview slices merged;
+      authorized wardrobe/rig, style outfits and physical playtest remain. No open
+      implementation PR. Returned to ready.
     owner: worker
-    claimed_by: head-wardrobe-20261221091928523-064208
-    claimed_at: '2026-12-21T09:20:24.548Z'
 
   - id: t-070
     milestone: m3
