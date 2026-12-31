@@ -103,7 +103,7 @@ tasks:
   - id: t-003
     milestone: m1
     title: "A register of everything drawn, comfort settings and Clear all"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -118,7 +118,9 @@ tasks:
       Exact Holodeck head 890fd487e4307a06ebbcbafbf680ed26fb83ff2e implements the shared pure effect registry: ownership, budget, immediate hide/dispose, global comfort and rolling flash limit, foot exclusion, tracking fade and fault isolation. Six focused tests and strict TypeScript pass. Partial until actual effect renderers and tablet are bound; AR entry #538 remains draft. Return ready after merge.
 
       Holodeck #557 merged at ba55351b5ed236c7fa1699e42b48b1f61f59382b after exact head 890fd487e4307a06ebbcbafbf680ed26fb83ff2e passed bootstrap-tests, client-build and GitGuardian. Registry ownership, synchronous clear, fault isolation, global flash admission, tracking fade and comfort policy reviewed. Worker reports six tests and strict TypeScript. Partial t-003; actual renderer and tablet binding remain. No rollout or physical headset verification.
-    updated: '2026-12-31T21:21:41Z'
+
+      Holodeck exact head b839f0eb67f8a2886fc3ad6b2929b4ee5f716df2 adds the first live-client AR binding for the existing EffectRegistry: transient toy sparks, captions, and decals, with an AR-only Clear all FX tablet action, pose/visibility fade and safe cleanup. Nine focused tests, strict client type-check, production build, and three built Chromium/IWER scenarios pass; held and placed toy state is not owned by this binding. Partial delivery only: other effect, screen, and creature bindings and the full comfort UI are outstanding. No real headset proof or rollout.
+    updated: '2026-12-31T21:25:38.787Z'
     owner: worker
     claimed_by: dot-ar-effects-a7f3
     claimed_at: '2026-12-31T21:21:41Z'
