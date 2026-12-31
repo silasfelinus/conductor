@@ -1086,3 +1086,13 @@ Candidate c0b5e5ab3f8d97d5f4e2961e93e5bb705f4eee64. Built desktop Sunset Tablet 
 
 Merged tracked Butterfly Wings after exact green checks and repeatable desktop and simulated Quest acceptance. Three real-frame XR runs rejected a one-arm gesture and reproduced 0.38 m lift, landing and exit cleanup. The test-only timing fix persisted; no physical headset verification or live rollout.
 <!-- note:end t-192 -->
+
+## t-203 — Add a licensed Unreal vault model to Animator Studio
+
+<!-- note:begin t-203 -->
+Direct owner follow-up to the shipped owned Studio shelf (Kind Robots #8059), related to broader t-093 without promoting its dependencies. Registration is private preview only. No bulk imports, direct folder browse, new conversion, paid rigging, live rollout or publishing.
+
+Paired implementation ready for review. Holodeck exact local commit 0af95e2f9a9eb74d0080fa5756fb329bc1a50138 binds the selected library entry to the private approved receipt and hands off only a source digest fragment, with 18 targeted and 45 room-service tests, client typecheck/build, and synthetic touch/desktop Chromium. Kind Robots confirms the exact private prepared copy in Animator Studio with direct owner JWT and explicit button after preview; receipt and handoff regressions passed, no live private files read or writes. Keep both PRs coupled for release; no deployment or rigging was performed.
+
+Kind Robots #8061 merged at 7be5863e6479a06efd262c3a0384a357da51a88f and that exact production version and Animator Studio HTTP 200 were verified before merging Holodeck #535 at 1e27831e3e178aa88ba0c2800b137d9fbda55b32. Exact Holodeck head passed bootstrap, client build, and GitGuardian; local targeted route/tablet and room-service tests, TypeScript and synthetic Chromium passed. The consumer's private owner confirmation and negative receipt tests passed. Closes the software scope only; no Holodeck restart, live user model registration, licensing change or queue submission occurred.
+<!-- note:end t-203 -->
