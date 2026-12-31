@@ -2,30 +2,57 @@
 project: break-a-leg
 kind: software
 goal: >-
-  Make a room-sized circus stunt playground starring Debbie. Deliver one clean free-play act in Holodeck
-  with tight, flowing movement and original exaggerated cartoon physics, then play the same act using a
-  confirmed physical wall through Hidden Worlds. No new campaign or public rollout is implied by this demo.
+  Build Break a Leg! as an original full stunt sandbox with Debbie, authored courses, circus shows,
+  a customizable procedural gym, and globally shared levels. Ship the first audible free-play wall
+  rebound act early, then expand independently into acrobatics, vehicles, gliding, pickups, swimming,
+  scoring, original assets, Big Top VR, creator tools and account progression. Support Holodeck flat
+  and XR plus confirmed-room Hidden Worlds integration; no story campaign or automatic public rollout.
 notes_from_silas: >-
   2026-12-31 PT: Save the Plumber closes at 100 percent; Break a Leg! has its own roadmap. Use one visible wall
   from the couch, a wall bounce and crash-pad landing as the first act. Add game sounds now: jump, sharp
   turn, wall contact, kick-off and pad landing. Aim for fast flowing control with playful hang-time and
   squash without sacrificing input precision. First run is free-play, not a gated performance.
+  2026-12-31 PT: Silas expands the intended game beyond the first demo: asset generations for pickups,
+  stage, rats and Debbie animations; authored course sets for each equipment family; global saves,
+  achievements and daily quests; navigation/loading, Big Top VR, rat clown animations, cannon,
+  trampoline, skates, adjustable ramps, swimming, umbrella/squirrel-suit glides, motorcycle levels,
+  tiny-tub dives, virtual flaming hoops, airborne spins/flips, trick variety/style/chains, UI feedback,
+  sound/music, simulated audience, comic wipeouts/deaths, fire/ice, tightrope, ropes, unicycle, juggling,
+  skateboard, global level sharing and room-fit procedural gym. Keep earlier playable milestones
+  independent; complete original sandbox before full playtest handoff. Generation uses existing
+  authorized assets and pipelines only; no spend, publication, deployment or room-data sharing implied.
 milestones:
   - id: m1
     title: "Verified inherited stunt sandbox"
-    weight: 20
+    weight: 8
     status: done
   - id: m2
-    title: "First audible stunt act"
-    weight: 40
+    title: "First audible playable stunt act"
+    weight: 10
     status: in-progress
   - id: m3
-    title: "Circus pieces and a show worth replaying"
-    weight: 25
+    title: "Stunt mechanics and equipment"
+    weight: 20
     status: not-started
   - id: m4
-    title: "Delivery and playtest handoff"
+    title: "Complete game verification and playtest handoff"
+    weight: 7
+    status: not-started
+  - id: m5
+    title: "Authored courses, level tools and procedural gym"
+    weight: 18
+    status: not-started
+  - id: m6
+    title: "Original asset production and Big Top integration"
     weight: 15
+    status: not-started
+  - id: m7
+    title: "Trick scoring, circus show, effects and audio"
+    weight: 12
+    status: not-started
+  - id: m8
+    title: "Navigation, accessibility, progression and shared levels"
+    weight: 10
     status: not-started
 tasks:
   - id: t-001
@@ -138,28 +165,1131 @@ tasks:
       Full history: projects/break-a-leg/HISTORY.md#t-008
   - id: t-009
     milestone: m3
-    title: "Add playable stunt cannon and skates"
+    title: "Cartoon performer cannon"
     status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     acceptance: >-
-      Add a fictional cartoon performer launcher, ramps, roller skates and a distinct rocket-skate move; make them optional placeable set pieces. Verify readable trajectories, stable camera, safety fallback and save/load compatibility.
+      Reusable placeable fictional launcher: enter, aim within game bounds, launch Debbie, land/retry; verify
+      collision, camera recovery and serialized placement.
   - id: t-010
-    milestone: m3
-    title: "Build the circus show framing and Rat-a-Tats act"
+    milestone: m7
+    title: "Cold-open and circus framing"
     status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     acceptance: >-
-      Add the cold-open freeze frame, circus setting, original sound and art direction, a timed act and separate applause scoring, quick cartoon wipeouts, and readable Rat-a-Tats cues. Keep free play default and test low-motion fallback.
+      Brief skippable freeze-frame intro and show framing; free play remains default; verify replay, controls
+      and reduced-motion fallback.
   - id: t-011
     milestone: m4
-    title: "Finish the demo launcher, controls, saves and playtest handoff"
+    title: "Complete game readiness and playtest handoff"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-005, t-006, t-007, t-008]
+    depends_on: [t-027, t-100, t-101, t-102, t-103, t-104]
     acceptance: >-
-      Verify stage launch and return to Holodeck, controls help and accessible settings, published asset stability, and authorized cross-device progress or layout saves with guest fallback. Verify flat devices; link Hidden Worlds t-054 for physical Quest evidence without duplicating sensor work. Preserve release approvals.
+      Confirm every finite task and actual asset receipt, automated QA, app navigation and authorized build;
+      record unavailable physical/live evidence as observations. Follow Conductor playtest handoff; preserve
+      publication and deployment gates.
+  - id: t-012
+    milestone: m3
+    title: "Ramp collision and traversal"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Reusable ramp piece with predictable transitions onto and off slopes, place/move/rotate and reload;
+      collision fixtures cover fast and slow approach.
+  - id: t-013
+    milestone: m3
+    title: "Roller-skate handling"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012]
+    acceptance: >-
+      Equip, accelerate, brake, turn, traverse slopes and reset; test input and camera at speed. Bind actual
+      authorized mount/ride animation clips when delivered; test retargeting.
+  - id: t-014
+    milestone: m3
+    title: "Rocket-skate boost"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013]
+    acceptance: >-
+      Distinct limited cartoon boost with controllable steering, landing and reset; verify boundaries and
+      interruption.
+  - id: t-015
+    milestone: m3
+    title: "Balance rope and rope-to-rope flips"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    acceptance: >-
+      Reuse practice controller and saved rope; Debbie crosses, transfers with flips, dismounts and recovers
+      in actual authored route.
+  - id: t-016
+    milestone: m3
+    title: "Trapeze integration"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      Placeable trapeze; grab, swing, momentum release, missed grab and safe landing; verify save round trip.
+  - id: t-017
+    milestone: m3
+    title: "Climbing pole integration"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      Placeable pole; climb, slide, dismount and recover after misses; verify bounds and saved placement.
+  - id: t-018
+    milestone: m3
+    title: "Swimming pool integration"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      Placeable bounded pool; enter, dive, swim, surface and exit without controller traps; verify layout
+      persistence. Bind authorized swim clips.
+  - id: t-019
+    milestone: m5
+    title: "Baseline jungle-gym preset and existing editor"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-012, t-014, t-015, t-016, t-017, t-018]
+    acceptance: >-
+      Compose first continuous jungle gym; existing editor moves, rotates, removes and saves these pieces.
+      Verify reachability, legacy layout compatibility and retry.
+  - id: t-020
+    milestone: m6
+    title: "Integrate stage scenery and starter apparatus visuals"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-033, t-037]
+    acceptance: >-
+      Bind stage and starter apparatus catalog IDs to their actual runtime surfaces; verify scale, anchor
+      alignment, load/retry and fallback. Equipment-specific visual binding stays with each feature.
+  - id: t-021
+    milestone: m7
+    title: "Rat-a-Tats troupe staging"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-035, t-042]
+    acceptance: >-
+      Stage the Rat-a-Tats in the show; use their approved art/rigs, readable cues and nonblocking reactions.
+      Verify visibility, cue state and reduced-motion fallback.
+  - id: t-022
+    milestone: m7
+    title: "Timed act and optional performance mode"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-010]
+    acceptance: >-
+      Optional timed act: start, pause, finish, retry; free play remains unrestricted. Emit canonical
+      performance events, test timeouts and resets.
+  - id: t-023
+    milestone: m7
+    title: "Cartoon wipeout and quick recovery"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-065]
+    acceptance: >-
+      Playful non-graphic wipeout, safe camera and prompt reset without long input lock; test interrupted
+      animations and reduced motion.
+  - id: t-024
+    milestone: m2
+    title: "Launch and return from the first free-play act"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      Launch the first act from Holodeck and return without stale input/camera; built client can play, retry
+      and leave before optional show work.
+  - id: t-025
+    milestone: m8
+    title: "Controls help and accessible persistent settings"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024, t-008]
+    acceptance: >-
+      Help/tutorial and shared volume, mute, motion, text, contrast and control settings; verify focus,
+      keyboard, touch/controller use and persistence.
+  - id: t-026
+    milestone: m8
+    title: "Account-backed level and layout saves"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019]
+    acceptance: >-
+      Adopt shared authenticated versioned layout saves/guest fallback; test across devices, reload,
+      conflicts, account isolation and reset. Never save physical room geometry.
+  - id: t-027
+    milestone: m4
+    title: "Actual runtime asset delivery audit"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020, t-034, t-035, t-036, t-037, t-038, t-039, t-040, t-041, t-042, t-065, t-066, t-069, t-070, t-105, t-106, t-107, t-108, t-118, t-119, t-120]
+    acceptance: >-
+      Resolve every promised character, rig, clip, prop, stage, pickup, icon, FX and audio reference; verify
+      render receipts and actual runtime loads/decodes, repair missing delivery by stable ID. No new paid
+      generation implied. Verify real Debbie and equipment clips are bound for every named move, not only
+      available in a catalog.
+  - id: t-028
+    milestone: m4
+    title: "Seated confirmed-wall AR integration"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-024]
+    acceptance: >-
+      Reuse Hidden Worlds t-025/t-054; simulated room fixtures confirm wall fit, obstruction, missing/stale
+      wall, retry and safe exit. Link available hardware evidence honestly.
+  - id: t-029
+    milestone: m4
+    title: "Device and performance QA"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024, t-025, t-066, t-067, t-074]
+    acceptance: >-
+      Built-client desktop, phone, tablet and simulated XR exercises; measure frame behavior, memory and
+      input/camera recovery; fix material regressions. Distinguish physical headset evidence.
+  - id: t-030
+    milestone: m4
+    title: "Baseline first-act end-to-end regression"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-006, t-019, t-021, t-022, t-023, t-025, t-026, t-028]
+    acceptance: >-
+      Automate first route and early jungle gym, story framing, wipeout, save/reload and exit; include failed
+      grabs, repeated reset and stale layout. Fix concrete defects.
+  - id: t-031
+    milestone: m7
+    title: "Original gameplay and show sound cues"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-022]
+    acceptance: >-
+      Original rights-safe cues for act start/end, stunt events and feedback using shared audio controls; test
+      gesture unlock, muting and repeated events.
+  - id: t-032
+    milestone: m8
+    title: "Achievements and collectible stunt records"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-047, t-048, t-095]
+    acceptance: >-
+      Create at least 12 unique achievements through shared service for skill, variety, courses and discovery;
+      verify awards, deduplication, persistent display and original icon binding.
+  - id: t-033
+    milestone: m6
+    title: "Generate big-top environment art and modular set assets"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Produce original tent, curtains, lighting, ring, seating and backdrop kit with coherent scale/materials,
+      stable catalog IDs and successful authorized render receipts. Reuse existing suitable assets.
+  - id: t-034
+    milestone: m6
+    title: "Generate pickup and reward asset set"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Produce original pickup shapes, reward icons and collectible variants with clear silhouettes, consistent
+      scale and authorized render receipts; register stable IDs.
+  - id: t-035
+    milestone: m6
+    title: "Generate and rig Rat-a-Tats troupe assets"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Reuse troupe portrait/canon; deliver distinct rat clown models or required rig-ready sources, stable
+      identity/materials, and authorized rig/render receipts.
+  - id: t-036
+    milestone: m6
+    title: "Additional Debbie motion clips"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver retargetable clips for grounded somersault/cartwheel/handspring, aerial flips and spins,
+      landings and locomotion transitions; coverage map, actual clip IDs and rig-retarget tests. Reuse
+      existing clips where adequate.
+  - id: t-037
+    milestone: m6
+    title: "Generate rope and aerial rigging apparatus"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver original ropes, trapeze, poles and crash pads as a coherent catalog kit; actual asset IDs,
+      scale, materials, contact anchors and render receipts.
+  - id: t-038
+    milestone: m6
+    title: "Generate roller and rocket skate models"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver original roller and rocket skates with Debbie attachment pivots and coherent materials; actual
+      catalog entries and authorized render receipts.
+  - id: t-039
+    milestone: m6
+    title: "Generate gliding gear and costume assets"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver umbrella glider and squirrel suit suitable for Debbie's rig; verify sockets, opening/closing
+      poses, scale and successful asset receipts.
+  - id: t-040
+    milestone: m6
+    title: "Generate fire, ice and stunt impact FX assets"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Produce original flame/ice/spark/impact art or configured particle textures and identify low-motion
+      alternatives; verify asset metadata and reuse authorized originals.
+  - id: t-041
+    milestone: m6
+    title: "Generate menu, loading, achievement and HUD artwork"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver original splash/loading plates, thematic icons, HUD and 12+ achievement badges with stable
+      runtime mappings; no SVG art or placeholder substitutes.
+  - id: t-042
+    milestone: m6
+    title: "Animate rat clowns"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-035]
+    acceptance: >-
+      Deliver reusable clown idle, cheer, applause, surprise, juggling and comedy-reaction clips retargeted to
+      rat rigs; verify clip coverage, loops and blend transitions.
+  - id: t-043
+    milestone: m3
+    title: "Canonical stunt event and move taxonomy"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Define deterministic move start/complete/invalid/landing events and stable IDs for existing moves and
+      equipment; tests distinguish accepted input from animation preview, duplicate events and reset.
+  - id: t-044
+    milestone: m3
+    title: "Ground trick recognition and animation integration"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-036, t-043]
+    acceptance: >-
+      Recognize and play somersaults, cartwheels, front/back handsprings and flips using resolved clips or
+      calibrated transitions; completion only on genuine moves; test interruption and chain readiness.
+  - id: t-045
+    milestone: m3
+    title: "Aerial axis spin and flip controls"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-043]
+    acceptance: >-
+      Implement original multi-axis airborne spin/flip controls, with bounded angular momentum and camera
+      legibility during falls/glides/launches; test 180/360 rotations, landing/reset.
+  - id: t-046
+    milestone: m3
+    title: "Integrate aerial trick clips and landing transitions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-036, t-045]
+    acceptance: >-
+      Blend actual aerial spin/flip clips with velocity and landing states; landing orientation, failed
+      tricks, interruptions and clean reset verified.
+  - id: t-047
+    milestone: m7
+    title: "Variety and combo-chain score engine"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-043]
+    acceptance: >-
+      Deterministic score rules award validated tricks, chain multipliers and variety, diminish repetition and
+      reject duplicates; tests for ordering, cooldown, missed landing and chain breaks.
+  - id: t-048
+    milestone: m7
+    title: "Style, precision and landing score modifiers"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-047, t-046]
+    acceptance: >-
+      Award clean landings, controlled rotations, timing, transitions and varied difficult chains; test
+      boundary values, exploit resistance and reproducible replay scoring.
+  - id: t-049
+    milestone: m7
+    title: "Combo HUD and readable scoring effects"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-041, t-047, t-048]
+    acceptance: >-
+      Display chain, trick name, style, score and bank/break feedback with restrained animated effects and
+      reduced-motion option. Verify HUD readability and no occlusion in VR and flat.
+  - id: t-050
+    milestone: m7
+    title: "Applause score and performance results"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-022, t-047, t-048]
+    acceptance: >-
+      Separate audience approval from validated numerical stunt score; show act summary, best chain and
+      variety record with repeatable seeded calculations.
+  - id: t-051
+    milestone: m3
+    title: "Trampoline physics and tricks"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-043, t-045]
+    acceptance: >-
+      Placeable trampoline supports bounce timing, controlled height, aerial tricks and predictable
+      landing/reset; verify repeated bounce limits and serialized dimensions.
+  - id: t-052
+    milestone: m3
+    title: "Adjustable ramps and editable geometry"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012]
+    acceptance: >-
+      Edit slope, length, width and orientation within safe game bounds; collision mesh updates correctly,
+      route existing save versions and reject invalid dimensions.
+  - id: t-053
+    milestone: m3
+    title: "Precision dive into small tubs"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018, t-045]
+    acceptance: >-
+      Correctly detect precision dives into a small placeable tub with splash, entry/exit and recovery; test
+      hit/miss, tub sizes, falling and water transition. Bind authorized dive clips.
+  - id: t-054
+    milestone: m3
+    title: "Flaming hoop and precision passage"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-043, t-045]
+    acceptance: >-
+      Virtual circus hoop passage events and fictional non-graphic failure/reset; verify valid/invalid
+      crossing, placement, score event and reduced-effects fallback.
+  - id: t-055
+    milestone: m7
+    title: "Fire visual effects and feedback"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-040, t-054]
+    acceptance: >-
+      Bind original fire and impact FX to hoop/pickup/gameplay events, with readable boundaries and
+      performance limits; verify low-effects mode and reset.
+  - id: t-056
+    milestone: m3
+    title: "Ice surfaces and slip tricks"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-040, t-043]
+    acceptance: >-
+      Placeable ice patches change game friction predictably, allow recoverable slides/spins and clear reset;
+      verify material transitions, visual/decreased-effects cues and score events.
+  - id: t-057
+    milestone: m3
+    title: "Umbrella glide traversal"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-039, t-045]
+    acceptance: >-
+      Deploy/retract umbrella glider, control descent and momentum, perform safe airborne tricks and land;
+      test ceiling/floor, early cancel and retries. Bind authorized gliding clips.
+  - id: t-058
+    milestone: m3
+    title: "Squirrel-suit glide traversal"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-039, t-045]
+    acceptance: >-
+      Distinct directional glide with steerable lift/descent, trick events and controllable landing; test
+      collisions, missed targets and recovery. Bind authorized gliding clips.
+  - id: t-059
+    milestone: m3
+    title: "Motorcycle handling and mounting"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-107, t-052]
+    acceptance: >-
+      Original cartoon motorcycle mount/dismount, steering, acceleration, braking, ramp traversal and
+      recoverable crash; test camera, collision and layout round trip. Bind authorized ride clips and
+      motorcycle mesh when delivered.
+  - id: t-060
+    milestone: m3
+    title: "Motorcycle airborne tricks"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-059, t-045, t-043]
+    acceptance: >-
+      Motorcycle-specific controlled airborne spins/flips, landing orientation and stunt events; preserve
+      steering and reset; verify scoring hooks and repeatable test routes.
+  - id: t-061
+    milestone: m3
+    title: "Unicycle balance and traversal"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-108, t-043]
+    acceptance: >-
+      Mount, balance, pedal, turn and dismount unicycle with responsive controls and recovery; recognize
+      sustained balance and tricks on a test route. Bind authorized ride animations.
+  - id: t-062
+    milestone: m3
+    title: "Skateboard handling and tricks"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-108, t-052, t-045]
+    acceptance: >-
+      Mount, push, brake, carve, jump and perform board tricks off ramps; verify trick events, landing/reset
+      and stable camera. Bind authorized board ride clips.
+  - id: t-063
+    milestone: m3
+    title: "Debbie juggling animations and trick interaction"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-120, t-043]
+    acceptance: >-
+      Integrate original juggling loop/transition, timing or catch interaction and completion event; test
+      canceled actions, missed catches and repeated move recognition.
+  - id: t-064
+    milestone: m3
+    title: "Pickup collection and run rewards"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-034, t-043]
+    acceptance: >-
+      Placeable pickups with collect/reset lifecycle, configurable point/reward values and clear feedback;
+      prevent duplicate awards, verify save and generated layouts.
+  - id: t-065
+    milestone: m6
+    title: "Additional non-graphic wipeout/death animations"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver original comic wipeout/death and recovery clips, including airborne fall and vehicle failure
+      variants; test retargeting, playback, reset and non-graphic presentation.
+  - id: t-066
+    milestone: m6
+    title: "Build immersive Big Top VR set"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-033, t-020]
+    acceptance: >-
+      Assemble the authored three-dimensional circus ring, tent, seating, backdrops and lighting in Holodeck
+      with original meshes; collision/scale, XR camera, lighting and performance tests.
+  - id: t-067
+    milestone: m7
+    title: "Audience simulation and crowd state"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021, t-066, t-050]
+    acceptance: >-
+      Populate bounded audience seats and simulate attention, cheering, anticipation and reactions based on
+      act events; scalable instance/animation budget and deterministic cue tests.
+  - id: t-068
+    milestone: m7
+    title: "Audience applause and reaction audio"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-067, t-031]
+    acceptance: >-
+      Spatially appropriate original applause, cheer, gasp and reaction cues with bounded concurrency, mixing
+      and mute; verify state changes and no chatter storms.
+  - id: t-069
+    milestone: m7
+    title: "Original circus music and transitions"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    acceptance: >-
+      Deliver original rights-safe soundtrack loops for warm-up, free play and show, with nonintrusive
+      transitions, persistent volume and gesture unlock; test audio state. No paid generation without
+      approval.
+  - id: t-070
+    milestone: m8
+    title: "Navigation and loading animations"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024, t-041]
+    acceptance: >-
+      Art-first launcher with mode navigation, return/back, genuine loading progress, cancel/retry and
+      original loading animation; preserve input and reduced-motion fallback.
+  - id: t-071
+    milestone: m5
+    title: "Gym-mode room bounds and placement contract"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024]
+    acceptance: >-
+      Use shared confirmed room geometry or authored virtual bounds; define sanitized gym build inputs,
+      clearance margins, placement anchors and fallback space. No sensor duplication or room geometry
+      persistence.
+  - id: t-072
+    milestone: m5
+    title: "Seeded procedural gym layout generator"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-071, t-052, t-051, t-064]
+    acceptance: >-
+      Generate reproducible bounded layouts of available pieces/pickups for room dimensions and difficulty;
+      ensure unobstructed start/landing regions and resolve collisions.
+  - id: t-073
+    milestone: m5
+    title: "Gym route reachability and adaptive retries"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-072]
+    acceptance: >-
+      Validate generated traversal transitions using representative move envelopes; reject
+      overlaps/unreachable placements, retry deterministically and provide safe minimal fallback. Test
+      tiny/obstructed rooms.
+  - id: t-074
+    milestone: m5
+    title: "Gym/free-play and course mode integration"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-073, t-070]
+    acceptance: >-
+      Choose seed, difficulty and available equipment, generate/restart/play the room-sized gym; preserve
+      guest and VR interaction. Expose deterministic seed and safe return.
+  - id: t-075
+    milestone: m8
+    title: "Global level sharing schema and authorization"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-026, t-052]
+    acceptance: >-
+      Versioned publishable level documents with stable IDs, owner/access controls, validation of allowed
+      pieces and size, sanitized metadata and no physical room data. Test malicious and cross-account writes.
+  - id: t-076
+    milestone: m8
+    title: "Global level browse, play, clone and report"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-075, t-070]
+    acceptance: >-
+      Discover shared levels, preview, play, clone/edit with attribution and report via existing moderation;
+      support unpublish by owner and no silent source mutation.
+  - id: t-077
+    milestone: m8
+    title: "Global progress, records and cross-device resume"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-026, t-050, t-095]
+    acceptance: >-
+      Persist account-backed earned progress, score records, settings and safe run checkpoint with existing
+      save service; verify guest fallback, conflicting saves, device transfer and account/reset isolation.
+  - id: t-078
+    milestone: m8
+    title: "Daily, weekly and evergreen quests"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-047, t-064, t-095]
+    acceptance: >-
+      Register shared quest book with daily, weekly and evergreen stunt/variety/course objectives; test
+      genuine metrics, resets, rewards and deduplication.
+  - id: t-079
+    milestone: m8
+    title: "Persistent scrapbook and unlock collection"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-032, t-077, t-041]
+    acceptance: >-
+      Show collected pickups, earned records, unlocked art and completed course summaries, locked entries and
+      completion counts. Verify persistence and accessible navigation.
+  - id: t-080
+    milestone: m8
+    title: "Asynchronous friend level-score challenges"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-075, t-077, t-048]
+    acceptance: >-
+      Use shared invitations and account identity for asynchronous score challenges on immutable level
+      versions; validate score evidence, privacy, resumable challenge, notifications and rematches. Solo play
+      remains default.
+  - id: t-081
+    milestone: m8
+    title: "Owner review surface for levels, artwork and feedback"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-075, t-070]
+    acceptance: >-
+      Reuse admin-only review workflow with stable level/asset IDs, comments, submit-and-continue and
+      deduplicated actionable Todos; verify server-side authorization.
+  - id: t-082
+    milestone: m5
+    title: "Floor acrobatics course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-044, t-048, t-064]
+    acceptance: >-
+      Author three progressive original floor courses practicing somersaults, cartwheels and handsprings, with
+      clear objectives, reachable routes, retry and score targets.
+  - id: t-083
+    milestone: m5
+    title: "Roller-skate and ramp course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013, t-052, t-048]
+    acceptance: >-
+      Author three progressively demanding roller-skate courses using adjustable ramps, carving and precise
+      landings; verify each route and score goals.
+  - id: t-084
+    milestone: m5
+    title: "Cannon course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-045, t-048]
+    acceptance: >-
+      Author three fictional stunt-launch courses with varied targets/landing precision and forgiving resets;
+      verify all trajectories using actual controls.
+  - id: t-085
+    milestone: m5
+    title: "Trampoline course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-051, t-048]
+    acceptance: >-
+      Author three increasingly demanding trampoline courses using bounce height, aerial flips/spins and safe
+      landing targets; verify all are playable.
+  - id: t-086
+    milestone: m5
+    title: "Tightrope and rope-transfer course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-015, t-048]
+    acceptance: >-
+      Author three original balance/rope-transfer courses with different heights/layouts, reachable flips and
+      recovery; verify scoring and completion.
+  - id: t-087
+    milestone: m5
+    title: "Trapeze course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-016, t-048]
+    acceptance: >-
+      Author three trapeze courses with different swings, releases and landings; verify each is reachable and
+      has forgiving recovery.
+  - id: t-088
+    milestone: m5
+    title: "Swimming course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018, t-048]
+    acceptance: >-
+      Author three swimming courses with distinct underwater targets, surface transitions and exits; verify
+      reachability, misses and retries.
+  - id: t-089
+    milestone: m5
+    title: "Flaming-hoop course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-054, t-055, t-048]
+    acceptance: >-
+      Author three virtual flaming-hoop courses with clear targets and recoverable fictional misses; verify
+      low-effects mode and progression.
+  - id: t-090
+    milestone: m5
+    title: "Umbrella glide course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-057, t-048]
+    acceptance: >-
+      Author three increasingly demanding umbrella glide courses for precision descent, navigation and
+      airborne tricks; verify actual controls and landings.
+  - id: t-091
+    milestone: m5
+    title: "Motorcycle novice course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-059, t-048]
+    acceptance: >-
+      Author three original motorcycle courses for mounting, steering, braking and ramps; verify predictable
+      handling and accessible retry.
+  - id: t-092
+    milestone: m5
+    title: "Motorcycle advanced stunt course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-060, t-091, t-048]
+    acceptance: >-
+      Author three advanced motorcycle courses using ramp gaps, controlled spins and trick chains; verify
+      every route and score target, including failure/reset.
+  - id: t-093
+    milestone: m5
+    title: "Unicycle course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-061, t-048]
+    acceptance: >-
+      Author three unicycle balance and traversal courses with clear targets and recovery; verify actual
+      controls and reward events.
+  - id: t-094
+    milestone: m5
+    title: "Skateboard course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-062, t-048]
+    acceptance: >-
+      Author three original skateboard courses for carving, jumps, ramp tricks and combos; verify completion
+      with actual controller and scoring.
+  - id: t-095
+    milestone: m5
+    title: "Course selection, objective and progression system"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-070, t-022, t-047]
+    acceptance: >-
+      Create data-driven course launcher with objective tracking, medal targets, unlocks, replay and level
+      completion; validate deterministic win/lose/reset and accessible UI.
+  - id: t-096
+    milestone: m5
+    title: "Mixed apparatus trick-chain and pickup courses"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019, t-064, t-048, t-082, t-084, t-085, t-086]
+    acceptance: >-
+      Author three original mixed-equipment chains with meaningful pickup routes and diverse combos; verify
+      actual reachability, objective completion and score variety.
+  - id: t-097
+    milestone: m5
+    title: "Shared editor palette, validation and undo"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019, t-052]
+    acceptance: >-
+      Extend existing editor core with data-driven palette, piece properties, validation, undo and legacy
+      layout round trips. Do not fork the editor; equipment-specific extensions have their own tasks.
+  - id: t-098
+    milestone: m8
+    title: "Visual skins and adaptive presentation"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-041, t-066, t-070]
+    acceptance: >-
+      Provide at least two selectable coherent original visual skins for the ring/menu and persistent
+      preference. Verify contrast, navigation and accessibility in both.
+  - id: t-099
+    milestone: m4
+    title: "AR gym integration fixture and room-safety regression"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-028, t-074, t-097, t-115, t-116, t-117]
+    acceptance: >-
+      Verify generated gym fitting confirmed virtual/physical-sized fixtures, protected gaps and safe
+      boundaries; no actual geometry publication; link authorized physical observations without claiming
+      hardware from simulation.
+  - id: t-100
+    milestone: m4
+    title: "Movement, trick and score adversarial QA"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-030, t-044, t-046, t-049, t-050, t-051, t-053, t-055, t-056, t-057, t-058, t-060, t-061, t-062, t-063, t-064, t-068, t-118, t-119, t-120]
+    acceptance: >-
+      Test each move and equipment across valid/invalid attempts, repeated inputs, chain resets, collision,
+      pause and score exploits on exact built client; fix material defects and record reproducible cases.
+  - id: t-101
+    milestone: m4
+    title: "Course coverage and procedural gym acceptance QA"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-074, t-082, t-083, t-084, t-085, t-086, t-087, t-088, t-089, t-090, t-092, t-093, t-094, t-095, t-096, t-097, t-099, t-109, t-110, t-111, t-112, t-113, t-114, t-115, t-116, t-117]
+    acceptance: >-
+      Automated route coverage for every authored course plus seeded small/large/obstructed gyms; verify
+      completion, objectives, failure/retry and procedural fallback. Fix concrete reachability defects.
+  - id: t-102
+    milestone: m4
+    title: "Account, sharing, achievements and quest QA"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-032, t-076, t-077, t-078, t-079, t-080, t-081, t-115, t-116, t-117]
+    acceptance: >-
+      Verify cross-device saves, guest migration, account isolation, score/challenge validation, quest resets,
+      awards, level sharing moderation and private metadata; test malformed/untrusted requests.
+  - id: t-103
+    milestone: m4
+    title: "Final platform UX, audio and accessibility QA"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-029, t-049, t-068, t-069, t-070, t-098]
+    acceptance: >-
+      Verify exact build on supported desktop/mobile and simulated XR plus available hardware evidence:
+      keyboard-only completion, visible focus, contrast, text, motion, audio controls, navigation, loads, and
+      bounded crowd/FX performance.
+  - id: t-104
+    milestone: m4
+    title: "Course and level catalog content review"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-081, t-101, t-027, t-118, t-119, t-120]
+    acceptance: >-
+      Audit stable IDs, actual playable course count, asset coverage and player-facing descriptions for all
+      level sets. Verify no missing required content, duplicate IDs, unresolved critical defects or
+      placeholder art.
+  - id: t-105
+    milestone: m6
+    title: "Generate bounce, ramp and cannon apparatus assets"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver trampoline, adjustable ramp and fictional cartoon performer cannon as a coherent original prop
+      pack with stable asset IDs, editable dimensions, sockets and render receipts.
+  - id: t-106
+    milestone: m6
+    title: "Generate water, diving and hoop apparatus assets"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver original pool, small tub and hoop variants with stable asset IDs, material boundaries, contact
+      anchors and actual authorized render receipts.
+  - id: t-107
+    milestone: m6
+    title: "Generate dedicated motorcycle asset and mount rig"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver a distinctive original cartoon motorcycle, articulated wheels/steering and Debbie
+      mount/hand/foot attachments; verify actual runtime-ready mesh and rig records.
+  - id: t-108
+    milestone: m6
+    title: "Generate skateboard and unicycle assets"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver original skateboard and unicycle with appropriate wheel, pedal and Debbie attachment pivots,
+      stable IDs and authorized asset receipts.
+  - id: t-109
+    milestone: m5
+    title: "Rocket-skate course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-014, t-052, t-048]
+    acceptance: >-
+      Author three rocket-skate courses testing boost timing, ramps and trick chains with distinct precision
+      targets; verify reset and score limits.
+  - id: t-110
+    milestone: m5
+    title: "Climbing pole course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-017, t-048]
+    acceptance: >-
+      Author three pole routes emphasizing climbs, slides and dismounts; verify reachable transitions and
+      missed-landing recovery.
+  - id: t-111
+    milestone: m5
+    title: "Small tub precision dive course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-053, t-048]
+    acceptance: >-
+      Author three progressively smaller or more challenging virtual tub-dive layouts; verify
+      successful/missed dives and reset using actual controls.
+  - id: t-112
+    milestone: m5
+    title: "Ice stunt course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-056, t-048]
+    acceptance: >-
+      Author three ice-surface courses for slides, recoverable spins and stylish transitions; verify friction
+      boundaries and low-effects mode.
+  - id: t-113
+    milestone: m5
+    title: "Squirrel-suit course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-058, t-048]
+    acceptance: >-
+      Author three directional squirrel-suit glide courses with varied paths, aerial tricks and precision
+      landings; verify reachability and repeatable scoring.
+  - id: t-114
+    milestone: m5
+    title: "Juggling performance course pack"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-063, t-048]
+    acceptance: >-
+      Author three juggling layouts/routines with timed catches or completion goals and variety scoring;
+      verify misses, reset and replay.
+  - id: t-115
+    milestone: m5
+    title: "Editor support for wheeled equipment"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-097, t-013, t-014, t-059, t-061, t-062]
+    acceptance: >-
+      Add editable wheel-gear start positions, orientation, mount previews and valid placement using shared
+      editor. Test serialized round trips by equipment ID.
+  - id: t-116
+    milestone: m5
+    title: "Editor support for gliders, water and hazards"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-097, t-053, t-054, t-056, t-057, t-058]
+    acceptance: >-
+      Add editable tub/pool/hoop/ice/gliding starts and bounded type-specific properties; validate overlap and
+      save/load round trips.
+  - id: t-117
+    milestone: m5
+    title: "Editor support for bounce and acrobatic apparatus"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-097, t-051, t-015, t-016, t-017, t-064]
+    acceptance: >-
+      Add type-specific trampoline, rope, trapeze, pole and pickup properties, anchors and editable bounds;
+      test serialized round trips and collision previews.
+  - id: t-118
+    milestone: m6
+    title: "Debbie equipment mount and ride animations"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver retargeted mount/dismount, skate push/brake, motorcycle, skateboard and unicycle ride/balance
+      poses in bounded clip batches; expose stable actual clip IDs and verify rig transitions.
+  - id: t-119
+    milestone: m6
+    title: "Debbie gliding, swimming and precision dive animations"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver retargeted umbrella deployment, squirrel-suit glide, swim/dive/surface and landing clips; reuse
+      compatible existing clips; verify actual animation playback and transition coverage.
+  - id: t-120
+    milestone: m6
+    title: "Debbie circus performance and juggling clips"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver retargeted juggling loop, catches, misses, theatrical bows and applause reactions; verify clip
+      IDs, loops and transitions.
