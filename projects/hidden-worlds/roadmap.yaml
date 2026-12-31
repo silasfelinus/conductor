@@ -407,16 +407,16 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-005, t-025]
+    depends_on: [t-053]
     acceptance: >-
       In the made-up room, one level that uses all of it: floor, furniture, walls and up to the ceiling, never a
       tabletop. The heroine is about 18 inches tall, with a size dial. She runs, jumps, grips and climbs walls, and
       uses trampolines, catapults and cannons. A start, a midpoint, a secret and an exit, foes from the game, and
-      always finishable. The heroine jumps; the player walks around her with a stick and two buttons.
+      always finishable. The heroine moves through the room; the player can remain seated.
     note: >-
       Silas, 2026-12-30 PT: "I want to challenge it to create game levels that leverage the entire room", "18 inches
       main character maybe?". Brief section 12 has the arithmetic. Story, foes and powers belong to
-      save-the-plumber; its painted heroine may stand in until there is a model. Most of the action lies between
+      save-the-plumber. Use the 3D heroine and movement from the jungle-gym demo. Most of the action lies between
       knee and chest height, with short ceiling runs; every launch has a pause that shows where it lands; the
       heroine waits for the player, and nothing asks them to hurry or walk backward.
   - id: t-027
@@ -425,12 +425,12 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-004, t-026]
+    depends_on: [t-026, t-054]
     acceptance: >-
       The same on real furniture: the couch is a mountain, the table an island. She passes behind real things where
       depth allows. A new level from the same room on request, another after furniture moves, and an empty room gets
       built up with pipes and platforms. Where the scan missed something, a level can be taken hold of and moved.
-      The size dial starts at the height chosen in t-004.
+      The size dial uses the physical Quest playtest findings from t-054.
   - id: t-028
     milestone: m6
     title: "Save the Plumber: a whole adventure through the room"
@@ -734,3 +734,62 @@ tasks:
       No physical movement required. Test reachable seated aiming, stable depth and
       alignment from multiple couch positions, reset, tracking loss and Clear all.
       Claim physical Quest comfort/readability only after a seated headset test.
+
+  - id: t-052
+    milestone: m6
+    title: "Priority demo: one fully animated Save the Plumber traversal rig"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A single playable, rigged 3D heroine, using an approved existing character or an editable 3D stand-in before
+      final art. Provide and exercise authored clips for idle variations, run, turn, slide, skid to stop, wall
+      bounce, jump, double jump, air flip, fall and land, surface swim and dive, trapeze grab/swing/release, and
+      pole grab/climb/slide/dismount. Include entry and exit clips for stepping through wall doors, climbing up
+      from or dropping into floor trapdoors, and lowering from or climbing into ceiling hatches. These clips
+      align to portal-local orientation and work on every wall and on any valid floor or ceiling anchor.
+      Verify a repeatable transition gallery and an uninterrupted movement sequence; no static or generic idle
+      playback in place of promised movement. Use the existing character/animation pipeline and don’t block
+      mechanics on final art or buy new assets. Separate gameplay collision from animation motion.
+
+  - id: t-053
+    milestone: m6
+    title: "Priority demo: a freely traversable room-sized jungle gym"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-025, t-052]
+    acceptance: >-
+      From a stable player viewpoint, control the 3D heroine on a connected course using the floor, table and
+      furniture ledges, high virtual platforms, wall rebounds, a trapeze, climbable poles and a bounded virtual
+      pool. Virtual add-ons bridge gaps in the room model; the character is about 18 inches by default with a
+      size adjustment. Links allow looping or free practice, not one linear scripted path. Check run/turn/skid,
+      slide, jump/double-jump/flip/wall bounce, trapeze transfer, pole climb/slide and swimming/diving in one room.
+      Show and exercise entry and exit through wall doors, floor trapdoors and ceiling hatches, with safe landing
+      clearance, frame-stable orientation and no wall penetration. Advertise available routes and gates and reset
+      a fall at a reachable point. No enemies, scores, story or progression required. Validate using synthetic
+      furnished, cluttered and floor-only rooms; support a seated player who never moves with the character.
+
+  - id: t-054
+    milestone: m6
+    title: "Priority demo: map the jungle gym onto the current room in AR"
+    status: waiting
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-003, t-053]
+    acceptance: >-
+      Enter the demo from Holodeck and retarget the same 3D movement course to confirmed current room surfaces.
+      Furniture and tables become traversable character platforms; doors, trapdoors and ceiling hatches are
+      virtual anchors on any eligible wall, floor or ceiling, not instructions to use a physical opening.
+      Place generated platforms, a virtual pool, portal pads and play equipment only where safe and readable.
+      Missing or moved geometry falls back to explicit virtual anchors or an editable placement, with no stranded
+      avatar, and the room still works in a floor-only setup. Use optional occlusion if available; no room images
+      or recordings required. Check seated play, post-tracking-loss recovery, return to Holodeck and Clear all.
+      Require actual Quest 3 room-mapped verification before calling it AR-playtest-ready.
+    note: >-
+      Deps also include the verified Spatial Twin t-022 Holodeck AR entry; check it on main before integration.
+      The cats demo is still planned but is not an implementation dependency for this prototype.
