@@ -1,5 +1,5 @@
 # Break a Leg!
-Debbie is a strong roller-derby-built human daredevil clown with partial Pierrot makeup, a scuffed helmet and circus-stunt gear. The room is her stage. Save the Plumber is the separate completed 2D adventure, not a subtitle or historical version of this new game.
+Debbie is a strong roller-derby-built human daredevil clown with partial Pierrot makeup, a scuffed helmet and circus-stunt gear. The room is her stage. Save the Plumber is the separate completed 2D adventure, not a subtitle or historical version of this new game. Its closed [campaign issue](https://github.com/silasfelinus/kind_robots/issues/4873) remains the historical record.
 
 **First playable act:** keep the player seated and the camera stable. Debbie runs from the floor to a wall, kicks away and lands on a crash pad. Let the player reverse, reroute and retry immediately. Use the fixed virtual room first if real-room alignment is unavailable. Add an original jump cue, a selective skid squeak, wall contact and kick-off, and a padded thump. Tune toward fast, precise, flowing control with deliberately exaggerated cartoon presentation.
 
