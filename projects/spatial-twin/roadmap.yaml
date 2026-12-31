@@ -70,8 +70,8 @@ tasks:
   - id: t-022
     milestone: m1
     title: "Put a primary AR entry on the Holodeck tablet"
-    status: ready
-    updated: '2026-12-31T21:08:48Z'
+    status: claimed
+    updated: '2026-12-31T21:56:23Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -81,6 +81,9 @@ tasks:
       Holodeck prototype exact head 5850a9fc29ca63a3157d6ac9b9dea2c92c5d4bad passed three focused tests, client typecheck/build, and real Chromium with emulated unsupported, denied, and available Quest cases (including AR exit, unchanged place, and VR entry). Draft pending toy/effect visibility and control acceptance on physical hardware; no real capture, deployment, or room calibration.
 
       Silas explicitly directed moving the prototype out of draft on Dec 31 PT because physical testing requires a test build. Holodeck #538 merged at a2866bdb6313e6f887abece50dda2cfd86b9ab03 after exact ec5d072ca72f5213b8f1350c8301edc8e4b49964 passed bootstrap, client build and GitGuardian. Existing emulator proof covers explicit AR/VR transitions, unsupported/denied fallback and cleanup. Partial: no deployment; physical Quest passthrough comfort and held/placed toy and effect acceptance remain unverified. Real-wall alignment and plunger gameplay are separate.
+    owner: worker
+    claimed_by: dot-ar-handoff-7c24
+    claimed_at: '2026-12-31T21:56:23Z'
   - id: t-002
     milestone: m1
     title: "Define private metric survey manifest and validation fixtures"
