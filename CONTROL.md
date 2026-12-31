@@ -1172,7 +1172,7 @@ vendor API order fulfillment.
 ### hidden-worlds  (software)
 **Direction (Silas, 2026-12-30 PT):** Augmented reality with a roadmap of its own, on Holodeck's runtime: themed boundaries and room-wide effects (lava, underwater animals, floods of creatures, a room full of cats and many more), a toybox that answers the real room, media screens moved from the tablet, characters summoned into the room, Save the Plumber and Rainbow Space Princess at room size, and the Hidden Worlds view, which places generated objects that fit the space, with themes such as horror and folklore.
 **Notes:**
-- First to play: cats that land on the real furniture (t-004). Foundation tasks t-002 and t-003 need neither a headset nor the AR button.
+- First gameplay demo (Silas, 2026-12-31 PT): Save the Plumber as a room-sized jungle gym. Start on the fully animated 3D heroine (t-052) and synthetic course (t-053), then fit it to the real room (t-054). She enters and exits via wall doors, floor trapdoors or ceiling hatches. Cats on furniture (t-004) are a separate effects demo. Room foundation tasks t-002 and t-003 need neither a headset nor the AR button.
 - Not everything happens on demand. Some discoveries are rare, some happen only while nobody looks, some take days.
 - Spatial Twin owns the AR button, the headset capability report and the private home. Holodeck owns the tablet, media player and rigs. Ask there; do not copy.
 - Think in rooms, not dioramas (Silas): levels and set pieces use the whole space. Save the Plumber's heroine starts at about 18 inches, with a size dial.
