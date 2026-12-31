@@ -7,4 +7,6 @@ Debbie is a strong roller-derby-built human daredevil clown with partial Pierrot
 
 **Ownership:** Holodeck is the runtime. Break a Leg! owns this game and its presentation. Hidden Worlds owns permissioned plane capture, safe fallback, alignment and Quest integration. A simulated success isn't real-wall or deployment proof.
 
+**On Kind Robots (2026-12-31 PT, Silas asked for a "play link and routes" and loading animations):** `/play/break-a-leg` is the public Play page, with a Play tab, loading messages and a Startup Manager entry (kind_robots#8086). Its button opens the stage page at `/plumber.html` on Holodeck, so change that link in `pages/play/break-a-leg.vue` if the stage moves. Three loading loops for that page are in [art/LOADING-LOOPS-1.yaml](art/LOADING-LOOPS-1.yaml). Launch and loading inside Holodeck stay with this roadmap.
+
 **Show scenery, later:** VR and flat only. Use a high canopy across the virtual room footprint, then slope it down toward a distant tent edge. Light Debbie; ring her with shadowy, Debbie-scale silhouettes made as effects rather than character models, with seating rows and aisles. Chain masks can be separate later. Prioritize AR first: keep the real room visible, with no tent or crowd, and align game-only bounce walls to confirmed physical wall planes. Never use a safety-boundary outline as evidence of a wall.
