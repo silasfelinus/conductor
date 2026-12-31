@@ -411,7 +411,7 @@ tasks:
   - id: t-025
     milestone: m6
     title: "The room as a level: what can be reached from where"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -448,7 +448,10 @@ tasks:
       Holodeck exact head 6939524a97177fcc0c1a62c3a00ec31bcba48fa5 adapts WebXR plane frames to the finite room model with explicit current preview wall confirmation and invalidation on lost tracking, reset, geometry edits, or pose drift. The couch course and finite collision trace consume the mock-frame output in tests. 61 Hidden Worlds tests and scoped strict TypeScript passed. No actual XR session hookup, overlay, live deployment, or physical Quest test. Partial course integration only.
 
       Holodeck #558 merged at 2fb5ac560a4962e051de8aab9a9f1d2a2b63ef95. Exact head 64189c3cffb1f5f0e8fca31602010d1dd827b063 passed bootstrap tests, client build and GitGuardian after excluding labeled non-wall planes while retaining explicit confirmation for unlabeled vertical ones. Partial implementation and synthetic WebXR-frame verification only; no live XR session hookup, new overlay, physical Quest verification or deployment.
-    updated: '2026-12-31T21:09:13Z'
+    updated: '2026-12-31T22:07:22Z'
+    owner: worker
+    claimed_by: dot-debbie-clear-wall-e416
+    claimed_at: '2026-12-31T22:07:22Z'
   - id: t-026
     milestone: m6
     title: "Save the Plumber at room size: the first level"

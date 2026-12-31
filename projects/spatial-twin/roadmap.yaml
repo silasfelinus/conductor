@@ -70,8 +70,8 @@ tasks:
   - id: t-022
     milestone: m1
     title: "Put a primary AR entry on the Holodeck tablet"
-    status: review
-    updated: '2026-12-31T21:59:37Z'
+    status: ready
+    updated: '2026-12-31T22:07:05Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -83,9 +83,8 @@ tasks:
       Silas explicitly directed moving the prototype out of draft on Dec 31 PT because physical testing requires a test build. Holodeck #538 merged at a2866bdb6313e6f887abece50dda2cfd86b9ab03 after exact ec5d072ca72f5213b8f1350c8301edc8e4b49964 passed bootstrap, client build and GitGuardian. Existing emulator proof covers explicit AR/VR transitions, unsupported/denied fallback and cleanup. Partial: no deployment; physical Quest passthrough comfort and held/placed toy and effect acceptance remain unverified. Real-wall alignment and plunger gameplay are separate.
 
       Silas found that To AR exited to the browser without an obvious way to continue. Holodeck head 8eb5e77915e2be65dbe9047fe9dfd7800c0c9ce1 makes the browser gesture explicit and offers the 3D tablet in a free tracked hand only after genuine AR begins. Typecheck and build pass; actual built Chromium with IWER passes unsupported, denied and both mode transitions, including tablet restored and same place. No deployment, physical headset, Debbie AR gameplay or wall calibration claim.
-    owner: worker
-    claimed_by: dot-ar-handoff-7c24
-    claimed_at: '2026-12-31T21:56:23Z'
+
+      Holodeck #571 merged at 8348fed06421290b174e254ca77a7504e903932d, exact three hosted checks green. Native handoff and tablet recovery proved in built simulated Quest. Physical Quest confirmation, broader assets and Debbie gameplay remain separate. Not deployed.
   - id: t-002
     milestone: m1
     title: "Define private metric survey manifest and validation fixtures"
