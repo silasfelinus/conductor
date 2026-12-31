@@ -27,3 +27,27 @@ views of one shared registered scene: VR, Soundscape, and passthrough MR.
   file links, instrument transforms, personally identifying names or
   generated assets in Git. Explicit owner consent and scoped asset access.
   No public release, host change, paid credits or deployment authorized.
+
+## Living Inhabitants & Memories
+
+An inhabited twin must integrate existing or planned owner-approved human and
+companion-animal character meshes, not merely static architecture. Reuse the
+Kind Robots authorized character/asset catalog, Holodeck avatar/interaction
+registry and existing Animator Studio rigs and motion pipelines. Bind the
+private roster locally through authorized stable IDs; use only synthetic
+fixtures in Git. Make inhabitants recognizable, individually animated,
+interactive and able to navigate registered rooms, use suitable objects,
+respond to music, and participate in Kind Band where appropriate. Optional
+human-avatar embodiment uses the existing identity and avatar system.
+
+Rare memorial-animal appearances are a separate configurable encounter mode:
+gentle, affectionate, individually authored, unobtrusive, opt-out friendly,
+and reference-backed when private images become available. Implement the
+generic behavior and seeded rarity tests first; do not fabricate likenesses
+or treat missing references as complete. In MR use measured anchors and
+appropriate occlusion, suspend on tracking failure, avoid real physical
+people/animals and never direct a user toward unsafe contact. Test multiple
+animated inhabitants against physical-device frame budgets. No disclosure of
+personal names, reference images, private asset identifiers, specific
+locations or likeness assets in public repositories; no paid generation,
+new permissions or live host changes.
