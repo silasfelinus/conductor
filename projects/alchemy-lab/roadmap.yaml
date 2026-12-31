@@ -67,13 +67,19 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Author complete 300-element catalog and riddles"
-    status: ready
-    owner: null
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-002]
     acceptance: >-
       Exactly 300 stable IDs across ten named categories of 30, four starter Earth/Air/Fire/Water, 296 authored riddles and at least one two-input recipe each; closure from starters reaches all 300 with no dependency deadlocks. Each riddle plausibly indicates both ingredients, optional tiered hints, canonical recipes reviewed for logic, difficulty curve and original playful references; all 44,850 distinct unordered non-self pairs plus 300 self-pairs deterministic. Manifest includes unique fixed shelf position and illustration/mesh keys.
+    updated: '2026-12-31T08:56:32Z'
+    implementation_pr: 'silasfelinus/kind_robots#8066'
+    note: >-
+      Catalog and riddles shipped with the deterministic engine in Kind Robots #8066. The merged PR
+      verified reachability of all 300 elements from four starters, 1,355 recipes and deterministic
+      resolution of all 45,150 unordered pairs including self-pairs. Riddle review covered 296 clues;
+      unclear clues were rewritten. Restore the completion record omitted from Conductor #9569.
   - id: t-004
     milestone: m2
     title: "Register Kind Robots project and art-first browser laboratory"
