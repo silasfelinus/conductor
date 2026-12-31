@@ -511,3 +511,38 @@ tasks:
       device policies. Keep the station and returning to the room usable with
       controllers and flat input. Prefer device-local play where supported;
       verify the real source and avoid claiming an unsupported title works.
+
+  - id: t-026
+    milestone: m2
+    title: "Open Holodeck into the owner's private home hub"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      On ordinary launch, resolve the signed-in owner's configured home room
+      only after existing room permissions are verified. Reuse the room service
+      and scene revisions; never embed private room IDs, meshes, photos or
+      layouts in the public build. Explicit links and game return retain
+      priority. If the room or private asset is unavailable, start in the
+      current city without retry loops or metadata leaks. Keep the current hub
+      in Places. Test synthetic room entry on desktop, phone and simulated
+      Quest, plus guest, different-account, revoked-asset and offline fallback.
+    note: >-
+      The owner requested the pilot as his default home hub on Dec 31 PT.
+      Verify private launch routing without requiring the full room survey first.
+
+  - id: t-027
+    milestone: m2
+    title: "Install the private pilot blockout as the default home room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-026]
+    acceptance: >-
+      Enroll the approved editable blockout using existing private access and
+      a stable room revision. Verify safe spawn and walkable floor, ends of
+      openings, tablet and media controls, and travel back to the current hub.
+      Label provisional furniture placement and unconfirmed wall joins; do not
+      claim surveyed accuracy before t-004. Verify only the authorized account
+      can read the geometry. Keep all source photos and measured data private.
