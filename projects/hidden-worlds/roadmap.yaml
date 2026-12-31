@@ -411,7 +411,7 @@ tasks:
   - id: t-025
     milestone: m6
     title: "The room as a level: what can be reached from where"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -450,10 +450,9 @@ tasks:
       Holodeck #558 merged at 2fb5ac560a4962e051de8aab9a9f1d2a2b63ef95. Exact head 64189c3cffb1f5f0e8fca31602010d1dd827b063 passed bootstrap tests, client build and GitGuardian after excluding labeled non-wall planes while retaining explicit confirmation for unlabeled vertical ones. Partial implementation and synthetic WebXR-frame verification only; no live XR session hookup, new overlay, physical Quest verification or deployment.
 
       Holodeck bf1a11ec06021a9816270e5da84647705011b973 excludes detected solid rectangles covering labeled openings. An existing approval is revoked; another clear wall remains available, including when an unrelated door is at a different depth. 83 Hidden Worlds tests and client typecheck passed. Partial geometry step only; no active XR plane connection, Debbie AR gameplay, headset run or deployment.
-    updated: '2026-12-31T22:08:30Z'
-    owner: worker
-    claimed_by: dot-debbie-clear-wall-e416
-    claimed_at: '2026-12-31T22:07:22Z'
+
+      Holodeck #572 merged at 05a1f4ba68c514939bd383bc077972cb7955f134 after all three exact-head checks passed. 83 local tests; conservative opening-overlap filter delivered. Active XR confirmation and playable integration remain.
+    updated: '2026-12-31T22:21:35Z'
   - id: t-026
     milestone: m6
     title: "Save the Plumber at room size: the first level"
