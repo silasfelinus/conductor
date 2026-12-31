@@ -20,7 +20,14 @@ notes_from_silas: >-
   planned human and companion-animal character meshes, plus rare, gentle
   memorial-animal encounters based on owner-supplied references when available.
   Preserve private identities, source photographs and asset mappings; reuse
-  existing character and animation infrastructure. No public release, paid
+  existing character and animation infrastructure. Owner-directed instrument
+  expansion: prioritize USB MIDI keyboard and electronic drum inputs, then
+  analog amplified guitar, bass and bass ukulele through authorized local
+  audio capture. One reusable timestamped event bridge serves Kind Band,
+  MR training, music games, Soundscapes and private shared jam sessions.
+  Actual device inventory, connection details and personal provenance stay
+  in private storage; verify hardware and driver support before claiming it.
+  No public release, paid
   generation, host changes, new permissions or deployment authorized.
 milestones:
   - id: m1
@@ -168,7 +175,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-008]
+    depends_on: [t-008, t-020]
     note: >-
       Register keyboard key count and measured endpoints, key deck and
       several independent check points; use accessible timestamped MIDI
@@ -176,7 +183,11 @@ tasks:
       Verify actual key-specific cue alignment across viewpoint and
       recentering (target 5-8 mm); suppress precise overlays when calibration
       fails. Reuse existing training/game timing, MIDI or local bridge and
-      saves rather than creating a second engine. Original exercises only.
+      saves rather than creating a second engine. Verify 88-key configurable
+      mapping, note-on/off, velocity, sustain when supported, chords and
+      timing on a physical USB MIDI instrument; detect stuck notes and
+      disconnect/reconnect, never fabricate feedback. Measure timing and
+      overlay error and preserve manual fallback. Original exercises only.
   - id: t-010
     milestone: m4
     title: "Add real-drum pad guidance and timing feedback"
@@ -189,7 +200,11 @@ tasks:
       prefer electronic drum MIDI where present, opt-in local acoustic
       onset timing otherwise without falsely claiming pad identity.
       Display unobstructed safe guidance and detect disconnect/anchor
-      loss. Reuse Kind Band timing/scoring and original practice material.
+      loss. Receive USB MIDI hit, velocity and available pedal/zone events
+      from the shared bridge; learn actual pad-to-note mappings instead of
+      hardcoding a vendor kit. Verify head/rim/cymbal/pedal distinctions only
+      when reported, missed and extra hits, reconnect and measured timing.
+      Reuse Kind Band timing/scoring and original practice material.
   - id: t-011
     milestone: m4
     title: "Provide string-instrument chord and rhythm practice with tracked-overlay spike"
@@ -203,19 +218,28 @@ tasks:
       Evaluate supported native/browser tracking only with measured error
       and latency. Do not depend on unreliable camera-only finger or string
       tracking; instrument-relative precision overlays are conditional
-      on evidence, with clear nonspatial fallback.
+      on evidence, with clear nonspatial fallback. Provide configurable
+      electric guitar, electric bass and bass-ukulele tuning/string-count
+      profiles; use an owner-authorized instrument-level audio interface or
+      safe available line input, never a powered speaker output. Measure
+      monophonic pitch/onset feedback with direct signals, configurable
+      tuning and latency; report unclear/polyphonic notes without false
+      scoring. Chord recognition and moving-fret overlays stay experimental
+      unless independently validated. No required hardware purchase.
   - id: t-012
     milestone: m4
     title: "Verify private full-capture VR, Soundscape and MR music readiness"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-006, t-007, t-008, t-009, t-010, t-011, t-019]
+    depends_on: [t-006, t-007, t-008, t-009, t-010, t-011, t-019, t-021]
     note: >-
       Verify actual Quest 3 MR and VR, Quest 2 VR, desktop fallback,
       repeat-session alignment, independent survey accuracy, performance,
-      interrupted tracking, MIDI disconnect, animated inhabitants and
-      denied-source access.
+      interrupted tracking, MIDI/audio disconnect, animated inhabitants,
+      independent instrument mappings, private multi-player jam events and
+      denied-source access. Verify shared bridge event timing, permissions,
+      data minimization and scoring fallback with actual supported hardware.
       Aim for sustained 72 FPS Quest 2 and 72/90 FPS Quest 3 where supported;
       record p95 frame times and memory on physical devices. Perform
       owner-scope asset/export adversarial tests with synthetic fixtures.
@@ -340,3 +364,55 @@ tasks:
       results with device evidence. Report unmet reference/hardware evidence
       rather than declaring final acceptance prematurely. No public asset
       disclosure, paid generation, new permissions or live host changes.
+  - id: t-020
+    milestone: m4
+    title: "Build reusable local physical-instrument input and timing bridge"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      First audit existing Kind Band trainer/game, Resonance and Holodeck
+      audio/MIDI interfaces to extend the actual authority, not a new engine.
+      Feature-detect Web MIDI and audio capture on supported clients; if
+      unavailable, use the existing authorized local relay or a minimal
+      local adapter on the instrument-connected PC. Support explicit device
+      selection, USB MIDI note-on/off, velocity, channel, CC/pedals and
+      timestamped drum hits, plus optional instrument-level audio onset
+      and pitch events for analog strings. Verify supported driver/device
+      mode on real hardware instead of assuming browser or USB compatibility.
+      Define validated normalized events with monotonic timestamps, source
+      role, confidence, bounded rates and session authorization. Measure
+      p50/p95 latency and jitter at capture, relay and scoring; proposed
+      local MIDI capture-to-consumer p95 <=30 ms with clock offset measured,
+      report any miss and compensate only measured offsets. Use synthetic
+      event fixtures to test order, duplicate suppression, held notes,
+      disconnect recovery, data minimization and denied access. Audio
+      interface and any device/permission/driver setup require owner
+      authorization; no purchase, installation, raw audio retention, cloud
+      upload, host setting change or public listener. Start independently
+      of the property survey and use the same event path for all modes.
+  - id: t-021
+    milestone: m4
+    title: "Integrate real-instrument events into private shared musical sessions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-009, t-010, t-011, t-020]
+    note: >-
+      Reuse the authorized Kind Band timing/scoring and Holodeck room
+      authority to allow multiple consenting players to contribute real
+      keyboard, drum and string-instrument events in a private session,
+      with per-player device bindings, synchronized beat grid, calibration,
+      independent scoring and opt-in sound-responsive effects. Map verified
+      note/chord, velocity, onset and pitch events into existing Resonance
+      effects and music games; preserve practice-only fallback and
+      distinguish physical input from simulated instruments. Test two
+      clients with synthetic MIDI/audio events, then actual authorized
+      mixed instrument sources where available; measure drift, latency,
+      event loss and reconnect, handle denied access and independent mute,
+      bounded event rates and effects. Do not promise sample-accurate
+      remote live audio or relay raw audio; no new media engine, public
+      exposure, sharing of actual private device identifiers or acquisition
+      of music. Use original exercises or owner-authorized material only.
