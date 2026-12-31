@@ -1,0 +1,213 @@
+# Owner-directed reusable spatial-twin engineering project, 2026-12-30 PT.
+# Holodeck is the runtime; all actual sites, captures and personal assets are private.
+project: spatial-twin
+kind: software
+goal: >-
+  Deliver an owner-scoped, meter-accurate spatial twin workflow in Holodeck,
+  from measured capture through editable VR scenes, living Soundscapes and
+  calibrated Quest 3 mixed-reality instrument practice, verified on hardware.
+notes_from_silas: >-
+  Build a true-scale, clean architectural representation from reference photos,
+  measured survey and Quest 3 spatial capture. The VR, Soundscape and MR modes
+  must share the same coordinate frame. Reuse existing Holodeck runtime,
+  Resonance Engine, Kind Band and music trainer/game contracts, authorized
+  local assets and account/room permissions. Prioritize one measured pilot
+  room before property-wide work. Use only synthetic fixtures in this public
+  repository. Real source material, names, geometry, measurements, transforms,
+  precise location and instrument data stay in private owner-authorized storage.
+  No public release, paid generation, host changes, new permissions or
+  deployment authorized.
+milestones:
+  - id: m1
+    title: "SURVEY — capture, coordinates and private ingestion"
+    weight: 20
+    status: not-started
+  - id: m2
+    title: "TWIN — pilot, editable reconstruction and optimized VR"
+    weight: 30
+    status: not-started
+  - id: m3
+    title: "SOUNDSCAPE — living spatial interactions and MR alignment"
+    weight: 20
+    status: not-started
+  - id: m4
+    title: "MUSIC — calibrated instrument guidance and physical QA"
+    weight: 30
+    status: not-started
+tasks:
+  - id: t-001
+    milestone: m1
+    title: "Audit and implement XR survey capability diagnostics"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Inspect Holodeck and current official WebXR/Meta SDK support; probe
+      immersive-ar, planes, optional meshes, hit-test, anchors, depth and
+      permissions. Implement a private feature-detected diagnostics/export
+      interface and explicit unsupported states. Record actual Quest 3
+      browser capabilities separately from simulated tests. Evaluate minimal
+      native exporter only if required, not a second runtime. No installation
+      or device permission change without owner authorization.
+  - id: t-002
+    milestone: m1
+    title: "Define private metric survey manifest and validation fixtures"
+    status: ready
+    owner: null
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Version meter-based coordinates, room transforms, source revisions,
+      semantic anchors, measured spans and uncertainty, doorway connections
+      and validation residuals; specify handedness and Blender/GLB conversion.
+      Validate schema, finite transforms, units, owner scope and authorization.
+      Make synthetic fixtures and negative tests; never commit real capture
+      data, identifiers, photos, measurements or coordinates.
+  - id: t-003
+    milestone: m1
+    title: "Deliver guided survey and room-registration workflow"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001, t-002]
+    note: >-
+      Implement consented one-room survey with manual distance entry,
+      three or more stable noncollinear landmarks, room capture and
+      independently measured scale checks, private export, preview and
+      re-import. Show residuals, uncertain geometry, missing views and
+      tracking loss. Validate a synthetic room plus a physical-device
+      capture when owner-authorized access is available.
+  - id: t-004
+    milestone: m2
+    title: "Prove one measured pilot room from capture to Holodeck"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    note: >-
+      Build clean editable walls, openings, floor, ceiling, static furniture
+      and collision mesh. Use authorized private survey and independent
+      measurements, not assumed scale. Target <=3 cm absolute error for
+      measured pilot architectural spans and check independent diagonal
+      and doorway measurements. Document failures instead of claiming
+      unmeasured precision; prove GLB import, desktop/VR traversal and
+      repeatability. Physical capture requires owner participation.
+  - id: t-005
+    milestone: m2
+    title: "Build local photo reconstruction and modular asset workflow"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    note: >-
+      Inventory and locally process owner-authorized HEIC/images with
+      coverage, blur, overlap and source provenance; preserve originals
+      and strip identifying metadata from derivative assets. Trial SfM/MVS
+      with installed approved tools and independent scale controls. Fit
+      clean architecture and separate editable objects, not a monolithic
+      scan mesh. Respect local GPU workload and existing private asset
+      catalog; no paid processing or source upload.
+  - id: t-006
+    milestone: m2
+    title: "Reconstruct connected interior and exterior zones at measured scale"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004, t-005]
+    note: >-
+      Register connected rooms with shared landmarks, closure checks and
+      measured exterior reference spans; preserve uncertainty and use
+      separate visual, collision, interaction and occlusion layers.
+      Target <=5 cm registered indoor seam residual, <=10 cm measured
+      exterior feature error where feasible. Never imply legal boundaries
+      or outdoor headset surveying. Stream GLB room modules with texture
+      compression, LOD, bounded draw calls and private asset authorization.
+  - id: t-007
+    milestone: m3
+    title: "Integrate a living spatial twin Soundscape and interactive meshes"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      Use the existing Resonance Engine and room/asset/interaction registry
+      for shared beat, pitch/chroma, spectral, lighting and object reactions,
+      with original playful discoveries and toggleable bounded effects.
+      Preserve trustworthy true-scale base geometry and private access.
+      No second sound engine or account/media catalog; no committing
+      personal meshes or unauthorized media. Test idle and active play.
+  - id: t-008
+    milestone: m3
+    title: "Persist and relocalize MR spatial anchors with fail-closed alignment"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      Align virtual objects with measured physical landmarks using
+      device-supported anchors and appropriate occlusion. Recheck alignment
+      after restart and recentering; display uncertainty and suspend
+      precision overlays on loss of tracking. Keep passthrough visible and
+      stop interactions near unsafe or untracked regions. Denied permissions
+      gracefully retain VR and manual nonspatial guidance.
+  - id: t-009
+    milestone: m4
+    title: "Prove calibrated real-keyboard guidance with Kind Band scoring"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008]
+    note: >-
+      Register keyboard key count and measured endpoints, key deck and
+      several independent check points; use accessible timestamped MIDI
+      note and velocity data, or clearly marked practice-only fallback.
+      Verify actual key-specific cue alignment across viewpoint and
+      recentering (target 5-8 mm); suppress precise overlays when calibration
+      fails. Reuse existing training/game timing, MIDI or local bridge and
+      saves rather than creating a second engine. Original exercises only.
+  - id: t-010
+    milestone: m4
+    title: "Add real-drum pad guidance and timing feedback"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    note: >-
+      Calibrate pad or drumhead centers, radii and planes (2 cm target);
+      prefer electronic drum MIDI where present, opt-in local acoustic
+      onset timing otherwise without falsely claiming pad identity.
+      Display unobstructed safe guidance and detect disconnect/anchor
+      loss. Reuse Kind Band timing/scoring and original practice material.
+  - id: t-011
+    milestone: m4
+    title: "Provide string-instrument chord and rhythm practice with tracked-overlay spike"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    note: >-
+      Deliver floating chord/fret/fingering diagrams and rhythm cues,
+      optional permissioned pitch feedback, and manual size/pose setup.
+      Evaluate supported native/browser tracking only with measured error
+      and latency. Do not depend on unreliable camera-only finger or string
+      tracking; instrument-relative precision overlays are conditional
+      on evidence, with clear nonspatial fallback.
+  - id: t-012
+    milestone: m4
+    title: "Verify private full-capture VR, Soundscape and MR music readiness"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-006, t-007, t-008, t-009, t-010, t-011]
+    note: >-
+      Verify actual Quest 3 MR and VR, Quest 2 VR, desktop fallback,
+      repeat-session alignment, independent survey accuracy, performance,
+      interrupted tracking, MIDI disconnect and denied-source access.
+      Aim for sustained 72 FPS Quest 2 and 72/90 FPS Quest 3 where supported;
+      record p95 frame times and memory on physical devices. Perform
+      owner-scope asset/export adversarial tests with synthetic fixtures.
+      No raw scan or source-photo retention in logs or repository; no
+      deployment, publishing or expanded sharing without owner approval.
