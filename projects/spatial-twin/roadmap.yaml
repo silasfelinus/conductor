@@ -511,7 +511,7 @@ tasks:
   - id: t-026
     milestone: m2
     title: "Open Holodeck into the owner's private home hub"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -524,9 +524,14 @@ tasks:
       current city without retry loops or metadata leaks. Keep the current hub
       in Places. Test synthetic room entry on desktop, phone and simulated
       Quest, plus guest, different-account, revoked-asset and offline fallback.
-    note: >-
-      The owner requested the pilot as his default home hub on Dec 31 PT.
-      Verify private launch routing without requiring the full room survey first.
+    note: |-
+      The owner requested the pilot as his default home hub on Dec 31 PT. Verify private launch routing without requiring the full room survey first.
+
+      Implement owner-scoped home routing and a synthetic starter cat-room route without dependence on room scan. Preserve current defaults, private data, guests and game return; no live enrollment.
+    owner: worker
+    claimed_by: dot-cat-hub-start-7caf
+    claimed_at: '2026-12-31T23:44:00.869Z'
+    updated: '2026-12-31T23:44:00.869Z'
 
   - id: t-027
     milestone: m2
