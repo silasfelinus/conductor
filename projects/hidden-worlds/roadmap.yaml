@@ -275,7 +275,7 @@ tasks:
     stakes: reversible
     depends_on: [t-012, t-013, t-014, t-015]
     acceptance: >-
-      Indoor Blizzard, Butterfly Bloom, Jungle Takeover, Disco Dimension, Slime Infestation, Bubble Universe, Indoor
+      Indoor Blizzard, Butterfly Bloom, Jungle Takeover, Disco Dimension (reuse the t-050 Disco Ball), Slime Infestation, Bubble Universe, Indoor
       Aurora, Jellyfish Migration, Firefly Night and Reality Fracture, built from the rack, in small merged slices.
     note: >-
       Reality Fracture looks into the existing music worlds. Bubbles cannot refract the real room, so their
@@ -677,3 +677,60 @@ tasks:
       72 frames a second on Quest 3 passthrough and the Quest 2 floor in the made-up room, comfort, seated play,
       privacy, lost tracking, denied permissions and Clear all, checked and written down with what was measured on a
       headset and what was only emulated.
+
+  - id: t-049
+    milestone: m3
+    title: "Room effects activated by objects from Assets"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-011]
+    acceptance: >-
+      Room-effect definitions can register a holdable Assets prop with an explicit activation
+      gesture, a preview, a compatible placement rule and a tablet fallback. Use the existing
+      Holodeck prop registry and Hidden Worlds effects rack, with a single source of active
+      state. Hold, place and clear are distinct; failed placement does not activate or
+      duplicate an effect. Test incompatible rooms, occupied hands, stowing, room transitions,
+      lost tracking, Clear all and switching between AR and the made-up room. Make an object
+      activator the default authoring path for effects where it fits; retain accessible
+      tablet controls and explicit activation.
+
+  - id: t-050
+    milestone: m3
+    title: "Disco Ball, Floor Is Lava Lamp and wearable Aquarium"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-049, t-012, t-013]
+    acceptance: >-
+      Pull out the Disco Ball and the party starts while it is held. Hang it on a
+      supported surface or release it overhead to snap to an eligible ceiling anchor;
+      without a reliable ceiling, show a reachable stand/float placement instead.
+      Dropping the Lava Lamp on the virtual floor target activates Floor Is Lava;
+      wearing the goldfish bowl activates Aquarium mode and repurposes Rising Tide
+      creatures, with a one-tap wearable alternative and no occupied-hand conflict.
+      All can be stopped or stowed. Neither lava nor Aquarium hides safety cues or
+      implies a real surface may be climbed. Disco respects Reduced Effects, no
+      strobe by default, and uses existing authorized playback/beat data when available.
+    note: >-
+      Extend existing Pocket Disco and use this as the first Disco Dimension slice
+      of t-016, not a second effect implementation. Reuse t-012 and t-013 effects.
+
+  - id: t-051
+    milestone: m6
+    title: "Couch Skeet: seated arcade targets beyond a virtual window"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      From a seated recenter point, spawn a placeable virtual window into an open virtual
+      landscape; arcade clay discs fly across, shrink and recede behind its edges in
+      correct stereo, appearing farther away than the physical wall. The rest of the
+      room stays in passthrough. Test in the made-up room first, with an explicit
+      freestanding framing fallback if wall geometry or masking is unavailable.
+      Use a cartoon controller tool aimed only at discs; no real weapon handling,
+      ballistic simulation, targets on people or animals, or aiming at real objects.
+      No physical movement required. Test reachable seated aiming, stable depth and
+      alignment from multiple couch positions, reset, tracking loss and Clear all.
+      Claim physical Quest comfort/readability only after a seated headset test.
