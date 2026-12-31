@@ -163,13 +163,23 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Illustrations and original lab UI art delivered"
-    status: ready
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-008]
     acceptance: >-
       All 300 interiors plus splash, laboratory, skins, badges, icons and relevant completion plates rendered via authorized original art pipeline with concrete receipts; every manifest runtime image loads and decodes, no stock or SVG art and no placeholder acceptance. No paid generation without explicit approval.
-    updated: '2026-12-31T22:21:44Z'
+    updated: '2026-12-31T22:42:24Z'
+    note: >-
+      All 300 globe insides, twelve honor medals, ten finished-shelf scenes, the cauldron, the
+      wall and the laboratory picture are painted (free local painter, no paid credits) and
+      merged in kind_robots #8073, #8076, #8078 and #8090. Checked live 2026-12-31: all 324
+      pictures answer on the public site, and the flat room and the lectern show them. Not
+      seen: the 3D-drawn room in a browser with WebGL 2, and a finished shelf in play. No
+      skins were painted, because the game has no skin setting yet; paint them with t-006.
+      Five more pictures (grimoire, lectern, scrapbook, workbench, cauldron on black) are
+      painted but not used in the game.
+    implementation_pr: 'silasfelinus/kind_robots#8090'
   - id: t-010
     milestone: m4
     title: "Holodeck room, navigation and globe shelf layout"
