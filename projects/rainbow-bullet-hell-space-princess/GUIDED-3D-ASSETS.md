@@ -85,7 +85,7 @@ One mesh per behavior family. Veteran skins only when the mechanic changes.
 | V3-ENEMY-E06 | relay | `enemies/relay.webp` | S02 |
 | V3-ENEMY-E07 | skimmer | `enemies/skimmer.webp` | S02 |
 | V3-ENEMY-E08 | coral | `enemies/coral.webp` | S02 |
-| V3-ENEMY-E09 | clawstrike | `enemies/clawstrike.webp` | S03 |
+| V3-ENEMY-E09 | space rainbow mantis shrimp (`clawstrike`) | `enemies/clawstrike.webp`, `doodle/enemies/clawstrike.webp` | S03 |
 | V3-ENEMY-E10 | pistol | `enemies/pistol.webp` | S03 |
 | V3-ENEMY-E11 | angler | `enemies/angler.webp` | S03 |
 | V3-ENEMY-E12 | skate | `enemies/skate.webp` | S03 |
@@ -106,6 +106,13 @@ One mesh per behavior family. Veteran skins only when the mechanic changes.
 
 Lane for every row: home, prop budget. All `needed` except E01, which Wave 0
 already covers.
+
+**Required identity (Silas, 2026-12-31 PT):** one enemy is a space rainbow
+mantis shrimp. That craft is E09 Clawstrike. The 3D mesh must read as a
+mantis shrimp in space: stalked eyes, segmented rainbow carapace, folded
+club arms, and a ship silhouette that still flies the existing lane-sniper
+behavior. A generic rainbow fish or gun-boat does not satisfy this row.
+Keep the living animal inside the hardware; never depict animal death.
 
 ## Wave 3 — giant bosses and detour guardians (Meshy)
 
