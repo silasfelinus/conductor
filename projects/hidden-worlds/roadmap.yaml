@@ -970,7 +970,7 @@ tasks:
   - id: t-061
     milestone: m2
     title: "Plunger Pop: seated virtual target toy foundation"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -982,11 +982,11 @@ tasks:
       together at twenty and evict the oldest first. Clear all removes plungers, and drop, exit or tracking
       loss clear active target/projectile state. Verify deterministic synthetic rooms and no recording.
       Live passthrough, real headset proof and art/controller integration remain separately gated.
-    note: >-
-      Silas requested this first-playtest toy on 2026-12-31 PT; use a single wall confirmed by the player,
-      preserve the system boundary and keep the player stationary. Existing AR integration still follows
-      t-004, t-007 and the Holodeck tablet entry in #538.
+    note: |-
+      Silas requested this first-playtest toy on 2026-12-31 PT; use a single wall confirmed by the player, preserve the system boundary and keep the player stationary. Existing AR integration still follows t-004, t-007 and the Holodeck tablet entry in #538.
+
+      Exact Holodeck head 94134c258019985ad4c672ea79d17b8ad00dd62f: original seated virtual Plunger Pop controller and opt-in finite collision identities. Six new tests (63 Hidden Worlds tests total) and scoped strict TypeScript passed. A target scores once, consumes target and plunger, and spawns away; confirmed real walls and explicit virtual panel hits stay distinct, cap 20 includes flying and stuck shots, drop/tracking loss clean up. No renderer, asset publication, passthrough, live headset proof, or rollout.
     owner: worker
     claimed_by: dot-plunger-c741
     claimed_at: '2026-12-31T20:55:51Z'
-    updated: '2026-12-31T20:55:51Z'
+    updated: '2026-12-31T20:57:29.025Z'
