@@ -310,7 +310,26 @@ place. Holodeck owns the tablet, so its layout is agreed there.
   and no fix was confirmed. Hence the early test in t-004.
 - **A test for every idea:** if it would be better in VR, it belongs in Holodeck.
 
-## 18. Adding to this roadmap
+## 18. Grab-to-start toys and seated depth play
+
+Holodeck owns the reusable VR toys. Build the returning boomerang first (Holodeck t-208),
+before the sling/slingshot and bow (t-209). The return curve, one-handed catch, and recovery
+should feel good even from a couch. Do not wait for AR mapping to tune the throw.
+
+Hidden Worlds owns what the objects do to a room. Its shared activator path (t-049) gives
+effects a recognizable object from Assets. The first set (t-050) is the held or hung Disco
+Ball, the drop-to-activate Lava Lamp, and the Aquarium goldfish bowl you wear. The disco
+ball starts a party in your hand and snaps overhead on eligible release. Reuse Pocket Disco,
+the existing player, and the effects rack. Keep the tablet as the accessible alternative and
+Clear all as a reliable escape. Set-and-forget decor and rarely discovered effects need not
+automatically activate just by appearing.
+
+Couch Skeet (t-051) is a virtual depth illusion, not a bigger play boundary. Start with a
+stereo window that frames distant cartoon discs, with passthrough around the edges. Recenter
+and play from the couch; never walk through a wall to retrieve anything. Start in the fake-room
+fixture and validate the window in physical Quest passthrough before calling it comfortable.
+
+## 19. Adding to this roadmap
 
 A new finding goes into the section it touches, with its source. A new experience joins section 14 first. When Silas
 picks it, it becomes a task at the end of its milestone with the next free number; numbers are never reused.
