@@ -14,11 +14,10 @@ The hook is that every danger in the ring is one you chose.
 
 1. You stand at the edge, facing the light in the middle.
 2. You hop and air-strafe to build speed while enemies try to stop you.
-3. Three keys, one in each third of the ring, unlock the light. They sit low.
-4. Reaching the light clears the round and scores it.
-5. You draft one of three enemies. It joins the next round and every one after.
-
-6. After every second round you also draft one of three assists, for the rest
+3. The light in the middle is open from the start. Reaching it clears the
+   round and scores it.
+4. You draft one of three enemies. It joins the next round and every one after.
+5. After every second round you also draft one of three assists, for the rest
    of the run.
 
 One hit ends the run. Every round opens at a run, and nothing can hit you in the
