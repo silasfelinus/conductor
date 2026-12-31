@@ -64,6 +64,18 @@ Each picture leads with one strong accent. Turquoise means magic, so keep it off
 - The title is hand-lettered: tall uneven inked capitals with roots and toadstools growing out of them. It is the only
   painted lettering in the game.
 
+## The table
+
+The match is played on a witch's plank table with the bog behind it. Everything on it is a thing she could own.
+
+- Behind: the bog at dusk, `layer/bog`. In front: the planks, `layer/planks`, dark and wet so that paper shines on them.
+- Anything with words to read is a note on her paper, `panel/`, in brown ink. Words never sit on the bare scenery.
+- Anything to press is a painted board, `button/`: purple takes a risk, moss is the safe choice, driftwood is everything
+  else and everything that can't be pressed yet.
+- Lettering in the game is live text: Almendra for names, titles and boards, Alegreya for everything small. Both are open
+  fonts, kept in `public/bog-witch/fonts/`.
+- Pictures stretch from their corners (CSS `border-image`), so keep the joke in the corners and the sides plain.
+
 ## No words in pictures
 
 No names, costs, numbers, labels, signatures or scribbles that look like writing. Labels, scrolls and signs stay blank or
@@ -90,6 +102,9 @@ What we learned the hard way:
 - Put the joke first. "A boot, alive" gives a clean boot. "A boot whose toe has split into a grinning mouth of bent nails"
   gives the boot.
 - "Page" or "book" paints the edge of a page. Say "paper running off all four sides".
+- A table or a wall of boards always comes out as an object on paper. Let it, then straighten its face in code.
+- For a frame or a panel, ask for a border around "one empty rectangle of completely flat solid bright magenta", then cut
+  the magenta out.
 - "Playing card" adds suits, "white ghost" gives a cartoon, "lantern light" hangs a lantern in every picture.
 
 ## Before a picture goes in

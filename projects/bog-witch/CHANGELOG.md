@@ -10,3 +10,8 @@
 - Silas chose the look: Rotten Herbal in pen and wash. STYLE-BIBLE.md holds the hand, palette and painting recipe.
 - The game is illustrated in that style: all 36 cards, their frames, the ingredients and curse, six witches, the title
   scene and the three how-to-play pictures (silasfelinus/kind_robots#8028, #8029).
+
+## 2026-12-31
+- The match is played on a painted table: the bog at dusk behind wet planks, notes on paper, painted boards for buttons,
+  two face-down decks, painted icons, borders for the small cards and hand-painted lettering on the title page
+  (silasfelinus/kind_robots#8081, #8084, #8088). t-011, t-012 and t-014 are done; t-015 has what is left of the bog.
