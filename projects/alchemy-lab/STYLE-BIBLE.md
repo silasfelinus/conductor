@@ -60,8 +60,8 @@ Every inside is this paragraph with the element's own scene and backdrop:
 
 > A close photograph of one handmade stop-motion miniature, crafted at tiny scale from painted clay, felted wool, carved
 > wood and cut paper, with visible brushwork and tool marks. Warm tiny practical light, soft shadows, shallow depth of
-> field. Cozy, tactile, gothic and slightly spooky. {scene} It is one compact round composition, centered, large enough to
-> fill most of the picture. Behind it is only a smooth plain {backdrop} backdrop, empty and softly lit.
+> field. Cozy, tactile, gothic and slightly spooky. {scene} It is one compact arrangement, centered, large enough to fill
+> most of the picture. Behind it is only a smooth plain {backdrop} backdrop, empty and softly lit.
 
 What we learned:
 
@@ -72,8 +72,22 @@ What we learned:
 - A thin scene gets a stray clay ball, doll or house in it. Give every scene one solid subject.
 - Hammered brass in the materials puts brass on everything. Name brass only in the scene that needs it.
 - "Velvet black" hangs a velvet curtain. Say "deep black".
-- "Rounded corners" paints a frame with rounded corners.
+- "Rounded corners" paints a frame with rounded corners. "Round composition" leaves a stray clay ball beside the subject.
+- Clover and Comet were finished by hand, because the painter kept making three leaves and adding a ball. Do not repaint
+  them from their scenes.
+- An idea needs a thing. Time, fate and infinity came out weak until each scene had one solid object: a spinning wheel and
+  scissors for Fate, a carved figure eight for Infinity.
 - Name the material of anything that could look real: "flame cut from cellophane", "wave of clear resin".
+
+## Pictures for the room
+
+The same recipe paints everything else in the laboratory. In the game they are in `/alchemy-lab/art/ui/`:
+
+- **Honors:** `badge-{achievement id}`, square, shown as a round medal.
+- **Finished shelves:** `plate-{collection id}`, 7 by 4, a whole little scene, shown at the lectern when all thirty are found.
+- **Furniture:** `cauldron` with a clear background, and `wall`, a dark plank wall. Both are used when a browser cannot draw
+  the room in 3D.
+- **Tile and link preview:** `/alchemy-lab/laboratory.webp`.
 
 ## Before a picture goes in
 
