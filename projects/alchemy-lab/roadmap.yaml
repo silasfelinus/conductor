@@ -135,7 +135,7 @@ tasks:
   - id: t-008
     milestone: m3
     title: "Original art direction and reusable globe asset manifest"
-    status: review
+    status: done
     owner: worker
     passes: 0
     stakes: reversible
@@ -144,13 +144,14 @@ tasks:
       Style bible, original raster globe interior illustrations and thematic UI art/icon plan, coherent gothic lab palette and readable plaques; one stable per-element asset record, shared shell/base, effect/mesh reuse plan; inventory existing suitable art first, no SVG art or paid generation without approval.
     claimed_by: 2026-12-31T08:45:12Z-alchemy-style-k4
     claimed_at: '2026-12-31T08:40:22Z'
-    updated: '2026-12-31T09:07:16Z'
+    updated: '2026-12-31T12:29:15Z'
     note: >-
       Silas chose handmade miniature on 2026-12-31. STYLE-BIBLE.md is the guide and
       globes.json holds one record per element (id, slot, scene, backdrop, seed). One shared
       shell with a blank plaque, separate insides. Painting of the 300 insides is under way
       for t-009; the picture hook in Kind Robots is utils/alchemyLab/art.ts. Mesh reuse is
       left to t-012.
+    implementation_pr: 'silasfelinus/conductor#9574'
   - id: t-009
     milestone: m3
     title: "Illustrations and original lab UI art delivered"

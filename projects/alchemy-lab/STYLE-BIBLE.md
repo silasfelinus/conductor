@@ -58,16 +58,20 @@ on four CPU cores in one to two minutes a picture. No paid credits.
 
 Every inside is this paragraph with the element's own scene and backdrop:
 
-> A close photograph of one handmade stop-motion miniature, built by hand at tiny scale from carved wood, hammered brass,
-> painted clay, felted wool, cut paper and wire. Fingerprints, brush marks and stitches show. Warm tiny practical light,
-> soft shadows, shallow depth of field. Cozy, tactile, gothic and slightly spooky. {scene} It is one compact round
-> composition, centered, large enough to fill most of the picture. Behind it is only a smooth plain {backdrop} backdrop,
-> empty and softly lit.
+> A close photograph of one handmade stop-motion miniature, crafted at tiny scale from painted clay, felted wool, carved
+> wood and cut paper, with visible brushwork and tool marks. Warm tiny practical light, soft shadows, shallow depth of
+> field. Cozy, tactile, gothic and slightly spooky. {scene} It is one compact round composition, centered, large enough to
+> fill most of the picture. Behind it is only a smooth plain {backdrop} backdrop, empty and softly lit.
 
 What we learned:
 
 - "Film set" fills the edges with clutter. "One miniature" gives one subject.
 - "Globe" and "miniature world" paint continents on the glass. Say "glass orb" and "tiny scene".
+- "Built by hand" and "fingerprints" paint a real hand and wooden fingers. Say "crafted" and "tool marks".
+- Comparisons come true. "A splash like a crown" paints a crown, "wears a coat of moss" paints a coat. Say the thing.
+- A thin scene gets a stray clay ball, doll or house in it. Give every scene one solid subject.
+- Hammered brass in the materials puts brass on everything. Name brass only in the scene that needs it.
+- "Velvet black" hangs a velvet curtain. Say "deep black".
 - "Rounded corners" paints a frame with rounded corners.
 - Name the material of anything that could look real: "flame cut from cellophane", "wave of clear resin".
 
