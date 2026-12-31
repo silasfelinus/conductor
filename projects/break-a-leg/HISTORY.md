@@ -26,3 +26,11 @@ Holodeck head c0f924196a9959a9ffe0bc387a5dbc898403fa76 adds one-wall and two-wal
 
 Holodeck #564 merged at 0992f64499e48da1d0a6258ea2f4d713866a449e; exact head eff53899818d617494344963746f815d8e7a14e2 passed bootstrap, client build and GitGuardian. Wall-to-Pad and Two-Wall Rebound are selectable from Movement Studio, using the existing wall-rebound airtime and controller timing, quick retry, open floor, and reduced-motion-aware pad squash. Warm-up release tested 20-144 Hz. 75 focused tests, typecheck/build, and built Chromium with bundled Debbie verified both routes, existing editor, and merged sound cues. Fixed virtual room only; no Quest room mapping, real headset test or rollout.
 <!-- note:end t-007 -->
+
+## t-009 — Cartoon performer cannon
+
+<!-- note:begin t-009 -->
+Virtual Movement Studio cannon passed built Chromium acceptance, typecheck, build and 77 unit tests.
+
+Holodeck #568 merged b928c9072c3af729287340313a91df05b649fed6 with all three exact-head checks green. Compiled Chromium exercised Debbie enter, bounded aim, launch, crash pad, retry, floor control recovery and saved placement JSON. Pure tests covered wall impact and 24-144 Hz touchdowns. Virtual studio only; no deployment or headset verification.
+<!-- note:end t-009 -->
