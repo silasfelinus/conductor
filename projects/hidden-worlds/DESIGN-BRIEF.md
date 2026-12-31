@@ -212,7 +212,7 @@ faces kept as private biometric data, and consent from everybody enrolled.
 
 What gives the same moment without it (t-023): the headset's account says who wears it, a second headset in the room
 says who else is there, and anybody can be introduced on the tablet. What the camera may do meanwhile (t-024): find
-that a face is there, not whose, so that horns or a crown can sit on it.
+that a face is there, not whose, so that horns can sit on it, or know a worn crown or wristband and set off its magic.
 
 **Open decision for Silas:** whether to go on toward recognizing enrolled household members. No task does so until he
 decides.
@@ -224,10 +224,12 @@ it to create game levels that leverage the entire room, and then have characters
 challenge (18 inches main character maybe?). That's still a large space to level design, with grippable walls,
 trampolines, catapults and cannons, flying?"
 
-**Agent note.** At 18 inches the heroine is 46 cm tall. A 2.4 m ceiling is five of her high and a 5 m wall is eleven of
-her long, so a level cannot simply cross the room. It winds: along the floor, up the furniture, round the walls, over
-the ceiling and back. One lap of the walls of a 4 by 5 m room is about forty of her heights. Launchers make the long crossings the big moments. Smaller heroines fit more level and are harder to see from
-across a room, so 12, 15 and 18 inches are all tried in the headset (t-027).
+**Agent note.** At 18 inches the heroine is 46 cm tall. A 2.4 m ceiling is five of her high and a 5 m wall is eleven
+of her long, so a level cannot simply cross the room. It winds: along the floor, up the furniture, round the walls,
+over the ceiling and back. One lap of the walls of a 4 by 5 m room is about forty of her heights. Launchers make the
+long crossings the big moments, and ceiling runs stay short, because looking up tires people. Smaller heroines fit
+more level and are harder to see from across a room, so 12, 15 and 18 inches are all tried in the headset before
+levels are built (t-004).
 
 The heroine jumps between the furniture. The player never does.
 
@@ -265,6 +267,9 @@ sections 6 to 13; until then these start nothing.
   Magic Mirror, Reality Puppeteer, Haunted Hide-and-Seek, Superfamous AR, Pocket Kaiju, Dragon Racing, Portal
   Detective, Living Dollhouse, Reality Remix, Time Travelers' Museum, Monstrique Live, Invisible Graffiti Club, The
   Familiar League, and table editions of Slime City, Bog Witch and Checkmate Chaos (t-031).
+- **From the research (section 17):** Furniture Run and Rainbow Trails (already in t-025 to t-030), The Puppeteer's Seat
+  (somebody plays a creature live from the tablet, voice and all, for whoever wears the headset), Everybody Gets a
+  Button, Your Shadow Goes First, The Drain Is Behind You, Small Then Enormous, Blow Out the Candles.
 - **Later platforms:** smart glasses for everyday finds, and a phone or tablet as a window for people without a
   headset. Research only; nothing is bought.
 
@@ -286,8 +291,26 @@ place. Holodeck owns the tablet, so its layout is agreed there.
   thin out close to the feet.
 - Tracking lost means effects fade, never drift.
 
-## 17. Adding to this roadmap
+## 17. What others have learned
 
-What others have built in AR entertainment is being researched separately. A finding that changes how something is built
-goes into the section it touches, with its source. A new experience joins section 14 first. When Silas picks it, it
-becomes a task at the end of its milestone with the next free number; numbers are never reused.
+**Agent note.** From makers' talks, reviews and documents, read on 2026-12-30 PT. Nothing was tried on a headset.
+
+- **Room-sized heroes are open ground.** No released Quest platformer was found with a large hero across a whole room.
+  Nearest is Microsoft Research's [projected character](https://core.ac.uk/download/357276336.pdf) that ran over walls,
+  floor and furniture, each surface with its own gravity. A crack showed people where to look first.
+- **Demeter** made its hero [three inches tall](https://www.gamedeveloper.com/production/navigating-the-unknown-developing-a-mixed-reality-game-from-ground-up-vs-a-console-game)
+  and gave up generated levels, partly because the scan missed furniture. Hence movable levels and the test rooms.
+- **Laser Dance** lets the player [set two points and builds between them](https://roadtovr.com/designing-mixed-reality-apps-dynamic-spaces-laser-dance-case-study/).
+- **Alex and the Jets** flies in the room with [no camera controls](https://mixed-news.com/en/alex-and-the-jets-hands-on/):
+  walking is the camera. In Homeworld: Vast Reaches ships became [tiny dots](https://www.6dofreviews.com/reviews/homeworld-vast-reaches-review)
+  against the real room.
+- **Life-size characters** need [personal space](https://gamedeveloper.com/design/what-asobo-studio-has-learned-from-designing-games-for-hololens):
+  they take a real seat and stay out of reach until invited.
+- **Hiding behind real things** flickered in the Quest browser [in 2024](https://github.com/mrdoob/three.js/issues/28877),
+  and no fix was confirmed. Hence the early test in t-004.
+- **A test for every idea:** if it would be better in VR, it belongs in Holodeck.
+
+## 18. Adding to this roadmap
+
+A new finding goes into the section it touches, with its source. A new experience joins section 14 first. When Silas
+picks it, it becomes a task at the end of its milestone with the next free number; numbers are never reused.
