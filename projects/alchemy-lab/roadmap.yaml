@@ -105,7 +105,7 @@ tasks:
     depends_on: [t-002]
     acceptance: >-
       Use existing game save registry/service or validated equivalent; versioned account-isolated discovery IDs, recipes, stats, hints, settings, favorites and scrapbook. Atomic/idempotent merges avoid losing unlocks, explicit reset confirmation and conflict choice, guest offline fallback, reconnect and device A-to-B browser/VR tests; server validates ingredients and results.
-    updated: '2026-12-31T15:40:15Z'
+    updated: '2026-12-31T21:04:00Z'
     note: >-
       Merged and live - /api/alchemy-lab/progress plus stores/alchemyLabStore.ts. Guest saves
       seen working live. Still owed - a signed-in save seen live, and the VR half with t-010.
@@ -114,6 +114,11 @@ tasks:
       tests/alchemyLabSaves.test.ts passed 5/5 locally. Written acceptance still owes a
       signed-in live save, conflict-choice/reconnect evidence, and the VR half with t-010.
       Returned to ready; not done.
+
+      The VR half is on main (holodeck#559): the room service loads and saves the same account
+      record, and its integration test takes two devices through a conflict, an outage and a
+      reconnect with every globe on both. Only a signed-in save seen live is still owed; t-011
+      is built and tested but waits on it.
     implementation_pr: 'silasfelinus/kind_robots#8067'
   - id: t-006
     milestone: m2
@@ -171,7 +176,7 @@ tasks:
   - id: t-010
     milestone: m4
     title: "Holodeck room, navigation and globe shelf layout"
-    status: review
+    status: done
     owner: worker
     passes: 0
     stakes: reversible
@@ -180,11 +185,17 @@ tasks:
       Discoverable room in Holodeck tabletop/front-end and tablet navigation; same shared recipes and account state in VR and desktop, central interactive cauldron, ten alcoves of five rows by six permanent slots, locked riddle plaques, unlocked labels, legibility, seated reach/summon/recent/favorites/teleport, no inaccessible slots. Quest performance budget and culling/LOD documented and tested.
     claimed_by: 2026-12-31T19:50:00Z-alchemy-vr-room-r9
     claimed_at: '2026-12-31T19:44:56Z'
-    updated: '2026-12-31T20:39:50Z'
+    updated: '2026-12-31T21:02:45Z'
     note: >-
       2026-12-31: the room is built on holodeck worker/alchemy-lab-t010-room-r9, its set in
       kind_robots#8082. Root tests, room service and house kit pass; browser and emulated
       Quest 2 run in progress. Not measured on a physical headset.
+
+      On main in holodeck#559 with its baked set in kind_robots#8082. Real browser and
+      emulated Quest 2 (run 53036672086): in by the list and on foot through the gate, brewed
+      by mouse, keyboard and controller, at most 14 draws and 177k triangles with all 300
+      found. A physical Quest 2 is not measured.
+    implementation_pr: 'silasfelinus/holodeck#559'
   - id: t-011
     milestone: m4
     title: "Breakable regenerating globe physics and cauldron"
