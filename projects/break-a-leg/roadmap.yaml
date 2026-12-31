@@ -82,32 +82,28 @@ tasks:
       Source scope and original receipts: hidden-worlds/t-058. Shared integration remains there.
   - id: t-005
     milestone: m2
-    title: "Live orientation-aware doors, floor trapdoors and ceiling hatches"
-    status: ready
+    title: "Adopt verified portal animations in the act"
+    status: blocked
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
-      Exercise entry and exit animations through live virtual wall doors, floor trapdoors and ceiling
-      hatches, including dangling then dropping from a hatch and climbing back out. Align to local
-      anchor orientation, validate safe landing clearance and keep collision separate from cosmetic
-      animation. Exercise every eligible wall direction and floor/ceiling anchors in a synthetic room.
+      Verify the shared implementation from hidden-worlds/t-059 in the named Break a Leg act,
+      preserving fast retries and the existing layout editor. Do not reimplement shared controls or poses here.
     note: >-
-      Source scope and original receipts: hidden-worlds/t-059. Shared integration remains there.
+      Wait for the shared upstream task to be complete before making this integration ready.
   - id: t-006
     milestone: m2
-    title: "Calibrate Debbie's stunt and equipment contact poses"
-    status: ready
+    title: "Adopt calibrated contact poses in the act"
+    status: blocked
     passes: 0
     stakes: reversible
-    depends_on: [t-001, t-002, t-003, t-004]
+    depends_on: [t-001]
     acceptance: >-
-      Retarget and visually exercise Debbie-specific rope, trapeze, pole, swim/dive and other authored
-      traversal poses. Calibrate hand and foot contact for wall rebounds/runs, handsprings, balance
-      ropes, trapeze and pole; no generic idle substitutions, floating or obvious penetration.
-      Verify transitions and collision/visual offset separation using the approved rig in synthetic practice.
+      Verify the shared implementation from hidden-worlds/t-060 in the named Break a Leg act,
+      preserving fast retries and the existing layout editor. Do not reimplement shared controls or poses here.
     note: >-
-      Source scope and original receipts: hidden-worlds/t-060. Shared integration remains there.
+      Wait for the shared upstream task to be complete before making this integration ready.
   - id: t-007
     milestone: m2
     title: "Connect the first bounce-to-pad route"

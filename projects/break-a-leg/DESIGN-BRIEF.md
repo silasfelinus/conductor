@@ -6,3 +6,5 @@ Debbie is a strong roller-derby-built human daredevil clown with partial Pierrot
 **Later acts:** a full-room cannon near-miss freeze-frame title, trapezes and rope transfers, skates and ramps, door and hatch arrivals, the Rat-a-Tats as circus foils, optional timing and applause, and quick comic wipeouts. Preserve the level designer and reversible saves. No new public release or paid generation is authorized here.
 
 **Ownership:** Holodeck is the runtime. Break a Leg! owns this game and its presentation. Hidden Worlds owns permissioned plane capture, safe fallback, alignment and Quest integration. A simulated success isn't real-wall or deployment proof.
+
+**Show scenery, later:** VR and flat only. Use a high canopy across the virtual room footprint, then slope it down toward a distant tent edge. Light Debbie; ring her with shadowy, Debbie-scale silhouettes made as effects rather than character models, with seating rows and aisles. Chain masks can be separate later. Prioritize AR first: keep the real room visible, with no tent or crowd, and align game-only bounce walls to confirmed physical wall planes. Never use a safety-boundary outline as evidence of a wall.
