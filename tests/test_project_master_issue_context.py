@@ -31,7 +31,9 @@ def test_master_issue_directory_is_only_a_small_valid_url_index():
     data = yaml.safe_load(source)
     issues = data["master_issues"]
     assert isinstance(issues, dict)
-    assert len(source) < 4000, "keep issue context on GitHub, not in the prompt directory"
+    # More projects may add URLs, but never inline briefs or extra metadata.
+    assert set(data) == {"master_issues"}
+    assert len(source.encode("utf-8")) <= 6 * 1024, "keep issue context on GitHub, not in the prompt directory"
     assert len(issues) == len(set(issues.values())), "two projects cannot silently share a master issue"
 
     for slug, url in issues.items():
