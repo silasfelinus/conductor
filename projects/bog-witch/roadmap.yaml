@@ -296,11 +296,8 @@ tasks:
   - id: t-019
     milestone: m4
     title: "Private rooms, lobbies and a refereed match"
-    status: review
-    owner: worker
-    claimed_by: bog-witch-t019-ui-myawgdmz
-    claimed_at: '2026-12-31T01:43:26.491Z'
-    updated: '2026-12-31T01:46:44.843Z'
+    status: ready
+    updated: '2026-12-31T02:01:31.458Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005, t-006]
@@ -313,6 +310,8 @@ tasks:
       Server-refereed shared match adapter merged at 300cecf857e609ac835b0c9af2fdfe312be50ace. Client lobby, invite link, shared board and browser verification remain.
 
       Client private rooms, accepted-friend and CPU seat picker, invitation URL, lobby acceptance and host start, reused single-screen board with server-issued legal moves and seat-specific views, waiting refresh and terminal standings. Branch worker/bog-witch-t019-myawgdmz, head f5653c31dc6029037cac52d5d683a226d63cab9e. 20 focused Node tests passed including two client projection/selection checks. Browser and live database acceptance remain unverified; return to ready if not verified.
+
+      Partial scope merged in Kind Robots #8062 at 95d8b75d2421b5a5cd9cafb5e6b68e9cdb0d601c. Exact head 7daf08a6eabbca2466451702e2304a81723f3551 passed the Main ruleset TypeScript, Contract verifiers and verify checks, changed-file formatting and GitGuardian. Client private lobby, invitation links, accepted-friend/CPU seats, server-seated board and exact revision-based legal commands. Actual multi-account browser/DB and responsive validation remain. No release or deployment requested. Return Ready.
   - id: t-020
     milestone: m4
     title: "Coming back: reconnection, absent witches and rematch"
@@ -348,18 +347,18 @@ tasks:
   - id: t-023
     milestone: m5
     title: "Settings, accessibility and responsive polish"
-    status: review
-    owner: worker
-    claimed_by: bog-witch-t023-a11y-myawmixh
-    claimed_at: '2026-12-31T01:47:49.973Z'
-    updated: '2026-12-31T01:49:11.073Z'
+    status: ready
+    updated: '2026-12-31T02:01:33.627Z'
     passes: 0
     stakes: reversible
     depends_on: [t-005]
     acceptance: >-
       Music and sound volume, text size, reduced motion, high contrast, game speed, screen reader names, keyboard
       play, colour never the only signal.
-    note: 'Keyboard focus confinement and restoration for Bog Witch sheets, non-dismissible report handling, readable unavailable cards without opacity, explicit winner text and motion preference respected on card hover. Pure keyboard traversal test passed. Branch worker/bog-witch-t023-myawmixh, head ad4987faad646ac0f0057523ecfda593d1dd6fc4. Browser screen reader and keyboard validation, contrast and text size settings, audio controls and responsive proof still remain.'
+    note: |-
+      Keyboard focus confinement and restoration for Bog Witch sheets, non-dismissible report handling, readable unavailable cards without opacity, explicit winner text and motion preference respected on card hover. Pure keyboard traversal test passed. Branch worker/bog-witch-t023-myawmixh, head ad4987faad646ac0f0057523ecfda593d1dd6fc4. Browser screen reader and keyboard validation, contrast and text size settings, audio controls and responsive proof still remain.
+
+      Partial scope merged in Kind Robots #8063 at f5bbefc06a711cdcf08c4b426b04b94fdef3992b. Exact head 5fdda62aae54de3fd68b834f6d7433f2f28d4649 passed the Main ruleset TypeScript, Contract verifiers and verify checks, changed-file formatting and GitGuardian. Modal keyboard focus trapping/restoration, non-dismissible reports, readable card states, winner labels and reduced motion. Browser keyboard/screen-reader, contrast/text-size/audio settings and responsive proof remain. No release or deployment requested. Return Ready.
   - id: t-024
     milestone: m5
     title: "The spellbook"
