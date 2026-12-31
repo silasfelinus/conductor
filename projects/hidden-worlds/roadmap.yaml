@@ -966,3 +966,23 @@ tasks:
     note: >-
       Remaining contact and advanced-animation acceptance extracted from t-052. Do not buy assets;
       full continuous rig verification remains t-052, connected room remains t-053 and real AR remains t-054.
+
+  - id: t-061
+    milestone: m2
+    title: "Plunger Pop: seated virtual target toy foundation"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Implement a private, virtual-only arcade toy using Holodeck spatial collision conventions. Equipping
+      shows varied round targets in seated view. A hit removes both target and plunger, adds exactly one
+      point and respawns elsewhere. A miss attaches only to a confirmed finite wall, or to an explicitly
+      virtual practice panel in fallback. Automatically refill on each shot; cap flying and attached plungers
+      together at twenty and evict the oldest first. Clear all removes plungers, and drop, exit or tracking
+      loss clear active target/projectile state. Verify deterministic synthetic rooms and no recording.
+      Live passthrough, real headset proof and art/controller integration remain separately gated.
+    note: >-
+      Silas requested this first-playtest toy on 2026-12-31 PT; use a single wall confirmed by the player,
+      preserve the system boundary and keep the player stationary. Existing AR integration still follows
+      t-004, t-007 and the Holodeck tablet entry in #538.
