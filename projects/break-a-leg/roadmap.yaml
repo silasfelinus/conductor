@@ -562,7 +562,7 @@ tasks:
   - id: t-047
     milestone: m7
     title: "Variety and combo-chain score engine"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-043]
@@ -572,7 +572,8 @@ tasks:
     owner: worker
     claimed_by: dot-debbie-combo-e83a
     claimed_at: '2026-12-31T22:21:35Z'
-    updated: '2026-12-31T22:21:35Z'
+    updated: '2026-12-31T22:22:41Z'
+    note: 'Holodeck 43972ccca71fa1a105962bdca4b5e32f755ca3ef implements a tested deterministic score reducer: variety, diminishing repetitions, landing-banked airborne chains, cooldown, rebuffed duplicate events, and wipeout/reset. All 87 local Hidden Worlds tests, strict reducer TypeScript and client typecheck passed. This work is the engine only, not runtime/HUD integration.'
   - id: t-048
     milestone: m7
     title: "Style, precision and landing score modifiers"
