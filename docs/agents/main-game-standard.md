@@ -42,6 +42,7 @@ Silas, 2026-11-11 PT, in session:
 - Finders Keepers (`finders-keepers`; played inside Holodeck, in a headset and on desktop)
 - WizBattle (`wizbattle`; Slime City competitive mutation arena in Cube World, XR and flat)
 - Alien Midwife (`alien-midwife`; VR and 2D puzzle comedy, one fifteen-minute delivery first)
+- Alchemy Lab (`alchemy-lab`; 300-element discovery puzzle laboratory in browser and Holodeck; collection completion rather than campaign endings)
 - Bog Witch (`bog-witch`; press-your-luck and drafting card game, flat and VR; its brief rules out a campaign, so story endings and branching don't apply)
 - Kind Tarot (the public `tarot-studio` reader at `/play/tarot`; Silas, 2026-11-27 PT. The admin studio stays a non-game tool.)
 
