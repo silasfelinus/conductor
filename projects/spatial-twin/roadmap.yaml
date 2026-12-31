@@ -67,6 +67,29 @@ tasks:
       browser capabilities separately from simulated tests. Evaluate minimal
       native exporter only if required, not a second runtime. No installation
       or device permission change without owner authorization.
+  - id: t-022
+    milestone: m1
+    title: "Put a primary AR entry on the Holodeck tablet"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    note: >-
+      Owner direction 2026-12-30 PT: AR is a labeled primary tablet control,
+      visible without opening Settings, with a clear exit. Feature-detect
+      immersive-ar separately from immersive-vr and share that result with
+      t-001 rather than creating a second capability system. On supported
+      headsets use an explicit press to start a transparent, no-locomotion
+      passthrough session; never hide the real room behind the VR sky or
+      start an incompatible session automatically. If a headset requires
+      exiting VR before entering AR, give the user a clear second press,
+      retain their Holodeck place and do not chain permission requests.
+      Unsupported or denied sessions show a useful status without breaking
+      ordinary VR or flat mode. Keep recorded imagery, spatial meshes and
+      persistent anchors out of this entry slice; t-008 retains calibrated
+      room alignment and t-018 retains interactive inhabitants. Test direct
+      entry, denial, exit, re-entry and independent VR fallback. Report
+      simulated and physical Quest 3 verification separately.
   - id: t-002
     milestone: m1
     title: "Define private metric survey manifest and validation fixtures"
