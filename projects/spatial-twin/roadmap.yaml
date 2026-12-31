@@ -54,7 +54,7 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Audit and implement XR survey capability diagnostics"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -62,7 +62,12 @@ tasks:
       Inspect Holodeck and current official WebXR/Meta SDK support; probe immersive-ar, planes, optional meshes, hit-test, anchors, depth and permissions. Implement a private feature-detected diagnostics/export interface and explicit unsupported states. Record actual Quest 3 browser capabilities separately from simulated tests. Evaluate minimal native exporter only if required, not a second runtime. No installation or device permission change without owner authorization.
 
       Preserve local preview; typecheck, build and 105 focused tests pass; simulated room-scan tablet control still times out. Not shipped. Owner now prioritizes the simple cat-room starter before scan fidelity.
-    updated: '2026-12-31T23:43:19.179Z'
+
+      Finish feature-detected browser plane preview with explicit user-triggered local geometry export and confidence limits; do not upload, acquire camera frames, or conflate a virtual boundary with measured wall geometry.
+    updated: '2026-12-31T23:54:29.216Z'
+    owner: worker
+    claimed_by: dot-quest-capture-save-4a61
+    claimed_at: '2026-12-31T23:54:29.216Z'
   - id: t-022
     milestone: m1
     title: "Put a primary AR entry on the Holodeck tablet"
