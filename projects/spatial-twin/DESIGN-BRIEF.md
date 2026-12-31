@@ -51,3 +51,35 @@ animated inhabitants against physical-device frame budgets. No disclosure of
 personal names, reference images, private asset identifiers, specific
 locations or likeness assets in public repositories; no paid generation,
 new permissions or live host changes.
+
+## Physical instruments and shared music input
+
+The first physical targets are a configurable full-size USB MIDI keyboard
+and electronic drum kit. An opt-in local adapter should reuse existing
+Kind Band/Resonance/Holodeck contracts, feature-detect browser support and
+support the authorized instrument-connected PC when a headset cannot
+read the device directly. Test driver and device mode on real hardware.
+Use normalized timestamped events, measured clock/latency compensation,
+velocity, pad mapping and note/pedal state, explicit device selection,
+disconnect recovery and permission-scoped sessions. The proposed local
+MIDI capture-to-consumer p95 target is 30 ms, not an observed result.
+Never require an unapproved install or host configuration change.
+
+For amplified analog electric guitar, electric bass and bass ukulele,
+use an authorized suitable instrument-level audio interface or safe line
+input if available; no powered speaker output, hardware purchase or raw
+audio retention. Start with measurable monophonic pitch/onset scoring and
+tuning-specific chord/fret diagrams. Polyphonic chord recognition and
+moving-instrument overlay precision are conditional research targets,
+not assumed outcomes.
+
+Pilot order: shared input adapter independently of survey, calibrated
+keyboard first, drums and strings after keyboard proof, then private
+multiplayer jam sessions with independent player/device bindings,
+synchronized beat cues, musical game scoring and opt-in Resonance effects.
+Use the established game and audio engines without parallel catalogs,
+accounts or services. Capture-to-consumer latency, drift, dropouts and
+fallbacks must be measured on actual supported hardware; no claim of
+sample-accurate remote audio mixing. Actual instrument models, ownership
+details, local device identifiers, measurements, photos and provenance
+remain in private owner-authorized records, not public Git.
