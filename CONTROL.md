@@ -1178,5 +1178,6 @@ vendor API order fulfillment.
 - Think in rooms, not dioramas (Silas): levels and set pieces use the whole space. Save the Plumber's heroine starts at about 18 inches, with a size dial.
 - Recognizing people by face is his wish and an open decision: Meta's policy bars it for its platform apps. Brief section 11. No task does it until he decides.
 - Made-up rooms only in Git. Clear all virtual effects always works.
+- Persistence stays light (Silas, 2026-12-31 PT): a space may remember its effect mix. Full room persistence, lasting discoveries and worlds that live on while you are away are deferred.
 - The ideas in brief section 14 start nothing until Silas picks.
 - Reference: projects/hidden-worlds/DESIGN-BRIEF.md. [Master issue conductor#9563](https://github.com/silasfelinus/conductor/issues/9563).

@@ -94,8 +94,8 @@ Twin t-001 replaces this table with measured results.
 | Shadows that move by themselves, darkness | Dark, see-through drawing over the room | Works for added shadows and dimming. A real shadow cannot be erased. |
 | Reflections in real mirrors | Nothing | Tag the mirror and hang a virtual one over it |
 | Things that change while you look away | Head direction. Quest 3 has no eye tracking. | Works. "Unseen" means outside the view, with a margin. |
-| A village that is still there tomorrow | Anchors that survive a reload, eight for each site; clearing browser history deletes them ([Meta](https://developers.meta.com/horizon/documentation/web/webxr-mixed-reality/)) | One or two anchors for each room, everything else placed from them, and the room's seed kept in the account. |
-| Worlds that live on while you are away | No page runs then | Work out what happened from the time that has passed |
+| Saving an effect mix for a space | The headset already keeps a saved room setup. Exact pose still wants an anchor | Keep theme, active effects, and optionally screen poses and tags. Restore on the next visit. Room-filling effects regenerate from current geometry. |
+| A village that is still there tomorrow, or worlds that live on while you are away | Anchors are scarce, history-clearing deletes them, and no page runs while you are gone | Deferred, 2026-12-31 PT. Full spatial persistence is not first-release work. |
 | Grass and woods outdoors | No label for either. Meta warns that sunlight can damage the lenses ([Meta](https://www.meta.com/help/quest/254305933104071/)). | Shade or evening only, creatures placed by live depth, and an area tagged as grass |
 | Knowing a person by their face | A page can ask for the headset cameras as an ordinary camera, with a permission of its own; published reports disagree on whether pictures keep arriving in AR ([one](https://github.com/koshkakochka/gsforanything/pull/28), [another](https://github.com/CravApp/quest-face-masks)) | Know people by headset account or by being introduced. Section 11. |
 | Two people in one hidden world | Automatic shared spaces are an experimental browser flag ([UploadVR](https://www.uploadvr.com/quest-web-browser-experimental-colocation-webxr/)) | Both touch the same real corner to line up |
@@ -192,6 +192,7 @@ system. Real obstacles stay visible.
 Several screens that can be moved, resized, turned, curved and pinned, on walls or floating; the existing library and
 player; the same film on more than one screen; layouts saved for each room and restored; walls as art galleries;
 music visuals in space. One player ecosystem, shared with Holodeck. Useful every day, even with no game running.
+Screen layouts are part of the light save-this-space mix, not a second persistence system.
 
 ## 11. Characters
 
@@ -292,6 +293,8 @@ place. Holodeck owns the tablet, so its layout is agreed there.
 
 - Room geometry, tags, layouts and anchors of real homes are private to their owner. Git holds made-up rooms only: no
   captures, measurements, names, photographs or locations.
+- Persistence stays light (Silas, 2026-12-31 PT). A space may remember its effect mix. Full room memory, lasting
+  discoveries and worlds that change while you are away are deferred.
 - The headset cameras stay off. Only the trial page (t-024) asks for them, when somebody switches it on; pictures are
   used on the device and never kept or sent. Nobody is identified from a camera.
 - Seated play, reduced motion, creature density, horror intensity (off, eerie, frightening) and at most three flashes
