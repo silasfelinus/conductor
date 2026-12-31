@@ -10,6 +10,11 @@ notes_from_silas: >-
   from the couch, a wall bounce and crash-pad landing as the first act. Add game sounds now: jump, sharp
   turn, wall contact, kick-off and pad landing. Aim for fast flowing control with playful hang-time and
   squash without sacrificing input precision. First run is free-play, not a gated performance.
+  2026-12-31 PT: Divide remaining work into bounded independently claimable increments with
+  one concrete deliverable and reproducible acceptance per task. Keep the first free-play
+  demo playable before optional show polish; no expansion into a campaign. Keep shared room
+  sensing and portal/contact animation ownership in Hidden Worlds. Preserve existing claims
+  and completed receipts; no paid asset generation, publication or deployment implied.
 milestones:
   - id: m1
     title: "Verified inherited stunt sandbox"
@@ -133,28 +138,263 @@ tasks:
     note: 'Exact Holodeck head 9137edce293eebd8490f0bd55d7bf01f461e758a adds five original, short non-musical stunt sounds at real accepted jump, ground reversal, wall contact, kick-off, and crash-pad landing edges. Guarded user-gesture Web Audio startup, volume and mute. Built Chromium measured nonzero mixed output for gameplay, exercised all five cues, and verified no initial, preview, muted or volume-zero output plus recovery. 71 Hidden Worlds tests, client typecheck and production build passed. No rollout, physical Quest test, assets or spend.'
   - id: t-009
     milestone: m3
-    title: "Add playable stunt cannon and skates"
+    title: "Playable fictional stunt launcher"
     status: waiting
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     acceptance: >-
-      Add a fictional cartoon performer launcher, ramps, roller skates and a distinct rocket-skate move; make them optional placeable set pieces. Verify readable trajectories, stable camera, safety fallback and save/load compatibility.
+      Add the optional cartoon performer-launcher piece to the existing designer. Debbie can enter, aim within
+      bounded angles, launch, land or retry; verify trajectory, stable camera, collision limits and
+      serialization. No real-world launcher design.
   - id: t-010
     milestone: m3
-    title: "Build the circus show framing and Rat-a-Tats act"
+    title: "Cold-open and circus show framing"
     status: waiting
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     acceptance: >-
-      Add the cold-open freeze frame, circus setting, original sound and art direction, a timed act and separate applause scoring, quick cartoon wipeouts, and readable Rat-a-Tats cues. Keep free play default and test low-motion fallback.
+      Implement a brief freeze-frame introduction and show framing around the existing first act. Free play
+      remains the default; skip and replay the intro, return to play without input loss, and verify a
+      reduced-motion alternative.
   - id: t-011
     milestone: m4
-    title: "Finish the demo launcher, controls, saves and playtest handoff"
+    title: "Final demo readiness and playtest handoff"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-005, t-006, t-007, t-008]
+    depends_on: [t-027, t-030]
     acceptance: >-
-      Verify stage launch and return to Holodeck, controls help and accessible settings, published asset stability, and authorized cross-device progress or layout saves with guest fallback. Verify flat devices; link Hidden Worlds t-054 for physical Quest evidence without duplicating sensor work. Preserve release approvals.
+      Verify all finite original demo tasks and acceptance receipts, exact-head automated checks, actual asset
+      delivery, usable authorized launcher and reproducible playthrough. Record any unperformed physical
+      Quest/live checks as playtest observations, link Hidden Worlds t-054, and follow Conductor handoff with
+      release/deployment approvals preserved. No subjective human verdict task.
+  - id: t-012
+    milestone: m3
+    title: "Placeable ramps and safe landing transitions"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Implement a reusable ramp piece with predictable ground-to-ramp and ramp-to-floor transitions,
+      place/move/rotate, collision and reload tests. Keep crash-pad behavior intact.
+  - id: t-013
+    milestone: m3
+    title: "Roller-skate traversal"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-012]
+    acceptance: >-
+      Implement ordinary roller-skate equip/unequip, acceleration, braking, turning, ramp traversal and safe
+      reset. Test input and camera at speed, including stopping before a wall.
+  - id: t-014
+    milestone: m3
+    title: "Rocket-skate stunt"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-013]
+    acceptance: >-
+      Implement a distinct limited cartoon boost, recoverable steering, landing and reset while preserving
+      ordinary skating. Verify boost boundaries, interruption, camera and layout compatibility.
+  - id: t-015
+    milestone: m3
+    title: "Integrate balance ropes into the authored act"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    acceptance: >-
+      Reuse the two-rope practice controller and saved balance rope. Make Debbie cross, jump or flip between
+      ropes, dismount and recover within an authored route; verify the designer round trip and continuous
+      play.
+  - id: t-016
+    milestone: m3
+    title: "Integrate trapeze into the authored act"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      Expose a reusable trapeze station in the designer and named act. Debbie grabs, swings, releases and
+      lands with momentum; verify missed grabs, retry and saved placement.
+  - id: t-017
+    milestone: m3
+    title: "Integrate climbing pole into the authored act"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      Expose a reusable pole in the designer and named act; Debbie climbs, slides, dismounts and can recover
+      from a missed landing. Verify bounds and saved placement.
+  - id: t-018
+    milestone: m3
+    title: "Integrate pool and swimming into the authored act"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-004]
+    acceptance: >-
+      Expose a bounded pool in the designer and named act. Debbie enters, dives, swims, surfaces and exits
+      without trapping the controller; verify boundary behavior and saved placement.
+  - id: t-019
+    milestone: m3
+    title: "Complete editable stunt layouts and preset composition"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009, t-012, t-014, t-015, t-016, t-017, t-018]
+    acceptance: >-
+      Compose the existing pieces in a reusable jungle-gym preset and make each new piece editable via the
+      existing level designer. Verify move, rotate, remove, reset, save/reload and legacy layout
+      compatibility; route contains reachable transitions and safe fallbacks. Do not fork the shared editor.
+  - id: t-020
+    milestone: m3
+    title: "Deliver original circus stage and prop visuals"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Integrate curated original circus scenery and stunt-piece visual assets through authorized catalog
+      references, with the first-act wall and pad visually distinct. Establish stable manifest keys and
+      inspect actual render receipts or authorized asset files. Keep generated files outside Git and no SVG
+      art.
+  - id: t-021
+    milestone: m3
+    title: "Rat-a-Tats troupe staging and reactions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-010, t-020]
+    acceptance: >-
+      Integrate the Rat-a-Tats troupe using approved existing character art/assets; stage readable nonblocking
+      reactions to stunts and resets. Verify animation/cue state, reduced-motion fallback and missing-asset
+      handling.
+  - id: t-022
+    milestone: m3
+    title: "Timed show and independent applause scoring"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-010]
+    acceptance: >-
+      Add an optional timed act with start, pause, finish and replay, plus deterministic applause scoring from
+      valid completed stunts. Free play remains unscored and unrestricted; test event deduplication, timeout
+      and reset.
+  - id: t-023
+    milestone: m3
+    title: "Cartoon wipeout and quick recovery"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      Define playful wipeout presentation for missed stunts without graphic injury, input lock or long waits;
+      verify fast reset, safe camera, cooldown and reduced-motion behavior.
+  - id: t-024
+    milestone: m2
+    title: "Launch and return from the first free-play act"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007]
+    acceptance: >-
+      Expose the first playable act through Holodeck navigation and return to the previous room without stale
+      input or camera state. A built client can launch, play, reset and leave; later show mode is not required
+      for the first demo.
+  - id: t-025
+    milestone: m4
+    title: "Controller help and accessible persistent settings"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024, t-008]
+    acceptance: >-
+      Provide concise controls/tutorial help and settings for volume, mute, reduced motion, input and readable
+      text/contrast using shared controls where possible. Verify keyboard-only completion, visible focus and
+      touch/controller affordances.
+  - id: t-026
+    milestone: m4
+    title: "Account-backed layout and progress saves"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019, t-022]
+    acceptance: >-
+      Reuse the authorized shared save path for versioned layouts, preferences and earned act records, with
+      guest/offline fallback. Test cross-device restore, reload, conflict handling, account isolation and
+      confirmed reset; never persist physical room geometry.
+  - id: t-027
+    milestone: m4
+    title: "Audit actual asset delivery across the act"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-006, t-019, t-020, t-021, t-031]
+    acceptance: >-
+      Resolve every required Debbie, troupe, set piece, stage, icon and sound reference to its intended
+      runtime surface. Verify actual usable rendered assets and required render receipts; identify and repair
+      missing/broken delivery by stable ID without committing generated assets or spending without approval.
+  - id: t-028
+    milestone: m4
+    title: "Verify seated one-wall AR act integration"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-007, t-024]
+    acceptance: >-
+      Reuse the Hidden Worlds confirmed-wall selection, passthrough and shared integration (t-025/t-054). Test
+      the named act against repeatable simulated room fixtures: one visible confirmed wall, obstruction,
+      missing/stale wall, safe return and retry. Link available physical Quest evidence; never claim a
+      simulated test is hardware verification or duplicate sensing.
+  - id: t-029
+    milestone: m4
+    title: "Responsive layout and controller performance verification"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024, t-025, t-019, t-021, t-022, t-023]
+    acceptance: >-
+      Run exact built-client desktop, tablet, phone and simulated XR scenarios for controls, resizing, camera,
+      motion settings and frame behavior on representative routes. Verify keyboard focus, contrast and input
+      recovery; record performance measurements, fix material regressions and distinguish actual physical
+      evidence.
+  - id: t-030
+    milestone: m4
+    title: "Adversarial end-to-end act regression"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005, t-006, t-019, t-021, t-022, t-023, t-025, t-026, t-028, t-029, t-031, t-032]
+    acceptance: >-
+      Automate first-act and jungle-gym playthroughs, optional timed show, every stunt entry/exit, pause,
+      wipeout, retry, save reload and exit across supported input modes. Include missed grabs, wall misses,
+      repeated resets and malformed saved layouts; fix material failures and record exact build, tests and
+      reproducible fixtures.
+  - id: t-031
+    milestone: m3
+    title: "Original show audio and readable performance cues"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-008, t-022]
+    acceptance: >-
+      Add rights-safe original show ambience/applause and timed-act start/end cues using the existing audio
+      controls and movement sound service. Test cue triggering, volume, mute, reduced distraction and gesture
+      unlock; no paid generation or protected music.
+  - id: t-032
+    milestone: m4
+    title: "Persistent stunt records and small-game achievements"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-022, t-025]
+    acceptance: >-
+      Wire three meaningful stunt achievements and best act records through shared services; show earned
+      progress and saved-layout collection in the act menu. Verify awards, deduplication and guest behavior;
+      no campaign or artificial story endings.
