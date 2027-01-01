@@ -1069,3 +1069,114 @@ tasks:
     claimed_by: dot-plunger-rehearsal-68af
     claimed_at: '2026-12-31T21:13:31Z'
     updated: '2026-12-31T21:20:07.556Z'
+
+  - id: t-063
+    milestone: m2
+    title: "Deduplicate AR handheld bubbles and equip Fire poi as a pair"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      In the AR toy picker keep the musical Bubble Fish and the separate stationary Bubble Machine,
+      not a second handheld Bubble Gun. Leave the older toy ID and VR/flat behavior compatible.
+      Selecting Fire poi equips one in each tracked hand and stows the AR tablet; allow reopening
+      and ordinary put-away. Verify selection and no changes to existing non-AR equip behavior.
+
+  - id: t-064
+    milestone: m2
+    title: "Restore toy floor contact and tested wall rebounds in AR"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Use a valid tracked local-floor reference for virtual toy gravity and floor contact. Let
+      superballs rebound and a dropped trampoline deploy on the floor without moving the
+      player's camera. Use only explicitly confirmed finite wall faces for wall contact; no wall
+      collision through openings or with stale or unknown planes. Verify floor-only and confirmed
+      wall operation, tracking loss, and lack of fake walls. Broader scanned furniture and device
+      acceptance stay in t-007; simulated Quest evidence is not a physical headset result.
+
+  - id: t-065
+    milestone: m2
+    title: "Put Plunger Pop in the AR toy picker"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-061, t-062, t-064]
+    acceptance: >-
+      Equip the cartoon suction-cup launcher from the AR tablet. Reuse the tested target, score,
+      refill, twenty-plunger cap, and cleanup from t-061. Render hits and attached plungers only
+      on confirmed finite surfaces; offer a distinctly virtual practice panel when no surface is
+      confirmed. Reuse approved prop assets through private storage; missing art must not block
+      play. Verify equip, fire, target replacement, drop, clear, and XR exit without movement.
+
+  - id: t-066
+    milestone: m2
+    title: "Add cosmetic surface damage to eligible AR toy hits"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-064]
+    acceptance: >-
+      Make a toy hit leave a bounded cartoon crack, scorch or decorative cutout tracked to a
+      confirmed face, using the existing effects and comfort controls. Label effects as visual
+      only. Never remove a real wall, change traversability, hide the headset boundary, or put
+      decals onto unknown surfaces. Verify clear, pose loss, opacity and reduced-motion behavior.
+
+  - id: t-067
+    milestone: m2
+    title: "Add a circus juggling kit to AR"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-064]
+    acceptance: >-
+      Add recognizable virtual clubs, balls and theatrical torches to the existing toy picker.
+      Reuse throw, catch, put-away and capped loose-prop behavior. The torch flame is a comfort-
+      bounded visual effect only. Verify distinct grips, releases, regrabs, floor contact and
+      cleanup in AR. This is handheld play, not Debbie's separate juggling routine.
+
+  - id: t-068
+    milestone: m2
+    title: "Add the magic top hat and theatrical fire-effect prop"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Reach into a held or placed cartoon hat and pull an original rabbit, flowers or another
+      curated surprise, with a bounded prop count and cleanup. A separate virtual circus prop
+      shows a stylized puff on deliberate trigger input. Avoid ambient microphone capture;
+      any future breath-input option must be separately approved, opt-in and never recorded.
+      No real fire or performance instructions. Test pull, fallback input, stow and XR exit.
+
+  - id: t-069
+    milestone: m2
+    title: "Give Rainbow Brush independent 3D marker tools"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Clear only the current drawing while keeping unrelated toys and effects. Add a discoverable
+      palette, stroke eraser and local save and reopen. Keep painting responsive without changing
+      existing canvas pose or storing room scans, raw camera or microphone data. Verify editing,
+      targeted clear, reload, tracking loss and continued behavior of other effects; shared
+      drawing is separate.
+
+  - id: t-070
+    milestone: m2
+    title: "Fix AR boomerang grip, flight and catch feedback"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Show a convincing grip at one end in either hand, with faster and farther controlled
+      flight without leaving the approved play envelope. A successful tracked regrab gives one
+      impact cue and one short haptic pulse; a miss, loss of tracking or recall does not fake
+      a regrab. Keep existing recall and cleanup and verify simulated Quest handling.
+    note: >-
+      Owner-reported physical headset handling regression; Holodeck t-208 remains closed.
