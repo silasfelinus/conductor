@@ -4267,7 +4267,7 @@ tasks:
 
   - id: t-213
     milestone: m4
-    title: "Animator Studio: classify, verify and route authorized Unreal characters"
+    title: "Animator Studio: classify, verify and route authorized Unreal assets"
     status: waiting
     passes: 0
     stakes: reversible
@@ -4275,15 +4275,22 @@ tasks:
     acceptance: >-
       Browse authorized Unreal Vault items and reuse existing Add to Studio
       owner registration without publishing or registering duplicates.
-      Classify private drafts as Humanoid, Cat, or Other separately from
-      rig readiness. Inspect and map an existing skeleton or explicitly use
+      Classify private drafts as Humanoid, Cat, Prop, or Other separately
+      from rig readiness and interaction capabilities. Inspect and map an
+      existing skeleton or explicitly use
       the existing authorized rig/import route; require a successful preview
       clip before marking an import animation-ready. Show eligible choices to
       keep as Unreal import, designate as character, or link as Familiar,
       with role-specific authorization, maturity, ownership and visibility
       checks. Reuse the Hidden Worlds Familiar registry and its scene QA;
-      this task does not own spawning. Reject revoked, unlicensed, no-rig,
-      or preview-only selections where ineligible. No bulk conversion, paid
+      this task does not own spawning. Independently validate applicable prop
+      roles: static scenery; wearable/costume with attachment and fit;
+      handheld/grabbable with grip and scale; placed interactable with a
+      named action and no mandatory grab; and explicit virtual Assets → Toys
+      eligibility with a named effect, bounded cleanup and no inferred real
+      collisions. Multiple roles can be eligible, none are implied by Prop.
+      Reject revoked, unlicensed, no-rig, or preview-only selections where
+      ineligible. No bulk conversion, paid
       jobs, publishing, or live changes without explicit approval.
     note: >-
       Add to Studio already registers a licensed private preview and My Models
