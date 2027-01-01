@@ -534,3 +534,31 @@ default/override and synthetic denial tests match t-080 acceptance. Re-ran
 tests/chatMeshPreferences.test.ts: 3 passed. Live generation was not required by the
 written acceptance.
 <!-- note:end t-080 -->
+
+## t-078 — Attach images and files privately in Serendipity Messages
+
+<!-- note:begin t-078 -->
+Direct owner request Dec 29 PT. The independent image slice can land before generic files.
+
+Partial: Kind Robots worker/serendipity-t078-message-pictures-88e8 exact 49f15ac8e43adba479f3e9f7505a8104a7182ede adds local picture picker, preview/remove and optional caption, then reuses the private ChatMessagePicture with the existing Admin and ready local vision model gates. Real Messages at 390px and 1440px passed picker, preview/removal, MIME and size feedback, attachment-only/caption sends, page reopen and account switch. Actual HTTP route fixtures with synthetic data and real sharp verified authentication/thread ownership, Admin and maturity gates, malformed payload, no model, successful owner-only read; streaming body HTTP tests passed. Generic files still need a separate reviewed storage/schema plan; do not close t-078 after this PR. No host or production changes.
+
+Partial slice: Kind Robots #8043 merged at 1ceeeda832ec65e2ee1b0582356bc596986a184c; exact reviewed head 49f15ac8e43adba479f3e9f7505a8104a7182ede passed all hosted checks, actual 390px/1440px Messages fixture and synthetic owner-only HTTP/sharp checks. This adds private image attachment preview/remove, caption or picture-only send, reopening and existing local vision gates with no production edits. Generic PDF/TXT/Markdown storage remains separately gated on explicit approval of schema draft #8044 and later runtime tests; do not apply its migration or advance analysis tasks.
+
+Partial image enablement slice. Kind Robots worker/serendipity-t078-dot-vision-menu-my9xx7dx exact 2602c3d995b11cb500267cb030ce69f725576094 adds reviewed local Qwen3-VL 2B and 4B alongside existing 8B. Parser verified against both official manifests, including projector layers, with two focused picker/readiness tests. No weights downloaded, no jobs or server settings changed, and document migration remains separate and gated.
+
+Partial image enablement merged at 9ae406c197e260d4181f5f8bcf0540202136580d. Reviewed Qwen3-VL 2B and 4B are selectable alongside 8B, with existing download confirmation and a served-only Messages gate. Both official manifests and focused tests verified; all relevant hosted checks passed. No model pull or live settings changes. Generic document schema PR #8044 remains separately gated.
+
+Silas chose the private kindrobots folder for PDF, TXT and Markdown files on 2027-01-01
+(over the database), so the #8044 table now records where a file is instead of holding
+its bytes. Kind Robots #8098 merged at 075547480dae37f1b08a93d07feda770d11f029f from
+checked head 3076d0bd3beef9914b23d8e2fc3c7e1c77850b75. Same Attach button as pictures,
+one file per text, 25 MB a file, administrator sends, only the thread's owner downloads,
+and deleting the text, chat or account deletes the file. Files are at
+PRIVATE_PATH/serendipity-files/vault; the folder name keeps them out of the ops/home-
+server folder reader. No model gets a name or contents (reading stays in t-071). Real
+routes passed on a scratch database with made-up files: wrong owner, wrong chat, signed
+out, Family, bad types, size limit, resend, folder missing and all three deletes; the
+signed-in Messages window was seen at 390 and 1280 px. Not seen: the live site signed in
+or Alexandria's real folder. Leftover: the unused nullable ChatMessageAttachment.bytes
+column can be dropped later. This completes t-078; t-070 and t-071 stay open.
+<!-- note:end t-078 -->
