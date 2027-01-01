@@ -4375,6 +4375,27 @@ tasks:
       activity or live configuration. Start with one authorized or clearly
       open-license model and clip; verify compatibility failures, ignored
       duplicates, owner isolation and permission revocation.
+      Eidoverse Worlds is a named gallery source alongside the other
+      catalogs. Reuse Holodeck tools/open-assets.mjs and the pinned
+      docs/eidoverse-source-inventory.json (Eidoverse media repository),
+      including source hashes and approved per-model CC0 provenance. First
+      Eidoverse acceptance is one licensed model imported through the normal
+      Add to Studio flow, made ready under existing role and t-015 placement
+      approval, and actually placed in a non-live Holodeck test scene;
+      preview alone does not count. Verify one separately licensed compatible
+      motion without assuming the Worlds software license covers clips.
+      No wholesale import, world replacement, or change to live settings.
+      Keep multiple source filters and curate candidates after inspecting
+      mesh topology, textures, silhouette, scale and device cost rather
+      than trusting thumbnails or an AI label. Require item-level rights and
+      provenance. Meshy's public GLBs are optional manually curated items
+      until a documented authorized catalog route is verified; no gallery
+      scraping, paid credits, or undocumented automated downloads.
+      Browse/search the full supported Poly Haven model catalog via its
+      documented API with app attribution and User-Agent. Curated picks
+      are optional and sample verification is not a permanent catalog limit.
+      Validate each selected model before import or placement; do not use
+      curation as a browse-visibility gate.
     note: >-
       Starter candidates: Poly Haven for CC0 static props/set pieces (API
       attribution and app User-Agent required), Quaternius Universal
@@ -4383,3 +4404,40 @@ tasks:
       a pack license to other sources. Mixamo is manual reference only
       absent a supported authorized integration; no automated scraping.
       Validate quadruped clips independently on the actual cat rig.
+
+  - id: t-216
+    milestone: m4
+    title: "Holodeck tablet Animate: authorized actor and real clip playback"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-210]
+    acceptance: >-
+      Add a distinct Animate tab with an authorized actor picker, compatible
+      approved clip selection, preview, play and stop. Show why unsupported
+      actors or modes are unavailable, not fake buttons. Preserve and reuse
+      Debbie's existing Familiar Pose Studio and its sequence authoring
+      rather than duplicating the editor or automatically migrating its local
+      drafts. Reuse compatible Animator Studio pose/save concepts; expand to
+      capture and save short animations once safe editor plumbing and model
+      mapping support it. Verify desktop and emulated VR/AR tablet inputs,
+      owner/mode changes, real playback and cleanup; separate physical headset
+      verification. No public access changes or live deployment.
+
+  - id: t-217
+    milestone: m4
+    title: "Holodeck tablet Assets: shared catalog and authorized scene actions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-215]
+    acceptance: >-
+      Surface the same approved canonical IDs, rights, license, ownership and
+      role eligibility in tablet Assets on desktop and supported VR/AR. Do not
+      duplicate the catalog. Pick one authorized catalog item and use its
+      applicable scene action; retain t-015 placement approval and hide or
+      disable actions for ineligible or preview-only assets. Include Eidoverse
+      alongside other admitted sources, not as a special bypass. Verify typed
+      roles, revocation, mode support and actual staged scene placement with
+      desktop and emulated headset input; no live or physical testing claims.
+      No public access changes, inferred collisions or live deployment.
