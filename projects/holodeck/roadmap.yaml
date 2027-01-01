@@ -4300,7 +4300,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-203, t-211]
+    depends_on: [t-203, t-211, t-225]
     acceptance: >-
       Browse authorized Unreal Vault items and reuse existing Add to Studio
       owner registration without publishing or registering duplicates.
@@ -4342,7 +4342,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-203, t-213]
+    depends_on: [t-203, t-213, t-225]
     acceptance: >-
       Integrate with the existing Ferngrotto checkpoint/LoRA watcher
       process; the owner should not run a separate program or service.
@@ -4618,3 +4618,28 @@ tasks:
       390, 768, 1440 and XL layouts, visible focus and keyboard-only authoring,
       contrast, scene reopen, bounded resource usage and general-audience
       demonstration with two characters and a prop. Do not publish or deploy.
+
+  - id: t-225
+    milestone: m4
+    title: "Animator Studio: owner-approved private model receipt foundation"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-203]
+    acceptance: >-
+      Extend the existing owner-scoped Add to Studio registry with a
+      producer-aware receipt contract so a verified general-purpose private
+      GLB need not impersonate a licensed Fab or Unreal receipt. Reuse the
+      canonical asset identity, exact owner approval and stable duplicate
+      handling; preserve existing Unreal receipt, authorization and
+      entitlement behavior. Validate bounded self-contained GLB inspection
+      metadata for static or skinned models, joint and clip counts and
+      references. Bind approval to source and runtime digests, explicit
+      source-specific rights, revocation, and explicit maturity separate
+      from requested placement. Fail closed for missing or mature flags
+      in the normal Studio lane; no adult catalog, loader or access change.
+      Verify owner isolation, duplicate acceptance, malformed or changed
+      inputs, unsupported references and revoked rights with synthetic
+      fixtures through the existing owner approval/preview entry point.
+      No watcher rollout, real-asset transfer, archive loading, publication,
+      new catalog or UI, paid generation, or live deployment.
