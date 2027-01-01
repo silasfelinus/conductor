@@ -4315,10 +4315,13 @@ tasks:
     stakes: reversible
     depends_on: [t-203, t-213]
     acceptance: >-
-      Study the existing Ferngrotto folder-agent authorized directory and
-      checkpoint/LoRA intake patterns without changing their scope. Use
-      separate explicitly configured private Standard and Restricted
-      submission lanes as access boundaries, not maturity inference.
+      Integrate with the existing Ferngrotto checkpoint/LoRA watcher
+      process; the owner should not run a separate program or service.
+      The only intake subfolders are 3D assets/import/public and
+      3D assets/import/private. Public indicates a requested destination,
+      not approval or a bypass of rights review and explicit publication.
+      Private remains owner-only. Maturity is separate explicit admin
+      metadata; do not guess or expose it based on the folder.
       Non-destructively stage a scan from allowlisted roots; inspect size,
       format, structure and embedded/external dependencies defensively.
       Unknown or invalid entries await admin review/quarantine; never execute
@@ -4327,6 +4330,6 @@ tasks:
       canonical owner-scoped Add to Studio registry and stable deduplication.
       Preserve original paths, files and permissions; no copying to public
       storage, automatic publishing, chmod, or live watcher/config rollout
-      without explicit approval. Verify standard/restricted separation,
+      without explicit approval. Verify public/private isolation,
       traversal and symlink rejection, malformed-file quarantine, duplicate
       scans and revocation with synthetic fixtures.
