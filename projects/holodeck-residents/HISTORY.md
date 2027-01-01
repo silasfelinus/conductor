@@ -20,3 +20,15 @@ Pushed 7ff4339c52b5332f8ba7bd75ac98661090baa1a1. One local Debbie follows the pl
 
 Holodeck PR #579 merged as 06c6784ea26fea1c4d57f3ca46b00546cfc862ce after all three checks passed. Verified browser and simulated Quest tablet controls and cross-room follow in supported virtual rooms. AR placement, prop reactions and persistence remain separate; no deployment or physical Quest pass.
 <!-- note:end t-001 -->
+
+## t-006 — Adjust familiar height and enforce scaled clearance
+
+<!-- note:begin t-006 -->
+Add a height choice to the shared Familiar tablet; show the actual size and keep the current rig scale as the default. Scale the walking body, required ceiling clearance and traversable step height consistently in follow and manual movement. If the current spot cannot fit the new body, reject the growth or wait in the last valid spot; never squeeze through silently. Test the same narrow passage allowing a small Debbie and rejecting a larger one.
+
+Implement shared Familiar height controls and scaled clearance using the existing Debbie rig. Keep AR registration and obstacle traversal for their own tasks.
+
+Holodeck branch worker/holodeck-residents-t006-height-f471, commit 0424984f. Added 10-to-48-inch height controls using the existing rig, scaled walking and protection against growing under a collider. Nineteen focused clearance and tablet tests, client build, typecheck, and desktop Chromium tablet passed. No physical Quest, AR registration, or deployment.
+
+Holodeck PR #581 merged at 1a6cdfd173547abe7e30df911b4eabe844f4f577 after three hosted checks passed. Verified desktop and simulated Quest tablet resizing and tested small versus tall clearance. No AR registration or deployment.
+<!-- note:end t-006 -->

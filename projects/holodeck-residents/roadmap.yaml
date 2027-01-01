@@ -96,24 +96,21 @@ tasks:
   - id: t-006
     milestone: m1
     title: "Adjust familiar height and enforce scaled clearance"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
-    updated: '2027-01-01T01:26:33.462Z'
+    updated: '2027-01-01T01:36:21.300Z'
     depends_on: [t-001]
-    note: |-
-      Add a height choice to the shared Familiar tablet; show the actual size and keep the current rig scale as the default. Scale the walking body, required ceiling clearance and traversable step height consistently in follow and manual movement. If the current spot cannot fit the new body, reject the growth or wait in the last valid spot; never squeeze through silently. Test the same narrow passage allowing a small Debbie and rejecting a larger one.
+    note: >-
+      Add a height choice to the shared Familiar tablet; show the actual size and keep the current rig scale as the default.
 
-      Implement shared Familiar height controls and scaled clearance using the existing Debbie rig. Keep AR registration and obstacle traversal for their own tasks.
-
-      Holodeck branch worker/holodeck-residents-t006-height-f471, commit 0424984f. Added 10-to-48-inch height controls using the existing rig, scaled walking and protection against growing under a collider. Nineteen focused clearance and tablet tests, client build, typecheck, and desktop Chromium tablet passed. No physical Quest, AR registration, or deployment.
-    owner: worker
+      Full history: projects/holodeck-residents/HISTORY.md#t-006
     claimed_by: dot-familiar-size-f471
     claimed_at: '2027-01-01T01:23:43.980Z'
   - id: t-007
     milestone: m1
     title: "Give Debbie static obstacle routes from registered room meshes"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     updated: '2027-01-01T01:12:53.341Z'
