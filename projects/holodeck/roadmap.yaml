@@ -4289,6 +4289,16 @@ tasks:
       named action and no mandatory grab; and explicit virtual Assets → Toys
       eligibility with a named effect, bounded cleanup and no inferred real
       collisions. Multiple roles can be eligible, none are implied by Prop.
+      The intake and load picker must include previously registered authorized
+      Unreal assets and supported existing catalog toys, Characters, and
+      Familiars by stable ID; no delete/reimport, migration duplicate, or
+      audience widening. Preserve existing grips/actions and read-only
+      built-in metadata; show Unclassified or Preview only where role or rig
+      metadata is missing. Verify an existing prop, an existing Familiar,
+      and one registered Unreal model across the appropriate views.
+      For explicitly editable handheld assets, author model-relative grip
+      position and rotation separately from origin, placement and collider.
+      Verify right/left hand preview, save/reopen, and a virtual test grab.
       Reject revoked, unlicensed, no-rig, or preview-only selections where
       ineligible. No bulk conversion, paid
       jobs, publishing, or live changes without explicit approval.
@@ -4296,3 +4306,27 @@ tasks:
       Add to Studio already registers a licensed private preview and My Models
       already lists registered imports. Classification, rig mapping and
       animation readiness, and role-specific placement choices are new work.
+
+  - id: t-214
+    milestone: m4
+    title: "Animator Studio: private Ferngrotto 3D drop-folder intake"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-203, t-213]
+    acceptance: >-
+      Study the existing Ferngrotto folder-agent authorized directory and
+      checkpoint/LoRA intake patterns without changing their scope. Use
+      separate explicitly configured private Standard and Restricted
+      submission lanes as access boundaries, not maturity inference.
+      Non-destructively stage a scan from allowlisted roots; inspect size,
+      format, structure and embedded/external dependencies defensively.
+      Unknown or invalid entries await admin review/quarantine; never execute
+      supplied code or silently grant access. Show source rights, static or
+      skinned state, joints and clips. On explicit admin acceptance, use the
+      canonical owner-scoped Add to Studio registry and stable deduplication.
+      Preserve original paths, files and permissions; no copying to public
+      storage, automatic publishing, chmod, or live watcher/config rollout
+      without explicit approval. Verify standard/restricted separation,
+      traversal and symlink rejection, malformed-file quarantine, duplicate
+      scans and revocation with synthetic fixtures.
