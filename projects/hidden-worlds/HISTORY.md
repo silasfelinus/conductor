@@ -90,3 +90,11 @@ Isolated Holodeck worker/hidden-worlds-t066-wall-marks implements bounded, stric
 
 Holodeck #610 merged at cec2ed6beffe0030b1828190c61359485a9bd7d8. Exact 18786e8c9089c82f9f2bc4a7fc5fe09d54f2fa78 passed bootstrap-tests, client-build and GitGuardian. Local production build and 155 focused Hidden Worlds/AR effects cases passed. Babylon NullEngine verified the cap, non-pickability, opacity, reduced-motion fade bypass, expiry and cleanup. Built Chromium/IWER exercised actual AR tablet laser equip, controller trigger, no unconfirmed mark, finite confirmed wall hit mark, Clear all FX, renewed confirmation and removal on plane loss. The bounded visual mark does not change collision, tracking, capture, persistence, or physical geometry. No deployment or physical Quest confirmation.
 <!-- note:end t-066 -->
+
+## t-067 — Add a circus juggling kit to AR
+
+<!-- note:begin t-067 -->
+Holodeck source head ee6a236e6a61ef062afcb6e5c7cffa1d81bdf5ff adds procedural virtual circus props, existing capped hand physics, and a scripted Quest 3 tablet smoke. Integrated production typecheck/build and 22 focused tests passed. Exact simulated XR and hosted checks are being verified; no deployment or physical-headset testing.
+
+Holodeck PR #611 https://github.com/silasfelinus/holodeck/pull/611 merged source-only as 201d47f6dc72aef738a27e0e7dd53d1bc4187938 with latest-head client-build, bootstrap-tests and GitGuardian passing. Tracked-floor Quest 3 browser simulation verified all three prop releases, floor regrabs, stow, both hands after tablet stow, Put away and XR exit; 37 focused tests passed. Static virtual torch only. No deployment or physical headset test.
+<!-- note:end t-067 -->
