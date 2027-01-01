@@ -82,3 +82,11 @@ Independent Rainbow Brush palette, eraser and clear passed desktop and simulated
 
 Holodeck #603 merged as 3543729896e63fbbf8fc355965e88a2e55cdc706 after green bootstrap, build and GitGuardian on exact PR head 836c84a18afe374d17984423691b0170515ffd74. Desktop kept the unrelated dance floor when clearing drawing; built simulated Quest AR verified palette, controller drawing, erasing, clear, save, immersive exit and browser reload/reopen. One device-local portable ink slot, no stored room pose or scan, no shared accounts or spatial anchors. No physical Quest test or deployment for this task receipt.
 <!-- note:end t-069 -->
+
+## t-066 — Add cosmetic surface damage to eligible AR toy hits
+
+<!-- note:begin t-066 -->
+Isolated Holodeck worker/hidden-worlds-t066-wall-marks implements bounded, strictly cosmetic marks on direct virtual laser impacts against a confirmed finite AR wall. No collision changes, scanned-room changes, persistence, or deployment. Focused geometry and comfort-policy tests passed; synthetic browser and hosted checks pending.
+
+Holodeck #610 merged at cec2ed6beffe0030b1828190c61359485a9bd7d8. Exact 18786e8c9089c82f9f2bc4a7fc5fe09d54f2fa78 passed bootstrap-tests, client-build and GitGuardian. Local production build and 155 focused Hidden Worlds/AR effects cases passed. Babylon NullEngine verified the cap, non-pickability, opacity, reduced-motion fade bypass, expiry and cleanup. Built Chromium/IWER exercised actual AR tablet laser equip, controller trigger, no unconfirmed mark, finite confirmed wall hit mark, Clear all FX, renewed confirmation and removal on plane loss. The bounded visual mark does not change collision, tracking, capture, persistence, or physical geometry. No deployment or physical Quest confirmation.
+<!-- note:end t-066 -->
