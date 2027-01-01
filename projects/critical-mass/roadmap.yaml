@@ -70,19 +70,17 @@ tasks:
   - id: t-004
     milestone: m4
     title: "Audit pilot capital edits and provide guarded Expand Garden review"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: cm-expand-20270101T015927681Z-8e7619e2
     claimed_at: '2027-01-01T01:59:43.666Z'
-    updated: '2027-01-01T01:59:43.666Z'
+    updated: '2027-01-01T02:02:41.534Z'
     stakes: reversible
     depends_on: [t-003]
-    note: >-
-      Audit principal and effective ceiling, sizing, consolidation, pending commitments,
-      actual product quote balance and dedicated-portfolio binding. Reject unsafe
-      pilot edits before persistence and provide a discoverable read-only expansion
-      review with explicit blockers and validation; preserve the existing strategy.
-      No live allocation, transfer, order or live trading activation.
+    note: |-
+      Audit principal and effective ceiling, sizing, consolidation, pending commitments, actual product quote balance and dedicated-portfolio binding. Reject unsafe pilot edits before persistence and provide a discoverable read-only expansion review with explicit blockers and validation; preserve the existing strategy. No live allocation, transfer, order or live trading activation.
+
+      Implemented guard and local-only expansion preview on target branch worker/critical-mass-t-004-8e7619e2; 13 Node tests and 1 admin test passed in isolated fixtures. No live access or orders.
   - id: t-005
     milestone: m4
     title: "Implement explicitly confirmed pilot expansion authorization and recovery"
