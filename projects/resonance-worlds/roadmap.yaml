@@ -873,8 +873,8 @@ tasks:
   - id: t-037
     milestone: m9
     title: "Nuclear Sunset expansion: reusable character and scenery assets and polish verification"
-    status: claimed
-    updated: '2027-01-01T21:50:00Z'
+    status: review
+    updated: '2027-01-01T21:53:00Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -908,6 +908,8 @@ tasks:
       Holodeck #511 remains draft at 4aefc90c7ddb575ec4fcc072dba500bb006ccf66. The local browser pilot verified bearer-authorized media reads, exact size and digest, malformed asset and 403 fallback, revoked and stale responses, Kaiju control, and Reduced Effects. No production library/item enrollment, runtime caller, release, or closing evidence. Remaining: approved private catalog IDs and authenticated caller, visual and Quest checks, separate compatible loaders for additional models.
 
       Holodeck #511 tested private Tsunamona loader and fixtures merged as 3d372f4. Both rig fixtures passed after integration; catalog enrollment, runtime caller and physical Quest verification remain. No live change.
+
+      Holodeck worker branch head 760a85556720a6268b9ddbad39e929faeab84070 reuses the merged Crabigail catalog lifecycle for the exact reviewed Tsunamona pilot; both keep independent fallbacks and revoke on room/access change. Seven local tests pass. Blender 4.3.2 rebuilt the four-arm pilot (4032 triangles, four materials, 11 joints) but output differs from the reviewed Blender 4.5 GLB hash and must not be enrolled. Keep strict pilot hash, private asset and no host/deployment change. Production enrollment and physical Quest remain open.
     owner: worker
     claimed_by: sunset-tsuna-71f4-20270101T215000Z
     claimed_at: '2027-01-01T21:50:00Z'
