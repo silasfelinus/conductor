@@ -1213,7 +1213,7 @@ tasks:
   - id: t-072
     milestone: m2
     title: "Add scoreless popup targets to the AR tablet"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -1226,11 +1226,10 @@ tasks:
       clearing effects, losing tracking and exiting AR remove the target. Never add
       a timer, score, leaderboard or any person, animal or physical target. Verify the
       placement and lifecycle with synthetic geometry and simulated Quest.
-    note: |-
+    note: >-
       Owner request adds a standalone optional Holodeck toy layer, not Plunger Pop scoring.
 
-      Holodeck #607 adds opt-in scoreless popup targets and three selectable styles in immersive AR. Thirteen focused tests pass for bounded seated placement, finite confirmed-wall rejection, fresh target IDs, camera-tracking lifecycle, swept boomerang and shared virtual-ball events. Local exact client typecheck/build passed. Await simulated Quest browser and full exact-head checks before merge. No physical headset test or deployment.
-    owner: worker
+      Full history: projects/hidden-worlds/HISTORY.md#t-072
     claimed_by: 2027-01-01T212500Z-ar-targets-72ac
     claimed_at: '2027-01-01T21:24:11Z'
-    updated: '2027-01-01T21:25:04Z'
+    updated: '2027-01-01T21:32:19Z'

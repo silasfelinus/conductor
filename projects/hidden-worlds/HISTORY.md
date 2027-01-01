@@ -64,3 +64,13 @@ Scroll shelf keeps the musical Bubble Fish and stationary machine in AR. Fire po
 
 Holodeck #604 merged d870358440dd28fcce96b8094f48400d194f54b8 after all hosted checks green. Exact integrated build passed strict typecheck, 13 focused tests and Chromium/IWER real AR Assets Party path: Bubble Fish selectable, duplicate absent, both Fire Poi activate and stow the tablet. Extra browser pass reopened via thumbstick with both poi equipped and put both away normally. Legacy non-AR picker preserved. No physical Quest or live deployment.
 <!-- note:end t-063 -->
+
+## t-072 — Add scoreless popup targets to the AR tablet
+
+<!-- note:begin t-072 -->
+Owner request adds a standalone optional Holodeck toy layer, not Plunger Pop scoring.
+
+Holodeck #607 adds opt-in scoreless popup targets and three selectable styles in immersive AR. Thirteen focused tests pass for bounded seated placement, finite confirmed-wall rejection, fresh target IDs, camera-tracking lifecycle, swept boomerang and shared virtual-ball events. Local exact client typecheck/build passed. Await simulated Quest browser and full exact-head checks before merge. No physical headset test or deployment.
+
+Holodeck #607 merged at f8d089520a4da7a6b8874d534a6c8d9b8008b5e1 after all exact checks and local verification on latest main base #605. Thirteen focused tests and client typecheck/build passed; exact integrated Chromium / simulated Quest 3 AR exercised the target switch and all three changing styles/positions plus off, clear and exit. Finite confirmed-wall placement veto, shared ball hit events and boomerang sweeps were verified by deterministic tests. No live deployment or physical Quest testing.
+<!-- note:end t-072 -->
