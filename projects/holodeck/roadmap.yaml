@@ -4346,3 +4346,40 @@ tasks:
       without explicit approval. Verify public/private isolation,
       traversal and symlink rejection, malformed-file quarantine, duplicate
       scans and revocation with synthetic fixtures.
+
+  - id: t-215
+    milestone: m4
+    title: "Animator Studio: in-app 3D model and animation clip catalog"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-211, t-214]
+    acceptance: >-
+      Reuse the authorized Fab/Unreal and Kind Robots catalog and stable IDs.
+      Present 3D models as thumbnail cards and standalone animation clips
+      as motion previews with declared humanoid, quadruped, or other rig
+      family, verified per-model compatibility and retarget metadata,
+      license/provenance/status, and any provider account requirements.
+      Keep model and animation receipts and metadata distinct. Default to
+      Free to add: already owned or entitled at no new cost, or verified
+      zero-price with a clear license. Show paid options is off by default;
+      enabling it only permits inspection, never purchase. The one-click
+      action cannot incur charges. Block changed or unknown prices and require
+      separate explicit transaction permission for any future purchase. Offer one
+      explicit Add to Studio action for owned/authorized or unambiguously
+      licensed eligible items only, queue the existing Ferngrotto importer
+      into the approved public/private intake path, and show receipt and
+      pending, accepted, denied, failed or already-added status. Do not
+      bypass provider accounts, authorization, license, purchases or
+      rights/publication review; no auto-publish, bulk download, paid
+      activity or live configuration. Start with one authorized or clearly
+      open-license model and clip; verify compatibility failures, ignored
+      duplicates, owner isolation and permission revocation.
+    note: >-
+      Starter candidates: Poly Haven for CC0 static props/set pieces (API
+      attribution and app User-Agent required), Quaternius Universal
+      Animation Library 2 for specifically verified CC0 humanoid clips,
+      and a separate currently entitled Fab/Unreal lane. Do not generalize
+      a pack license to other sources. Mixamo is manual reference only
+      absent a supported authorized integration; no automated scraping.
+      Validate quadruped clips independently on the actual cat rig.
