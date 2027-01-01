@@ -492,8 +492,9 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
-      Deliver umbrella glider and squirrel suit suitable for Debbie's rig; verify sockets, opening/closing
-      poses, scale and successful asset receipts.
+      Deliver umbrella, squirrel suit and parachute suitable for Debbie's rig, plus a Victorian gothic
+      one-piece swimsuit, optional removable duck float, and vintage brown motorcycle leathers. Verify
+      silhouette, fit, sockets, opening/closing poses, scale and asset provenance.
   - id: t-040
     milestone: m6
     title: "Generate fire, ice and stunt impact FX assets"
@@ -814,9 +815,10 @@ tasks:
     stakes: reversible
     depends_on: [t-008]
     acceptance: >-
-      Deliver original rights-safe soundtrack loops for warm-up, free play and show, with nonintrusive
-      transitions, persistent volume and gesture unlock; test audio state. No paid generation without
-      approval.
+      Use classical music only for warm-up, free play and show: original classical cues or new renders
+      from clearly identified public-domain scores or editions at least 95 years old, never protected
+      recordings or editions. Verify provenance, transitions, mute/volume, and gesture unlock. Keep
+      original gameplay sound effects separate; no paid generation without approval.
   - id: t-070
     milestone: m8
     title: "Navigation and loading animations"
@@ -1208,7 +1210,7 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
-      Deliver a distinctive original cartoon motorcycle, articulated wheels/steering and Debbie
+      Deliver an original vintage-style cartoon motorcycle, articulated wheels/steering and Debbie
       mount/hand/foot attachments; verify actual runtime-ready mesh and rig records.
   - id: t-108
     milestone: m6
@@ -1328,8 +1330,9 @@ tasks:
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
-      Deliver retargeted umbrella deployment, squirrel-suit glide, swim/dive/surface and landing clips; reuse
-      compatible existing clips; verify actual animation playback and transition coverage.
+      Deliver distinct umbrella deployment/hold, prone squirrel-suit, parachute deploy/harness descent,
+      and existing-compatible swim/dive/surface and landing clips. Verify actual playback on the same
+      Debbie rig, cancellation and recovery; no upright falling stand-in.
   - id: t-120
     milestone: m6
     title: "Debbie circus performance and juggling clips"
@@ -1392,7 +1395,8 @@ tasks:
       settle on the board, choose smaller or larger rebounds, and perform a flip that returns
       to the board or a committed spring-off. Blend the existing rig into clearly distinct
       straight, tuck and pike dive shapes and forward/backward rotations in flight. Verify
-      readable board flex and ladder/board handoffs. At water contact use entry pose, alignment and
+      readable board flex and ladder/board handoffs. Give the board one local travel axis and explicit
+      top and underside contact anchors for later hanging/straddling. At water contact use entry pose, alignment and
       impact direction to choose a clean dive or a belly flop, each with distinct character motion,
       splash and swim recovery. Test the same board approach with both reproducible endings.
   - id: t-125
@@ -1445,3 +1449,123 @@ tasks:
       stage platform. Use the shared entrance anchor and verified platform clearance rather than
       a wall-clipping cutscene. Test open, step out, interrupted/reset state, and fallback when the
       landing is obstructed; preserve ordinary room visibility and no forced camera movement.
+
+  - id: t-129
+    milestone: m7
+    title: "Follow Debbie on a live in-world wall screen"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Add a separately rendered stage camera and a large in-world wall display in the browser
+      playground. Track the real Debbie avatar through normal movement, vaults and resets, with
+      readable framing and subtle bounded catch-up on the feed only. Never move the player or
+      headset view, record the scene, or sample passthrough. Test the visible feed, a clear off
+      control, self-render exclusion, and bounded render cost. Report hardware limits honestly.
+  - id: t-130
+    milestone: m3
+    title: "Give Debbie a distinct parachute descent"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Add parachute deploy, canopy opening, harness hang, gentle controlled descent and landing
+      recovery on the existing Debbie rig. Make descent and input response distinct from umbrella
+      and directional squirrel-suit flight. Test clashes with other gliders, safe cancel and reset,
+      and preservation of unselected fall flailing and selected acrobatics.
+  - id: t-131
+    milestone: m6
+    title: "Stage Debbie's vaudeville quick-change routine"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-039]
+    acceptance: >-
+      On Debbie's existing rig, swap from her original costume to a Victorian gothic one-piece,
+      optional removable duck float, squirrel suit or vintage brown motorcycle leathers during a
+      theatrical cover or flourish. Match her approved silhouette. Test repeated swaps and reset,
+      appropriate outfit choice when equipping a stunt, and no clipping through ride or swim poses.
+  - id: t-132
+    milestone: m6
+    title: "Build Debbie's timid black cat as its own character"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Deliver a standalone original black cat model with its own rig and clear silhouette in stage
+      lighting. Verify idle, walk, startled flinch and retreat/hold-back reactions from a safe stop
+      during Debbie's stunts. Reuse licensed compatible rigging where possible; no implication of a
+      household pet likeness and no paid generation without approval.
+  - id: t-133
+    milestone: m3
+    title: "Let Debbie and her cat stargaze together"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-132]
+    acceptance: >-
+      Have Debbie lie back on the stage floor with a hand behind her head, looking up, and let the
+      cat approach, curl up and sleep on her stomach. Blend a calm step-down before ordinary movement
+      and a distinct surprised leap to a clear floor point if Debbie jumps. Verify close-contact
+      alignment, aborts and reset without trapping input or intersecting either rig.
+  - id: t-134
+    milestone: m3
+    title: "Add hanging and straddling under-board climbs"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-124]
+    acceptance: >-
+      From the fictional board let Debbie drop to a secure hand hang or brace underneath with
+      hands and feet and shimmy along valid anchors. Verify a controlled recovery to the board
+      and a separate fall when released; check corner limits, anchored contacts, state interruption,
+      clearance and integration with existing accidental flail / intentional aerial moves.
+  - id: t-135
+    milestone: m7
+    title: "Cut to scripted Debbie and cat reaction closeups"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-129, t-133]
+    acceptance: >-
+      Reuse the wall feed and show carefully timed closeups for stargazing, quiet exit, and cat
+      surprise, then return to a wide Debbie follow shot. Keep the player's view independent.
+      Verify no jump cuts in ordinary play and preserve an off/reduced-motion option.
+  - id: t-136
+    milestone: m8
+    title: "Make high diving a scored, repeatable mini-game"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-048, t-054, t-124]
+    acceptance: >-
+      Reuse board and water-entry traversal. Provide selectable heights and optional virtual hoop
+      challenges, transparent scoring for entry quality and challenges completed, immediate retry,
+      and separate understandable leaderboard categories per height and challenge set. Start with
+      a persistent local board; validate run categories, scores, ties, resets and account isolation
+      before any shared board. Never upload private room geometry or feed footage.
+  - id: t-137
+    milestone: m7
+    title: "Give the live stage feed a visible animal camera operator"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-135]
+    acceptance: >-
+      Later enhancement: animate a distinct animal performer carrying the virtual camera, visible
+      in the room and reacting as it runs to regain framing. Keep staged shakiness mild and optional
+      on the wall feed, never on primary viewing. Test catch-up routes and safe framing fallback.
+  - id: t-138
+    milestone: m7
+    title: "Stage an animal band performing the classical score"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-069]
+    acceptance: >-
+      Later expansion: cast original animal musicians and sync readable instrumental performance to
+      the cleared classical cues. Preserve silent mode and stable replay cues; do not substitute
+      copyrighted recordings or editions. Keep this optional to the first playable score.
