@@ -322,25 +322,24 @@ tasks:
   - id: t-024
     milestone: m2
     title: "Launch and return from the first free-play act"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     acceptance: >-
       Launch the first act from Holodeck and return without stale input/camera; built client can play, retry
       and leave before optional show work.
-    owner: worker
     claimed_by: dot-break-a-leg-slime-launch-9ab4
     claimed_at: '2027-01-01T00:50:27.800Z'
-    updated: '2027-01-01T01:03:28.728Z'
-    note: |-
-      Silas explicitly requested the playable Movement Studio from Slime City and Holodeck tablet. Verify exact built forward and return paths.
+    updated: '2027-01-01T01:07:20.306Z'
+    note: >-
+      Silas explicitly requested the playable Movement Studio from Slime City and Holodeck tablet.
 
-      Holodeck branch worker/break-a-leg-t024-slime-launch-9ab4, head ea6c2c22. Production build and typecheck passed, focused route/catalog tests passed; built Chromium confirmed real Places tablet card opens skinned Debbie, allows preset retry and returns to the city. Slime City room/storefront and emulated Quest checks are in progress; no physical Quest or deployment claims.
+      Full history: projects/break-a-leg/HISTORY.md#t-024
   - id: t-025
     milestone: m8
     title: "Controls help and accessible persistent settings"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-024, t-008]
@@ -372,7 +371,7 @@ tasks:
   - id: t-028
     milestone: m4
     title: "Seated confirmed-wall AR integration"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-007, t-024]
@@ -819,7 +818,7 @@ tasks:
   - id: t-071
     milestone: m5
     title: "Gym-mode room bounds and placement contract"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-024]

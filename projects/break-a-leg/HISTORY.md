@@ -50,3 +50,13 @@ Holodeck 43972ccca71fa1a105962bdca4b5e32f755ca3ef implements a tested determinis
 
 Holodeck #573 merged at 03b3a7e1fbd3e0928a8edb2a6969dfe1c8e87c36 after bootstrap-tests, client-build and GitGuardian completed successfully on exact head 43972ccca71fa1a105962bdca4b5e32f755ca3ef. Review verified deterministic score reducer, variety, cooldown, repetition, landed credit and interruption regressions. Worker reports 87 Hidden Worlds tests and scoped strict typecheck. Engine acceptance complete; runtime and HUD wiring separate. No deployment.
 <!-- note:end t-047 -->
+
+## t-024 — Launch and return from the first free-play act
+
+<!-- note:begin t-024 -->
+Silas explicitly requested the playable Movement Studio from Slime City and Holodeck tablet. Verify exact built forward and return paths.
+
+Holodeck branch worker/break-a-leg-t024-slime-launch-9ab4, head ea6c2c22. Production build and typecheck passed, focused route/catalog tests passed; built Chromium confirmed real Places tablet card opens skinned Debbie, allows preset retry and returns to the city. Slime City room/storefront and emulated Quest checks are in progress; no physical Quest or deployment claims.
+
+Holodeck #580 exact-head squash merged to main as b37bebd9947f63bbacea75485fe0042baafd0e74 after GitGuardian, bootstrap-tests and client-build passed. Built Chromium verified round trips from the first-row Places tablet card, Slime City card-den button and Slag Causeway walk-in storefront: Debbie loaded, Wall-to-Pad was selected and retried, and Back to Holodeck restored the originating area. XR launch hands off to browser play (not native studio gameplay); emulation stalled before the app opened and physical Quest was not tested. No deployment.
+<!-- note:end t-024 -->
