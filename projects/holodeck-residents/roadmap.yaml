@@ -10,6 +10,10 @@ notes_from_silas: >-
   2026-12-31 PT follow-up: Debbie belongs to the player, not a room. If enabled,
   she follows through Holodeck and can interact with objects. Use a Familiar tab
   in VR and non-VR. Break a Leg! remains the separate playable game.
+  2026-12-31 PT: Let the player adjust familiar height. Geometry clearance and
+  traversal reach must scale with her; give her climb, shimmy and grappling-line
+  routes when supported. Use the saved Quest scene for static obstacles, not as
+  a live obstacle feed or substitute for the headset play boundary.
 milestones:
   - id: m1
     title: "A player-owned Debbie familiar"
@@ -87,8 +91,53 @@ tasks:
     updated: '2026-12-31T23:39:16Z'
     depends_on: [t-001, t-002, t-003, t-004]
     note: >-
-      Store the enabled flag and selected familiar in the authenticated player's preferences,
+      Store the enabled flag, selected familiar and chosen height in the authenticated player's preferences,
       not the room scene. Release controller ownership on exit and never persist raw poses,
       room geometry, or another user's selections. Verify room transitions, sign-out and
       account switching, reload, private access, and VR/non-VR tablets; report simulated
       and physical Quest results separately.
+  - id: t-006
+    milestone: m1
+    title: "Adjust familiar height and enforce scaled clearance"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    updated: '2027-01-01T01:12:53.341Z'
+    depends_on: [t-001]
+    note: >-
+      Add a height choice to the shared Familiar tablet; show the actual size and keep
+      the current rig scale as the default. Scale the walking body, required ceiling
+      clearance and traversable step height consistently in follow and manual movement.
+      If the current spot cannot fit the new body, reject the growth or wait in the
+      last valid spot; never squeeze through silently. Test the same narrow passage
+      allowing a small Debbie and rejecting a larger one.
+  - id: t-007
+    milestone: m1
+    title: "Give Debbie static obstacle routes from registered room meshes"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    updated: '2027-01-01T01:12:53.341Z'
+    depends_on: [t-006]
+    note: >-
+      Consume the Spatial Twin registered room geometry when its private import and alignment
+      are ready. Route around static scan-confirmed walls, furniture and low overhangs using
+      the familiar's current dimensions. Avoid unregistered, incomplete and stale data;
+      permit simple owner-tagged corrections when the registration workflow supports them.
+      Stop or wait rather than inventing a route. No live camera ingestion, fabricated play
+      boundary geometry, or promises of detecting people, pets or moved furniture.
+  - id: t-008
+    milestone: m1
+    title: "Give Debbie climb, shimmy and grappling-line traversal"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    updated: '2027-01-01T01:12:53.341Z'
+    depends_on: [t-006, t-003]
+    note: >-
+      Start with reusable virtual traversal points: climb onto a reachable tagged edge,
+      shimmy along a stable surface, or use a cartoon grappling/rappel line at an eligible
+      virtual anchor. Reuse animations and check reach, headroom, stable landing and
+      return-route or abort behavior at each size. Never infer anchors from arbitrary scan
+      triangles; connect confirmed real-world surfaces only when Spatial Twin can register
+      and validate them. Respect manual takeover and leave the player camera still.
