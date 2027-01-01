@@ -1320,3 +1320,29 @@ tasks:
     acceptance: >-
       Deliver retargeted juggling loop, catches, misses, theatrical bows and applause reactions; verify clip
       IDs, loops and transitions.
+
+  - id: t-121
+    milestone: m3
+    title: "Stand, hold a handstand, and walk on hands"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Chain standing to a two-hand kick-up, stable hold, steerable inverted locomotion, and return to
+      standing. Author a one-hand balance variation. Preserve hand contacts at supported surfaces;
+      ship only after existing Debbie rig clears placement, camera and collision checks. Test
+      entry, stop, forward/back/side movement and safe exit without moving the player camera.
+  - id: t-122
+    milestone: m3
+    title: "Link the handstand to directional acrobatics"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-121]
+    acceptance: >-
+      Use compatible contact phases to link standing and handstand through front and back
+      handsprings or a sideways cartwheel. Provide explicit exits in those directions where
+      landing space allows. Test readable weight shifts, no limb snaps, and instant override
+      or safe dismount when the target direction is blocked. Optional comic slips or recoveries
+      must not consume player input or change learned stunt timing.
