@@ -4504,11 +4504,11 @@ tasks:
   - id: t-219
     milestone: m4
     title: "Animation Foundry: versioned multi-object scene document"
-    status: claimed
+    status: review
     owner: worker
     claimed_by: 20270101T232700Z-holodeck-t219-af39
     claimed_at: '2027-01-01T23:28:16Z'
-    updated: '2027-01-01T23:28:16Z'
+    updated: '2027-01-01T23:30:28Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4522,6 +4522,7 @@ tasks:
       malformed records and unsupported versions. Test independent instances,
       invalid input and round trips. This is independent of t-211 rig mapping;
       t-212 consumes this scene contract rather than introducing another.
+    note: 'Partial scene-document implementation: Kind Robots branch worker/holodeck-t219-af39 at f90102e705ac07c867ab7dc408a43cb713640809 adds strict versioned bounded data, allowlisted bundled assets, independent transforms, selection, duplicate/remove/reset and session-only admin Pinia state. Node 24 three behavioral regressions pass. Stage wiring and account-switch browser QA remain; no runtime publication or asset changes.'
 
   - id: t-220
     milestone: m4
