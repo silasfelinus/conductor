@@ -4346,6 +4346,14 @@ tasks:
       without explicit approval. Verify public/private isolation,
       traversal and symlink rejection, malformed-file quarantine, duplicate
       scans and revocation with synthetic fixtures.
+      Audit confirms relay_media_agent.py:start_lora_watcher calls
+      lora_import_agent.watch_loop and _poll_inbox. Reuse that existing
+      lifecycle and keep legacy LoRA dispatch unchanged. Use explicit
+      producer-aware receipts in the canonical registry: existing Unreal
+      receipts require Fab ledger/objectPath, so do not fabricate Unreal
+      entries for arbitrary GLBs. Verify a bounded animated-GLB inspection
+      lane separately from the generated-mesh validator that rejects
+      animations; do not relax old validation or ownership rules.
 
   - id: t-215
     milestone: m4
@@ -4441,3 +4449,37 @@ tasks:
       roles, revocation, mode support and actual staged scene placement with
       desktop and emulated headset input; no live or physical testing claims.
       No public access changes, inferred collisions or live deployment.
+
+  - id: t-218
+    milestone: m4
+    title: "Animator Studio: explicitly opted-in private adult catalog"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-215]
+    acceptance: >-
+      Offer a separately authorized, default-off restricted catalog only
+      in Kind Robots Animator Studio, plus a separate personal Holodeck
+      tablet view authorized only for the opted-in owner/admin’s local client,
+      subject to existing second-participant and guest exclusions. The tablet is
+      browse and Send to Animation Studio only; the import destination is
+      always private Studio. Require exact owner entitlement where applicable
+      and explicit adult opt-in;
+      validate item provenance, license, provider access and intended usage.
+      Isolate results, previews, caches and drafts from normal/family/public
+      search, views and categories, mirrored/shared displays and runtime.
+      Clear on sign out, owner/role changes, opt-out, source revocation or
+      loss of eligibility under existing multi-participant guards. An
+      unrelated second login never receives this user’s data or tablet state.
+      Never play, spawn or export these items in Holodeck.
+      No shared/public listing, thumbnails, cache, publishing or scene
+      admission; no shared or public export. Optional Show
+      paid options is off by default and reveals prices only; no purchases
+      or unauthorized transactions. Renderosity and Daz are possible manual
+      references only until a supported authorized integration and usage
+      rights are verified. No scraping or adult asset retrieval as part of
+      setup. Verify with two distinct accounts/devices, a room spectator
+      and mirrors that only the approved private client receives results,
+      thumbnails or state. Never broadcast these through shared scene or
+      screen data. Fail closed to Studio-only if viewer isolation cannot
+      be proven; keep all existing adult multi-participant protections.
