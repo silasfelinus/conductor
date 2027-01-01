@@ -4498,3 +4498,107 @@ tasks:
       thumbnails or state. Never broadcast these through shared scene or
       screen data. Fail closed to Studio-only if viewer isolation cannot
       be proven; keep all existing adult multi-participant protections.
+
+  - id: t-219
+    milestone: m4
+    title: "Animation Foundry: versioned multi-object scene document"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Add a bounded, versioned scene document and editor state to the existing
+      Kind Robots Animator Studio. Give each instance a stable distinct ID,
+      an authorized catalog reference and independent finite root transforms;
+      support add, duplicate, select, remove and reset without modifying source
+      assets. Start with general-audience bundled fixtures; no raw URLs,
+      private asset bytes, inferred permissions or new generation. Reject
+      malformed records and unsupported versions. Test independent instances,
+      invalid input and round trips. This is independent of t-211 rig mapping;
+      t-212 consumes this scene contract rather than introducing another.
+
+  - id: t-220
+    milestone: m4
+    title: "Animation Foundry: multi-object stage and selection"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-219]
+    acceptance: >-
+      Extend the existing Animator Studio stage, not a second route or renderer.
+      Load two independently selectable, clothed general-audience models and
+      one ordinary prop; preserve scale, skeleton independence, camera framing,
+      explicit object selection and root placement. Preserve existing single
+      model preview, wardrobe, clip playback and export. Show actual load
+      failures and dispose removed, stale and unmounted resources. Verify
+      desktop, tablet, phone and keyboard controls, then hand independent actor
+      binding to the existing t-212 partner/group posing task.
+
+  - id: t-221
+    milestone: m4
+    title: "Animation Foundry: private saved scenes and dependency-safe visibility"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-219]
+    acceptance: >-
+      Persist named versioned scene drafts against the existing account identity,
+      private by default. Use stable asset references and reauthorize each load,
+      export and explicit visibility transition on the server. Provide private,
+      permitted shared/unlisted and public controls only where current policy
+      supports them; never widen source asset permissions implicitly. Block
+      unresolved rights, private or restricted dependencies and revoked access
+      before returning bytes or publishing. Test owner/non-owner, account
+      switching, stale/revoked assets, nested dependencies and rollback. No
+      actual publication, migration rollout or live permission changes.
+
+  - id: t-222
+    milestone: m4
+    title: "Animation Foundry: non-destructive mesh workshop"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Surface existing mesh inspection and repair pipeline in Animator Studio;
+      reuse t-015 and t-090 Blender inspection, weld, decimation and review
+      steps rather than inventing another optimizer. Show triangle count,
+      degenerate/duplicate geometry, normals, bounds, materials and skinning
+      status. Offer reversible repair candidates with before/after preview and
+      immutable source references. Never silently overwrite existing assets;
+      fail closed when rigging, morphs, textures or weights cannot be preserved.
+      First verify synthetic static and skinned fixtures with rejected malformed
+      input, no paid generation or host changes.
+
+  - id: t-223
+    milestone: m4
+    title: "Animation Foundry: production timeline and reusable clip export"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-212, t-220, t-221]
+    acceptance: >-
+      Build on t-210 single-rig and t-212 coordinated pose practice: explicit
+      start/end capture, additional keyframes, per-instance tracks, shared
+      duration, interpolation, loop/ping-pong/reverse, scrub and editable clip
+      reuse. Confirm saved scene and clip reopen faithfully, contact anchors
+      survive, and export produces actual compatible animation tracks instead
+      of discarding authored keys. Verify endpoints, wrap, undo, reset,
+      independent tracks and access denial. Preserve native clips and exports.
+
+  - id: t-224
+    milestone: m4
+    title: "Animation Foundry: production workspace, scene lighting and renders"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-220, t-221, t-223, t-177]
+    acceptance: >-
+      Finish the single existing studio workspace with art-led searchable
+      asset browser, modular character editing from t-177, scene outliner,
+      selection inspector, stage, timeline, lighting, camera and environments.
+      Add real still/turntable/short rendered preview output and share or export
+      using existing authorized infrastructure, no second asset queue. Verify
+      390, 768, 1440 and XL layouts, visible focus and keyboard-only authoring,
+      contrast, scene reopen, bounded resource usage and general-audience
+      demonstration with two characters and a prop. Do not publish or deploy.
