@@ -1209,3 +1209,22 @@ tasks:
     claimed_by: 2027-01-01T210335Z-ar-boomerang-d7e1
     claimed_at: '2027-01-01T21:06:00Z'
     updated: '2027-01-01T21:08:53.675Z'
+
+  - id: t-072
+    milestone: m2
+    title: "Add scoreless popup targets to the AR tablet"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002]
+    acceptance: >-
+      Add an in-AR tablet Targets on/off control and selectable bullseye, mosquito and
+      balloon styles. Place one entirely virtual target at a time in a bounded seated
+      view, reject locations behind confirmed room surfaces, and choose a different
+      randomized location after a supported toy hit. Use tracked boomerang sweeps and
+      the existing virtual toy hit path without altering horde rules. Turning off,
+      clearing effects, losing tracking and exiting AR remove the target. Never add
+      a timer, score, leaderboard or any person, animal or physical target. Verify the
+      placement and lifecycle with synthetic geometry and simulated Quest.
+    note: >-
+      Owner request adds a standalone optional Holodeck toy layer, not Plunger Pop scoring.
