@@ -74,3 +74,11 @@ Holodeck #607 adds opt-in scoreless popup targets and three selectable styles in
 
 Holodeck #607 merged at f8d089520a4da7a6b8874d534a6c8d9b8008b5e1 after all exact checks and local verification on latest main base #605. Thirteen focused tests and client typecheck/build passed; exact integrated Chromium / simulated Quest 3 AR exercised the target switch and all three changing styles/positions plus off, clear and exit. Finite confirmed-wall placement veto, shared ball hit events and boomerang sweeps were verified by deterministic tests. No live deployment or physical Quest testing.
 <!-- note:end t-072 -->
+
+## t-069 — Give Rainbow Brush independent 3D marker tools
+
+<!-- note:begin t-069 -->
+Independent Rainbow Brush palette, eraser and clear passed desktop and simulated Quest AR. Portable drawing save and reload are being validated for the same isolated branch. No deployment or physical Quest verification; no scans, camera, microphone or poses saved.
+
+Holodeck #603 merged as 3543729896e63fbbf8fc355965e88a2e55cdc706 after green bootstrap, build and GitGuardian on exact PR head 836c84a18afe374d17984423691b0170515ffd74. Desktop kept the unrelated dance floor when clearing drawing; built simulated Quest AR verified palette, controller drawing, erasing, clear, save, immersive exit and browser reload/reopen. One device-local portable ink slot, no stored room pose or scan, no shared accounts or spatial anchors. No physical Quest test or deployment for this task receipt.
+<!-- note:end t-069 -->
