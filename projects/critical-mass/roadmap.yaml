@@ -10,16 +10,20 @@ notes_from_silas: |
 milestones:
   - id: m1
     title: "Compact garden-first dashboard"
-    weight: 30
+    weight: 24
     status: done
   - id: m2
     title: "Living botanical visualization"
-    weight: 45
+    weight: 33
     status: done
   - id: m3
     title: "Verification and polish"
-    weight: 25
+    weight: 18
     status: done
+  - id: m4
+    title: "Safe garden capital expansion"
+    weight: 25
+    status: not-started
 tasks:
   - id: t-001
     milestone: m1
@@ -63,3 +67,31 @@ tasks:
       Full history: projects/critical-mass/HISTORY.md#t-003
     gate_reason: publish
     approved_by_human: true
+  - id: t-004
+    milestone: m4
+    title: "Audit pilot capital edits and provide guarded Expand Garden review"
+    status: ready
+    updated: '2027-01-01T01:53:00.877Z'
+    stakes: reversible
+    depends_on: [t-003]
+    note: >-
+      Audit principal and effective ceiling, sizing, consolidation, pending commitments,
+      actual product quote balance and dedicated-portfolio binding. Reject unsafe
+      pilot edits before persistence and provide a discoverable read-only expansion
+      review with explicit blockers and validation; preserve the existing strategy.
+      No live allocation, transfer, order or live trading activation.
+  - id: t-005
+    milestone: m4
+    title: "Implement explicitly confirmed pilot expansion authorization and recovery"
+    status: ready
+    updated: '2027-01-01T01:53:00.877Z'
+    stakes: reversible
+    depends_on: [t-004]
+    note: >-
+      Design and test a dedicated operator-confirmed authorization workflow with
+      stopped-fund/reconciliation checks, verified quote currency and portfolio,
+      fee-inclusive available cash and open-order commitments, stale-state rejection,
+      atomic marker/config/state recovery, immutable prior authorization history,
+      and paper/live isolation. Preserve nine-tier mechanics and never bypass the
+      original verification binding. Exercise synthetic adapters and fixtures only;
+      publish an eligible tested release following concrete human release gates.
