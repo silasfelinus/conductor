@@ -54,7 +54,7 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Audit and implement XR survey capability diagnostics"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: []
@@ -70,7 +70,9 @@ tasks:
       Holodeck #576 merged at 849c767bbdaf7f91b474205731a8bba42ba7bd16. Simulated Quest verified explicit local download of valid metric wall and floor outlines. Real headset, manual tags, remaining survey diagnostics and registration remain open. No live rollout or room capture by the agent.
 
       Owner's physical Quest setup reports 48+ meshes but no save. Save valid WebXR triangle meshes even without a plane. Keep bounded-floor separate. Use synthetic tests and explicit local download only.
-    updated: '2027-01-01T00:45:47.817Z'
+
+      Pushed 661ef7e78428d051887d0468003ca77cce943538. Save Room now supports located scene mesh triangles without planes and reports metric extent and partial coverage. No bounded-floor request in AR. 110 tests, client typecheck/build, and real Chromium download of 55 simulated meshes passed. Actual headset extent and OS prompts remain for owner retest; no rollout or private upload.
+    updated: '2027-01-01T00:48:26.988Z'
     owner: worker
     claimed_by: dot-quest-mesh-only-save-81be
     claimed_at: '2027-01-01T00:45:47.817Z'
