@@ -206,7 +206,7 @@ tasks:
   - id: t-013
     milestone: m2
     title: "Add authorized family avatars and household cats to the Familiar roster"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -221,14 +221,11 @@ tasks:
       toggleable, preserve ownership and the camera, and check tablet entry in
       flat, VR and AR modes plus denied access, sign-out, tracking loss and exit.
       Be explicit about unregistered or missing assets; no stand-ins.
-    note: >-
-      The owner approved the family characters as a public-facing concept, not a
-      new upload or expansion of any current grants. Keep original references,
-      household data, asset IDs, private links and model binaries out of Git.
-      Reuse Holodeck's household asset work and Spatial Twin's inhabitant work
-      rather than duplicating rig production, room mapping or memorial encounters.
-      Do not alter live permissions, publish asset files or deploy this slice.
+    note: |-
+      The owner approved the family characters as a public-facing concept, not a new upload or expansion of any current grants. Keep original references, household data, asset IDs, private links and model binaries out of Git. Reuse Holodeck's household asset work and Spatial Twin's inhabitant work rather than duplicating rig production, room mapping or memorial encounters. Do not alter live permissions, publish asset files or deploy this slice.
+
+      Implemented the reusable owner-local playback boundary with independent avatar and cat slots, exact reviewed clip and GLB verification, private authorized range reads, and cancellation/cleanup on owner change, stow, transition, tracking loss and sign-out. Thirteen focused tests, strict build and the loopback actual-rig Chromium fixture passed. No production Familiar resolver or tablet card is registered; approved runtime designation remains the next integration step. No model bytes published, permissions changed or deployment.
     owner: worker
     claimed_by: 270101-familiar-runtime-4ca1
     claimed_at: '2027-01-01T22:44:49.500Z'
-    updated: '2027-01-01T22:44:49.500Z'
+    updated: '2027-01-01T22:48:24.410Z'
