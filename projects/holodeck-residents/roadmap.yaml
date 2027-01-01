@@ -22,7 +22,7 @@ milestones:
 tasks:
   - id: t-001
     milestone: m1
-    title: "Carry the existing Debbie with the player across Holodeck"
+    title: "Put the existing Debbie in the cat-room launch hub"
     status: ready
     owner: worker
     passes: 0
@@ -30,11 +30,7 @@ tasks:
     updated: '2026-12-31T23:39:16Z'
     depends_on: []
     note: >-
-      Reuse the original Debbie rig and idle/walk. When enabled, follow the current player across
-      room transitions rather than spawning from a room record. Reuse the cat-room starter as
-      the first test, not a separate version of Debbie. Show only one local Debbie, stop on
-      toggle off, and boot safely when the asset or a walkable floor is unavailable. Keep the
-      VR camera stable and do not use the physical safety boundary as room geometry.
+      Use the exact existing Break a Leg! Debbie mesh, rig and animation loader. Integrate with the existing cat-room launch path and retain normal hub fallback if it is unavailable. Resolve the hub's configured movement area, or a small virtual square for stationary or unset mode; the square constrains Debbie only and is not a headset safety boundary. Verify one Debbie, no extra room, and no resident on the fallback hub.
   - id: t-002
     milestone: m1
     title: "Have Debbie follow and react to nearby props"
