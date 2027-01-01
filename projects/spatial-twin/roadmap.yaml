@@ -78,8 +78,8 @@ tasks:
   - id: t-022
     milestone: m1
     title: "Put a primary AR entry on the Holodeck tablet"
-    status: review
-    updated: '2027-01-01T00:52:42.638Z'
+    status: ready
+    updated: '2027-01-01T00:58:14.239Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -97,9 +97,8 @@ tasks:
       Owner requests AR or VR or an adaptive flat layout before entering Holodeck, and literal AR/VR labels on the tablet. Preserve explicit WebXR gestures.
 
       Pushed c3d62879d85393a7fba7c5d09fadbc2ae90d3d52. Capability-filtered startup AR and VR, responsive flat modes, persistent browser AR entry, and literal tablet AR/VR labels. Client typecheck/build and 11 tests pass; built desktop/phone plus simulated AR tablet handoff and plane export passed. No physical headset or rollout.
-    owner: worker
-    claimed_by: dot-holodeck-start-mode-46a2
-    claimed_at: '2027-01-01T00:49:12.285Z'
+
+      Holodeck #578 merged at 0c30619581596b8f1ccf1a4a685981488c4ca617. A startup picker offers supported AR/VR or the device's browser layout before entering. Tablet labels are AR/VR; the browser gives the explicit second gesture for mode handoffs. Three hosted checks green. Built desktop, phone, tablet and simulated Quest/VR-only startup and denied fallback were verified; physical Quest and full interactable acceptance remain open. No rollout.
   - id: t-002
     milestone: m1
     title: "Define private metric survey manifest and validation fixtures"
