@@ -54,7 +54,7 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Audit and implement XR survey capability diagnostics"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -68,7 +68,12 @@ tasks:
       Partial capture diagnostic: optional WebXR room planes and mesh count, bounded outline preview, Save Room and explicit local JSON download. Typecheck, build, 106 targeted tests and the actual Chromium simulated-Quest download passed. Head d739e384c7119134a61d9b88ec55bcdac67d3a3e. No real headset test or deployment; remaining diagnostics, handheld wall tags, registration and editing stay open.
 
       Holodeck #576 merged at 849c767bbdaf7f91b474205731a8bba42ba7bd16. Simulated Quest verified explicit local download of valid metric wall and floor outlines. Real headset, manual tags, remaining survey diagnostics and registration remain open. No live rollout or room capture by the agent.
-    updated: '2027-01-01T00:11:43.929Z'
+
+      Owner's physical Quest setup reports 48+ meshes but no save. Save valid WebXR triangle meshes even without a plane. Keep bounded-floor separate. Use synthetic tests and explicit local download only.
+    updated: '2027-01-01T00:45:47.817Z'
+    owner: worker
+    claimed_by: dot-quest-mesh-only-save-81be
+    claimed_at: '2027-01-01T00:45:47.817Z'
   - id: t-022
     milestone: m1
     title: "Put a primary AR entry on the Holodeck tablet"
