@@ -1256,3 +1256,34 @@ tasks:
     claimed_by: 2027-01-01T212500Z-ar-targets-72ac
     claimed_at: '2027-01-01T21:24:11Z'
     updated: '2027-01-01T21:32:19Z'
+
+  - id: t-073
+    milestone: m2
+    title: "Every wall, table and the ceiling count for toys"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-002, t-064]
+    acceptance: >-
+      One look around shows every wall, table, couch and the ceiling that the headset's room setup
+      knows, outlined, and one press confirms them all. Single ones can be switched off. Toys then
+      bounce off, roll along and rest on all of them, and bubbles burst on them. Openings stay open.
+      A lost or reset reading removes them at once, and the floor alone still works.
+    note: >-
+      Today toys in AR meet the floor and one wall confirmed by hand (ar-toy-world.ts). The room
+      model already reads planes and furniture (quest-room-planes.ts). This is the collision half of
+      t-004 and t-007 and does not wait for the effects register.
+
+  - id: t-074
+    milestone: m2
+    title: "Set it down and it stays: toys on real furniture"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-073]
+    acceptance: >-
+      The hat, the deck, the cauldron, the toy cupboard and the bubble machine can be set on a real
+      table or floor, stand upright, keep their place for the visit and can be picked up again.
+      Nothing hangs in the air or sinks in. Nothing about the room is saved.
+    note: >-
+      Lasting placement stays deferred, as Silas asked on 2026-12-31.
