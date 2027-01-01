@@ -1116,3 +1116,11 @@ First local boomerang slice on worker/holodeck-t208-boomerang-85ab. Assets entry
 
 Holodeck #540 merged at a2915fd388fcce7edfd00a751423a9fc249b0b69 after all three hosted checks passed on 79bc819db81b69de36899a93c2e7e2a21a04fcdf. Assets > Toys offers a local returning boomerang. Thirty-one targeted tests, typecheck/build, desktop Chromium and emulated Quest verified repeated throws, catches, recall or cleanup. Physical Quest and deployment were not tested.
 <!-- note:end t-208 -->
+
+## t-210 — Animator Studio: single-rig pose and keyframe practice
+
+<!-- note:begin t-210 -->
+Kind Robots Pose Practice on the bundled Serendipity rig is ready for source review. The actual admin-route Vue and Three fixture verified visible joint motion, keyframe capture, loop controls, save/reopen, account isolation, and return to normal clips. Synthetic authentication, local GLB only. No private data, asset publishing, generation, or deployment.
+
+Kind Robots #8100 merged at c27e8227c3005011be5aeb4237b414967ba6d2e2 after exact 71912e746789a3c00909ce4c4374ca8146c4daf3 completed full TypeScript, contracts, formatting and schema parity. Actual locally compiled admin Animator Studio and real Three Serendipity stage verified visible keyboard-driven pose, two keys, interpolated loop preview, local save/reopen, separate accounts, role revocation and restored standard clips. Existing owned model/mature boundaries and raw art flow regression passed with synthetic accounts. Blender 4.3.2 confirmed the same 24-bone rig and the illustrated forearm keyframe loop. No deployed account, household mesh, protected media, upload, generation, spend, or live deployment. Future rig coverage and tablet rollout remain separate.
+<!-- note:end t-210 -->
