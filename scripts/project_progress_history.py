@@ -3,6 +3,7 @@ from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import json
+import re
 import subprocess
 import sys
 import urllib.request
@@ -53,28 +54,54 @@ def task_completion_percent(tasks):
     return round(100 * counts["done"] / counts["total"], 1) if counts["total"] else 0.0
 
 
+def master_issue_key(url):
+    """Identify a canonical public GitHub issue by repository and number."""
+    match = re.fullmatch(
+        r"https://github\.com/([a-z0-9][a-z0-9-]*)/([a-z0-9_.-]+)/issues/([1-9][0-9]*)",
+        url, re.IGNORECASE,
+    ) if isinstance(url, str) else None
+    if not match or match[2] in {".", ".."}:
+        raise ValueError("Invalid GitHub master issue URL")
+    owner, repo, number = match.groups()
+    return owner.lower(), repo.lower(), int(number)
+
+
 def open_game_masters(root=ROOT, rolling_series=None):
     index = yaml.safe_load((root / "docs/agents/master-issues.yaml").read_text())["master_issues"]
-    # One public, paginated search of open indexed master issues.
-    numbers = set()
-    for page in range(1, 11):
-        url = (
-            "https://api.github.com/repos/silasfelinus/kind_robots/issues"
-            f"?state=open&labels=conductor%3Askip&per_page=100&page={page}"
-        )
-        with urllib.request.urlopen(url, timeout=12) as response:
-            issues = json.load(response)
-        numbers.update(issue["number"] for issue in issues if "pull_request" not in issue)
-        if len(issues) < 100:
-            break
-    else:
-        raise RuntimeError("Master issue pagination limit exceeded")
+    indexed = {master_issue_key(url) for url in index.values()}
+    open_issues = set()
+    for owner, repo in sorted({key[:2] for key in indexed}):
+        for page in range(1, 11):
+            # The index is authoritative, not a maintenance label that can drift.
+            url = (
+                f"https://api.github.com/repos/{owner}/{repo}/issues"
+                f"?state=open&per_page=100&page={page}"
+            )
+            with urllib.request.urlopen(url, timeout=12) as response:
+                issues = json.load(response)
+            if not isinstance(issues, list):
+                raise ValueError("Invalid GitHub issue listing")
+            for issue in issues:
+                if not isinstance(issue, dict):
+                    raise ValueError("Invalid GitHub issue listing entry")
+                if "pull_request" in issue:
+                    continue
+                number = issue.get("number")
+                if type(number) is not int or number < 1:
+                    raise ValueError("Invalid GitHub issue number")
+                key = owner, repo, number
+                if key in indexed:
+                    open_issues.add(key)
+            if len(issues) < 100:
+                break
+        else:
+            raise RuntimeError(f"Master issue pagination limit exceeded for {owner}/{repo}")
     if rolling_series is not None:
-        return select_journal_masters(root, index, numbers, rolling_series)
-    return select_game_masters(root, index, numbers)
+        return select_journal_masters(root, index, open_issues, rolling_series)
+    return select_game_masters(root, index, open_issues)
 
 
-def select_game_masters(root, index, open_numbers):
+def select_game_masters(root, index, open_issues):
     """Keep unfinished active and playtest projects visible after issue closure."""
     overrides = yaml.safe_load((root / "project-overrides.yaml").read_text())["overrides"]
     tracked = {
@@ -85,7 +112,7 @@ def select_game_masters(root, index, open_numbers):
     for slug, url in index.items():
         if slug in NON_GAME_MASTERS:
             continue
-        if int(url.rsplit("/", 1)[1]) in open_numbers:
+        if master_issue_key(url) in open_issues:
             masters[slug] = url
         elif slug in tracked:
             path = root / "projects" / slug / "roadmap.yaml"
@@ -101,7 +128,7 @@ def select_game_masters(root, index, open_numbers):
     return masters
 
 
-def select_journal_masters(root, index, open_numbers, series):
+def select_journal_masters(root, index, open_issues, series):
     """Open roadmaps plus genuine mismatches and the newest 24h graduations."""
     overrides = yaml.safe_load((root / "project-overrides.yaml").read_text())["overrides"]
     lifecycle = {entry["slug"]: entry.get("status") for entry in overrides}
@@ -117,7 +144,7 @@ def select_journal_masters(root, index, open_numbers, series):
         graduated = bool(
             complete and previous and previous["done"] < previous["total"]
         )
-        if int(url.rsplit("/", 1)[1]) in open_numbers:
+        if master_issue_key(url) in open_issues:
             masters[slug] = url
         elif status in {"active", "playtest"} and (
             latest is None or latest["done"] < latest["total"]

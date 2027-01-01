@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from io import BytesIO
+import json
 import subprocess
 import sys
 from zoneinfo import ZoneInfo
@@ -74,7 +76,7 @@ def test_closed_unfinished_active_and_playtest_games_still_included(tmp_path):
         "slime-city": "https://github.com/example/repo/issues/4",
         "paused-game": "https://github.com/example/repo/issues/5",
     }
-    assert select_game_masters(tmp_path, index, {3}) == {
+    assert select_game_masters(tmp_path, index, {("example", "repo", 3)}) == {
         slug: index[slug] for slug in ("kr-arcade", "open-game", "slime-city")
     }
 
@@ -185,6 +187,78 @@ def test_journal_only_open_unfinished_and_recently_graduated(tmp_path):
         "mismatch": [partial, partial], "open": [partial, partial],
         "retired": [partial, complete], "unknown": [None, None],
     }
-    assert select_journal_masters(tmp_path, index, {4}, series) == {
+    assert select_journal_masters(tmp_path, index, {("example", "repo", 4)}, series) == {
         slug: index[slug] for slug in ("new", "mismatch", "open", "unknown")
     }
+
+def test_master_lookup_uses_full_index_across_repos_and_ignores_pull_requests(
+    tmp_path, monkeypatch,
+):
+    import project_progress_history as module
+
+    index = {
+        "closed-twin": "https://github.com/SilasFelinus/Conductor/issues/42",
+        "open-robot": "https://github.com/silasfelinus/kind_robots/issues/42",
+        "open-conductor": "https://github.com/silasfelinus/conductor/issues/77",
+        "not-an-issue": "https://github.com/silasfelinus/conductor/issues/80",
+        "paused": "https://github.com/silasfelinus/kind_robots/issues/81",
+    }
+    (tmp_path / "docs/agents").mkdir(parents=True)
+    (tmp_path / "docs/agents/master-issues.yaml").write_text(
+        json.dumps({"master_issues": index})
+    )
+    (tmp_path / "project-overrides.yaml").write_text(json.dumps({"overrides": [
+        {"slug": slug, "status": "paused" if slug == "paused" else "finished"}
+        for slug in index
+    ]}))
+    responses = {
+        ("conductor", 1): (
+            [{"number": 80, "pull_request": {}}, {"number": 84}] +
+            [{"number": number} for number in range(100, 198)]
+        ),
+        ("conductor", 2): [{"number": 77, "labels": []}],
+        ("kind_robots", 1): [{"number": 42}, {"number": 81}],
+    }
+    calls = []
+
+    def urlopen(url, *, timeout):
+        assert timeout == 12
+        repo, query = url.split("/issues?")
+        calls.append(url)
+        assert query.startswith("state=open&per_page=100&page=")
+        key = repo.rsplit("/", 1)[-1], int(query.rsplit("=", 1)[-1])
+        return BytesIO(json.dumps(responses[key]).encode())
+
+    monkeypatch.setattr(module.urllib.request, "urlopen", urlopen)
+    expected = {slug: index[slug] for slug in ("open-conductor", "open-robot")}
+    assert module.open_game_masters(tmp_path, {}) == expected
+    assert len(calls) == 3
+    assert module.open_game_masters(tmp_path) == {**expected, "paused": index["paused"]}
+    assert len(calls) == 6
+
+
+def test_other_repository_failure_never_replaces_verified_journal_cache(
+    tmp_path, monkeypatch,
+):
+    import project_progress_history as module
+
+    (tmp_path / "docs/agents").mkdir(parents=True)
+    (tmp_path / "docs/agents/master-issues.yaml").write_text(json.dumps({
+        "master_issues": {
+            "game": "https://github.com/silasfelinus/conductor/issues/1",
+            "other": "https://github.com/silasfelinus/kind_robots/issues/1",
+        },
+    }))
+    path = tmp_path / "project-progress-rolling.json"
+    verified = '{"status":"ready","series":{"game":[{"done":2,"total":3}]}}\n'
+    path.write_text(verified)
+    monkeypatch.setattr(module, "history", lambda *args, **kwargs: {"series": {}})
+
+    def urlopen(url, *, timeout):
+        if "/conductor/" in url:
+            return BytesIO(b'[{"number":1}]')
+        raise OSError("second repository failed")
+
+    monkeypatch.setattr(module.urllib.request, "urlopen", urlopen)
+    module.write_journal_snapshots(tmp_path, rolling_only=True)
+    assert path.read_text() == verified
