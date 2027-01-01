@@ -1,6 +1,6 @@
 # Conductor Portfolio Oversight
 
-Generated: `2027-01-01T07:13:10.682237+00:00`
+Generated: `2027-01-01T20:01:07.568973+00:00`
 
 Overall status: **semantic-review-due**
 
@@ -8,7 +8,7 @@ This is a deterministic sensor. For semantic roadmap/progress intent review, fol
 
 ## Legacy OpenAI scheduled-agent git diagnostic
 
-- Latest visible OpenAI scheduled-Agent activity: `2026-12-30T05:37:04+00:00` (49.6h ago; overdue at 6.0h).
+- Latest visible OpenAI scheduled-Agent activity: `2026-12-30T05:37:04+00:00` (62.4h ago; overdue at 6.0h).
 - Stale by legacy threshold: **true**
 - Authoritative for ChatGPT scheduler health: **false**
 - Note: Legacy git diagnostic only: OPENAI-SCHEDULED-HEARTBEAT.json and coordination markers do not determine ChatGPT scheduler health. Native ChatGPT task metadata is authoritative for scheduler liveness.
