@@ -60,3 +60,11 @@ Holodeck branch worker/break-a-leg-t024-slime-launch-9ab4, head ea6c2c22. Produc
 
 Holodeck #580 exact-head squash merged to main as b37bebd9947f63bbacea75485fe0042baafd0e74 after GitGuardian, bootstrap-tests and client-build passed. Built Chromium verified round trips from the first-row Places tablet card, Slime City card-den button and Slag Causeway walk-in storefront: Debbie loaded, Wall-to-Pad was selected and retried, and Back to Holodeck restored the originating area. XR launch hands off to browser play (not native studio gameplay); emulation stalled before the app opened and physical Quest was not tested. No deployment.
 <!-- note:end t-024 -->
+
+## t-129 — Follow Debbie on a live in-world wall screen
+
+<!-- note:begin t-129 -->
+Holodeck worker/break-a-leg-t129-wall-stage-cam-7cdc at bdaad432 adds a separate virtual camera and rear wall screen to Movement Studio. Browser Cat Room Playground entry proved visible pixels, real-rig movement, airborne cannon vault and reset, bounded refresh, screen exclusion, an off control and reduced-motion default; cannon and curtain/trapdoor rehearsals passed. Production build, client typecheck and 125 Hidden Worlds tests passed. No capture, headset-view changes, hardware test or live deployment. Cat closeups and a visible camera operator remain separate work.
+
+Holodeck #592 merged as 92152fb8 after exact-head bootstrap-tests, client-build, and GitGuardian succeeded. Cat Room Playground wall monitor re-renders Debbie locally through movement, a cannon vault and reset; bounded catch-up only changes the feed. Built Chromium verified actual scene pixels, render-rate cap, no WebGL feedback, off/restart, Reduce Motion, and no page errors. Combined build/typecheck, 128 unit tests and high dive passed. No device camera, passthrough, recording, native headset validation or deployment.
+<!-- note:end t-129 -->

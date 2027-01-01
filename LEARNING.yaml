@@ -21480,3 +21480,14 @@ records:
   failure_category: null
   lesson: Verify browser-local clip reload and rig recovery on both tablet surfaces. End simulated immersive
     sessions normally before reloading an app to test persistence.
+- date: '2027-01-01'
+  project: break-a-leg
+  task: t-129
+  kind: software
+  stakes: reversible
+  passes: 0
+  outcome: done
+  failure_category: null
+  lesson: Test actual wall-screen pixels as well as frame counters, because a valid offscreen render can
+    still be obscured by an overbright display material. Check reduced motion without adding a second
+    competing headless WebGL context.
