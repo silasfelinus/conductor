@@ -96,18 +96,18 @@ tasks:
   - id: t-006
     milestone: m1
     title: "Adjust familiar height and enforce scaled clearance"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
-    updated: '2027-01-01T01:12:53.341Z'
+    updated: '2027-01-01T01:23:43.980Z'
     depends_on: [t-001]
-    note: >-
-      Add a height choice to the shared Familiar tablet; show the actual size and keep
-      the current rig scale as the default. Scale the walking body, required ceiling
-      clearance and traversable step height consistently in follow and manual movement.
-      If the current spot cannot fit the new body, reject the growth or wait in the
-      last valid spot; never squeeze through silently. Test the same narrow passage
-      allowing a small Debbie and rejecting a larger one.
+    note: |-
+      Add a height choice to the shared Familiar tablet; show the actual size and keep the current rig scale as the default. Scale the walking body, required ceiling clearance and traversable step height consistently in follow and manual movement. If the current spot cannot fit the new body, reject the growth or wait in the last valid spot; never squeeze through silently. Test the same narrow passage allowing a small Debbie and rejecting a larger one.
+
+      Implement shared Familiar height controls and scaled clearance using the existing Debbie rig. Keep AR registration and obstacle traversal for their own tasks.
+    owner: worker
+    claimed_by: dot-familiar-size-f471
+    claimed_at: '2027-01-01T01:23:43.980Z'
   - id: t-007
     milestone: m1
     title: "Give Debbie static obstacle routes from registered room meshes"
