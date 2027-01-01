@@ -47,3 +47,13 @@ Silas explicitly approved publishing a new immutable Critical Mass container rel
 
 Completed with explicit Silas publication approval in this session. Garden PRs #33 and #32 merged in silasfelinus/critical-mass; final release commit 8dd5d70261beabf9efbdc4e30529fab6e862325b. Exact PR head CI 52487696848 passed 6279 engine tests, 692 admin tests, production build and real browser smoke. Local repeat of the credential-free Chromium garden fixture passed actual WebGL, desktop/tablet/phone, camera, raycast, polling, sorting/pagination, paper harvest isolation, context-loss fallback and no API requests. Post-merge CI 52490192917 passed. Release workflow 52490192978 successfully created v2.29.2-fork.8 and published its multi-architecture image. Independently verified the registry index SHA256 and matching latest digest sha256:15ffdd19e16f4e3a8536fdfb8fe3a1ff031f3b796a2a515bb485fe5f5bc43edc, both linux/amd64 and linux/arm64 manifest/config digests, and both exact OCI revision/version labels. Preserved engine mechanics and safety gates. No deployment, trading restart, activation, live settings change, orders or paid asset generation. Merged branches remain recoverable; connector has no delete-ref action and authenticated shell/browser branch deletion is unavailable in this session.
 <!-- note:end t-003 -->
+
+## t-004 — Audit pilot capital edits and provide guarded Expand Garden review
+
+<!-- note:begin t-004 -->
+Audit principal and effective ceiling, sizing, consolidation, pending commitments, actual product quote balance and dedicated-portfolio binding. Reject unsafe pilot edits before persistence and provide a discoverable read-only expansion review with explicit blockers and validation; preserve the existing strategy. No live allocation, transfer, order or live trading activation.
+
+Implemented guard and local-only expansion preview on target branch worker/critical-mass-t-004-8e7619e2; 13 Node tests and 1 admin test passed in isolated fixtures. No live access or orders.
+
+Critical Mass PR #34 merged at 8d11085768b64e34bd30e1ef720b4e00b6bec2cd; latest-head CI 53073439616 passed backend, admin render, headless garden and build. Local synthetic mobile smoke passed. Shared config guard rejects unauthorized pilot binding edits before disk/IPC; read-only review shows quote currency and unverified wallet cash. No allocation, order, transfer, release or deployment performed. Transactional authorization remains t-005.
+<!-- note:end t-004 -->
