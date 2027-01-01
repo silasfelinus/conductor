@@ -1358,16 +1358,19 @@ tasks:
 - id: t-075
   milestone: m2
   title: "Character Renaissance: redesign the fifteen original artists"
-  status: waiting
+  status: ready
   passes: 0
   stakes: reversible
-  depends_on: [t-074]
   acceptance: >-
     Individually revise the fifteen artist presets using the same identity
     contract, preserve stable keys and histories, reconcile art, writing and
     film influences with motivations and specialties, review existing portrait
     direction and test distinct contributions and safe application. No render
     spend, live writes or deployment.
+  note: >-
+    Writer preset identity contract merged in Kind Robots #8093. Artist source
+    design can proceed independently of the remaining writer existing-record
+    application; the final cross-platform audit still waits for all three batches.
 
 - id: t-076
   milestone: m2
@@ -1389,7 +1392,7 @@ tasks:
   status: waiting
   passes: 0
   stakes: reversible
-  depends_on: [t-075, t-076]
+  depends_on: [t-074, t-075, t-076]
   acceptance: >-
     Audit all 45 revised identities across Rainbow Butterflies, Kind Robots and
     Serendipity; preserve canonical ownership, IDs and records rather than
