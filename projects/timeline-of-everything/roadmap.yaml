@@ -42,6 +42,10 @@ milestones:
     title: "PLAYTEST: map and event readability follow-ups"
     weight: 0
     status: done
+  - id: m7
+    title: "PLAYTEST: systematic third-pass listing accuracy and integrity"
+    weight: 0
+    status: not-started
 tasks:
   - id: t-001
     milestone: m1
@@ -382,3 +386,106 @@ tasks:
       Four credited, reviewed archival WebP previews verified on the isolated existing admin Timeline route in Chromium at 390×844, 768×1024 and 1440×900.
 
       Full history: projects/timeline-of-everything/HISTORY.md#t-019
+
+  - id: t-020
+    milestone: m7
+    title: "Repair confirmed chronology/caption and source-display defects"
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Correct the Ibn Khaldun birth caption against its Wikipedia revision (the writing duration is not time after birth), identify Julian dates explicitly on affected cards without changing correct chronological keys, expose the checked article revision alongside the live link, and add behavior tests for source/caption/chronology rendering. Preserve stable IDs and neutral uncertainty.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
+    note: >-
+      Direct owner request on 2027-01-01 PT. Initial full-corpus mechanical audit recorded in
+      research/listing-audit-2027-01-01.md; this task is remediation, not a repeat of t-016.
+  - id: t-021
+    milestone: m7
+    title: "Third-pass source review: pilot, deep time and animals (547)"
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Review all 35 pilot, 162 deep-time and 350 animal records, including time scale, fossil ranges, species names and location claims. Use the per-ID review protocol and reconcile all 547 snapshot IDs.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
+  - id: t-022
+    milestone: m7
+    title: "Third-pass source review: countries, borders and historical states (1,626)"
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Review all 206 countries, 100 border changes and 1,320 historical states records, with states in deterministic batches of at most 100. Check beginning-versus-independence dates, representative sites, historical names and active disputes. Reconcile all 1,626 snapshot IDs.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
+  - id: t-023
+    milestone: m7
+    title: "Third-pass source review: people (928)"
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Review all 928 people records in deterministic batches of at most 100. Check birth versus later milestone, date, place, identity, unsupported superlatives and ambiguous captions. Reconcile all 928 snapshot IDs.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
+  - id: t-024
+    milestone: m7
+    title: "Third-pass source review: conflict and disaster (642)"
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Review all 350 conflict and 292 disaster records. Check broad historical context, event date versus duration, place, uncertainty and respectful descriptions; omit operational attack detail. Reconcile all 642 snapshot IDs.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
+  - id: t-025
+    milestone: m7
+    title: "Third-pass source review: discoveries and culture (858)"
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Review all 401 discoveries and 457 culture records. Check attribution, dates versus invention/publication, contested priority and unsupported first/only claims. Reconcile all 858 snapshot IDs.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
+  - id: t-026
+    milestone: m7
+    title: "Third-pass source review: migration and society (433)"
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Review all 295 migration and 138 society records. Check date ranges, route uncertainty, historical place names, representative pins and cultural context. Reconcile all 433 snapshot IDs.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
+  - id: t-027
+    milestone: m7
+    title: "Verify every listing's image, license and delivery"
+    status: ready
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Check all 5,034 image dispositions, actual readable thumbnail/full image URLs, reuse license, attribution, alt text and subject fit; inspect all shared-image groups. Resolve the 18 currently missing/rejected/rights-unresolved images with accurate reuse-cleared imagery where possible; otherwise show a truthful art-shaped fallback and record the precise reason. Do not generate without authorization.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
+  - id: t-028
+    milestone: m7
+    title: "Reconcile full-corpus audit and exercise listing display"
+    status: waiting
+    playtest_iteration: true
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020, t-021, t-022, t-023, t-024, t-025, t-026, t-027]
+    acceptance: >-
+      Reconcile all 5,034 snapshot IDs exactly once across the six source review streams, including corrected PRs and unresolved IDs. Re-run structural/duplicate/date/geometry checks, verify link and image delivery results, rerun independent stratified spot-checks, and verify actual search/list/card access and ordering, keyboard, no clipping and tablet/phone/desktop. Keep fake news out of factual counts and distinct in every UI. No deploy or public release.
+      Follow research/listing-audit-2027-01-01.md. No approval or spend is inferred.
