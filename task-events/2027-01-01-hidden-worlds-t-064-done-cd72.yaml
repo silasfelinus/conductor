@@ -1,0 +1,21 @@
+version: 1
+project: hidden-worlds
+task: t-064
+operation: done
+session: 2027-01-01T210400Z-quest-toy-contact-cd72
+updated: '2027-01-01T21:14:36.029Z'
+note: >-
+  Holodeck #602 merged at 58eff77c393f2ed13737016e7874b30e6c18cc31; exact head
+  d1e4200203899cece60b7179846610303bce49f5 passed bootstrap-tests, client-build and GitGuardian.
+  Existing virtual toy gravity/trace now uses a granted tracked local floor and only a current
+  explicitly confirmed finite wall (and excludes detected openings); never infers collision from
+  scan meshes, furniture or play bounds. A drop rests and unfolds without moving the headset.
+  26 targeted solver/geometry tests, strict typecheck and production build passed. Built Chromium/IWER
+  entered AR and passed floor-only contact; the actual Babylon tablet wall handler and outline passed
+  confirmed rebound and reference-reset revocation with a synthetic XR frame. Optional combined
+  Chromium/IWER repeat stopped at the existing Familiar startup wait; no complete combined,
+  live deployment or physical headset QA is claimed. Worker ref removed. Broader t-007 remains separate.
+learning:
+  kind: software
+  stakes: reversible
+  lesson: Compare actual toy solvers under the app’s session world and a floor-only fixture before retuning gravity; a trace stub can make valid gravity look broken.
