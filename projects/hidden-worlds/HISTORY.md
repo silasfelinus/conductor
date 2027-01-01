@@ -48,3 +48,11 @@ Holodeck #601 exact head 0bce4e483ae2f347a15027f9b1af7c0677a79c23 implements mir
 
 Holodeck #601 merged at 079042081d360f6e95a531798a36907f5ada46f5 after all exact-head checks passed. Seven flight tests and simulated Quest 3 AR verified near-end grips, bounded longer faster flight, grip and trigger throws, one impact and same-hand pulse per true catch, and no active throw after exiting AR. No live deployment or physical Quest verification.
 <!-- note:end t-070 -->
+
+## t-064 — Restore toy floor contact and tested wall rebounds in AR
+
+<!-- note:begin t-064 -->
+Scoped AR toy collision fix. Floor and finite explicitly confirmed wall reuse the existing toy solvers; no camera movement or mesh ingestion. 26 focused tests and strict client typecheck pass. Built browser smoke is being attempted separately; no device or rollout claim.
+
+Holodeck #602 merged at 58eff77c393f2ed13737016e7874b30e6c18cc31; exact head d1e4200203899cece60b7179846610303bce49f5 passed bootstrap-tests, client-build and GitGuardian. Existing virtual toy gravity/trace now uses a granted tracked local floor and only a current explicitly confirmed finite wall (and excludes detected openings); never infers collision from scan meshes, furniture or play bounds. A drop rests and unfolds without moving the headset. 26 targeted solver/geometry tests, strict typecheck and production build passed. Built Chromium/IWER entered AR and passed floor-only contact; the actual Babylon tablet wall handler and outline passed confirmed rebound and reference-reset revocation with a synthetic XR frame. Optional combined Chromium/IWER repeat stopped at the existing Familiar startup wait; no complete combined, live deployment or physical headset QA is claimed. Worker ref removed. Broader t-007 remains separate.
+<!-- note:end t-064 -->

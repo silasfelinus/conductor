@@ -1092,8 +1092,7 @@ tasks:
   - id: t-064
     milestone: m2
     title: "Restore toy floor contact and tested wall rebounds in AR"
-    status: review
-    owner: worker
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -1106,13 +1105,16 @@ tasks:
       acceptance stay in t-007; simulated Quest evidence is not a physical headset result.
     claimed_by: 2027-01-01T210400Z-quest-toy-contact-cd72
     claimed_at: '2027-01-01T21:04:22.913Z'
-    updated: '2027-01-01T21:05:52.753Z'
-    note: 'Scoped AR toy collision fix. Floor and finite explicitly confirmed wall reuse the existing toy solvers; no camera movement or mesh ingestion. 26 focused tests and strict client typecheck pass. Built browser smoke is being attempted separately; no device or rollout claim.'
+    updated: '2027-01-01T21:14:36.029Z'
+    note: >-
+      Scoped AR toy collision fix.
+
+      Full history: projects/hidden-worlds/HISTORY.md#t-064
 
   - id: t-065
     milestone: m2
     title: "Put Plunger Pop in the AR toy picker"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-061, t-062, t-064]
@@ -1126,7 +1128,7 @@ tasks:
   - id: t-066
     milestone: m2
     title: "Add cosmetic surface damage to eligible AR toy hits"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-064]
@@ -1139,7 +1141,7 @@ tasks:
   - id: t-067
     milestone: m2
     title: "Add a circus juggling kit to AR"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-064]
