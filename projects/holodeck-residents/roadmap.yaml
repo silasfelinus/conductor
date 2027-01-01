@@ -137,3 +137,39 @@ tasks:
       return-route or abort behavior at each size. Never infer anchors from arbitrary scan
       triangles; connect confirmed real-world surfaces only when Spatial Twin can register
       and validate them. Respect manual takeover and leave the player camera still.
+
+  - id: t-009
+    milestone: m2
+    title: "Pose and record Debbie from the Familiar tablet"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Open Pose Studio from Familiar on both tablets. Reuse Debbie's existing rig and
+      expose named head, shoulders, elbows, wrists, hips, knees and ankles with bounded rotation.
+      Capture poses at multiple times, interpolate, scrub, preview, loop, name and save locally.
+      Verify authoring a wave, reopening it, and canceling without modifying the existing animation bank.
+  - id: t-010
+    milestone: m2
+    title: "Branch pose sequences through compatible contact points"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-009]
+    acceptance: >-
+      Author named transitions with shared pose and momentum anchors, blend windows and optional
+      support pinning. Verify one shared toe catch branching into recovery, a roll, or a cartoon
+      face-plant without a visible snap. Reuse this representation for future compatible rigs.
+  - id: t-011
+    milestone: m1
+    title: "Give Debbie attention gestures and companion idles"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-003]
+    acceptance: >-
+      Reuse the current rig for occasional wave, raspberry, sitting nearby or cross-legged,
+      and a daydreaming idle. Keep gestures interruptible by takeover. Only allow upside-down
+      lounging at tagged, validated ledges with appropriate clearance. Review rights before
+      distributing external animation files; favor original or already compatible clips.
