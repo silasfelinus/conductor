@@ -166,14 +166,14 @@ tasks:
   - id: t-009
     milestone: m3
     title: "Cartoon performer cannon"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-007]
     acceptance: >-
       Reusable placeable fictional launcher: enter, aim within game bounds, launch Debbie, land/retry; verify
       collision, camera recovery and serialized placement.
-    updated: '2027-01-01T02:41:12.366Z'
+    updated: '2027-01-01T02:45:13.145Z'
     note: |-
       Virtual Movement Studio cannon passed built Chromium acceptance, typecheck, build and 77 unit tests.
       Full history: projects/break-a-leg/HISTORY.md#t-009
@@ -181,7 +181,8 @@ tasks:
       Owner playtest exposed a visual staging defect: only Debbie's head should peek out while loaded, with no torso or limbs clipping through the cartoon prop. Fire should visibly start at its mouth, then show an off-axis airborne flail instead of upright travel. Keep gameplay trajectory, controls, and collision intact.
 
       Holodeck worker/break-a-leg-t009-cannon-staging-483d at 81c7f51b: the actual skinned rig now peeks head-only at the aimed muzzle, is revealed from the same pose at launch, and tilts with asymmetric independent limb motion. No gameplay physics or controls changed. Production build and typecheck passed, 106 Hidden Worlds unit tests passed, and built Chromium passed keyboard aim/launch, staged animation, pad landing, return to floor, retry and export/import. Inspected peek and airborne frames. No headset hardware check or deployment.
-    owner: worker
+
+      Holodeck PR #586 merged as 9f260765 after exact-head bootstrap-tests, client-build, and GitGuardian passed. The enabled rig peeks head-only at the aimed muzzle, reveals cleanly as Debbie leaves the prop, and flails asymmetrically midair. Verified built Chromium staging, crash-pad landing, restored controls, reset and layout serialization, and 106 relevant unit tests; no physical headset check or deployment.
     claimed_by: dot-cannon-staging-483d
     claimed_at: '2027-01-01T02:36:23.118Z'
   - id: t-010
