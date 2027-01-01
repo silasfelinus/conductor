@@ -56,3 +56,11 @@ Scoped AR toy collision fix. Floor and finite explicitly confirmed wall reuse th
 
 Holodeck #602 merged at 58eff77c393f2ed13737016e7874b30e6c18cc31; exact head d1e4200203899cece60b7179846610303bce49f5 passed bootstrap-tests, client-build and GitGuardian. Existing virtual toy gravity/trace now uses a granted tracked local floor and only a current explicitly confirmed finite wall (and excludes detected openings); never infers collision from scan meshes, furniture or play bounds. A drop rests and unfolds without moving the headset. 26 targeted solver/geometry tests, strict typecheck and production build passed. Built Chromium/IWER entered AR and passed floor-only contact; the actual Babylon tablet wall handler and outline passed confirmed rebound and reference-reset revocation with a synthetic XR frame. Optional combined Chromium/IWER repeat stopped at the existing Familiar startup wait; no complete combined, live deployment or physical headset QA is claimed. Worker ref removed. Broader t-007 remains separate.
 <!-- note:end t-064 -->
+
+## t-063 — Deduplicate AR handheld bubbles and equip Fire poi as a pair
+
+<!-- note:begin t-063 -->
+Scroll shelf keeps the musical Bubble Fish and stationary machine in AR. Fire poi equips both hands and stows the tablet via its existing control. Typecheck, production build and ten focused regression tests passed; waiting for the full simulated AR tablet playthrough before any release.
+
+Holodeck #604 merged d870358440dd28fcce96b8094f48400d194f54b8 after all hosted checks green. Exact integrated build passed strict typecheck, 13 focused tests and Chromium/IWER real AR Assets Party path: Bubble Fish selectable, duplicate absent, both Fire Poi activate and stow the tablet. Extra browser pass reopened via thumbstick with both poi equipped and put both away normally. Legacy non-AR picker preserved. No physical Quest or live deployment.
+<!-- note:end t-063 -->
