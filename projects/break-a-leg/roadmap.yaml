@@ -554,21 +554,20 @@ tasks:
   - id: t-045
     milestone: m3
     title: "Aerial axis spin and flip controls"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-043]
     acceptance: >-
       Implement original multi-axis airborne spin/flip controls, with bounded angular momentum and camera
       legibility during falls/glides/launches; test 180/360 rotations, landing/reset.
-    owner: dot-debbie-air-turn-02d9
-    claimed_by: dot-debbie-air-turn-02d9
-    claimed_at: '2027-01-01 02:48:02.386000+00:00'
-    updated: '2027-01-01 02:51:56.265000+00:00'
+    updated: '2027-01-01T03:06:59Z'
     note: |-
       First presentation slice: default descent flail and intentional aerial turn.
 
       Holodeck worker/debbie-air-turn-02d9 d1ce2ec0: 111 Hidden Worlds tests, client typecheck/build, real rig Chromium studio. Partial: single-axis deliberate turns and fallback flail, no gliding or new flip axes.
+
+      Holodeck #588 merged as 1d7f4596 from exact approved head 730c5c41 after resolving the renderer overlap with #587. Default fall flail and intentional aerial turn verified with 115 Hidden Worlds tests, client typecheck/build and built Chromium Movement Studio, portal and cannon routes. Full multi-axis spin/flip choreography, additional falls/glides/launches and camera legibility coverage remain open. No deployment or physical Quest validation.
   - id: t-046
     milestone: m3
     title: "Integrate aerial trick clips and landing transitions"
