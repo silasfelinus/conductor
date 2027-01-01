@@ -54,7 +54,7 @@ tasks:
   - id: t-001
     milestone: m1
     title: "Audit and implement XR survey capability diagnostics"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -72,15 +72,14 @@ tasks:
       Owner's physical Quest setup reports 48+ meshes but no save. Save valid WebXR triangle meshes even without a plane. Keep bounded-floor separate. Use synthetic tests and explicit local download only.
 
       Pushed 661ef7e78428d051887d0468003ca77cce943538. Save Room now supports located scene mesh triangles without planes and reports metric extent and partial coverage. No bounded-floor request in AR. 110 tests, client typecheck/build, and real Chromium download of 55 simulated meshes passed. Actual headset extent and OS prompts remain for owner retest; no rollout or private upload.
-    updated: '2027-01-01T00:48:26.988Z'
-    owner: worker
-    claimed_by: dot-quest-mesh-only-save-81be
-    claimed_at: '2027-01-01T00:45:47.817Z'
+
+      Holodeck #577 merged at 1b53eec769ae42784dccf7944f36a23de130f764, all three checks green. Chromium simulated mesh-only (55 chunks, no planes) and plane-only saves passed; AR no longer requests bounded-floor. Actual Quest extent and prompts remain to retest after normal rollout.
+    updated: '2027-01-01T00:55:53.503Z'
   - id: t-022
     milestone: m1
     title: "Put a primary AR entry on the Holodeck tablet"
-    status: ready
-    updated: '2026-12-31T22:07:05Z'
+    status: review
+    updated: '2027-01-01T00:52:42.638Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -94,6 +93,13 @@ tasks:
       Silas found that To AR exited to the browser without an obvious way to continue. Holodeck head 8eb5e77915e2be65dbe9047fe9dfd7800c0c9ce1 makes the browser gesture explicit and offers the 3D tablet in a free tracked hand only after genuine AR begins. Typecheck and build pass; actual built Chromium with IWER passes unsupported, denied and both mode transitions, including tablet restored and same place. No deployment, physical headset, Debbie AR gameplay or wall calibration claim.
 
       Holodeck #571 merged at 8348fed06421290b174e254ca77a7504e903932d, exact three hosted checks green. Native handoff and tablet recovery proved in built simulated Quest. Physical Quest confirmation, broader assets and Debbie gameplay remain separate. Not deployed.
+
+      Owner requests AR or VR or an adaptive flat layout before entering Holodeck, and literal AR/VR labels on the tablet. Preserve explicit WebXR gestures.
+
+      Pushed c3d62879d85393a7fba7c5d09fadbc2ae90d3d52. Capability-filtered startup AR and VR, responsive flat modes, persistent browser AR entry, and literal tablet AR/VR labels. Client typecheck/build and 11 tests pass; built desktop/phone plus simulated AR tablet handoff and plane export passed. No physical headset or rollout.
+    owner: worker
+    claimed_by: dot-holodeck-start-mode-46a2
+    claimed_at: '2027-01-01T00:49:12.285Z'
   - id: t-002
     milestone: m1
     title: "Define private metric survey manifest and validation fixtures"
