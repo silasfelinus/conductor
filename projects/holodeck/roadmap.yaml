@@ -4264,3 +4264,28 @@ tasks:
       authored hand and foot anchors, preview and editable saved poses.
       Verify contact stability, per-rig reset and local draft isolation.
       Preserve existing exports and publish nothing without explicit approval.
+
+  - id: t-213
+    milestone: m4
+    title: "Animator Studio: classify, verify and route authorized Unreal characters"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-203, t-211]
+    acceptance: >-
+      Browse authorized Unreal Vault items and reuse existing Add to Studio
+      owner registration without publishing or registering duplicates.
+      Classify private drafts as Humanoid, Cat, or Other separately from
+      rig readiness. Inspect and map an existing skeleton or explicitly use
+      the existing authorized rig/import route; require a successful preview
+      clip before marking an import animation-ready. Show eligible choices to
+      keep as Unreal import, designate as character, or link as Familiar,
+      with role-specific authorization, maturity, ownership and visibility
+      checks. Reuse the Hidden Worlds Familiar registry and its scene QA;
+      this task does not own spawning. Reject revoked, unlicensed, no-rig,
+      or preview-only selections where ineligible. No bulk conversion, paid
+      jobs, publishing, or live changes without explicit approval.
+    note: >-
+      Add to Studio already registers a licensed private preview and My Models
+      already lists registered imports. Classification, rig mapping and
+      animation readiness, and role-specific placement choices are new work.
