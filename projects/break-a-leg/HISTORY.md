@@ -68,3 +68,15 @@ Holodeck worker/break-a-leg-t129-wall-stage-cam-7cdc at bdaad432 adds a separate
 
 Holodeck #592 merged as 92152fb8 after exact-head bootstrap-tests, client-build, and GitGuardian succeeded. Cat Room Playground wall monitor re-renders Debbie locally through movement, a cannon vault and reset; bounded catch-up only changes the feed. Built Chromium verified actual scene pixels, render-rate cap, no WebGL feedback, off/restart, Reduce Motion, and no page errors. Combined build/typecheck, 128 unit tests and high dive passed. No device camera, passthrough, recording, native headset validation or deployment.
 <!-- note:end t-129 -->
+
+## t-124 — Build the high diving board stunt from ladder to water
+
+<!-- note:begin t-124 -->
+First playable high diving board slice passed compiled Chromium with Debbie and both real swim handoffs. Pending additional flight shapes and rotation after this PR.
+
+First playable board, ladder, flex and two water outcomes merged in Holodeck #591 at 0556f0be49f5850ea35a7858a64fae8034527bae. All three exact-head checks and compiled skinned Debbie routes passed. Remaining tuck/pike, controllable forward/back rotation and a board-returning flip; underside geometry is shared but holding and shimmies remain t-134. No deployment.
+
+Holodeck candidate f07d831e8bfbc89740f00a9e6c24dca377287c62: tuck and pike with forward/backward flips, a returning flip, and opt-in board-ready rehearsal. All 135 Hidden Worlds tests, client typecheck and production build passed; built Chromium retest underway. No deployment or physical Quest test.
+
+Holodeck #595 merged as 4675b95120c91aa3ffb86a9afa29b3c1d631dce6. Straight, tuck and pike use the same skinned rig; player-selected forward/back rotation and a board-returning flip preserve flex and water entry. The optional rehearsal query finishes the mount and waits for explicit action; ordinary Playground starts on the floor. All 135 Hidden Worlds tests, client typecheck/build and exact-head bootstrap/client/GitGuardian passed. Chromium exercised ordinary approach, board flip, straight and forward tuck clean/exit/retry, and opt-in mount, rebound and pike clean entry. Previous #591 and current unit matrix cover the flop and swim handoff. No deployment or physical Quest validation. Future t-135 note: Midnight tests the bottom rung with one forepaw, meows and backs off as Debbie finishes climbing; use Stage Cam only, with no forced headset camera or input gate. The bowl dream and cat beat are not integrated here.
+<!-- note:end t-124 -->

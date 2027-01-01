@@ -1390,7 +1390,7 @@ tasks:
   - id: t-124
     milestone: m3
     title: "Build the high diving board stunt from ladder to water"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -1403,14 +1403,11 @@ tasks:
       top and underside contact anchors for later hanging/straddling. At water contact use entry pose, alignment and
       impact direction to choose a clean dive or a belly flop, each with distinct character motion,
       splash and swim recovery. Test the same board approach with both reproducible endings.
-    updated: '2027-01-01T12:45:15.071Z'
-    note: |-
-      First playable high diving board slice passed compiled Chromium with Debbie and both real swim handoffs. Pending additional flight shapes and rotation after this PR.
+    updated: '2027-01-01T12:50:02.782Z'
+    note: >-
+      First playable high diving board slice passed compiled Chromium with Debbie and both real swim handoffs.
 
-      First playable board, ladder, flex and two water outcomes merged in Holodeck #591 at 0556f0be49f5850ea35a7858a64fae8034527bae. All three exact-head checks and compiled skinned Debbie routes passed. Remaining tuck/pike, controllable forward/back rotation and a board-returning flip; underside geometry is shared but holding and shimmies remain t-134. No deployment.
-
-      Holodeck candidate f07d831e8bfbc89740f00a9e6c24dca377287c62: tuck and pike with forward/backward flips, a returning flip, and opt-in board-ready rehearsal. All 135 Hidden Worlds tests, client typecheck and production build passed; built Chromium retest underway. No deployment or physical Quest test.
-    owner: worker
+      Full history: projects/break-a-leg/HISTORY.md#t-124
     claimed_by: dot-high-dive-124-0db7
     claimed_at: '2027-01-01T12:40:56.177Z'
   - id: t-125
@@ -1537,7 +1534,7 @@ tasks:
   - id: t-134
     milestone: m3
     title: "Add hanging and straddling under-board climbs"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-124]
