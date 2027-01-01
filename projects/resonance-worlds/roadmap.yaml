@@ -787,7 +787,7 @@ tasks:
   - id: t-043
     milestone: m9
     title: "Mount the existing private Crabigail rig in Nuclear Sunset"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -798,16 +798,15 @@ tasks:
       fallback if ungranted, loading or invalid. Do not commit or publish the mesh.
       Verify the actual beach model, fallback and role in a private browser
       fixture. Report separately any remaining deployment or physical Quest test.
-    updated: '2027-01-01T21:40:00Z'
+    updated: '2027-01-01T21:49:00Z'
     note: |-
       Holodeck commit db86b9bb4ad8a802dd5fe4a0ce1283ca9bbcb3a0 supplies an exact, authenticated and revocable Crabigail grant seam and preserves fallback and Kaiju pilot. 34 Sunset tests, client typecheck/build and a built Chrome fixture pass using the current real private rig. Production enrollment/caller and physical Quest remain separate.
 
       Holodeck #518 merged with all checks and tested private grant, actual browser rig, music response and fallback. Production private catalog enrollment and caller are still open; no live or physical headset claim.
 
       Holodeck worker branch 5751ca7eea65b2579c2f11e5a603d2375d4ff9bd adds the authenticated catalog caller, expiry/revocation fallback and five passing local unit tests. Actual private catalog enrollment and physical Quest test remain open.
-    owner: worker
-    claimed_by: sunsetmount-7d1a-20270101T213544Z
-    claimed_at: '2027-01-01T21:35:44Z'
+
+      Holodeck #609 merged at 343fe1813104e1f7327449935c8e1995a432169b after exact head 5751ca7eea65b2579c2f11e5a603d2375d4ff9bd passed bootstrap-tests, client-build and GitGuardian. Authenticated zone/room caller now verifies configured opaque catalog IDs, refreshes access every 30 seconds, revokes on room loss and preserves procedural fallback. Five new local regression tests and 17 existing Sunset tests passed. Exact Library Crabigail GLB verified in Blender: 7814 triangles, one skin, 33 joints, three clips, one 2048-square texture. No new paid generation, public asset, host change or deployment. Remaining: authorized private catalog enrollment and client config, browser regression on configured live build and physical Quest performance.
   - id: t-040
     milestone: m9
     title: "Nuclear Sunset Kaiju Brawl: opt-in non-contact and sparring rules"
