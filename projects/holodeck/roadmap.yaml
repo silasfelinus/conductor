@@ -4507,11 +4507,8 @@ tasks:
   - id: t-219
     milestone: m4
     title: "Animation Foundry: versioned multi-object scene document"
-    status: review
-    owner: worker
-    claimed_by: 20270101T232700Z-holodeck-t219-af39
-    claimed_at: '2027-01-01T23:28:16Z'
-    updated: '2027-01-01T23:30:28Z'
+    status: ready
+    updated: '2027-01-01T23:57:31Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4525,7 +4522,10 @@ tasks:
       malformed records and unsupported versions. Test independent instances,
       invalid input and round trips. This is independent of t-211 rig mapping;
       t-212 consumes this scene contract rather than introducing another.
-    note: 'Partial scene-document implementation: Kind Robots branch worker/holodeck-t219-af39 at f90102e705ac07c867ab7dc408a43cb713640809 adds strict versioned bounded data, allowlisted bundled assets, independent transforms, selection, duplicate/remove/reset and session-only admin Pinia state. Node 24 three behavioral regressions pass. Stage wiring and account-switch browser QA remain; no runtime publication or asset changes.'
+    note: |-
+      Partial scene-document implementation: Kind Robots branch worker/holodeck-t219-af39 at f90102e705ac07c867ab7dc408a43cb713640809 adds strict versioned bounded data, allowlisted bundled assets, independent transforms, selection, duplicate/remove/reset and session-only admin Pinia state. Node 24 three behavioral regressions pass. Stage wiring and account-switch browser QA remain; no runtime publication or asset changes.
+
+      Merged kind_robots #8103 at 11a29e4f9c9837e7df695dfe92cf359140a63620; required checks passed and independent Node 24 tests 3/3 passed. Partial scene foundation only; stage/outliner integration and runtime account-switch verification remain.
 
   - id: t-220
     milestone: m4
@@ -4565,11 +4565,8 @@ tasks:
   - id: t-222
     milestone: m4
     title: "Animation Foundry: non-destructive mesh workshop"
-    status: review
-    owner: worker
-    claimed_by: 20270101T233100Z-holodeck-t222-af39
-    claimed_at: '2027-01-01T23:32:20Z'
-    updated: '2027-01-01T23:34:08Z'
+    status: ready
+    updated: '2027-01-01T23:57:31Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4583,7 +4580,10 @@ tasks:
       fail closed when rigging, morphs, textures or weights cannot be preserved.
       First verify synthetic static and skinned fixtures with rejected malformed
       input, no paid generation or host changes.
-    note: 'Partial mesh workshop on worker/holodeck-t222-af39 at 890ab86b03ff0937e708b1d4b84e18e9f4d9713a: read-only bounded Blender GLB inspector reuses existing import and static admission checks, reports source hash, bounds, triangle and coincident vertex counts, normals, materials and skeletal status without writing mesh bytes. Blender 4.3.2 two fixture tests passed, including malformed/external URI rejection and unchanged static/skinned source bytes. Actual bundled male/female rig inspections also passed and correctly refuse static optimization. Studio UI, repair candidate workflow and skinned repair remain open. No live or paid activity.'
+    note: |-
+      Partial mesh workshop on worker/holodeck-t222-af39 at 890ab86b03ff0937e708b1d4b84e18e9f4d9713a: read-only bounded Blender GLB inspector reuses existing import and static admission checks, reports source hash, bounds, triangle and coincident vertex counts, normals, materials and skeletal status without writing mesh bytes. Blender 4.3.2 two fixture tests passed, including malformed/external URI rejection and unchanged static/skinned source bytes. Actual bundled male/female rig inspections also passed and correctly refuse static optimization. Studio UI, repair candidate workflow and skinned repair remain open. No live or paid activity.
+
+      Merged conductor #9647 at f770363bdd37f29d1c3fbb86c92ac416c7444c57; 18/18 hosted checks passed and independent Blender 4.3.2 fixture tests 2/2 passed. Partial read-only inspection harness; Studio integration and candidate review/rig-preserving repair remain.
 
   - id: t-223
     milestone: m4
