@@ -1,15 +1,18 @@
 project: holodeck-residents
 kind: software
 goal: >-
-  Make the existing Debbie Danger the first persistent, autonomous resident of the
-  cat-room launch hub, with simple takeover controls on both Holodeck tablets.
+  Make the existing Debbie Danger the first player-owned familiar in Holodeck,
+  with optional follow, local interactions and takeover on both tablets.
 notes_from_silas: >-
   2026-12-31 PT: Separate project, no intermediate room and no standalone front page.
   Put the same Debbie directly in the cat-room hub, reuse available animations, and
-  keep the resident experience small rather than duplicating her game.
+  keep the companion experience small rather than duplicating her game.
+  2026-12-31 PT follow-up: Debbie belongs to the player, not a room. If enabled,
+  she follows through Holodeck and can interact with objects. Use a Familiar tab
+  in VR and non-VR. Break a Leg! remains the separate playable game.
 milestones:
   - id: m1
-    title: "Debbie lives in the hub"
+    title: "A player-owned Debbie familiar"
     weight: 60
     status: not-started
   - id: m2
@@ -36,7 +39,7 @@ tasks:
     claimed_at: '2027-01-01T00:52:21.715Z'
   - id: t-002
     milestone: m1
-    title: "Give Debbie bounded autonomous roaming"
+    title: "Have Debbie follow and react to nearby props"
     status: waiting
     owner: worker
     passes: 0
@@ -44,7 +47,11 @@ tasks:
     updated: '2026-12-31T23:39:16Z'
     depends_on: [t-001]
     note: >-
-      Start autonomous by default. Walk, turn, pause and occasionally play a cartwheel or roll where the current clearance allows it. Reuse existing movement and collision where available; avoid furniture and props represented by the hub, stop or reroute when blocked, and idle safely when there is nowhere to go. Test island, blocked path and stationary fallback.
+      When enabled, Debbie follows at a comfortable distance, idles nearby and occasionally
+      reacts to a nearby eligible prop. Reuse existing movement and collision; avoid geometry,
+      stop when no safe route exists, and resume when the player moves. Start with one
+      non-mutating prop interaction. In AR use only confirmed room surfaces; never infer
+      a wall or placement from the play boundary.
   - id: t-003
     milestone: m1
     title: "Finish the idle and roaming animation set"
@@ -58,7 +65,7 @@ tasks:
       Audit and reuse Debbie's available idle, walk, turn, cartwheel and roll clips or motion logic. Verify an idle loop, clean start/stop and a return to idle after each optional flourish on the shipped rig. Fill only idle/transition gaps that are actually visible in the hub; skip unavailable optional flourishes gracefully. No second rig, no duplicate animation pack and no paid generation.
   - id: t-004
     milestone: m2
-    title: "Add one Residents page to both Holodeck tablets"
+    title: "Add the Familiar tab to both Holodeck tablets"
     status: waiting
     owner: worker
     passes: 0
@@ -66,10 +73,13 @@ tasks:
     updated: '2026-12-31T23:39:16Z'
     depends_on: [t-002]
     note: >-
-      Expose the same page and Control Debbie checkbox on the VR and non-VR tablets. Checking it stops autonomy immediately and sends movement to Debbie, not the player camera. Unchecking it resumes autonomy from her valid current position without respawning. Verify toggle, input handoff, tab close, session exit and device input; document whether headset verification was physical or simulated.
+      The shared Familiar tab provides an enable switch and separate Control Debbie checkbox.
+      Taking over pauses follow and routes movement to the familiar, not the player camera.
+      Returning control resumes follow without spawning a second Debbie. Keep the selector
+      extensible to other authorized familiars, without requiring additional models now.
   - id: t-005
     milestone: m2
-    title: "Save Debbie with the hub and verify the full loop"
+    title: "Save player-owned familiar preferences and verify the full loop"
     status: waiting
     owner: worker
     passes: 0
@@ -77,4 +87,8 @@ tasks:
     updated: '2026-12-31T23:39:16Z'
     depends_on: [t-001, t-002, t-003, t-004]
     note: >-
-      Reuse existing owner/room storage to keep one Debbie associated with the saved hub and restore a valid location after a reload. Do not restore controller ownership or publish room data. Invalid or out-of-bounds position resets to a valid spawn. Verify access isolation and reloading, launch-to-roaming, take over and return on both tablets; use real Quest hardware if available and report any unverified path. Plan additional residents only after Debbie works.
+      Store the enabled flag and selected familiar in the authenticated player's preferences,
+      not the room scene. Release controller ownership on exit and never persist raw poses,
+      room geometry, or another user's selections. Verify room transitions, sign-out and
+      account switching, reload, private access, and VR/non-VR tablets; report simulated
+      and physical Quest results separately.
