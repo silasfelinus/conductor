@@ -200,7 +200,7 @@ tasks:
   - id: t-071
     milestone: m2
     title: "Give the stationary Bubble Machine room-aware air and pops"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -217,10 +217,9 @@ tasks:
       Direct owner follow-up to the first Quest AR playtest. Consume t-064 confirmed contact when available rather than adding a second room model. Broader room mesh parity stays in t-007.
 
       Scoped Holodeck change adds variable bursts, two wind settings, player and visible familiar contact feedback, and uses the existing toy World for rebounds. Six focused tests pass. Existing AR room-contact lane remains separate; no physical Quest or deployment claim.
-    owner: worker
-    claimed_by: 2027-01-01T210350Z-hidden-worlds-t071-bubble-6f2c
-    claimed_at: '2027-01-01T21:03:50Z'
-    updated: '2027-01-01T21:06:30Z'
+
+      Holodeck #605 merged at 87efac0907dba9f9706cc50a9de896c3f5e6a1af after exact required checks, 13 focused tests, typecheck/build and Windows Chromium simulated Quest 3 Bubble Machine flow. Wind, bursts, contacts/pops and approved wall rebounds work in this slice. Additional tagged furniture and physical Quest QA remain. No deployment.
+    updated: '2027-01-01T21:24:53.432Z'
 
   - id: t-008
     milestone: m2
@@ -1213,7 +1212,7 @@ tasks:
   - id: t-072
     milestone: m2
     title: "Add scoreless popup targets to the AR tablet"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -1226,9 +1225,11 @@ tasks:
       clearing effects, losing tracking and exiting AR remove the target. Never add
       a timer, score, leaderboard or any person, animal or physical target. Verify the
       placement and lifecycle with synthetic geometry and simulated Quest.
-    note: >-
+    note: |-
       Owner request adds a standalone optional Holodeck toy layer, not Plunger Pop scoring.
+
+      Holodeck #607 adds opt-in scoreless popup targets and three selectable styles in immersive AR. Thirteen focused tests pass for bounded seated placement, finite confirmed-wall rejection, fresh target IDs, camera-tracking lifecycle, swept boomerang and shared virtual-ball events. Local exact client typecheck/build passed. Await simulated Quest browser and full exact-head checks before merge. No physical headset test or deployment.
     owner: worker
     claimed_by: 2027-01-01T212500Z-ar-targets-72ac
     claimed_at: '2027-01-01T21:24:11Z'
-    updated: '2027-01-01T21:24:11Z'
+    updated: '2027-01-01T21:25:04Z'
