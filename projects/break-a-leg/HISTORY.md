@@ -88,3 +88,11 @@ Holodeck df4c8e64105ee43e82abd707f4009ab1d8b8bba0 raises the synthetic Playgroun
 
 Holodeck #596 was merged at 315688328ed8343d70d03416989784c3a98453bf. Cat Room Playground now has the 2.05m deck, 21-rung ladder and steady framing under the fictional 2.85m scenic ceiling. Legacy short-board saves still load unchanged. Local exact-build Chromium passed the long ladder, returning flip, clean/flop, swim exit/retry and the opt-in wait using the skinned Idle clip; 390px touch pike and v1 short-board save restoration also passed. All 137 Hidden Worlds tests, local typecheck/build, and latest-head bootstrap, client and GitGuardian checks passed. No rollout, actual room modification or physical Quest test.
 <!-- note:end t-147 -->
+
+## t-148 — Play Midnight's ladder reaction in the actual high-dive scene
+
+<!-- note:begin t-148 -->
+Holodeck 245683a66f04d98afabeca58678b90503f208277 adds explicit local Midnight GLB and optional meow import, plumb-ladder blocking and a side-on Stage Cam-only cue that yields to the player. All 139 Hidden Worlds unit tests and client typecheck passed. Built real-asset Chromium check underway. No upload, generated binary commit, deployment, or headset change.
+
+Holodeck #597 merged as ae10e2f1c6c35097b2935f765f69140818df45e1. At the tall-board handoff, an explicitly selected original browser-local Midnight-Cat.glb plays the plumb-ladder test and retreat, with optional local cat-meow.wav and a side-on Stage Cam-only shot. Real-asset built Chromium verified one meow, restore to Debbie, immediate player-selected dive and clean entry, no asset fallback, retry, sound mute and reduce motion. All 139 Hidden Worlds tests, local typecheck/build and all exact-head CI/security checks passed. No binary publication, rollout, account asset registration or physical Quest verification. The separate t-135 cat closeups remain open.
+<!-- note:end t-148 -->
