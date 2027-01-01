@@ -4,8 +4,8 @@ The art engine on port 8188 runs an older ComfyUI with about sixty custom nodes,
 so it is never updated or altered for this. The 0.41.0 copy staged for the text
 benchmark already holds every node TRELLIS.2 needs; the relay runs that copy on
 its own port while it owns the GPU lease, then stops it and frees the card. The
-one node of ours it loads, comfy_nodes/holodeck_outer_shell.py, is copied into
-the private root at each start, so a pull is enough to update it.
+one file of our own nodes it loads, comfy_nodes/holodeck_outer_shell.py, is copied
+into the private root at each start, so a pull is enough to update it.
 
 mesh_colour_setup.py downloads the model files and writes READY once their
 digests match. Without READY the relay does not offer to make coloured meshes.
