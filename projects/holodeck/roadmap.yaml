@@ -3024,7 +3024,7 @@ tasks:
   - id: t-161
     milestone: m9
     title: "One universal Holodeck tablet and optional compact header"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3047,7 +3047,12 @@ tasks:
       Partial regression repair on worker/holodeck-t161-dot-holodeck-shell-mya03wnc, exact 3b0a7f6d9dabe79bed1006190bc1524a21d1b6ee. The newer main contains a literal placeholder HTML and the dormant Scenes helper accesses position on an untyped root. Restore the last complete tablet shell byte for byte, narrow the dormant helper's node type, and do not enable Scenes or touch live hosts. Client typecheck and 4216-module build passed. Actual built desktop 1366x900 and phone-sized 390x844 Chromium boot into the scene with world canvas and tablet, no page errors. Use Ready after merge; existing t-161 parity work is not closed.
 
       Holodeck #529 merged at 12c87b196f8153aa9298b86dc1b196df7fbe59f3 after exact bootstrap, client build and GitGuardian passed. Known-good startup HTML restored, existing dormant Scenes helper typecheck repaired, 1366x900 and 390x844 actual built Chrome boot passed. No deployment. Return Ready for original tablet parity scope.
-    updated: '2026-12-30T10:50:05.730Z'
+
+      Direct owner correction: keep informational city and headset popups from covering an open tablet. Preserve independent alerts and don't change the rest of the tablet layout.
+    updated: '2027-01-01T01:50:30.458Z'
+    owner: worker
+    claimed_by: dot-tablet-hints-9c17
+    claimed_at: '2027-01-01T01:50:30.458Z'
   - id: t-162
     milestone: m9
     title: "Controls: any key or gamepad button can be given another job"
