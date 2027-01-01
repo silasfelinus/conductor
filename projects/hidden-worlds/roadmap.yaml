@@ -1185,7 +1185,7 @@ tasks:
   - id: t-070
     milestone: m2
     title: "Fix AR boomerang grip, flight and catch feedback"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -1194,11 +1194,10 @@ tasks:
       flight without leaving the approved play envelope. A successful tracked regrab gives one
       impact cue and one short haptic pulse; a miss, loss of tracking or recall does not fake
       a regrab. Keep existing recall and cleanup and verify simulated Quest handling.
-    note: |-
+    note: >-
       Owner-reported physical headset handling regression; Holodeck t-208 remains closed.
 
-      Holodeck #601 exact head 0bce4e483ae2f347a15027f9b1af7c0677a79c23 implements mirrored end grip, longer/faster bounded flight, and catch-only sound and optional haptics. Seven flight tests, client typecheck/build and Chromium simulated Quest 3 AR through real Assets > Toys passed, including exactly two impacts and two matching-hand pulses and AR exit without a live throw. Await exact-head CI and merge. No physical Quest test or live deployment.
-    owner: worker
+      Full history: projects/hidden-worlds/HISTORY.md#t-070
     claimed_by: 2027-01-01T210335Z-ar-boomerang-d7e1
     claimed_at: '2027-01-01T21:06:00Z'
-    updated: '2027-01-01T21:06:35Z'
+    updated: '2027-01-01T21:08:53.675Z'

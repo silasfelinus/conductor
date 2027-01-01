@@ -38,3 +38,13 @@ Holodeck exact head a7ead1fb7daa97b246e5b1d80ca696b4b2b99aab adds an opt-in loca
 
 Holodeck #565 merged at eef3bf140d69d16770493255c255e258762f1182 after all exact-head hosted checks succeeded. The independent local browser rehearsal passed desktop pointer/keyboard and phone touch tests for target scoring and replacement, virtual-panel misses, Clear all, and Drop. The shipped source uses procedural placeholders and no private art. No Quest integration or deployment was performed.
 <!-- note:end t-062 -->
+
+## t-070 — Fix AR boomerang grip, flight and catch feedback
+
+<!-- note:begin t-070 -->
+Owner-reported physical headset handling regression; Holodeck t-208 remains closed.
+
+Holodeck #601 exact head 0bce4e483ae2f347a15027f9b1af7c0677a79c23 implements mirrored end grip, longer/faster bounded flight, and catch-only sound and optional haptics. Seven flight tests, client typecheck/build and Chromium simulated Quest 3 AR through real Assets > Toys passed, including exactly two impacts and two matching-hand pulses and AR exit without a live throw. Await exact-head CI and merge. No physical Quest test or live deployment.
+
+Holodeck #601 merged at 079042081d360f6e95a531798a36907f5ada46f5 after all exact-head checks passed. Seven flight tests and simulated Quest 3 AR verified near-end grips, bounded longer faster flight, grip and trigger throws, one impact and same-hand pulse per true catch, and no active throw after exiting AR. No live deployment or physical Quest verification.
+<!-- note:end t-070 -->
