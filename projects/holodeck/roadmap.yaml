@@ -435,7 +435,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
-    status: claimed
+    status: needs-human
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -463,10 +463,12 @@ tasks:
       Coloured meshes are built and merged: Kind Robots #7919 (trellis2 jobs go only to a relay that says it can make them), Holodeck #473 (the TRELLIS.2 graph and tools/mesh-colour-run.mjs) and Conductor #9441 (the private engine, setup and our outer-skin node). Tested on a machine with no graphics card: one rubber duck, 9,500 triangles, 2.6 MB, one closed piece, accepted by the Blender probe. That run was cut to 768 and 4 steps, and its yellow came out dark and its pupils pale, so colour quality is unproven. Not run on the RTX 3060 12 GB, so whether it fits is unknown. Waits on the owner running ops/home-server/mesh_colour_setup.py on Ferngrotto until it prints COLOR READY, then tools/mesh-colour-run.mjs for the five-prop comparison with Meshy. Review image, catalogue approval and the one-click path stay open.
 
       Ferngrotto made five coloured props on 2026-12-30 (6.5 to 11.4 minutes, card peak 10.2 to 11.7 GB of 12). Shapes come close to Meshy; colours are too dark and painted details smear. Silas said "Build it" (2027-01-01) to a colour correction that matches each model to its picture.
-    updated: '2027-01-01T22:03:31Z'
-    owner: worker
+
+      Picture colours are merged: Conductor #9633 (node HolodeckPictureColours) and Holodeck #613 (the graph uses it and attaches no metal map). It lines the model up with its picture and moves the texture to the picture's colours, or keeps the model's own when they do not line up. Good by eye on the five props Ferngrotto made on 2026-12-30, and a whole duck passed through real ComfyUI 0.41.0 on a CPU. Not yet run on the RTX 3060. Waits on the owner pulling Conductor, then Holodeck, on Ferngrotto (no relay restart needed) and remaking the chest with suite colour-2. Small painted details still smear; use Meshy for faces and markings. Review image, catalogue approval and the one-click path stay open.
+    updated: '2027-01-01T22:23:41+00:00'
     claimed_by: 2027-01-01T22-05-mesh-colour-match-9b41
     claimed_at: '2027-01-01T22:03:31Z'
+    soft_gate: true
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
