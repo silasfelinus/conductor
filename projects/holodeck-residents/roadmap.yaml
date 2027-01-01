@@ -3,6 +3,8 @@ kind: software
 goal: >-
   Make the existing Debbie Danger the first player-owned familiar in Holodeck,
   with optional follow, local interactions and takeover on both tablets.
+  Then give every familiar a life of its own: it explores, idles, plays and answers
+  the player in VR and AR, several at once, each with a custom mesh.
 notes_from_silas: >-
   2026-12-31 PT: Separate project, no intermediate room and no standalone front page.
   Put the same Debbie directly in the cat-room hub, reuse available animations, and
@@ -14,6 +16,10 @@ notes_from_silas: >-
   traversal reach must scale with her; give her climb, shimmy and grappling-line
   routes when supported. Use the saved Quest scene for static obstacles, not as
   a live obstacle feed or substitute for the headset play boundary.
+  2027-01-01 PT: "We also added familiars, but they are still under-utilized animation or
+  ui wise. They should interact and navigate the space on their own recognizance with
+  multiple animations to traverse and idle and interact with user. Midnight needs a full
+  mesh replacement, he is just a fill-in atm." Plan: projects/holodeck/TOYBOX.md.
 milestones:
   - id: m1
     title: "A player-owned Debbie familiar"
@@ -22,6 +28,14 @@ milestones:
   - id: m2
     title: "Tablet takeover and persistence"
     weight: 40
+    status: not-started
+  - id: m3
+    title: "Familiars with lives of their own, and a new Midnight"
+    weight: 60
+    status: not-started
+  - id: m4
+    title: "More familiars"
+    weight: 30
     status: not-started
 tasks:
   - id: t-001
@@ -228,3 +242,210 @@ tasks:
 
       Holodeck #618 merged at a35b8e35ec4624b155dd0174cda9f0bb54086040. The two-slot owner-only playback boundary reuses private model authorization and verifies exact reviewed GLB bytes plus playable clips. Exact-head hosted checks, 13 focused tests, client typecheck/build, and the local genuine two-rig browser proof passed, including independent toggles, denied/mismatched owner checks, tracking/exit cleanup and no camera movement. No assets were published or enrolled; the production tablet remains without household entries. Next wire an explicit authorized owner-only Familiar receipt with stable source, reviewed digest and exact clip, then verify the actual tablet and account lifecycle. No permissions, physical headset or live deploy changes.
     updated: '2027-01-01T22:53:59.047Z'
+
+  - id: t-020
+    milestone: m3
+    title: "A mind for familiars: what do I feel like doing?"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      One small, tested brain that any familiar can use. It weighs curiosity, energy, mood and who
+      is near, and picks between wandering, looking, resting, following, playing and showing off,
+      with a reason the tablet can show in one word. It never repeats the same idle twice in a row,
+      keeps out of the player's path and face, and always comes when called. First on Debbie in VR:
+      left alone for three minutes she visits at least four places and does at least six different
+      things.
+    note: >-
+      Today she only closes the distance when the player walks away, and stands still otherwise
+      (familiar-motion.ts). Uses t-002, t-003 and t-007 as they land and does not wait for them.
+
+  - id: t-021
+    milestone: m3
+    title: "The first cat with a life: an animated cat as a familiar"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A familiar can be any approved rig with a named set of clips, not one clip and not only
+      Debbie. Proven with one cat from the owner's private animal library, which already holds 17
+      animated cats: it walks, trots, turns, sits, lies down, sleeps, stretches, looks up, and
+      answers a stroke and a call. Owner-only, loaded through the private model route, with the same
+      tablet card. Missing clips fall back to the nearest one and are listed.
+    note: >-
+      Opens the seam in privateFamiliar.ts from one exact clip to a clip set. The fastest way to a
+      lively familiar, with nothing to generate. Check in the library which cats and clips are
+      really there first. Rights: private use only.
+
+  - id: t-022
+    milestone: m3
+    title: "Midnight: choose his look"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Three drawn versions of Midnight from the front, the side and the back, in the house style,
+      with his own markings, eyes and proportions, built from a picture Silas gives or approves. He
+      picks one, or says what to change. The chosen sheet stands in a neutral pose with all four
+      legs and the tail apart, ready for a mesh.
+    note: >-
+      Silas, 2027-01-01: Midnight needs a full mesh replacement, he is just a fill-in. Drawing costs
+      no credits. Keep the sheet in private storage.
+
+  - id: t-023
+    milestone: m3
+    title: "Familiars walk about in your real room"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020]
+    acceptance: >-
+      In AR a familiar leaves the spot where it appeared and explores the tracked floor inside the
+      area the player can see, goes round confirmed furniture and walls, hops onto a confirmed couch
+      or table, and stops rather than guess. It looks at the player and not through walls. Losing
+      tracking freezes it, then fades it.
+    note: >-
+      Today Debbie stands on one spot in AR. Movement over a room belongs to hidden-worlds t-020,
+      and this task uses it. Until that lands, a clear circle of tracked floor is enough to begin.
+
+  - id: t-024
+    milestone: m3
+    title: "Touch, call, fetch and treats"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021]
+    acceptance: >-
+      Hold a hand near and it leans in, stroke and it answers with sound and a soft purr in the
+      controller, point and it looks there, clap or press Call and it comes, throw any toy and it
+      may bring it back, offer a treat and it takes it. Each familiar has at least five answers and
+      its own way of saying no. Everything works with controllers, bare hands and the page's
+      pointer.
+    note: >-
+      At least three ways to move, three idles and three answers is the minimum for any familiar, as
+      Silas asked.
+
+  - id: t-025
+    milestone: m3
+    title: "The Familiar page: who is out and what they are up to"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020]
+    acceptance: >-
+      Every familiar has a portrait, a name and one word for what it is doing now. Follow, Stay,
+      Explore, Play, Dance and Dismiss work on one or on all. Several can be out. The size control
+      stays. The same commands work by hand in the room without the tablet. Checked on the page, in
+      VR and in AR.
+    note: >-
+      Builds on the roster of t-012 and the tab of t-004, which is already largely on main. Agree
+      the layout with holodeck t-161.
+
+  - id: t-026
+    milestone: m3
+    title: "Familiars play with the toys"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-020, t-021]
+    acceptance: >-
+      Cats chase bubbles, the laser's dot, superballs and anything that rolls, and sit in every box.
+      Debbie bounces on the trampoline and joins in with juggling. A frightened one hides and comes
+      back. What they do really moves the toy. At least ten pairs of familiar and toy, and the
+      Wonder Journal knows them.
+    note: >-
+      Needs holodeck t-243 before a familiar can push a toy. Debbie's juggling clips are break-a-leg
+      t-120.
+
+  - id: t-027
+    milestone: m3
+    title: "Together: music, each other, and how many at once"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024, t-026]
+    acceptance: >-
+      Familiars gather and dance when music plays, notice, follow, tease and nap beside each other,
+      and never stand in one another. Four are out at once at 72 frames a second on Quest 2, with
+      the far ones simpler. The number is measured, not guessed.
+    note: >-
+      Dancing uses packages/choreography.
+
+  - id: t-028
+    milestone: m4
+    title: "Fliers: a tiny dragon and a fairy"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021]
+    acceptance: >-
+      Two that fly, hover, land on a hand, a shoulder's height or a shelf, and tire. The dragon is
+      curious about fire and puffs smoke rings. The fairy lights what it touches and hides in
+      plants.
+    note: >-
+      Look first in the owner's private creature library, which has 26 animated models, and in
+      packages/faerie. Ask before any credits.
+
+  - id: t-029
+    milestone: m4
+    title: "A slime and a clockwork robot"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021]
+    acceptance: >-
+      The slime hops, splits in two when it is startled, takes the color of what it touches and
+      chases balls. The robot rolls, inspects and sorts whatever is lying about, winds down, and is
+      glad to be wound up.
+    note: >-
+      The slime may be code, since it changes shape all the time. The robot gets a custom mesh.
+
+  - id: t-030
+    milestone: m4
+    title: "The Trashcan Dancers come along"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-025]
+    acceptance: >-
+      The possum troupe can be called as familiars in threes, wander when idle and fall into a kick
+      line when music or a spotlight comes on.
+    note: >-
+      Rig, outfits and land clips belong to break-a-leg t-141 and t-145. This task only brings them
+      through the shared familiar.
+
+  - id: t-031
+    milestone: m4
+    title: "The household animals, each with their own ways"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-024]
+    acceptance: >-
+      The owner's own animals, four cats and one reptile, join the private roster as their approved
+      meshes arrive, each with its own temper and favorite spot. The reptile crawls low, turns its
+      head to watch, and basks wherever a warm light is. Visible to the owner alone.
+    note: >-
+      Meshes and their cost are holodeck t-185, rooms at home are spatial-twin t-015, cards are
+      t-013. No names, photos or asset IDs in Git.
+
+  - id: t-032
+    milestone: m3
+    title: "Midnight: a whole new body"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-021, t-022]
+    acceptance: >-
+      One original full mesh from the chosen sheet, under 20,000 triangles with lighter versions,
+      skinned to the cat skeleton proven in t-021 so he inherits its clips. He walks, trots, runs,
+      turns, jumps, sits, lies, sleeps, stretches, grooms, looks, startles, pounces and purrs. He is
+      the same Midnight in the high dive scene, whose ladder act still plays. The fill-in is then
+      retired.
+    note: >-
+      A close-up animal with markings is where Meshy still beats the studio PC. Ceiling to ask Silas
+      for: 72 credits, one try and one retry at 36 (30 for the textured model, 6 for the rig check
+      and rig). Nothing is generated before he approves that. Coordinate with break-a-leg t-132.

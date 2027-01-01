@@ -173,6 +173,9 @@ Each starts from the tablet, can be combined with a theme, and can follow music 
 
 ## 8. Toys and powers
 
+**Agent note, 2027-01-01 PT.** The whole toy collection now has one plan, [Holodeck's toybox](../holodeck/TOYBOX.md). This project
+gives every toy the real room (t-073, t-074) and keeps the gravity gun, seed launcher, car, saucer and large portals.
+
 A toy made for one place works in the other wherever practical. Beyond the thirteen that exist: portal gun, creature
 wand, gravity gun, paint gun, growth ray, freeze ray, magic chalk, puppet strings, seed launcher, weather wand, marble
 kit, RC vehicles, domino builder, musical wand, creature vacuum, reality magnifier, time remote, dimensional fishing

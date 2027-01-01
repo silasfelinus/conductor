@@ -106,6 +106,10 @@ milestones:
     title: "KIND UNIVERSE PLAYGROUND — shared play, personal toys and living worlds"
     weight: 12
     status: not-started
+  - id: m16
+    title: "TOYBOX — a hundred things to play with, each with its own shape and feel"
+    weight: 16
+    status: not-started
 tasks:
   - id: t-001
     milestone: m1
@@ -4150,6 +4154,8 @@ tasks:
 
       Partial tablet prototype merged in Holodeck #537 at b648bb2e5b5348d22ccd8b31cca7cc50a68c6a55. Reviewed exact head 9a453c8f5eb17fc447f76079924d00083beba4aa; client-build, bootstrap-tests and GitGuardian passed. Worker reported three focused unit tests and desktop/phone Chromium fixture. Session-local classic and Kind Robots decks, custom selection, draw/take/lay/reset and pagination shipped. Physical cards and room isolation, durable recipes, illustrated art and source integrations remain. No deployment or paid art. Return Ready.
 
+      Silas, 2027-01-01 PT: "I expect to be able to hold virtual deck that can be set to pull tarot cards, kind robots resource objects like characters, or standard cards." One held deck, its contents set on the tablet, is the next slice and comes first in TOYBOX.md: hold it in one hand, draw, fan, flip and deal with the other, put a card on a table or the floor and pick it up, in VR, in AR and on the page. That closes this task and frees t-206 and t-207. Saved recipes go with t-196, painted faces with t-206.
+
   - id: t-206
     milestone: m15
     title: "Use canonical Tarot and game decks in Holodeck free play"
@@ -4164,6 +4170,9 @@ tasks:
       duplicate rules, progression, readings or saved inventories. Match source
       counts and retain repeated card copies. Do not expose any account-only
       deck or art to guests. Verify source revocation, failure and empty decks.
+    note: >-
+      Silas, 2027-01-01 PT, named tarot as one of the three things the held deck of t-205 is set to.
+      All of these appear as choices on that one deck, never as another object to summon.
 
   - id: t-207
     milestone: m15
@@ -4179,6 +4188,9 @@ tasks:
       catalog. Keep private recipes and cards isolated to their owners, resolve
       saved selections against current access, and reject stale/revoked assets.
       A card is inspectable data only; no entity is spawned by drawing it.
+    note: >-
+      Silas, 2027-01-01 PT, named Kind Robots resources such as characters as one of the three things
+      the held deck of t-205 is set to. Calling the character on a card is t-252, held for his choice.
 
   - id: t-208
     milestone: m15
@@ -4620,6 +4632,554 @@ tasks:
       390, 768, 1440 and XL layouts, visible focus and keyboard-only authoring,
       contrast, scene reopen, bounded resource usage and general-audience
       demonstration with two characters and a prop. Do not publish or deploy.
+
+  - id: t-240
+    milestone: m16
+    title: "A register of every toy that says what is real"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Extend packages/toys/items.ts rather than start a second list. Each entry says where it works
+      (VR, flat, AR), its shelf, its group of the hundred, whether its body is a custom mesh or
+      code, and the date and device of its last real headset try, if any. The portable cauldron, the
+      decks, the popup targets and the familiars are in it. A variant, a card face or a second
+      bubble gun never counts as a new experience. One test fails when a toy has no entry, and one
+      command prints the count toward the hundred.
+    note: >-
+      Starting values are the audit table in TOYBOX.md. An emulator or a passing test is never
+      written down as a headset try.
+
+  - id: t-241
+    milestone: m16
+    title: "The toy cupboard: open the doors and take toys off the shelves"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A cupboard as tall as a person stands in the launch hub, and the tablet can call a small one
+      into any room or into AR. Its doors open by hand. The toys sit on its shelves at their own
+      size, and closing a hand on one takes it. Putting a toy back puts it away. One shelf changes
+      every visit and holds something the player has not used lately. Point and click works on the
+      page. It holds the whole register without showing more than one shelf's worth of models at a
+      time.
+    note: >-
+      The way in to the whole collection from inside the hub, so nobody needs the tablet to play.
+      Uses the existing call, drop and put-away rules in toyBox.ts.
+
+  - id: t-242
+    milestone: m16
+    title: "A toybox on the tablet that can hold a hundred"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Assets shows toys as large pictures in groups (circus, magic, build, music, paint, games,
+      party), with scrolling, search, favorites, recent, and Surprise me, which puts a random toy in
+      the chosen hand. A row shows what is out and puts away one thing at a time. No picture is
+      under 90 pixels high on the tablet. What works in this mode is shown, and nothing is a dead
+      button. Checked on a phone, on a desktop, in VR and in AR.
+    note: >-
+      Needed before the shelves grow: with eleven toys in three columns each card is 54 pixels high
+      and 32 of those are its name. Agree the layout with t-161 and t-217. Favorites stay on the
+      device until t-196.
+
+  - id: t-243
+    milestone: m16
+    title: "Toys that knock into each other"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Loose toys, juggling props, superballs, cats and hat surprises push, roll and bounce off one
+      another as well as off walls and the floor, each with its own weight, bounce and grip on the
+      floor. A superball knocks over a club. A ball rolls off a tilted tray. Each contact has one
+      sound and, when a hand is holding one of the two, one short pulse. At most 12 loose toys and
+      24 balls as now, at rest they cost nothing, and the frame budget on Quest 2 is measured before
+      and after in the emulator and written down.
+    note: >-
+      Today every toy meets only the room and trampolines (toyWorlds.ts, hold.ts). Keep the trace
+      and under contract, so AR gets this for free.
+
+  - id: t-244
+    milestone: m16
+    title: "Juggling somebody can really keep going"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A gravity dial from moon to real, spin that follows the wrist, clubs and torches caught by the
+      handle, and a catch that helps a little or not at all. Two and three props stay in the air
+      without the tablet. It counts catches in a row only when asked. Rings join the kit. A dropped
+      prop can be called back to the hand, so nobody bends down. Torches have a moving flame and a
+      trail that obey the flash and motion settings.
+    note: >-
+      Silas's own hands are the test. Extends the merged kit (hidden-worlds t-067). Long props are
+      one round contact today, which is why clubs cannot be caught by an end.
+
+  - id: t-245
+    milestone: m16
+    title: "The top hat: two dozen surprises that stay"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Twenty-four things come out of the hat. What is pulled out stays until it is put away, can be
+      held, thrown and set down, and does one thing of its own: the rabbit hops and looks about, the
+      moon floats, the flowers can be given. Four are rare, some come only in a season or at night,
+      and two only after something else was tried first. The hat can stand on a table or the floor.
+      At most six are out at once. Works with one hand and on the page.
+    note: >-
+      Today there are three surprises and each is gone after four seconds (toyMagic.ts). Rare ones
+      use packages/resonance/rare.ts. Bodies follow the mesh rule in TOYBOX.md, and existing
+      approved models count.
+
+  - id: t-246
+    milestone: m16
+    title: "Popup targets in VR and on the page, and targets that move"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      The bullseye, mosquito and balloon that AR has also work in VR and on the desktop, with the
+      same switch. Each can stand still, drift or fly a path, at a chosen distance and number up to
+      six. Every thrown or fired toy hits them through one shared route. Scores stay off unless
+      asked for, and never touch the horde's boards.
+    note: >-
+      Builds on arPracticeTargets.ts and hidden-worlds t-072. The sling, slingshot and bow (t-209)
+      use the same targets.
+
+  - id: t-247
+    milestone: m16
+    title: "Toys can wear a real mesh"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      A register entry can name an approved catalog model with its grip, size, moving parts, contact
+      shape, picture and triangle budget. The toy loads it when called, shows its code shape until
+      then, and keeps the code shape if the model is missing or access is withdrawn. Catching,
+      dropping, throwing and putting away behave the same before and after. Proven with the
+      suction-cup gun, whose two approved prop models already exist in private storage. No model
+      file goes into Git.
+    note: >-
+      Reuses t-014, t-015 and t-217. Props stay under 10,000 triangles.
+
+  - id: t-248
+    milestone: m16
+    title: "Custom meshes, batch one: the ten plainest toys"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-247]
+    acceptance: >-
+      Top hat, stage puffer, club, torch, boomerang, poi, bubble machine, suction-cup gun and its
+      cups, the hat's first three surprises and the portable cauldron have original textured models.
+      Each is looked at from three sides, held in both hands in the emulator, and passes the same
+      play checks as its code shape. Pictures on the tablet come from the new models. The second
+      bubble gun is retired, and its ID still opens the bubble fish.
+    note: >-
+      Made on the studio PC first, which costs no credits. A piece goes to Meshy only if it fails by
+      eye twice and Silas approves that spend. The cauldron is agreed with alchemy-lab.
+
+  - id: t-249
+    milestone: m16
+    title: "Custom meshes, batch two: the sculpted toys and the nine cats"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-248]
+    acceptance: >-
+      The superball launcher, laser gun, cat bazooka, trampoline, butterfly robot, sparkler, rainbow
+      brush, confetti cannon, bubble fish and pocket disco get original textured models that keep
+      their humor and every moving part. Each is set beside its code version, and the better one
+      ships. The bazooka's nine cats become one skinned cat with nine coats that runs, lands, rides
+      and strolls.
+    note: >-
+      These ten already look good, so they come after the plain ones and after new toys have begun
+      to arrive.
+
+  - id: t-250
+    milestone: m16
+    title: "Dominoes and blocks: things that stack and fall"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-243]
+    acceptance: >-
+      Settle one solver for things that stack, by measuring Babylon's Havok plugin against the toys'
+      own on a Quest 2 budget, and write down why. Then ship a box of dominoes and a box of blocks.
+      Lay a line with one sweep of the hand, stand pieces up with help, knock them over and reset
+      them where they stood. Sixty pieces at once, and still ones cost nothing. Works on a virtual
+      table, and on a real one in AR once hidden-worlds t-073 is in.
+    note: >-
+      The one new dependency this roadmap may add. Marbles, tiles and the chain reaction kit wait
+      for this answer.
+
+  - id: t-251
+    milestone: m16
+    title: "The rest of the card table: dice, chips, hourglass, spinner and stands"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-205, t-243]
+    acceptance: >-
+      A dice cup with six kinds of dice that land fairly, stacks of chips, an hourglass that runs, a
+      spinner with labels the player picks, stands that hold one card upright, and a plain board
+      with pieces. They live with the deck on any table. Reset tidies all of them.
+    note: >-
+      Deck behavior stays in t-205 to t-207. No rules, no betting and no money.
+
+  - id: t-252
+    milestone: m16
+    title: "Play a character card to call that character"
+    status: blocked
+    passes: 0
+    stakes: reversible
+    depends_on: [t-207]
+    acceptance: >-
+      Drawing, flipping and dealing never summon anyone. Setting a character card on the floor shows
+      a clear Call button over it, and only that press brings the character, through the summoning
+      in hidden-worlds t-021 or the familiars in holodeck-residents. Taking the card back sends them
+      home. Only characters the player may already see.
+    note: >-
+      Held for Silas's choice. On 2026-12-30 he asked for cards that spawn nothing, and the design
+      he sent on 2027-01-01 proposes this. Do not claim it until he has said.
+
+  - id: t-253
+    milestone: m16
+    title: "Circus two: plates, hoop and contact ball"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-243, t-247]
+    acceptance: >-
+      A plate that stays up while its stick keeps moving and wobbles before it falls, a hoop that
+      spins on an arm or around the waist and can be thrown with backspin so it returns, and a clear
+      ball that rolls along the hand and forearm. Each can be learned in a minute, works seated, and
+      has one trick to find.
+    note: >-
+      The hoop follows head and hands only, since a headset does not track the hips.
+
+  - id: t-254
+    milestone: m16
+    title: "Circus three: diabolo, devil sticks, staff, levitation wand and light poi"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-253]
+    acceptance: >-
+      A diabolo on a real string that hums as it speeds up, two hand sticks that keep a third in the
+      air, a dragon staff with fire at both ends, a wand that floats by an invisible thread, and poi
+      whose trails draw a chosen pattern. Two-handed props sit in both hands from one press and have
+      a one-hand way to play.
+    note: >-
+      Poi equip both hands already in AR. Give VR the same.
+
+  - id: t-255
+    milestone: m16
+    title: "Show time: perform with any circus toy"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-244, t-253]
+    acceptance: >-
+      A spotlight, music that follows the player's moves through the existing party song, tricks
+      named as they happen, and a replay by a see-through double of the player. No score unless
+      asked for. The stage puffer becomes a dragon's breath on the trigger. Works in the hub, in
+      every music world and in AR.
+    note: >-
+      Trick names come from motion, never from a camera or a microphone.
+
+  - id: t-256
+    milestone: m16
+    title: "Magic two: wand, spellbook and shrink ray"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-243, t-247]
+    acceptance: >-
+      A wand draws shapes in the air, and a spellbook shows which ones exist, with blank pages for
+      those not found. Six spells act on toys: float, freeze, light, swap, copy for a moment, and
+      send home. The shrink ray makes a toy tiny or huge, and its weight, sound and bounce change
+      with it. Nothing acts on people or on the real room. Every spell also has a button.
+    note: >-
+      The growth and freeze rays of hidden-worlds t-009 are the same engine: build it once here and
+      let that task use it.
+
+  - id: t-257
+    milestone: m16
+    title: "Magic three: small worlds to hold"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-247]
+    acceptance: >-
+      A snow globe that wakes when shaken, a crystal ball that shows a different tiny scene each
+      time, a lantern that calls fireflies and moths, and an orb that brings rain, snow or thunder
+      to one corner. Each holds at least five scenes or moods, reuses the creatures and skies that
+      already exist, and answers music.
+    note: >-
+      Creatures come from packages/faerie, packages/abyssal and packages/sunset. Flashes at most
+      three a second.
+
+  - id: t-258
+    milestone: m16
+    title: "Magic four: potions, beans, mirror, pocket portals and the summoning circle"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-256]
+    acceptance: >-
+      Potions change the player's voice, size or colors for a minute and mix in the cauldron's
+      spirit. Beans grow a different plant on every surface. A mirror shows other selves from the
+      wardrobe. Two small portals let toys through. A chalk circle brings a random small visitor who
+      stays a while. Each in its own merged slice.
+    note: >-
+      Large walk-in portals stay with hidden-worlds t-010 and alchemy recipes with alchemy-lab.
+
+  - id: t-259
+    milestone: m16
+    title: "Marble run and magnetic tiles"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-250]
+    acceptance: >-
+      Pieces that click together in the hand: straights, curves, drops, a loop, a funnel and a bell
+      for the marbles, and see-through tiles that snap edge to edge into boxes and towers. A build
+      stays for the visit and can be saved on the device as a small list of pieces. A ready-made run
+      is there for whoever only wants to drop a marble.
+    note: >-
+      A saved build holds pieces and how they join, never anything about the room.
+
+  - id: t-260
+    milestone: m16
+    title: "The chain reaction kit and the wind machine"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-259]
+    acceptance: >-
+      Ramps, seesaws, levers, buckets, a fuse and a switch that can start any other toy: the bubble
+      machine, the jukebox or the confetti cannon. The wind machine pushes bubbles, confetti,
+      feathers and small toys. Three puzzles with a start and a goal, and an empty floor for
+      everybody else.
+    note: >-
+      Remote-control car and saucer are hidden-worlds t-010 and use this kit's ramps.
+
+  - id: t-261
+    milestone: m16
+    title: "Play a tune with your hands: drums, handpan and xylophone"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Three instruments that stand anywhere, each struck by a hand, a stick or a thrown ball, louder
+      when hit harder, in tune with whatever plays. Sixteen sounds at most at once, with a volume of
+      their own.
+    note: >-
+      Sound comes from Kind Band and the party song (packages/band, packages/toys/song.ts). No
+      second music engine. Full instruments and lessons stay with Kind Band.
+
+  - id: t-262
+    milestone: m16
+    title: "Play the air: theremin, laser harp and baton"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-261]
+    acceptance: >-
+      One hand for pitch and one for loudness, a fan of light beams that sing when they are crossed,
+      and a baton that speeds, slows and swells a small band of toy players. Each can lock to the
+      key of the song, and each has a one-hand way to play.
+    note: >-
+      The baton uses the residents of the music worlds (resonance-worlds t-042) where they are
+      available.
+
+  - id: t-263
+    milestone: m16
+    title: "Build a song: loops, sound blocks, music boxes and the dancing jukebox"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-261]
+    acceptance: >-
+      A box that records and layers four short loops of any toy, blocks that each hold a note and
+      play in the order they are lined up, music boxes with a tiny dancer to collect, and a jukebox
+      that makes every familiar nearby dance.
+    note: >-
+      Reuses the looper in packages/band/loop.ts. Loops are notes, never recordings of a voice.
+
+  - id: t-264
+    milestone: m16
+    title: "Rainbow brush two: undo, brushes, mirrors and a sketchbook"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    acceptance: >-
+      Undo and redo by stroke, three widths, pressure by trigger, six brushes including ribbon, glow
+      and bubble, a mirror and a kaleidoscope mode, and a sketchbook of twelve drawings on the
+      device in place of one. Opening a drawing never clears what is there.
+    note: >-
+      Extends hidden-worlds t-069. The painting budget in ribbons.ts stays.
+
+  - id: t-265
+    milestone: m16
+    title: "Spray paint and stamps for walls and floors"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-264]
+    acceptance: >-
+      A spray can with drips and a shake that rattles, and a roll of stamps that move: eyes that
+      follow, a door that opens, feet that walk off. They stick to virtual walls and, in AR, to
+      surfaces the player confirmed. Clear paint removes paint and nothing else.
+    note: >-
+      Uses the surface marks of hidden-worlds t-066.
+
+  - id: t-266
+    milestone: m16
+    title: "Clay and the potter's wheel"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-264]
+    acceptance: >-
+      Push, pull, pinch and smooth a lump of clay, and raise a pot on a spinning wheel with two
+      hands. Fire it, glaze it, keep it on a shelf and drop it if you must. Stays inside a fixed
+      triangle budget on Quest 2.
+    note: >-
+      The mesh changes live, so this is code by nature.
+
+  - id: t-267
+    milestone: m16
+    title: "Puppet theater, little stage and camera"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-264]
+    acceptance: >-
+      Two hand puppets with mouths, a folding theater with a curtain, a stage that records and
+      replays one short scene, and a camera that takes framed pictures of the virtual world to hang
+      in the gallery. In AR the camera draws its picture and says that it cannot see the real room.
+    note: >-
+      Scenes use the Animation Foundry document (t-219 to t-223), not a new format. Pictures stay
+      private to the player.
+
+  - id: t-268
+    milestone: m16
+    title: "Arcade one: ring toss, basketball, darts and bowling"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-243, t-246]
+    acceptance: >-
+      Four games that set up in two seconds, at a size the player picks, from a table top to a whole
+      hall. Balls and rings come back by themselves. Each has one silly variation, like a hoop that
+      runs away. Scores only when asked for.
+    note: >-
+      Nothing invites a real step backward or a throw toward a real person.
+
+  - id: t-269
+    milestone: m16
+    title: "Arcade two: mini golf, pinball, cup-and-ball and the creature net"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-250, t-268]
+    acceptance: >-
+      Three golf holes built from the block and ramp pieces, a tabletop pinball machine with real
+      flippers, a cup-and-ball with real string, and a net that catches moths and mosquitoes and
+      lets them go.
+    note: >-
+      Full pinball tables stay with Kind Pinball.
+
+  - id: t-270
+    milestone: m16
+    title: "Curious things one: the chest and the egg"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-245]
+    acceptance: >-
+      A chest that is never the same twice and sometimes does not want to open, and an egg that
+      wobbles, warms in the hand and hatches into a small creature that stays for the visit. What
+      comes out fits the time of day, the music and which toys are out.
+    note: >-
+      Nothing is bought, lost or timed to bring anybody back. The creature uses the familiar
+      behavior in holodeck-residents.
+
+  - id: t-271
+    milestone: m16
+    title: "Curious things two: the impossible door and the pocket universe"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-257]
+    acceptance: >-
+      A door the size of a book with a real place behind it to look into and reach into, and a
+      marble with a whole galaxy inside that opens when it is held to the eye. Five places behind
+      the door, and one of them only once the other four were seen.
+    note: >-
+      Nobody is moved without pressing for it. Reuses existing worlds at small scale.
+
+  - id: t-272
+    milestone: m16
+    title: "Curious things three: the telephone and the puzzle box"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-245]
+    acceptance: >-
+      An old telephone that rings when it likes and connects to a random Kind Robots character for a
+      short talk, and a clockwork box with six hand puzzles, each opening the next. The telephone
+      can be left off the hook.
+    note: >-
+      Calls use the existing character conversation and its access rules. The microphone opens only
+      when the player picks up and allows it.
+
+  - id: t-273
+    milestone: m16
+    title: "The Wonder Journal"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-240, t-245]
+    acceptance: >-
+      A book that fills in by itself as things are found, shows how many are left without saying
+      what they are, and gives one riddle as a hint when asked. At least twelve discoveries need two
+      toys or a toy and a familiar together. It can be wiped, and it says nothing about the room or
+      who was in it.
+    note: >-
+      Silas deferred lasting discoveries tied to a room on 2026-12-31. This keeps only what the
+      player found, on the device first and with t-196 later. It joins the field guide of
+      hidden-worlds t-041 rather than making a second book.
+
+  - id: t-274
+    milestone: m16
+    title: "A hundred counted, and played in a headset"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-240, t-241, t-242, t-249, t-251, t-254, t-255, t-258, t-260, t-262, t-263, t-265, t-266, t-267, t-269, t-270, t-271, t-272, t-273]
+    acceptance: >-
+      The register counts a hundred distinct experiences that meet the finished standard in
+      TOYBOX.md, familiars included. Ten minutes of mixed play with four familiars and a full room
+      of toys holds 72 frames a second on a real Quest 2 and Quest 3, with no growth and nothing
+      stuck. Every group has been played in a headset, and what was found is fixed or written down.
+    note: >-
+      Measured with t-201. CI and an emulator are not headset evidence.
 
   - id: t-225
     milestone: m4
