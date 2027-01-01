@@ -80,3 +80,11 @@ Holodeck candidate f07d831e8bfbc89740f00a9e6c24dca377287c62: tuck and pike with 
 
 Holodeck #595 merged as 4675b95120c91aa3ffb86a9afa29b3c1d631dce6. Straight, tuck and pike use the same skinned rig; player-selected forward/back rotation and a board-returning flip preserve flex and water entry. The optional rehearsal query finishes the mount and waits for explicit action; ordinary Playground starts on the floor. All 135 Hidden Worlds tests, client typecheck/build and exact-head bootstrap/client/GitGuardian passed. Chromium exercised ordinary approach, board flip, straight and forward tuck clean/exit/retry, and opt-in mount, rebound and pike clean entry. Previous #591 and current unit matrix cover the flop and swim handoff. No deployment or physical Quest validation. Future t-135 note: Midnight tests the bottom rung with one forepaw, meows and backs off as Debbie finishes climbing; use Stage Cam only, with no forced headset camera or input gate. The bowl dream and cat beat are not integrated here.
 <!-- note:end t-124 -->
+
+## t-147 — Raise the first high-dive board to the virtual ceiling
+
+<!-- note:begin t-147 -->
+Holodeck df4c8e64105ee43e82abd707f4009ab1d8b8bba0 raises the synthetic Playground board to 2.05m with 21 rungs, same pool splash and compatibility with saved short boards. 137 Hidden Worlds tests, client typecheck and Vite production build passed. Built Chromium course validation underway.
+
+Holodeck #596 was merged at 315688328ed8343d70d03416989784c3a98453bf. Cat Room Playground now has the 2.05m deck, 21-rung ladder and steady framing under the fictional 2.85m scenic ceiling. Legacy short-board saves still load unchanged. Local exact-build Chromium passed the long ladder, returning flip, clean/flop, swim exit/retry and the opt-in wait using the skinned Idle clip; 390px touch pike and v1 short-board save restoration also passed. All 137 Hidden Worlds tests, local typecheck/build, and latest-head bootstrap, client and GitGuardian checks passed. No rollout, actual room modification or physical Quest test.
+<!-- note:end t-147 -->
