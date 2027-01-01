@@ -968,7 +968,7 @@ tasks:
   - id: t-059
     milestone: m6
     title: "Live orientation-aware doors, floor trapdoors and ceiling hatches"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-055]
@@ -977,12 +977,14 @@ tasks:
       hatches, including dangling then dropping from a hatch and climbing back out. Align to local
       anchor orientation, validate safe landing clearance and keep collision separate from cosmetic
       animation. Exercise every eligible wall direction and floor/ceiling anchors in a synthetic room.
-    note: >-
+    note: |-
       Unfinished portal acceptance extracted from t-052; existing gallery clips are not a live portal proof.
+
+      Partial live synthetic Movement Studio wall curtain and floor trapdoor rehearsal on Holodeck worker/hidden-worlds-t-059-portals (1ac938a8). Debbie rig, clear stage platform, enter and exit, reset, all four wall orientations in tests. Typecheck/build, 108 Hidden Worlds tests and focused local Chromium rehearsals pass. Ceiling hatch, placeable room anchors and device testing remain open.
     owner: worker
     claimed_by: 20270101T0300Z-dot-portal-79ce
     claimed_at: '2027-01-01T02:43:09Z'
-    updated: '2027-01-01T02:43:09Z'
+    updated: '2027-01-01T02:49:26Z'
 
   - id: t-060
     milestone: m6
