@@ -83,9 +83,21 @@ the reference picture, so nothing is painted onto a finished Hunyuan mesh.
   stops it afterwards. Code: `ops/home-server/relay_mesh_colour_engine.py`,
   graph: Holodeck `tools/trellis-workflow.mjs`.
 - **Budget.** The dense surface is cut once to 9,500 triangles, then unwrapped
-  and baked (1024 px colour, metal/roughness and normal maps). Nothing
+  and baked (1024 px colour, roughness and normal maps). Nothing
   simplifies a textured mesh afterwards, so the delivered file is also the
   headset copy.
+- **Colours from the picture.** TRELLIS.2 paints darker than the picture it was
+  given (gold came back as copper). Our node `HolodeckPictureColours` lines the
+  model up with the picture, compares each family of alike colours at the same
+  pixels, and moves the texture by the difference. When the two cannot be lined
+  up it keeps the model's own colours and says so in the engine's log
+  (`logs/colour-engine.log` in the private root). It cannot restore painted
+  detail that TRELLIS.2 smeared. No metal map is attached: the rooms have no
+  reflections for metal to show, so it only darkened gold.
+- **Our nodes** both live in `ops/home-server/comfy_nodes/holodeck_outer_shell.py`,
+  which is copied in at each engine start, so pulling Conductor updates them
+  without a relay restart. Pull Conductor before Holodeck when a node is new:
+  Holodeck's graph refuses to run without a node it names.
 - **When colouring fails** the plain shape (90,000 triangles) from the same run
   is delivered instead and the receipt says `coloured: false`. When the whole
   run fails the job ends as `generation-failed` and the GPU goes back to art.
