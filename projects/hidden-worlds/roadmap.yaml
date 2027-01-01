@@ -200,7 +200,7 @@ tasks:
   - id: t-071
     milestone: m2
     title: "Give the stationary Bubble Machine room-aware air and pops"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -213,13 +213,14 @@ tasks:
       tagged furniture only; absent or stale geometry falls back to free drift. Keep a strict
       bubble limit and reduced-motion behavior; test burst timing, wind, pops, bounces, and
       cleanup without changing the handheld Bubble Fish or capturing microphone/room files.
-    note: >-
-      Direct owner follow-up to the first Quest AR playtest. Consume t-064 confirmed contact
-      when available rather than adding a second room model. Broader room mesh parity stays in t-007.
+    note: |-
+      Direct owner follow-up to the first Quest AR playtest. Consume t-064 confirmed contact when available rather than adding a second room model. Broader room mesh parity stays in t-007.
+
+      Scoped Holodeck change adds variable bursts, two wind settings, player and visible familiar contact feedback, and uses the existing toy World for rebounds. Six focused tests pass. Existing AR room-contact lane remains separate; no physical Quest or deployment claim.
     owner: worker
     claimed_by: 2027-01-01T210350Z-hidden-worlds-t071-bubble-6f2c
     claimed_at: '2027-01-01T21:03:50Z'
-    updated: '2027-01-01T21:03:50Z'
+    updated: '2027-01-01T21:06:30Z'
 
   - id: t-008
     milestone: m2
@@ -1073,7 +1074,7 @@ tasks:
   - id: t-063
     milestone: m2
     title: "Deduplicate AR handheld bubbles and equip Fire poi as a pair"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -1085,7 +1086,8 @@ tasks:
     owner: worker
     claimed_by: 2027-01-01T210400Z-arpicker-a53f
     claimed_at: '2027-01-01T21:04:43Z'
-    updated: '2027-01-01T21:04:43Z'
+    updated: '2027-01-01T21:06:29Z'
+    note: 'Scroll shelf keeps the musical Bubble Fish and stationary machine in AR. Fire poi equips both hands and stows the tablet via its existing control. Typecheck, production build and ten focused regression tests passed; waiting for the full simulated AR tablet playthrough before any release.'
 
   - id: t-064
     milestone: m2
@@ -1178,7 +1180,7 @@ tasks:
   - id: t-070
     milestone: m2
     title: "Fix AR boomerang grip, flight and catch feedback"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -1189,3 +1191,7 @@ tasks:
       a regrab. Keep existing recall and cleanup and verify simulated Quest handling.
     note: >-
       Owner-reported physical headset handling regression; Holodeck t-208 remains closed.
+    owner: worker
+    claimed_by: 2027-01-01T210335Z-ar-boomerang-d7e1
+    claimed_at: '2027-01-01T21:06:00Z'
+    updated: '2027-01-01T21:06:00Z'
