@@ -1412,3 +1412,16 @@ tasks:
       virtual trapeze and distinct forward and backward flips and twist options on dismount.
       Author clear charge/catch/landing poses and verify the player's chosen input, momentum,
       contact phase and safe exit rather than snapping to a pose.
+  - id: t-128
+    milestone: m7
+    title: "Reveal Debbie through a spotlighted curtain"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      Add an optional authored wall entrance with a local blackout panel, spotlight and curtain.
+      Reveal Debbie only after the curtain opens, then have her step onto the correctly oriented
+      stage platform. Use the shared entrance anchor and verified platform clearance rather than
+      a wall-clipping cutscene. Test open, step out, interrupted/reset state, and fallback when the
+      landing is obstructed; preserve ordinary room visibility and no forced camera movement.
