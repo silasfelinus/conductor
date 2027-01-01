@@ -50,3 +50,11 @@ Portable station implemented in the isolated Holodeck branch, with existing Keep
 
 Holodeck #606 merged at bd945ae9a3ff60ca3405b1da54356b8d85b72c69 with successful hosted checks. The original Alchemy Lab save was verified with Fire + Water discovering Steam in the compact desktop station, then reopening the original lab. The browser rehearsal verified simulated AR tablet summon and XR-session exit cleanup. No physical Quest or live signed-in validation was performed, and no deployment occurred. Real furniture, shelves and smash/regen remain in t-016; signed-in rollout remains tracked separately.
 <!-- note:end t-017 -->
+
+## t-013 — Moody original soundtrack, effects and environmental secrets
+
+<!-- note:begin t-013 -->
+Owner asked for it January 1 PT ("Start the music"). It needs the browser game (t-004) and the VR room (t-010), which are both on main; t-011 stays open only for a signed-in save seen live, which this does not need.
+Browser half ready for review on kind_robots worker/alchemy-lab-t013-music; the Holodeck half follows on a branch of the same name.
+On main in both: kind_robots#8096 (browser) and holodeck#617 (VR room). Original theme and sounds composed in code, mute, full-shelf lights, ten hidden notes; the list with answers is utils/alchemyLab/secrets.ts in kind_robots. Played in Chromium wide, on a phone size and in an emulated Quest 2. Not tested: a real headset, sound by ear, a signed-in save.
+<!-- note:end t-013 -->
