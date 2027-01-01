@@ -98,3 +98,11 @@ Holodeck source head ee6a236e6a61ef062afcb6e5c7cffa1d81bdf5ff adds procedural vi
 
 Holodeck PR #611 https://github.com/silasfelinus/holodeck/pull/611 merged source-only as 201d47f6dc72aef738a27e0e7dd53d1bc4187938 with latest-head client-build, bootstrap-tests and GitGuardian passing. Tracked-floor Quest 3 browser simulation verified all three prop releases, floor regrabs, stow, both hands after tablet stow, Put away and XR exit; 37 focused tests passed. Static virtual torch only. No deployment or physical headset test.
 <!-- note:end t-067 -->
+
+## t-068 — Add the magic top hat and theatrical fire-effect prop
+
+<!-- note:begin t-068 -->
+Exact Holodeck source 7436df02478a48772b4766f2a28d6b16068efa23 adds the virtual Magic top hat and Stage puffer to the existing toy picker, with a 3-surprise cap, controller-only effects and no persistence. 32 focused tests, typecheck and production build pass. Built simulated Quest 3 now in tracked AR; end-to-end controls test pending before ready/merge. No deployment or hardware claim.
+
+Holodeck PR #615 https://github.com/silasfelinus/holodeck/pull/615 merged source-only as 62847aa8d2aea4137e0a2a080cfa2630b6367d34 with all three exact-head checks green and 32 focused tests. Built Chromium with simulated Quest 3 passed actual tablet AR toy selection, a reach into the hat and no grab outside, single-press fallback and stage puff, stow and XR exit. Temporary randomized original rabbit, roses and little moon; three-surprise cap; virtual cloud only, no microphone or ignition. No physical test or deployment.
+<!-- note:end t-068 -->
