@@ -1326,3 +1326,108 @@ tasks:
     acceptance: >-
       Deliver retargeted juggling loop, catches, misses, theatrical bows and applause reactions; verify clip
       IDs, loops and transitions.
+
+  - id: t-121
+    milestone: m3
+    title: "Stand, hold a handstand, and walk on hands"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Chain standing to a two-hand kick-up, stable hold, steerable inverted locomotion, and return to
+      standing. Author one-hand balance and optional leg shapes: a 90-degree pike, leg forward with
+      other leg vertical, side straddle, both front/back split leads, and both bent-knee folds.
+      Preserve hand contacts at supported surfaces;
+      ship only after existing Debbie rig clears placement, camera and collision checks. Test
+      entry, stop, forward/back/side movement and safe exit without moving the player camera.
+  - id: t-122
+    milestone: m3
+    title: "Link the handstand to directional acrobatics"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-121]
+    acceptance: >-
+      Use compatible contact phases to link standing and handstand through front and back
+      handsprings or a sideways cartwheel. Provide explicit exits in those directions where
+      landing space allows. Test readable weight shifts, no limb snaps, and instant override
+      or safe dismount when the target direction is blocked. Optional comic slips or recoveries
+      must not consume player input or change learned stunt timing.
+  - id: t-123
+    milestone: m3
+    title: "Connect floor splits and bridge transitions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-121]
+    acceptance: >-
+      Pose side and both lead-leg front splits on the floor. Author a stand-to-bridge
+      transition, a supported bridge hold, and separate bridge-to-standing and bridge-to-handstand
+      exits. Use reliable hand and foot contacts and check clearance before choosing an exit.
+      Verify the existing Debbie rig does not pop, float or penetrate the floor.
+  - id: t-124
+    milestone: m3
+    title: "Build the high diving board stunt from ladder to water"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Make the fictional high board a placeable stunt: walk to the ladder, climb and mount,
+      settle on the board, choose smaller or larger rebounds, and perform a flip that returns
+      to the board or a committed spring-off. Blend the existing rig into clearly distinct
+      straight, tuck and pike dive shapes and forward/backward rotations in flight. Verify
+      readable board flex and ladder/board handoffs. At water contact use entry pose, alignment and
+      impact direction to choose a clean dive or a belly flop, each with distinct character motion,
+      splash and swim recovery. Test the same board approach with both reproducible endings.
+  - id: t-125
+    milestone: m7
+    title: "Give the thimble dive a theatrical hit and miss payoff"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-053, t-124]
+    acceptance: >-
+      Reuse precision dive scoring and placing a small capture zone for a deliberately absurd
+      virtual thimble. Use a clearly readable target, distinct splash/disappearing gag and
+      recovery for a hit, and a quick comic miss and retry. Ordinary pool dives stay independent.
+  - id: t-126
+    milestone: m3
+    title: "Give Debbie authored ledges, ladders and anchored rope traversal"
+    status: ready
+    passes: 0
+    stakes: reversible
+    depends_on: [t-001]
+    acceptance: >-
+      Start with an authored platform or couch-height ledge. Verify available ladder support
+      and add climb-up, climb-down and mantle handoffs where missing. Let Debbie use a suitable
+      wall surface or a virtual cartoon throw-line attached to a validated anchor. The upper
+      endpoint remains fixed while the hand contact moves along the line. Test walk-up, climb,
+      rappel, deliberate jump-down or slide-down where valid, blocked headroom, and safe abort.
+      Reuse the companion traversal contract without interpreting unregistered real obstacles.
+  - id: t-127
+    milestone: m3
+    title: "Link trapeze swing to spins and directional releases"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-016]
+    acceptance: >-
+      Preserve the existing basic take-hold, pump and release. Add contact-aware spins on the
+      virtual trapeze and distinct forward and backward flips and twist options on dismount.
+      Author clear charge/catch/landing poses and verify the player's chosen input, momentum,
+      contact phase and safe exit rather than snapping to a pose.
+  - id: t-128
+    milestone: m7
+    title: "Reveal Debbie through a spotlighted curtain"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-005]
+    acceptance: >-
+      Add an optional authored wall entrance with a local blackout panel, spotlight and curtain.
+      Reveal Debbie only after the curtain opens, then have her step onto the correctly oriented
+      stage platform. Use the shared entrance anchor and verified platform clearance rather than
+      a wall-clipping cutscene. Test open, step out, interrupted/reset state, and fallback when the
+      landing is obstructed; preserve ordinary room visibility and no forced camera movement.
