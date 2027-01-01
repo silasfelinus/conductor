@@ -435,7 +435,7 @@ tasks:
   - id: t-015
     milestone: m4
     title: "One-pass asset pipeline: budgeted, coloured, auto-reviewed meshes"
-    status: needs-human
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-013]
@@ -461,8 +461,9 @@ tasks:
       models; still open here: budget class on the request, paint, review render.
 
       Coloured meshes are built and merged: Kind Robots #7919 (trellis2 jobs go only to a relay that says it can make them), Holodeck #473 (the TRELLIS.2 graph and tools/mesh-colour-run.mjs) and Conductor #9441 (the private engine, setup and our outer-skin node). Tested on a machine with no graphics card: one rubber duck, 9,500 triangles, 2.6 MB, one closed piece, accepted by the Blender probe. That run was cut to 768 and 4 steps, and its yellow came out dark and its pupils pale, so colour quality is unproven. Not run on the RTX 3060 12 GB, so whether it fits is unknown. Waits on the owner running ops/home-server/mesh_colour_setup.py on Ferngrotto until it prints COLOR READY, then tools/mesh-colour-run.mjs for the five-prop comparison with Meshy. Review image, catalogue approval and the one-click path stay open.
-    updated: '2026-12-28T04:42:21+00:00'
-    soft_gate: true
+
+      Ferngrotto made five coloured props on 2026-12-30 (6.5 to 11.4 minutes, card peak 10.2 to 11.7 GB of 12). Shapes come close to Meshy; colours are too dark and painted details smear. Silas said "Build it" (2027-01-01) to a colour correction that matches each model to its picture.
+    updated: '2027-01-01T22:00:22+00:00'
   - id: t-016
     milestone: m4
     title: "Produce representative scene, props and rigged characters"
