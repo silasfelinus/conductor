@@ -1115,7 +1115,7 @@ tasks:
   - id: t-065
     milestone: m2
     title: "Put Plunger Pop in the AR toy picker"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-061, t-062, t-064]
@@ -1125,11 +1125,11 @@ tasks:
       on confirmed finite surfaces; offer a distinctly virtual practice panel when no surface is
       confirmed. Reuse approved prop assets through private storage; missing art must not block
       play. Verify equip, fire, target replacement, drop, clear, and XR exit without movement.
-    owner: worker
-    claimed_by: 270101-ar-plunger-a3f7
-    claimed_at: '2027-01-01T21:16:21.307Z'
-    updated: '2027-01-01T21:26:58.917Z'
-    note: 'Integrated scoreless AR-only picker and procedural toy on Holodeck main after 605. Local scoped unit tests pass. Browser and final integrated build pending; keep draft until verified. No deployment, target respawn/score only in independent rehearsal.'
+    updated: '2027-01-01T21:42:34.601Z'
+    note: |-
+      Integrated scoreless AR-only picker and procedural toy on Holodeck main after 605. Local scoped unit tests pass. Browser and final integrated build pending; keep draft until verified. No deployment, target respawn/score only in independent rehearsal.
+
+      Holodeck #608 merged at 069b8dfcecd4582c340d9bc091b3e20562bb2450. The AR picker now has scoreless suction-cup practice with automatic refill at the 20-shot cap, confirmed finite wall contacts or a distinctly virtual panel, opt-in shared targets, and stow/clear/tracking cleanup. Exact-head hosted CI, 32 focused tests, and simulated Quest launch/stow passed. Preserve the latest scoreless default; any separately opted-in scored AR mode and approved private art are not part of this delivery. No physical Quest verification or deployment.
 
   - id: t-066
     milestone: m2
