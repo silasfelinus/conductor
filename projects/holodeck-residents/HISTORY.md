@@ -32,3 +32,11 @@ Holodeck branch worker/holodeck-residents-t006-height-f471, commit 0424984f. Add
 
 Holodeck PR #581 merged at 1a6cdfd173547abe7e30df911b4eabe844f4f577 after three hosted checks passed. Verified desktop and simulated Quest tablet resizing and tested small versus tall clearance. No AR registration or deployment.
 <!-- note:end t-006 -->
+
+## t-009 — Pose and record Debbie from the Familiar tablet
+
+<!-- note:begin t-009 -->
+Holodeck worker/holodeck-residents-t009-pose-studio-1a7e at 4accbd18 implements a shared Familiar editor for 12 bounded joints on Debbie's existing rig, keyed poses, scrubbing, interpolation, optional looping, named local saves and draft discard. Production build, client typecheck, 108 Hidden Worlds unit tests, and built desktop end-to-end wave authoring/saving/reopening/discard passed. Simulated Quest test is running separately. No mesh, credits, bank changes or live deployment.
+
+Holodeck #590 merged at cadd8752 after expected-head bootstrap-tests, client-build and GitGuardian checks passed. Pose Studio uses Debbie's existing 12 bounded linked joints on both Familiar tablets with a four-second scrub, captured keys and interpolated playback, optional loop, named browser-local save/load, and discard. Exact built desktop and simulated Quest authored, reopened after reload, and discarded a three-key wave; 123 relevant unit tests, typecheck, build, cannon and Cat Playground apparatus regressions also passed. No physical headset or deployment.
+<!-- note:end t-009 -->

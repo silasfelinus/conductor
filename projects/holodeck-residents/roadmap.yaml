@@ -141,7 +141,7 @@ tasks:
   - id: t-009
     milestone: m2
     title: "Pose and record Debbie from the Familiar tablet"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-001]
@@ -150,15 +150,17 @@ tasks:
       expose named head, shoulders, elbows, wrists, hips, knees and ankles with bounded rotation.
       Capture poses at multiple times, interpolate, scrub, preview, loop, name and save locally.
       Verify authoring a wave, reopening it, and canceling without modifying the existing animation bank.
-    owner: worker
     claimed_by: dot-pose-studio-1a7e
     claimed_at: '2027-01-01T02:55:40.483Z'
-    updated: '2027-01-01T03:04:16.951Z'
-    note: 'Holodeck worker/holodeck-residents-t009-pose-studio-1a7e at 4accbd18 implements a shared Familiar editor for 12 bounded joints on Debbie''s existing rig, keyed poses, scrubbing, interpolation, optional looping, named local saves and draft discard. Production build, client typecheck, 108 Hidden Worlds unit tests, and built desktop end-to-end wave authoring/saving/reopening/discard passed. Simulated Quest test is running separately. No mesh, credits, bank changes or live deployment.'
+    updated: '2027-01-01T03:20:35.404Z'
+    note: >-
+      Holodeck worker/holodeck-residents-t009-pose-studio-1a7e at 4accbd18 implements a shared Familiar editor for 12 bounded joints on Debbie's existing rig, keyed poses, scrubbing, interpolation, optional looping, named local saves and draft discard.
+
+      Full history: projects/holodeck-residents/HISTORY.md#t-009
   - id: t-010
     milestone: m2
     title: "Branch pose sequences through compatible contact points"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-009]
