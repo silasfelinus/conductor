@@ -555,14 +555,14 @@ tasks:
   - id: t-045
     milestone: m3
     title: "Aerial axis spin and flip controls"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-043]
     acceptance: >-
       Implement original multi-axis airborne spin/flip controls, with bounded angular momentum and camera
       legibility during falls/glides/launches; test 180/360 rotations, landing/reset.
-    updated: '2027-01-01T04:03:30Z'
+    updated: '2027-01-01T04:19:39Z'
     note: |-
       First presentation slice: default descent flail and intentional aerial turn.
 
@@ -571,9 +571,8 @@ tasks:
       Holodeck #588 merged as 1d7f4596 from exact approved head 730c5c41 after resolving the renderer overlap with #587. Default fall flail and intentional aerial turn verified with 115 Hidden Worlds tests, client typecheck/build and built Chromium Movement Studio, portal and cannon routes. Full multi-axis spin/flip choreography, additional falls/glides/launches and camera legibility coverage remain open. No deployment or physical Quest validation.
 
       Partial playable aerial-controls prototype on Holodeck worker/debbie-glides-09fe at d83d4f6f: distinct squirrel suit, umbrella and parachute on existing Debbie rig, keyboard/tablet-button dispatch, prepared drop, stow-to-turn, and shared collision. Typecheck/build, 126 Hidden Worlds tests and local Chromium live glides pass. Prototype meshes and poses only; headset, complete multi-axis transitions, camera legibility, course packs and production gear remain open.
-    owner: worker
-    claimed_by: dot-glide-09fe
-    claimed_at: '2027-01-01T03:53:29Z'
+
+      Holodeck #593 merged as fe4d9435 from exact all-green head 90bd5b5c after high-dive and Stage Cam integration. First live glides for squirrel suit, umbrella and parachute reuse Debbie’s rig with authored prototypes; verified 131 Hidden Worlds tests, typecheck/build, and exact built Chromium glide, high-board and live Stage Cam paths. Complete multi-axis spins and flips across airborne states, production gear and courses, and physical headset validation remain open. No paid assets or deployment.
   - id: t-046
     milestone: m3
     title: "Integrate aerial trick clips and landing transitions"
