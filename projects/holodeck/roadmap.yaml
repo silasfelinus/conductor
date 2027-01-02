@@ -4923,7 +4923,7 @@ tasks:
   - id: t-251
     milestone: m16
     title: "The rest of the card table: dice, chips, hourglass, spinner and stands"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-205, t-243]
@@ -4935,10 +4935,9 @@ tasks:
       Deck behavior stays in t-205 to t-207. No rules, no betting and no money.
 
       Holodeck candidate 54a3e3581a22113d79c6728bc0df216faa9ccb5f implements the placeable table foundation: finite support for physical decks, a measured nine-card layout and separate park lane, clean-up on stow, and deliberately no AR placement. Three focused geometry tests passed; browser path and hosted build are pending. Approved catalog enrollment and the rest of the tabletop accessories are not part of this slice. No deploy.
-    owner: worker
-    claimed_by: 20270102T093057888Z-card-table-t251-938d
-    claimed_at: '2027-01-02T09:30:57.888Z'
-    updated: '2027-01-02T09:37:26.663Z'
+
+      Holodeck #643 merged at e16b40b6b7df935affe9a121073b5a53ec5e4a79 from exact 36a334323c5fa0574b78b61d4be5f68a5964d6ea (bootstrap, client-build, GitGuardian all green). Built Chromium actual public Hall entry placed the virtual card table from Assets, laid nine actual Classic cards face up at the tabletop in a measured 3×3, parked the 43-card deck in a separate spot with G, and re-homed all 52 on stow. Three deterministic tests passed for tabletop fit and contact. Canonical Tarot chooser integration is preserved; no live Tarot, physical headset, or AR placement proof. Original GLB remains staged in Library, unenrolled. No deployment. Keep the remaining tabletop accessories and scoped asset intake open.
+    updated: '2027-01-02T09:57:29.448Z'
 
   - id: t-252
     milestone: m16
