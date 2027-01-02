@@ -1152,3 +1152,11 @@ Scene document version 2 merged in kind_robots #8106 (names, body-direction pose
 
 kind_robots #8106 and #8110 merged (#8110 at 0f3576fc954e41b4dfeba193938eadeb1e8fe06f) with every required check green. The scene document, editor store, outliner and account-switch clearing are all on main and tested.
 <!-- note:end t-219 -->
+
+## t-220 — Animation Foundry: multi-object stage and selection
+
+<!-- note:begin t-220 -->
+Delivered by kind_robots #8110 with layout follow-up #8113. The existing stage and renderer now hold up to sixteen independent characters and props with selection, move, turn and pose handles, matching panel controls, framing, named load failures with retry, and disposal. Single-model preview, clips, push-up lesson and export were rechecked and are unchanged. Phone, tablet and desktop layout still needs a signed-in look in a real browser on the live site.
+
+Delivered by kind_robots #8110 with layout follow-up #8113. The existing stage and renderer hold up to sixteen independent characters and props with selection, move, turn and pose handles, matching panel controls, framing, named load failures with retry, and disposal. Single-model preview, clips, push-up lesson and export are unchanged. The built page was run in Chromium at 390, 768 and 1440 wide with no page errors and no sideways scroll, and the pictures were looked at. One clipped key marker found there is fixed in #8118. The live signed-in site was not opened.
+<!-- note:end t-220 -->
