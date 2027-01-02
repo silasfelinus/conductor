@@ -4519,8 +4519,8 @@ tasks:
   - id: t-219
     milestone: m4
     title: "Animation Foundry: versioned multi-object scene document"
-    status: review
-    updated: '2027-01-02T00:17:24Z'
+    status: done
+    updated: '2027-01-02T00:34:47Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4534,20 +4534,17 @@ tasks:
       malformed records and unsupported versions. Test independent instances,
       invalid input and round trips. This is independent of t-211 rig mapping;
       t-212 consumes this scene contract rather than introducing another.
-    note: |-
-      Partial scene-document implementation: Kind Robots branch worker/holodeck-t219-af39 at f90102e705ac07c867ab7dc408a43cb713640809 adds strict versioned bounded data, allowlisted bundled assets, independent transforms, selection, duplicate/remove/reset and session-only admin Pinia state. Node 24 three behavioral regressions pass. Stage wiring and account-switch browser QA remain; no runtime publication or asset changes.
+    note: >-
+      Partial scene-document implementation: Kind Robots branch worker/holodeck-t219-af39 at f90102e705ac07c867ab7dc408a43cb713640809 adds strict versioned bounded data, allowlisted bundled assets, independent transforms, selection, duplicate/remove/reset and session-only admin Pinia s
 
-      Merged kind_robots #8103 at 11a29e4f9c9837e7df695dfe92cf359140a63620; required checks passed and independent Node 24 tests 3/3 passed. Partial scene foundation only; stage/outliner integration and runtime account-switch verification remain.
-
-      Scene document version 2 merged in kind_robots #8106 (names, body-direction poses, keyframes, shared timeline, strict version 1 upgrade, undo, serialize and restore). kind_robots #8110 wires it into the existing Animator Studio stage as a Scene step with an outliner, which finishes this task and delivers the t-220 stage: several posable characters and props, selection, move, turn and pose handles with keyboard controls, per-character keys and one loop. 33 local tests pass. The real page was mounted over a software WebGL2 renderer and its frames were viewed, including failed loads and account switching. Page layout in a real browser is not yet seen.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-219
     claimed_by: 20270102T000500Z-foundry-stage-7e3b
     claimed_at: '2027-01-01T23:58:55Z'
 
   - id: t-220
     milestone: m4
     title: "Animation Foundry: multi-object stage and selection"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-219]
@@ -4564,7 +4561,7 @@ tasks:
   - id: t-221
     milestone: m4
     title: "Animation Foundry: private saved scenes and dependency-safe visibility"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-219]

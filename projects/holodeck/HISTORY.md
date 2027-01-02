@@ -1140,3 +1140,15 @@ Kind Robots worker/holodeck-t225-commit-bound-mariadb adds a dormant private-onl
 
 Complete foundation: Kind Robots #8105 receipt and private preview proof, #8107 actual Add to Studio HTTP boundary, and #8112 commit-bound private registry adapter merged at d2b03e18693936fae03ba2b7bd9aada8766e5ad0. Final exact bbe1ea1f90cbddc7825198aef535204dd4260ca8 passed full TypeScript, formatting, schema parity, contracts and GitGuardian. Eleven focused tests and strict local TypeScript passed, including actual loopback HTTP using Prisma 7.8 and an isolated disposable MariaDB 11.8.9 with synthetic marker and no real credentials. Same-owner competing approvals waited through commit and returned one receipt ID with one row; rollback left no row and retry succeeded; foreign writes and missing owners failed. Legacy Fab transaction/access was not changed. Ingest/read supplier and activation remain unconfigured and owned by t-214; no real records, model upload, private exposure or deployment. t-213 remains Waiting on unfinished t-211; t-214 still waits on t-213.
 <!-- note:end t-225 -->
+
+## t-219 — Animation Foundry: versioned multi-object scene document
+
+<!-- note:begin t-219 -->
+Partial scene-document implementation: Kind Robots branch worker/holodeck-t219-af39 at f90102e705ac07c867ab7dc408a43cb713640809 adds strict versioned bounded data, allowlisted bundled assets, independent transforms, selection, duplicate/remove/reset and session-only admin Pinia state. Node 24 three behavioral regressions pass. Stage wiring and account-switch browser QA remain; no runtime publication or asset changes.
+
+Merged kind_robots #8103 at 11a29e4f9c9837e7df695dfe92cf359140a63620; required checks passed and independent Node 24 tests 3/3 passed. Partial scene foundation only; stage/outliner integration and runtime account-switch verification remain.
+
+Scene document version 2 merged in kind_robots #8106 (names, body-direction poses, keyframes, shared timeline, strict version 1 upgrade, undo, serialize and restore). kind_robots #8110 wires it into the existing Animator Studio stage as a Scene step with an outliner, which finishes this task and delivers the t-220 stage: several posable characters and props, selection, move, turn and pose handles with keyboard controls, per-character keys and one loop. 33 local tests pass. The real page was mounted over a software WebGL2 renderer and its frames were viewed, including failed loads and account switching. Page layout in a real browser is not yet seen.
+
+kind_robots #8106 and #8110 merged (#8110 at 0f3576fc954e41b4dfeba193938eadeb1e8fe06f) with every required check green. The scene document, editor store, outliner and account-switch clearing are all on main and tested.
+<!-- note:end t-219 -->
