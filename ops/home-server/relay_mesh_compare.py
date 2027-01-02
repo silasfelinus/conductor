@@ -4,6 +4,9 @@ Reads two local GLBs and writes one new report. Kind Robots' mesh workshop makes
 the copy and proves it byte by byte, texture coordinates and normals included;
 this is the independent second opinion on the rig, weights, face shapes,
 materials and clips, through Blender's own importer, skinning and playback.
+
+A slimmed copy keeps a subset of the source's points, so its surface is also
+measured: how far any source point ends up from the copy in every pose and clip.
 """
 
 import hashlib
@@ -13,6 +16,7 @@ import sys
 from pathlib import Path
 
 import bpy
+from mathutils.bvhtree import BVHTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from relay_mesh_blender_probe import import_mesh
@@ -23,6 +27,8 @@ POSE_REACH = 0.5
 CLIP_SAMPLES = 3
 # glTF stores float32 positions, so two metres round to about a ten-millionth.
 TOLERANCE = 1e-5
+# A slimmed surface may sit this far from its source, as a share of the model's size.
+SLIM_TOLERANCE = 0.02
 
 
 class Changed(ValueError):
@@ -78,6 +84,7 @@ def capture(path):
         "materials": {obj.name: materials_of(obj) for obj in meshes},
         "vertices": {obj.name: identities(obj) for obj in meshes},
         "triangles": sum(len(face.vertices) - 2 for obj in meshes for face in obj.data.polygons),
+        "faces": {obj.name: [tuple(face.vertices) for face in obj.data.polygons] for obj in meshes},
         "moments": {},
     }
     clips = sorted(bpy.data.actions, key=lambda action: action.name)
@@ -115,7 +122,24 @@ def capture(path):
     return result
 
 
-def compare(source, copy):
+def surface_gap(before, after):
+    """The furthest any source point sits from the copy's surface, over every moment."""
+    furthest = 0.0
+    for moment, parts in before["moments"].items():
+        for name, points in parts.items():
+            surface = BVHTree.FromPolygons(after["moments"][moment][name], after["faces"][name])
+            used = {vertex for face in before["faces"][name] for vertex in face}
+            furthest = max([furthest, *(surface.find_nearest(points[vertex])[3] for vertex in used)])
+    return furthest
+
+
+def model_size(captured):
+    points = [point for part in captured["moments"]["pose 0"].values() for point in part]
+    return math.dist(*([pick(point[axis] for point in points) for axis in range(3)]
+                       for pick in (min, max)))
+
+
+def compare(source, copy, slimmed=False):
     before, after = capture(source), capture(copy)
     for part in ("bones", "materials"):
         if before[part] != after[part]:
@@ -133,6 +157,8 @@ def compare(source, copy):
             pairs[name] = [known[identity] for identity in after["vertices"][name]]
         except KeyError:
             raise Changed("vertices") from None
+        if slimmed:
+            continue
         kept = set(after["vertices"][name])
         low, high = ([pick(point[axis] for point, *_ in vertices) for axis in range(3)]
                      for pick in (min, max))
@@ -148,6 +174,9 @@ def compare(source, copy):
                 moved = max(moved, math.dist(points[source_index], rest[name][source_index]))
     if furthest > TOLERANCE:
         raise Changed("movement")
+    gap = surface_gap(before, after) / model_size(before) if slimmed else 0.0
+    if gap > SLIM_TOLERANCE:
+        raise Changed("surface")
     return {
         "schemaVersion": 1,
         "blenderVersion": bpy.app.version_string,
@@ -158,17 +187,20 @@ def compare(source, copy):
         "momentsCompared": len(before["moments"]),
         "furthestBend": moved,
         "furthestDifference": furthest,
+        "surfaceGapShare": gap,
     }
 
 
 def main():
     args = sys.argv[sys.argv.index("--") + 1:]
+    slimmed = "--slimmed" in args
+    args = [value for value in args if value != "--slimmed"]
     if len(args) != 3:
-        raise ValueError("Expected source GLB, repaired GLB and new report path")
+        raise ValueError("Expected source GLB, copy GLB, new report path and optional --slimmed")
     source, copy, report = map(Path, args)
     if report.exists():
         raise ValueError("Report must be a new file")
-    result = compare(source, copy)
+    result = compare(source, copy, slimmed)
     with report.open("x", encoding="utf-8") as handle:
         json.dump(result, handle, allow_nan=False)
 
