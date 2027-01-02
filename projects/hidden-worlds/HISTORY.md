@@ -106,3 +106,10 @@ Exact Holodeck source 7436df02478a48772b4766f2a28d6b16068efa23 adds the virtual 
 
 Holodeck PR #615 https://github.com/silasfelinus/holodeck/pull/615 merged source-only as 62847aa8d2aea4137e0a2a080cfa2630b6367d34 with all three exact-head checks green and 32 focused tests. Built Chromium with simulated Quest 3 passed actual tablet AR toy selection, a reach into the hat and no grab outside, single-press fallback and stage puff, stow and XR exit. Temporary randomized original rabbit, roses and little moon; three-surprise cap; virtual cloud only, no microphone or ignition. No physical test or deployment.
 <!-- note:end t-068 -->
+
+## t-073 — Every wall, table and the ceiling count for toys
+
+<!-- note:begin t-073 -->
+Today toys in AR meet the floor and one wall confirmed by hand (ar-toy-world.ts). The room model already reads planes and furniture (quest-room-planes.ts). This is the collision half of t-004 and t-007 and does not wait for the effects register.
+Done 2027-01-02 in holodeck#625. Tablet: Settings, Room comfort, Room for toys; docs/ar- room.md. Doors and windows are cut out of their walls. A yes holds until AR ends, through a lost and found room. Seen in an emulated Quest 3 with a made-up room, not in a real headset or room.
+<!-- note:end t-073 -->

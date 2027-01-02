@@ -1205,3 +1205,10 @@ Private half merged with no migration, kind_robots #8111 and #8114: named scenes
 
 Done. Private saving merged in kind_robots #8111 and #8114. Sharing merged in kind_robots #8117 (0726f637) with its additive migration after Silas said "Merge sharing" on 2027-01-02 UTC. kindrobots.org serves 9344eddc, which contains it, and its database health check reports a current schema with no failed or pending migration. Only administrator accounts have a page that opens a shared scene. There is no public or unlisted viewing page, and no asset visibility was changed.
 <!-- note:end t-221 -->
+
+## t-243 — Toys that knock into each other
+
+<!-- note:begin t-243 -->
+Today every toy meets only the room and trampolines (toyWorlds.ts, hold.ts). Keep the trace and under contract, so AR gets this for free.
+Done 2027-01-02 in holodeck#622; cost before and after in docs/toy-contact.md (holodeck#631), which also says how a toy joins in (Play.solids, ToyScene.solids). Clubs and torches have two ends, stand when set down and are knocked over. Hat surprises join through solids() in t-245. Tilted tray tested in Node; there is no tray toy yet. Emulated Quest 3 only, no headset try.
+<!-- note:end t-243 -->
