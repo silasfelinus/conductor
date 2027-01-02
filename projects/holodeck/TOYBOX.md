@@ -134,13 +134,13 @@ a mesh of its own. Private animals and people never appear in Git by name, pictu
 The same 80 on Meshy would be about 2,400 credits at 30 each, and the last recorded balance was 1,126 on 2026-12-29.
 
 So props come from the PC, and Meshy is kept for animals, faces and markings. Its color correction (t-015) has to be run on
-the PC first. The familiars that may need Meshy: Midnight, 72 credits at most; the five household animals, 105 quoted in
+the PC first. The familiars that may need Meshy: Midnight, 60 credits at most; the five household animals, 105 quoted in
 t-185; a dragon, fairy and robot only if the private library has nothing that fits. **No credits are approved by this
 document.** Every batch is asked for separately.
 
 ## 7. Choices that are Silas's
 
-1. Midnight's look, from drawings, and then up to 72 Meshy credits (residents t-022, t-032).
+1. Midnight's look, from drawings, and then up to 60 Meshy credits (residents t-022, t-032).
 2. Whether a character card set on the floor may call that character (t-252). On 2026-12-30 he asked for cards that spawn
    nothing. His newer design proposes this. Drawing a card never summons either way.
 
