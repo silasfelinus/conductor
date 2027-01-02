@@ -1,8 +1,0 @@
-version: 1
-project: holodeck
-task: t-225
-operation: ready
-session: 20270102T000620490Z-studio-approval-c4e6
-updated: '2027-01-02T00:17:34.923Z'
-note: >-
-  Follow-up Kind Robots #8107 merged ef5b4a515b2212e14c18cea181fbced503ea6b5d. Exact cfccfb1f019ad69d8d1354d81fe9cef8b1007cab passed full TypeScript, contract verification, schema parity, formatting and GitGuardian. Ten local fixtures and strict targeted typing passed; actual loopback Add to Studio POST proved unchanged legacy routing, disabled-default and exact-owner policy, no-store, revocation between review and approval, concurrent duplicate idempotency with a synthetic transaction, and existing preview/helper revocation. Legacy Fab approval body and SQL unchanged. Actual canonical private database adapter intentionally remains open: bind to authenticated owner and hold exclusivity through commit/rollback, test concurrent dedup on isolated synthetic MariaDB data, and keep private resolver disabled until authorized intake is implemented. No persistent registration, live/private access, watcher activation or deployment. t-213 still waits on t-211 and t-225; t-214 waits on t-213/t-225.
