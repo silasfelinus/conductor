@@ -435,7 +435,7 @@ tasks:
   - id: t-025
     milestone: m6
     title: "The room as a level: what can be reached from where"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -486,10 +486,9 @@ tasks:
       Holodeck #635 merged at 6d789c129a5cc4b68d3a280719dd080462187148 from exact all-green da1b3c3a4a9bf88d7a459ecf766f356cf1876c20. A pure, seeded gym preview finds a bounded clear circle near center from explicitly confirmed surfaces or a manual rectangle / standalone virtual mat, avoids confirmed walls and furniture, and verifies swept virtual platform routes with an optional same-finish bypass. 27 focused tests incl. a real PlumberController synthetic landing/finish, strict TS, hosted bootstrap-tests, client-build and GitGuardian pass. Existing Cat Room and settings untouched. Optional room inventory/marking, visual preview/apply, specialized stunt landing verification and actual Quest remain open. No deployment.
 
       Holodeck worker/hidden-t025-gym-setup-b52e at 8fb504bb85a3aab2371a54296eb059545fc8ae3d. Separate Room comfort Gym Preview permits finding an existing finite floor, opting into the read floor or a virtual mat, manually marking coarse blockers in a top-down diagram and previewing without placing or playing. Shares the existing finite-plane reader; no extra permissions, real toy collision changes, data persistence, or writes to manual wall controls. Strict client typecheck/build and sixteen focused tests pass; exact built IWER reached the tablet setup and virtual blocker. Full finite-floor and loss flow is being re-run with a longer emulator budget. No deployment, physical headset, or full BAL mode integration. Return Ready after verified merge.
-    updated: '2027-01-02T03:01:06Z'
-    owner: worker
-    claimed_by: 2027-01-02T0243Z-hidden-t025-gym-setup-b52e
-    claimed_at: '2027-01-02T02:43:03Z'
+
+      Holodeck #639 merged at 6c2fdc0a5b4e6db4ea90c884330fe19e19ddc54f from protected-by-review all-green exact head aa9714ec72362099d7705a47efb5712724d311be. Room comfort → Gym preview prompts for a detected finite floor or standalone virtual mat, lets a user mark coarse blockers in the diagram, and displays avatar route alternatives without placing or playing anything. Sixteen focused tests, client typecheck/build, hosted bootstrap-tests/client-build/GitGuardian and two built Chromium/IWER focused runs passed the virtual mat, mark/re-preview, Back, detected floor, and geometry-loss teardown. Real toy contacts stayed floor-only; manual walls, Cat Room, room persistence and headset boundaries were untouched. No production deployment or physical Quest. Keep t-025 Ready for the remaining apply/play and broader room traversal proof.
+    updated: '2027-01-02T03:08:19Z'
   - id: t-026
     milestone: m6
     title: "Save the Plumber at room size: the first level"
