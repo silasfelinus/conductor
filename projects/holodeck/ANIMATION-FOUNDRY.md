@@ -111,5 +111,4 @@ heads, hair, hats, clothes, tails and wings, for people, animals and robots.
   account avatars.
 * **Scenes:** `built:<id>`, owner only. A scene that holds one can't be shared.
 * **Still open:** four-legged creatures, Quest LOD, sending characters to
-  Holodeck scenes, NPC records. Small flaw: cloth at the underarm stretches
-  with arms straight up.
+  Holodeck scenes, NPC records.
