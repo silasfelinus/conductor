@@ -58,3 +58,10 @@ Owner asked for it January 1 PT ("Start the music"). It needs the browser game (
 Browser half ready for review on kind_robots worker/alchemy-lab-t013-music; the Holodeck half follows on a branch of the same name.
 On main in both: kind_robots#8096 (browser) and holodeck#617 (VR room). Original theme and sounds composed in code, mute, full-shelf lights, ten hidden notes; the list with answers is utils/alchemyLab/secrets.ts in kind_robots. Played in Chromium wide, on a phone size and in an emulated Quest 2. Not tested: a real headset, sound by ear, a signed-in save.
 <!-- note:end t-013 -->
+
+## t-016 — The laboratory in your own room (AR)
+
+<!-- note:begin t-016 -->
+Silas, 2027-01-01 PT: "Start the AR lab", and that the music and secrets coordinate with the AR expansion "where reasonable". Re-pointed from t-011, whose code is on Holodeck main and which waits only for a signed-in save seen live; nothing here needs that. Extends the portable station (t-017): one cauldron, its sounds and the secrets that suit a real room, not a second station.
+Done 2027-01-02: holodeck#620 on main. The portable cauldron in passthrough AR is now the whole laboratory, set out from the room's own surfaces: cauldron on a table, shelves on a clear wall, globes to the hand from anywhere, smashed ones back, sounds, mute and hidden things included, all from a chair. In the Hidden Worlds register and Clear all; no part of a room is saved. Verified in an emulated Quest 3 in an invented room and by unit tests in the Hidden Worlds fixtures. Not seen yet, for Silas's own visit: feel, frame rate, how his headset labels his room, sound by ear, a signed-in save.
+<!-- note:end t-016 -->

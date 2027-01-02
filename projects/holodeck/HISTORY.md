@@ -1178,3 +1178,9 @@ Kind Robots #8104 squash merged at 51a7d8de5ae11d49d9e48064fe8c44a267bbd310 afte
 
 Delivered by kind_robots #8118 on top of #8101, #8102 and #8104. Any upright humanoid rig whose joints match the shared map can be posed on the stage, including registered imports; props, lying, four-legged and unknown rigs are placed without pose controls. Animate has a handstand lesson beside the push-up, with palms that stay planted on all four bundled figures. Family avatars and the two cats need private files and moved to t-275 with their limits unchanged. No model file, permission or data change.
 <!-- note:end t-211 -->
+
+## t-212 — Animator Studio: anchored partner and group acro practice
+
+<!-- note:begin t-212 -->
+Delivered by kind_robots #8120. Scene has a Hold tool: a hand, foot or whole body stays on another character's joint, a prop, the character's own body or a stage spot, for the whole loop or part of it. Shared timing, separate rig selection and per-character placement came with #8106 and #8110. A test keeps five contacts across four different rigs and a prop within 1 mm through a moving loop. One button clears a single character. Scenes are now version 3 and older ones still open. Drafts stay with the account that made them and nothing was published.
+<!-- note:end t-212 -->
