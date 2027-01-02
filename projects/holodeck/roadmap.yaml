@@ -4628,7 +4628,7 @@ tasks:
   - id: t-223
     milestone: m4
     title: "Animation Foundry: production timeline and reusable clip export"
-    status: claimed
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-212, t-220]
@@ -4640,10 +4640,13 @@ tasks:
       survive, and export produces actual compatible animation tracks instead
       of discarding authored keys. Verify endpoints, wrap, undo, reset,
       independent tracks and access denial. Preserve native clips and exports.
-    owner: worker
     claimed_by: 20270102T015000Z-foundry-t223-7e3b
     claimed_at: '2027-01-02T01:21:47Z'
-    updated: '2027-01-02T01:21:47Z'
+    updated: '2027-01-02T02:05:00Z'
+    note: >-
+      Delivered by kind_robots #8123 on the timeline from #8106 and #8110 and the holds from #8120.
+
+      Full history: projects/holodeck/HISTORY.md#t-223
 
   - id: t-224
     milestone: m4
@@ -5227,7 +5230,7 @@ tasks:
   - id: t-275
     milestone: m4
     title: "Animator Studio: family avatars and cats in the rig picker"
-    status: claimed
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-211]
@@ -5238,16 +5241,11 @@ tasks:
       Verify Ariel and Midnight separately as quadrupeds: no humanoid pose
       controls or claimed compatibility without a bone map and contact tests.
       Original photos and private models never enter a public bundle.
-    note: >-
-      The stage already poses any upright rig whose joints match the shared map
-      (kind_robots #8118) and refuses lying, four-legged and unknown rigs. What
-      is missing is the files, their calibration check and picker access. The
-      rig audit in t-211 lists what was found: shared 16 joints across the four
-      avatars, 19 joints for Ariel and 22 for Midnight.
-    owner: worker
-    claimed_by: 20270102T011949231Z-holodeck-t275-6781dd
-    claimed_at: '2027-01-02T01:19:49.231Z'
-    updated: '2027-01-02T01:19:49.231Z'
+    note: |-
+      The stage already poses any upright rig whose joints match the shared map (kind_robots #8118) and refuses lying, four-legged and unknown rigs. What is missing is the files, their calibration check and picker access. The rig audit in t-211 lists what was found: shared 16 joints across the four avatars, 19 joints for Ariel and 22 for Midnight.
+
+      All four authorized local humanoid avatar fixtures passed the existing Three.js 16-role rest-axis and weighted-wrist motion proof independently (5.9–7.5 cm hand motion, 10.2–13.5 cm weighted vertex motion, exact endpoint reset) and an independent Blender per-rig calibration. All four GLBs, plus the separate 22-joint / six-clip quadruped GLB, passed the existing t-225 structural validator; no receipt or account was changed. In Blender the 19-joint quadruped's four paw chains were mapped explicitly and tested across the native 43-frame walk (floor clearance at floating-point tolerance and exact loop endpoint); the 22-joint quadruped's native ladder clip verified 0 intersections and 0.35–0.64 mm paw contact gap on the second rung. Neither cat is humanoid mapped. Full transferred push-up/handstand contacts and actual account-only picker enrollment are not proven. The independently testable next application slice is verified private producer intake from explicit owner file selection into the canonical t-225 approval and authorization path, with an owner-only synthetic fixture through POST, list and model preview; do not wait for the t-214 host watcher or treat ChatGPT Library IDs as Kind Robots grants. No model bytes or provenance identifiers included, no production upload, publish or deployment.
+    updated: '2027-01-02T01:23:13.356Z'
 
   - id: t-225
     milestone: m4

@@ -1191,3 +1191,9 @@ Delivered by kind_robots #8120. Scene has a Hold tool: a hand, foot or whole bod
 Starting values are the audit table in TOYBOX.md. An emulator or a passing test is never written down as a headset try.
 Holodeck #621 merged 91e4791d0aa76ad54575afa161c4f437baceb5e0 after bootstrap-tests, client-build and GitGuardian passed. REGISTER in packages/toys/items.ts holds every toy, the cauldron, the decks, the three popup targets and Debbie; npm run toys prints 17 of 100. No headset try is claimed: six toys carry the first AR playtest, marked as changed since.
 <!-- note:end t-240 -->
+
+## t-223 — Animation Foundry: production timeline and reusable clip export
+
+<!-- note:begin t-223 -->
+Delivered by kind_robots #8123 on the timeline from #8106 and #8110 and the holds from #8120. A whole scene downloads as one GLB with one clip on each character's own bones, holds included. A test reopens the file, plays it and matches the stage within 1 mm, and the loop ends where it starts. Motion can be copied from one character to another. Scenes with a private or imported model are refused before anything loads. Native clips and the single character download are unchanged. Start, end, easing, play modes, undo and per-character reset are covered by tests. The live signed-in page was not opened, and holds aren't drawn on the timeline yet.
+<!-- note:end t-223 -->
