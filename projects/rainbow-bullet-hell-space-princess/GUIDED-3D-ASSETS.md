@@ -50,19 +50,24 @@ the game, in this look), `needed` (no 3D yet), `reuse-2d` (keep the shipped plat
 cinema). Lanes named in the waves below were written before the look was chosen: where a row says
 Meshy for a ship, boss or guardian, it is now **sculpt**.
 
+**2027-01-02:** everything marked `final` below was sculpted and painted in code by Holodeck
+`tools/space-princess-set` and lives in Kind Robots `public/holodeck/sets/space-princess`. That includes the
+four ships and the Pearl Seahorse, which this list had down for Meshy: they came out well enough without it, so
+no credits were spent.
+
 ## Wave 0 — Pinkwake slice (replace current billboards)
 
 These are the actors the live S01 + B01 slice already simulates.
 
 | ID | Asset | Lane | Budget | 2D reference | Status |
 | --- | --- | --- | --- | --- | --- |
-| V3-SHIP-P1 | Petal Wing, rose-pink cat-ship | Meshy | hero | `ships/petal-wing.webp` | stand-in |
-| V3-ENEMY-E01 | Seahorse Picket | home | prop | `enemies/picket.webp` | stand-in |
-| V3-SET-STATION | Pinkwake stranded station | home | prop | `enemies/guardian-pearl-warden.webp` (slice reuse) | stand-in |
-| V3-PROP-COLLAR | Station / captive collar, readable lock and break | home | prop | drawn over station today | needed |
-| V3-BOSS-B01 | Pearl Seahorse, giant coil, three phase states | Meshy | hero | `bosses/b01-phase1..3.webp` | stand-in |
-| V3-PROP-POD | Trapped pearl rescue pod | home | prop | pearl motif on B01 plates | needed |
-| V3-SET-S01 | Pinkwake shoal kit: sky volume, far glass buoys, mid coral, near rail dressing | home | prop | `stages/s01-*.webp` | stand-in |
+| V3-SHIP-P1 | Petal Wing, rose-pink cat-ship | Meshy | hero | `ships/petal-wing.webp` | final |
+| V3-ENEMY-E01 | Seahorse Picket | home | prop | `enemies/picket.webp` | final |
+| V3-SET-STATION | Pinkwake stranded station | home | prop | `enemies/guardian-pearl-warden.webp` (slice reuse) | final |
+| V3-PROP-COLLAR | Station / captive collar, readable lock and break | home | prop | drawn over station today | final |
+| V3-BOSS-B01 | Pearl Seahorse, giant coil, three phase states | Meshy | hero | `bosses/b01-phase1..3.webp` | final |
+| V3-PROP-POD | Trapped pearl rescue pod | home | prop | pearl motif on B01 plates | final |
+| V3-SET-S01 | Pinkwake shoal kit: sky volume, far glass buoys, mid coral, near rail dressing | home | prop | `stages/s01-*.webp` | final |
 | V3-FX-SHOT | Friendly shot, enemy shot, intercept flash, charge cue | home / code | prop | code spheres today | needed |
 
 Comms faces and cinema plates stay 2D (`reuse-2d`).
@@ -74,18 +79,18 @@ assets too. All **sculpt**, all needed for the first flight.
 
 | ID | Asset | Budget | Status |
 | --- | --- | --- | --- |
-| V3-BRIDGE-SHELL | Shell with the cat-eared viewport, open back, deck | 20k | stand-in |
-| V3-BRIDGE-CHAIR | Captain's chair | 3k | stand-in |
-| V3-BRIDGE-DESK | Curved desk, knobs, Lilt's lamp | 4k | stand-in |
-| V3-BRIDGE-POSTS | Four crew consoles, each with its pilot's mark | 6k | stand-in |
-| V3-HULL | The ship round the bridge: gun paws ahead, long back, fins, tail | 12k | stand-in |
-| V3-SKY | Painted nebula sky, one for each Act | texture | stand-in |
-| V3-SKY-MOON | Turquoise ring moon | 1k | needed |
-| V3-SKY-LEVIATHAN | The far Prism Leviathan, free and luminous, crossing the sky (B08 later meets it up close) | 6k | needed |
-| V3-SET-ARCH | Coral road arches to fly through, two kinds | 4k each | stand-in |
-| V3-SET-KELP | Foreground kelp, olive and gold | 400 | needed |
-| V3-SET-CORAL | Fan, tube and crown coral, and a rock to stand them on | 600 each | stand-in |
-| V3-CREW | Maribel, Azure, Solenne, Vivi in 3D | 9k each | stand-in (flat portraits), batch A |
+| V3-BRIDGE-SHELL | Shell with the cat-eared viewport, open back, deck | 20k | final |
+| V3-BRIDGE-CHAIR | Captain's chair | 3k | final |
+| V3-BRIDGE-DESK | Curved desk, knobs, Lilt's lamp | 4k | final |
+| V3-BRIDGE-POSTS | Four crew consoles, each with its pilot's mark | 6k | final |
+| V3-HULL | The ship round the bridge: gun paws ahead, long back, fins, tail | 12k | final |
+| V3-SKY | Painted nebula sky, one for each Act | texture | final for Pinkwake, needed for the other Acts |
+| V3-SKY-MOON | Turquoise ring moon | 1k | final |
+| V3-SKY-LEVIATHAN | The far Prism Leviathan, free and luminous, crossing the sky (B08 later meets it up close) | 6k | final |
+| V3-SET-ARCH | Coral road arches to fly through, two kinds | 4k each | final |
+| V3-SET-KELP | Foreground kelp, olive and gold | 400 | final |
+| V3-SET-CORAL | Fan, tube and crown coral, and a rock to stand them on | 600 each | final |
+| V3-CREW | Maribel, Azure, Solenne, Vivi in 3D | 9k each | stand-in (their own portraits, cut out, with their cats), batch A |
 | V3-LILT | Lilt-7 | 6k | stand-in (flat portrait), batch C |
 
 ## Wave 1 — remaining player craft and copilots
@@ -95,9 +100,9 @@ or chase-cam meshes after the four hulls work.
 
 | ID | Asset | Lane | Budget | 2D reference | Status |
 | --- | --- | --- | --- | --- | --- |
-| V3-SHIP-P2 | Prism Lance | Meshy | hero | `ships/prism-lance.webp` | needed |
-| V3-SHIP-P3 | Halo Fin | Meshy | hero | `ships/halo-fin.webp` | needed |
-| V3-SHIP-P4 | Comet Crown | Meshy | hero | `ships/comet-crown.webp` | needed |
+| V3-SHIP-P2 | Prism Lance | Meshy | hero | `ships/prism-lance.webp` | final |
+| V3-SHIP-P3 | Halo Fin | Meshy | hero | `ships/halo-fin.webp` | final |
+| V3-SHIP-P4 | Comet Crown | Meshy | hero | `ships/comet-crown.webp` | final |
 | V3-CAT-01 | Biscuit | Meshy if hero close-up, else home | character / prop | CAST-BIBLE / doodle copilots | needed |
 | V3-CAT-02 | Comet | same | character / prop | CAST-BIBLE | needed |
 | V3-CAT-03 | Butter | same | character / prop | CAST-BIBLE | needed |
