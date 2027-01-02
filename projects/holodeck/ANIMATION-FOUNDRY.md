@@ -91,3 +91,25 @@ is uploaded or saved, and the original bytes are checked again afterwards.
 
 Still open: saving a repaired copy of a private model (needs owner-private
 storage and t-221 visibility).
+
+## Character builder (t-177)
+
+Animator Studio's Build tab puts a character together from 77 parts: bodies,
+heads, hair, hats, clothes, tails and wings, for people, animals and robots.
+
+* **Recipe:** a character is catalog ids, 28 sliders, colors and a seed
+  (`utils/characterRecipe.ts`). Anything unknown is refused. The same number
+  and family always give the same character.
+* **Model:** `utils/characterAssembler.ts` builds one rig with the studio's
+  shared joints, 14 face shapes and at most six meshes, so the existing clips,
+  posing and GLB export work unchanged.
+* **Art:** bodies and cloth are shaped from MakeHuman's CC0 data by
+  `scripts/animator/character-parts`. No credits were spent. Bare torso skin is
+  never written to a file.
+* **Saves:** account saves under `animator-character:`, owner only, with a
+  revision check and no migration. They are authored characters, separate from
+  account avatars.
+* **Scenes:** `built:<id>`, owner only. A scene that holds one can't be shared.
+* **Still open:** four-legged creatures, Quest LOD, sending characters to
+  Holodeck scenes, NPC records. Small flaw: cloth at the underarm stretches
+  with arms straight up.
