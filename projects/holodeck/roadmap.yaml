@@ -3587,7 +3587,7 @@ tasks:
   - id: t-181
     milestone: m9
     title: "Integrate Rainbow Space Princess on-rails native VR and focused flat mode"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3624,10 +3624,9 @@ tasks:
       Kind Robots #8126 merged at 7154d3edcb91f12a885485c69a63f4546a583aa8, exact green head 4272960e3014828e1eb6067a4be9a6baa0eaeadd. Both public Pinkwake and private admin shells now have one focusable vertical scroll region. Compiled Vue and actual theme CSS at 390, 768 and 1440 pixels confirmed hash, wheel, keyboard End and every one of 12 public images; light/dark contrast measured over 11.44:1 for the jump action and over 15.62:1 for card captions. Private full checkpoint comparison and native VR verification remain separate. No deployment or private art publication.
 
       Kind Robots worker/holodeck-t181-private-studies-f71a at 40a0357c468f06b3bc87c835d0c0e8c663067669 privately compares 160 DONE ArtImage receipts from the VR revival Round 1 and Round 2 Conductor ledgers; the default exposes the five Round 2 Pearl Seahorse studies to signed-in admins via existing same-origin thumbnails. No ArtJob IDs, original prompts, credentials, art blobs, or new public content are shipped. Two inventory tests, strict scoped TypeScript and compiled Vue/Pinia/theme Chromium fixture at 390, 768 and 1440 px passed label/filter/dialog, missing and retry, admin gate, cancellation, account/token mismatch and URL revocation. Actual private admin pixels not verified: the existing service credential is correctly denied. No deployment. Partial t-181 only; return to Ready after a green merge.
-    updated: '2027-01-02T02:06:23Z'
-    owner: worker
-    claimed_by: 2027-01-02T0205Z-holodeck-t181-private-studies-f71a
-    claimed_at: '2027-01-02T02:05:15Z'
+
+      Kind Robots #8130 merged at 6529342faed59602851a03a56480c336e43f592d from protected all-green exact head 40a0357c468f06b3bc87c835d0c0e8c663067669. Admin review defaults to the five Round 2 Pearl Seahorse studies and supports all 160 finished receipts grouped by round and subject. Uses existing authorized thumbnails and prevents stale account/token results; no art bytes or generation jobs published. Two inventory tests, scoped TS, hosted TS, formatting, schema, contracts, security and compiled Vue/Pinia/theme Chromium at 390, 768, and 1440 px passed (fixture pixels, missing/retry, open, keyboard, role/cancel/revoke). Real private admin media decode remains unverified, and this source change was not deployed. Native/staging/physical headset scope remains open.
+    updated: '2027-01-02T02:14:15Z'
 
   - id: t-182
     milestone: m4
@@ -4606,8 +4605,8 @@ tasks:
   - id: t-222
     milestone: m4
     title: "Animation Foundry: non-destructive mesh workshop"
-    status: claimed
-    updated: '2027-01-02T01:54:53Z'
+    status: review
+    updated: '2027-01-02T02:14:54Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4633,6 +4632,8 @@ tasks:
       Second round on kind_robots worker/holodeck-t222-fill-slim-c41b at 2a5f1be6: the Repair tab can also fill small holes and slim a copy to three quarters, half or a quarter of its triangles, rigged models included. New triangles and slimmed surfaces use only the original's own points, so weights, face shapes and texture places come with them, and the copy is refused otherwise. Conductor worker/holodeck-t222-slim-proof-c41b at 4f901d3 lets the Blender comparison check slimmed copies. Tried on the 75 bundled models: both starter figures drop to under half, the older Serendipity and Sabrina lose about a tenth, and 61 models that would visibly change are refused. Blender shows no movement difference in the four slimmed figures. This is the rigged reduction t-091 mentions. Left after merge: look at the tab in a real browser at 390, 768 and 1440 px, and saving repaired private copies.
 
       Merged kind_robots #8116 at 9f48ce16 and conductor #9654 at 510e41a5 (small hole filling and slimming on copies, rigged models included), kind_robots #8119 at 6f905d3a (Repair side panel width, and a message when a browser can't draw 3D) and #8121 at 9344eddc (face-forward copies of both starter figures, originals untouched). All required checks green. Looked at on the live site at 1440, 768 and 500 px; the 3D view itself was not seen because that browser has no 3D graphics. Left: save a repaired copy of a private model; a look at the 3D view in an ordinary browser. Found for another task: raised arms stretch the skin on all four rigged figures, which is in the weights.
+
+      Smooth-arm copies on kind_robots worker/holodeck-t222-smooth-arms at e2205fe2: Serendipity, Sabrina and both face-forward starters, with only the skin weights under and around the arms changed. Silas said yes to the copies; originals are untouched and stay the default. Offered in Looks, Scene and Repair. Compared with the originals in Blender renders and by edge stretch over rest, arms forward, hug, handstand, two-high hold and the clips. The 3D view on the live page is not seen from here.
     owner: worker
     claimed_by: 20270102T015452Z-holodeck-t222-arms-e57a
     claimed_at: '2027-01-02T01:54:53Z'
