@@ -4630,7 +4630,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-212, t-220, t-221]
+    depends_on: [t-212, t-220]
     acceptance: >-
       Build on t-210 single-rig and t-212 coordinated pose practice: explicit
       start/end capture, additional keyframes, per-instance tracks, shared
@@ -5204,6 +5204,27 @@ tasks:
       stuck. Every group has been played in a headset, and what was found is fixed or written down.
     note: >-
       Measured with t-201. CI and an emulator are not headset evidence.
+
+  - id: t-275
+    milestone: m4
+    title: "Animator Studio: family avatars and cats in the rig picker"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-211]
+    acceptance: >-
+      Split from t-211. With the private files at hand, verify the four family
+      avatars against the shared humanoid joint map, each with its own rest
+      calibration, and offer them only to the account allowed to use them.
+      Verify Ariel and Midnight separately as quadrupeds: no humanoid pose
+      controls or claimed compatibility without a bone map and contact tests.
+      Original photos and private models never enter a public bundle.
+    note: >-
+      The stage already poses any upright rig whose joints match the shared map
+      (kind_robots #8118) and refuses lying, four-legged and unknown rigs. What
+      is missing is the files, their calibration check and picker access. The
+      rig audit in t-211 lists what was found: shared 16 joints across the four
+      avatars, 19 joints for Ariel and 22 for Midnight.
 
   - id: t-225
     milestone: m4
