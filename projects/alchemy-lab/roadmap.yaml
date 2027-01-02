@@ -262,17 +262,22 @@ tasks:
   - id: t-016
     milestone: m4
     title: "The laboratory in your own room (AR)"
-    status: waiting
+    status: ready
     owner: null
     passes: 0
     stakes: reversible
-    depends_on: [t-011]
+    depends_on: [t-010, t-017]
     acceptance: >-
       The channel for this project names VR and AR. Using the Hidden Worlds room model, register of everything drawn and
       Clear all (projects/hidden-worlds, which owns AR work; do not copy its runtime), the cauldron stands on a real table,
       found globes can be called to real shelves or into the hand, and smashed globes come back. Same recipe engine and
       account record as the browser and the VR laboratory, nothing about the player's room is stored with the save, and
       everything can be done seated. Verified in the made-up room first; physical-headset observations stay separate.
+    note: >-
+      Silas, 2027-01-01 PT: "Start the AR lab", and that the music and secrets coordinate with the AR expansion
+      "where reasonable". Re-pointed from t-011, whose code is on Holodeck main and which waits only for a signed-in
+      save seen live; nothing here needs that. Extends the portable station (t-017): one cauldron, its sounds and the
+      secrets that suit a real room, not a second station.
   - id: t-017
     milestone: m4
     title: "Portable cauldron and Endless Ingredient Box"
