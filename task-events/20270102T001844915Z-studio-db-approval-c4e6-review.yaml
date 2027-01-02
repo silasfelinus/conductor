@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-225
+operation: review
+session: 20270102T001844915Z-studio-db-approval-c4e6
+updated: '2027-01-02T00:24:04.696Z'
+note: >-
+  Kind Robots worker/holodeck-t225-commit-bound-mariadb adds a dormant private-only Prisma registry adapter with exact owner scope and an InnoDB owner row lock under READ COMMITTED through commit/rollback. The installed route still has no private resolver. Tested the existing HTTP factory with real Prisma 7.8 and MariaDB 11.8.9 running only on 127.0.0.1 against a disposable schema/temporary scoped account: concurrent repeated approvals produced one committed row and the same ID, forced rollback did not leave a row, foreign writes and missing owners were refused. Eleven tests and strict focused TypeScript passed. Legacy Fab unchanged; no upload, live access or deployment.
