@@ -5193,7 +5193,7 @@ tasks:
   - id: t-225
     milestone: m4
     title: "Animator Studio: owner-approved private model receipt foundation"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-203]
@@ -5214,17 +5214,10 @@ tasks:
       fixtures through the existing owner approval/preview entry point.
       No watcher rollout, real-asset transfer, archive loading, publication,
       new catalog or UI, paid generation, or live deployment.
-    updated: '2027-01-02T00:24:04.696Z'
-    note: |-
-      Kind Robots worker/holodeck-t225-private-receipt implements the deny-by-default owner private receipt contract, bounded GLB structural metadata and canonical Studio preview-helper reauthorization with an injected trusted resolver. Strict targeted TypeScript and eight synthetic plus existing legacy fixtures passed. Existing Fab handling unchanged. No producer installed, no registry write or access change, no watcher or deployment. Full server-side approval transaction/authorized producer remains later work; do not mark complete solely for this proof.
+    updated: '2027-01-02T00:30:56.635Z'
+    note: >-
+      Kind Robots worker/holodeck-t225-private-receipt implements the deny-by-default owner private receipt contract, bounded GLB structural metadata and canonical Studio preview-helper reauthorization with an injected trusted resolver.
 
-      Partial foundation merged in Kind Robots #8105 at 0803f25cc91afd0a8e0d6248328b09ba30cd0a29. Final formatted head 560cc52476a964def17f1b7d0d69c0838821f499 passed TypeScript, formatting, contracts, schema parity and GitGuardian (conditional autofix skipped as expected). Strict focused TypeScript and eight private/legacy fixtures passed on exact head. The Studio preview helper now accepts a distinct privately staged receipt only with a trusted resolver and rechecks owner, rights, digests, bounded GLB metadata and explicit non-maturity. Current production paths have no such resolver; no real registration or host/access changes. Next scoped proof: canonical owner-approval transaction and duplicate handling through the existing HTTP entry point with synthetic fixtures, default source disabled. t-213/t-214 remain Waiting.
-
-      Kind Robots worker/holodeck-t225-study-approval-http exercises the existing Add to Studio HTTP handler with synthetic owner-private approval, exact-owner authentication, private no-store, generation of the canonical ArtJob import payload, revocation during approval and concurrent duplicate idempotency in an in-memory commit-bound transaction. Existing Fab handler and Prisma code are unchanged. Production has no private resolver or adapter configured. Leave t-225 open for a real commit-bound canonical database adapter and its separate authorized synthetic database proof before enabling a producer; no deployment or actual registrations.
-
-      Follow-up Kind Robots #8107 merged ef5b4a515b2212e14c18cea181fbced503ea6b5d. Exact cfccfb1f019ad69d8d1354d81fe9cef8b1007cab passed full TypeScript, contract verification, schema parity, formatting and GitGuardian. Ten local fixtures and strict targeted typing passed; actual loopback Add to Studio POST proved unchanged legacy routing, disabled-default and exact-owner policy, no-store, revocation between review and approval, concurrent duplicate idempotency with a synthetic transaction, and existing preview/helper revocation. Legacy Fab approval body and SQL unchanged. Actual canonical private database adapter intentionally remains open: bind to authenticated owner and hold exclusivity through commit/rollback, test concurrent dedup on isolated synthetic MariaDB data, and keep private resolver disabled until authorized intake is implemented. No persistent registration, live/private access, watcher activation or deployment. t-213 still waits on t-211 and t-225; t-214 waits on t-213/t-225.
-
-      Kind Robots worker/holodeck-t225-commit-bound-mariadb adds a dormant private-only Prisma registry adapter with exact owner scope and an InnoDB owner row lock under READ COMMITTED through commit/rollback. The installed route still has no private resolver. Tested the existing HTTP factory with real Prisma 7.8 and MariaDB 11.8.9 running only on 127.0.0.1 against a disposable schema/temporary scoped account: concurrent repeated approvals produced one committed row and the same ID, forced rollback did not leave a row, foreign writes and missing owners were refused. Eleven tests and strict focused TypeScript passed. Legacy Fab unchanged; no upload, live access or deployment.
-    owner: worker
+      Full history: projects/holodeck/HISTORY.md#t-225
     claimed_by: 20270102T001844915Z-studio-db-approval-c4e6
     claimed_at: '2027-01-02T00:18:44.915Z'

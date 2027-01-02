@@ -1,8 +1,0 @@
-version: 1
-project: holodeck
-task: t-225
-operation: done
-session: 20270102T001844915Z-studio-db-approval-c4e6
-updated: '2027-01-02T00:30:56.635Z'
-note: >-
-  Complete foundation: Kind Robots #8105 receipt and private preview proof, #8107 actual Add to Studio HTTP boundary, and #8112 commit-bound private registry adapter merged at d2b03e18693936fae03ba2b7bd9aada8766e5ad0. Final exact bbe1ea1f90cbddc7825198aef535204dd4260ca8 passed full TypeScript, formatting, schema parity, contracts and GitGuardian. Eleven focused tests and strict local TypeScript passed, including actual loopback HTTP using Prisma 7.8 and an isolated disposable MariaDB 11.8.9 with synthetic marker and no real credentials. Same-owner competing approvals waited through commit and returned one receipt ID with one row; rollback left no row and retry succeeded; foreign writes and missing owners failed. Legacy Fab transaction/access was not changed. Ingest/read supplier and activation remain unconfigured and owned by t-214; no real records, model upload, private exposure or deployment. t-213 remains Waiting on unfinished t-211; t-214 still waits on t-213.
