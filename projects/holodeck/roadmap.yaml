@@ -4384,7 +4384,7 @@ tasks:
   - id: t-213
     milestone: m4
     title: "Animator Studio: classify, verify and route authorized Unreal assets"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-203, t-211, t-225]
@@ -4430,7 +4430,9 @@ tasks:
       Merged Kind Robots #8224 (f54ee7ce0e9e895d1a3910a2417299a0991ed3a3) after scoped review and passing current-head hosted PR checks. Owner-only classification of existing authorized imports now persists labels without widening rights or granting rig readiness or placement. Branch removed automatically. Pre-conversion pack discovery, rig mapping, destination routing and downstream acceptance remain; no deployment or real asset QA claimed.
 
       Kind Robots #8224 merged at f54ee7ce (reviewed 34c3bbc9). Verified owner-scoped imported model classification by stable receipt, preserving rights, maturity, rig readiness, and destination. Focused real Vue DOM and synthetic authorization checks passed; no live rollout or private inventory access. Remaining: authorized pre-conversion PC Vault browse inside Studio, rig verification and mapping including successful clip preview, and owner/role-checked Character/Familiar/prop destinations. t-214 and t-215 remain Waiting; no watcher rollout or one-click intake completed.
-    updated: '2027-01-02T13:07:25Z'
+
+      ADR and synthetic contract proof only, Holodeck head 1560eff9cb838852419ab745f4f92397dc498087. A trusted popup alone cannot authorize disclosing PC pack names to a different Studio account. Proposed minimal new infrastructure is a purpose-limited, single-use Kind Robots owner/session capability redeemed by the freshly authorized existing room service before reading metadata. Exact popup, nonce, expiry, logout/leave/replay cases passed in a synthetic transport model. Does not change room access, CORS, token audience, runtime, or deployment. Existing Vault remains independently usable inside Holodeck.
+    updated: '2027-01-02T13:09:21Z'
     owner: worker
     claimed_by: 20270102T130725Z-holodeck-t-213-vault-bridge-731d
     claimed_at: '2027-01-02T13:07:25Z'
