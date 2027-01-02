@@ -128,5 +128,5 @@ Advance these five Krea 2 treatments:
 No checkpoint-comparison lane beat the Krea 2 set on the combined identity,
 guided-flight readability, and boss silhouette test. Round two is queued in
 [art/VR-REVIVAL-ROUND2.yaml](art/VR-REVIVAL-ROUND2.yaml) as private ArtJobs
-85828–85887. Those cells were still `PENDING` when this score file was written;
-round-two scoring waits on the delivered images.
+85828–85887. All sixty cells are DONE. On 2027-01-01 PT Silas viewed the test art and
+chose `technicolor-sublime`. No second score table was made: his choice replaces it.
