@@ -201,7 +201,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-027, t-100, t-101, t-102, t-103, t-104]
+    depends_on: [t-027, t-100, t-101, t-102, t-103, t-104, t-160]
     acceptance: >-
       Confirm every finite task and actual asset receipt, automated QA, app navigation and authorized build;
       record unavailable physical/live evidence as observations. Follow Conductor playtest handoff; preserve
@@ -1792,3 +1792,103 @@ tasks:
       Direct feedback reproduced: the live Holodeck shortcut image contains unrelated neon Rainbow Princess imagery.
 
       Full history: projects/break-a-leg/HISTORY.md#t-149
+
+  - id: t-150
+    milestone: m3
+    title: "Modular obstacle connection and chain-reaction contract"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-019]
+    acceptance: >-
+      Reusable snap points, dimensions, direction, timing, speed, triggers, physics and reset; deterministic bounded chain reactions with cycle protection. Reuse apparatus and editor contracts.
+  - id: t-151
+    milestone: m3
+    title: "Hamster ball and transparent tube traversal"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150]
+    acceptance: >-
+      Playable rolling sphere, branching transparent tubes, hamster wheel, spiral chute, gravity funnel and pneumatic transport; test entry, exit, camera comfort and recovery.
+  - id: t-152
+    milestone: m3
+    title: "Pinball and pachinko obstacle collection"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150]
+    acceptance: >-
+      Bumpers, flippers, spring launchers, pegs, scoring pockets and targets; integrate trick scoring without duplicate rewards.
+  - id: t-153
+    milestone: m3
+    title: "Mechanical obstacle collection"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150]
+    acceptance: >-
+      Conveyors, rotating barrel, pendulums, domino bridge, pistons, boxing gloves, accordion corridor, flower launcher, mousetrap and rat catapult; test collision and reset.
+  - id: t-154
+    milestone: m7
+    title: "Layered cosmetic mess and wash effects"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-018]
+    acceptance: >-
+      Mud, slime, soap, flour, glitter, feathers, rainbow paint, soot, static hair and confetti; water including floating goldfish bowl clears dirt and slime and applies wet hair/clothes; dryer removes wetness. Cosmetic by default; reset and reduced-effects support.
+  - id: t-155
+    milestone: m6
+    title: "Original obstacle assets and character reactions"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150]
+    acceptance: >-
+      Produce reusable original meshes and materials for mechanical, hamster, pinball and wash collections; Debbie bracing, tumbling, sliding, dizziness and comic recovery. Existing authorized pipeline only; no paid generation.
+  - id: t-156
+    milestone: m5
+    title: "Obstacle machine editor and automatic marble runs"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150, t-151, t-152, t-153, t-097]
+    acceptance: >-
+      Extend existing editor with connection validation, undo, test runs, direct Acrobat mode, Hamster Ball mode, automatic Marble Run mode and safe reset; reuse save and sharing infrastructure.
+  - id: t-157
+    milestone: m5
+    title: "Six themed obstacle showcase courses"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-154, t-155, t-156]
+    acceptance: >-
+      Human Hamster Hotel, Improbability Factory, Deluxe Debbie Wash, Pinball Acrobat, Rat-a-tat Engineering and Recipe for Disaster. Include washing machine, bubble elevator, gumball machine, cuckoo clock, popcorn machine, rotating room, zipper, reverse waterfall, plumbing shortcut and oversized kitchen mechanisms as candidate pitches.
+  - id: t-158
+    milestone: m7
+    title: "Director mode and stunt-chain scoring"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-156, t-048]
+    acceptance: >-
+      Activate mechanisms, follow cameras, slow time and replay automatic stunt runs; score variety, timing, precision and chains using existing scoring. No forced spectator camera or recording publication.
+  - id: t-159
+    milestone: m5
+    title: "Obstacle machine room-aware AR integration"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-156, t-099]
+    acceptance: >-
+      Support miniature tabletop and room-scale machines using confirmed bounds, furniture collision and seated controls; preserve privacy and existing Hidden Worlds integration.
+  - id: t-160
+    milestone: m5
+    title: "Expand obstacle catalog and verify machine showcases"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-157, t-158, t-159]
+    acceptance: >-
+      Target at least 40 distinct reusable obstacle types across collections and six playable showcases; verify physics stability, reset, saves, accessibility and device performance. Treat pitches as a partial list, solicit additional inventive pitches and keep optional future ideas nonblocking. Distinguish emulation from physical Quest tests.
