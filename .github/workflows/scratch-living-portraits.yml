@@ -43,10 +43,10 @@ jobs:
       - name: Save looks, queue drawings and pack what is finished
         env:
           KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
-          WAIT_MINUTES: '8'
+          WAIT_MINUTES: '2'
         run: |
           cp scratch-review/commands.json "$WORK/commands.json"
-          for pass in $(seq 40); do
+          for pass in $(seq 150); do
             before=$(ls "$WORK/out" | wc -l)
             python3 scratch-review/portraits.py run "$WORK/commands.json" "$WORK/looks" "$WORK/out" | tee "$WORK/log"
             python3 - "$WORK/commands.json" <<'P'
@@ -55,6 +55,13 @@ jobs:
           who = sorted({c['who'] for c in json.load(open(p))})
           json.dump([{'who': w, 'action': 'watch'} for w in who], open(p, 'w'))
           P
+            # States only, no pictures: what was asked, and where each drawing stands.
+            cat "$WORK/log" >> "$WORK/progress.txt"
+            (rm -rf "$WORK/prog" && mkdir "$WORK/prog" && cp "$WORK/progress.txt" "$WORK/prog/" && cd "$WORK/prog" \
+              && git init -q -b art-review/living-portraits-progress && git config user.name 'github-actions[bot]' \
+              && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' \
+              && git add . && git commit -qm "Progress, pass $pass of run ${{ github.run_id }}" \
+              && git push -q --force "$REMOTE" art-review/living-portraits-progress)
             after=$(ls "$WORK/out" | wc -l)
             if [ "$after" -gt "$before" ]; then
               rm -rf "$WORK/pkg" && mkdir "$WORK/pkg" && tar -C "$WORK/out" -cf "$WORK/review.tar" .
