@@ -449,7 +449,7 @@ tasks:
   - id: t-032
     milestone: m3
     title: "Midnight: a whole new body"
-    status: waiting
+    status: needs-human
     passes: 0
     stakes: reversible
     depends_on: [t-021, t-022]
@@ -468,3 +468,14 @@ tasks:
       for humanoid models only, so the 6 credits for rigging drop out and he is skinned to the
       t-021 cat skeleton without Meshy. The ask is now 30 credits for one try, 60 at most with one
       retry, in place of 72. Waiting on Silas's yes. Nothing has been generated.
+
+      2027-01-02 later: Silas said yes, and the first try worked for 30 credits. He now has his own
+      cat skeleton (36 joints, blinking eyelids) and 24 clips named for familiar-clips.ts, with the
+      three ladder act clips among them. 17,792 triangles, and lighter versions at 8,504 and 3,504.
+      Holodeck's own cat code loads him with no clip missing, and planted paws hold still. Checked
+      without a browser or a headset. The files are in private project storage, none in Git. Left:
+      Silas tries him from his private library, then the fill-in in the high dive scene is swapped
+      (high-dive-assets.ts pins the old file's size and SHA, so code and file change together), and
+      the lighter versions are used at a distance.
+    soft_gate: true
+    gate_reason: physical-access
