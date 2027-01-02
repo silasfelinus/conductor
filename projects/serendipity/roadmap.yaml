@@ -85,8 +85,8 @@ tasks:
 - id: t-024
   milestone: m10
   title: Restore live worker visibility and instrument conversational latency
-  status: claimed
-  updated: '2027-01-02T01:40:38Z'
+  status: review
+  updated: '2027-01-02T01:43:59Z'
   passes: 0
   stakes: reversible
   gate_human: false
@@ -147,6 +147,8 @@ tasks:
     Kind Robots #7941 (4885f790) and Conductor #9449 (6b07ee00) merged green. Optional queue wait for unscheduled first interactive claims is separate from model timing; boosted forum drafts are excluded. Twelve original API/contract checks, three latest timing tests and 61 focused relay/report tests passed; no verified host rollout or inference timing. Retain real signed-in pickup during art and first audible timing/host commissioning.
 
     Owner Dec 28 PT screenshot: qwen3:8b Ollama reply during Comfy video waited 23m52s before writing, then wrote 66 tokens in 2.1s (31.8 tokens/s). This is direct owner UI evidence of queue delay, not a controlled cold/warm benchmark or first audible sample. Owner reports recording tested; recorded transcript and Sabrina reply shown, audible output timing unverified. Hold open for concurrent admission and latency.
+
+    Serendipity's local browser cockpit now distinguishes an accepted job waiting, an observed worker claim, temporarily unavailable status, real completed text, and the browser's voice-start event. The existing guarded one-second receipt follow and playback lease are unchanged. Test suite and typecheck passed with synthetic receipts; no live job IDs read, inferred root causes for 28/29, first-token, hardware-audio, restart, dispatch or production change.
   owner: worker
   claimed_by: 2027-01-01T2230Z-serendipity-t024-3d2f
   claimed_at: '2027-01-02T01:40:38Z'
