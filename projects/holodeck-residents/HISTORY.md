@@ -50,3 +50,11 @@ Holodeck worker/holodeck-residents-t020-mind-9c3e. One seeded mind (familiar-min
 
 Merged in silasfelinus/holodeck PR 624. Checked by unit tests and in a browser with a simulated Quest; not yet on a real headset.
 <!-- note:end t-020 -->
+
+## t-022 — Midnight: choose his look
+
+<!-- note:begin t-022 -->
+Silas, 2027-01-01: Midnight needs a full mesh replacement, he is just a fill-in. Drawing costs no credits. Keep the sheet in private storage.
+2027-01-02: three looks drawn, each front, side and back, and kept in private project storage (none in Git). All three are solid black with no markings, because no picture of him was found and the only description is break-a-leg t-132, a timid black cat. Waiting on Silas to pick one or send a picture; t-032 cannot start without that. Next after the pick: one clean mesh sheet with four legs and tail apart. No credits used.
+2027-01-02 03:39Z: Silas picked look 1, the skinny worrier. His sheet is drawn: front, side, back and angled views of the same cat in a standing pose, legs and tail apart, the tail leaning to the same side in front and back. Sheet and separate views are in private project storage, none in Git. No credits used. The mesh in t-032 needs his yes to the Meshy credits first.
+<!-- note:end t-022 -->
