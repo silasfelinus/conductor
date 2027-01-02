@@ -110,5 +110,11 @@ heads, hair, hats, clothes, tails and wings, for people, animals and robots.
   revision check and no migration. They are authored characters, separate from
   account avatars.
 * **Scenes:** `built:<id>`, owner only. A scene that holds one can't be shared.
-* **Still open:** four-legged creatures, Quest LOD, sending characters to
-  Holodeck scenes, NPC records.
+* **Headset copy:** `utils/characterLight.ts` makes a copy of 9,000 to 12,000
+  triangles in two to four pieces. **Send to Holodeck** stores it as an account
+  save under `holodeck-character:`, with no migration. Household accounts can
+  read it, and taking it out or deleting the character ends that.
+* **Holodeck:** the tablet's Assets > 3D models > Characters page places, moves
+  and removes them in a room, at most six (holodeck `docs/built-characters.md`).
+  Seen in an emulated Quest 3 only.
+* **Still open:** four-legged creatures, NPC records, a check on a real headset.
