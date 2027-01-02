@@ -78,6 +78,8 @@ converted in December (t-091). None of them is a familiar yet. That is the short
 
 ## 3. The hundred
 
+The numbered [100-interactive collection draft](TOYBOX-100.md) gives each proposed slot a name, play mechanic, audit baseline and existing task owner.
+
 His target. "Have" means it works today, whatever its body looks like.
 
 | Group | Target | Have | The rest, with the task that brings it |
