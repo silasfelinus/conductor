@@ -1240,3 +1240,13 @@ do not see the cards yet (m14). Tarot (t-206) and resource cards (t-207) give th
 deck new cards: a card without a rank already gets a named plate in cardArt.ts for their
 pictures. No card calls anything (t-252 is the owner's).
 <!-- note:end t-205 -->
+
+## t-277 — Holodeck Assets: private read-only standard gallery pilot
+
+<!-- note:begin t-277 -->
+Separate browse-only pilot for current owner direction. The full Add to Studio intake and authorized scene actions remain gated by t-215 and t-217, which this task must not change. No placement, import, mature catalog, entitlement, bulk download, host setting or deployment changes.
+
+Private Assets browse only, fixed endpoint read with exact admin authorization and provider metadata filtering. 522-item paging and revocation unit coverage, real room-service admin/denial HTTP fixture passed. Desktop/controller browser check running; no live changes or waiting-task state changes.
+
+Holodeck #667 merged at 4413247a4746ef9d06a03fe82888f28b4b6aa9be after both required exact-head CI jobs. Private Assets browse shows actual upstream 522 Poly Haven model rows, 59 pinned Eidoverse Worlds models, 139 pinned Eidoverse Toolkit models, and 89 licensed Standard Quaternius motions through the existing admin account room path. Nine focused tests, local authenticated HTTP/proxy tests, real Babylon tablet desktop and controller-ray fixtures, rendered clip changes, and sign-out/revocation all passed. Source only; no production account access, room deployment or physical Quest. t-215 and t-217 intake and actual placement gates remain Waiting unchanged.
+<!-- note:end t-277 -->
