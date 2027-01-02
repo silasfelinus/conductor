@@ -10,6 +10,14 @@ finale; no DOGS faction. Prior online multiplayer waiver remains; flat local
 co-op remains. Native Holodeck is an additional explicit VR exception.
 No copying existing branded art, characters, proprietary music or layouts.
 
+## Outcome of the tournament
+
+**Technicolor Sublime (25).** Silas, 2027-01-01 PT: "I've finally viewed the test art and technicolor
+sublime is the winner", and "That should be enough to move beyond the demo and actually start
+developing final assets." It is the look of the VR game only; the 2D game keeps Fever Dream. The
+style guide is [TECHNICOLOR-SUBLIME.md](TECHNICOLOR-SUBLIME.md), the assets are listed in
+[GUIDED-3D-ASSETS.md](GUIDED-3D-ASSETS.md). The rest of this section is the record of the test.
+
 ## Visual tournament, round one
 
 Each row is a distinct original prompt treatment, not a finished render.

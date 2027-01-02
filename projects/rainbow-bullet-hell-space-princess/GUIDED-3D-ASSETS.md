@@ -6,36 +6,49 @@
 **Game outline:** [GUIDED-3D-ADAPTATION.md](GUIDED-3D-ADAPTATION.md), [guided3dRoute.json](guided3dRoute.json)  
 **2D art ledger:** [ASSET-COVERAGE.md](ASSET-COVERAGE.md)
 
-This is the production roster for meshes, stage kits, pickups and audio in the
-guided 3D / VR mode. It does not enqueue jobs, spend Meshy credits, or claim
-that any 3D asset already exists.
+**Look:** [TECHNICOLOR-SUBLIME.md](TECHNICOLOR-SUBLIME.md), chosen by Silas on 2027-01-01 PT
 
-The playable Pinkwake slice on Kind Robots `main` still draws 2D billboards
-(`/rainbow-princess-art/...`) in a Three.js scene. Those sprites stay valid
-stand-ins until a mesh is delivered, reviewed and wired.
+This is the production roster for the guided 3D / VR mode: every mesh, stage kit, pickup and sound
+the campaign needs, which way each is made, and what it would cost. It spends nothing by itself.
 
-## Rules
+## How a piece is made
 
-- Keep CAST-BIBLE, WORLD-BIBLE, PLOT-MOTHERLAND and DOODLE-DIRECTION. No DOGS.
-  Defeat hardware and collars; never depict animal death.
-- Style tournament **t-069** is still `ready`. Until a winner is scored, generate
-  from the shipped Fever Dream / doodle plates as identity references, and keep
-  every mesh restylable. Do not lock a new look from this list alone.
-- **Meshy** (`MESHY_API_KEY`) is for important hero meshes: the four cat-ships,
-  the nine giant bosses, the four detour guardians, and the rebel-road
-  Motherland flagship. Rig only when a mesh needs articulation.
-- **Home generation** (Kind Robots ArtJob `media: mesh-3d`, profiles `trellis2`
-  / `mv-turbo` / `v2.1`, then Holodeck Blender budget) is for enemies, set
-  pieces, pickups, collars and other volume work.
-- Budget classes follow Holodeck [ASSET-PIPELINE.md](../holodeck/ASSET-PIPELINE.md):
-  prop ≤ 10k triangles, hero ≤ 30k, character per the rig plan. A combat vista
-  should stay readable on Quest; prefer one strong silhouette over surface noise.
-- Existing 2D files under `public/rainbow-princess-art/` are reference art, not
-  3D deliverables. Reuse an ArtJob after a transient failure; do not duplicate.
-- No paid fallback, publication, or public Play change.
+| Lane | What it is | Cost | For |
+| --- | --- | --- | --- |
+| **sculpt** | Modelled and baked in Blender by Holodeck's `tools/space-princess-set`, delivered to Kind Robots `public/holodeck/sets/space-princess` | none | Ships, creatures, bosses, scenery, the bridge. First choice. |
+| **home** | ArtJob `media: mesh-3d` on Silas's PC (`trellis2`) | none | Small props with no face and no painted marking, once its color fix has run there (holodeck t-015) |
+| **Meshy** | Paid | 30 credits a textured model, 5 a rig, 3 an animation | People and cats. Anything else only after the sculpt was tried and failed |
 
-Status values: `stand-in` (2D billboard in the slice), `needed` (no 3D yet),
-`reuse-2d` (keep the shipped plate for menus, comms or cinema).
+- **No Meshy credit is approved by this page.** Each batch is asked for with its number.
+- Keep CAST-BIBLE, WORLD-BIBLE, PLOT-MOTHERLAND and DOODLE-DIRECTION. No DOGS. Defeat hardware and
+  collars; never depict animal death.
+- Custom meshes always (Silas, 2027-01-01 PT), except for bubbles and the like.
+- Budgets, drawn: hero 12k triangles, character 9k, craft 2k, scenery 4k, prop 800. The whole view
+  for one eye stays under 200,000 triangles and 40 draws. A hero also keeps its dense master.
+- Every model stands on its own (its own origin, one named mesh, one painted texture) so that the
+  2D hangar, Hidden Worlds' dogfight (t-029, t-030) and later rooms can use it.
+- Existing 2D files under `public/rainbow-princess-art/` hold identity, not the look. Reuse an
+  ArtJob after a transient failure; do not duplicate.
+- No publication or public Play change.
+
+## What Meshy would cost
+
+| Batch | Pieces | Credits |
+| --- | --- | ---: |
+| **A. Crew** | Maribel, Azure, Solenne, Vivi, full figure, textured (30) and rigged (5) | 140 |
+| **B. Cats** | Biscuit, Comet, Butter, Glitch, textured (30); moved by our own code | 120 |
+| **C. Lilt-7** | One figure, textured and rigged | 35 |
+| Redos | One in four, only if a piece fails review | up to 75 |
+
+Prices are Meshy's own list: image to 3D with texture 30, rigging 5, animation 3 an action. Batch A is
+the one that matters: the crew is the only part of the bridge that is still flat pictures. Each needs a
+clean front, side and back first, which the PC draws for nothing. Bosses, ships and enemies are
+sculpted; if one fails, it is 30 credits and is asked for by name.
+
+Status values: `stand-in` (2D billboard, or plain code shapes on the bridge), `making`, `final` (in
+the game, in this look), `needed` (no 3D yet), `reuse-2d` (keep the shipped plate for menus, comms or
+cinema). Lanes named in the waves below were written before the look was chosen: where a row says
+Meshy for a ship, boss or guardian, it is now **sculpt**.
 
 ## Wave 0 — Pinkwake slice (replace current billboards)
 
@@ -52,7 +65,28 @@ These are the actors the live S01 + B01 slice already simulates.
 | V3-SET-S01 | Pinkwake shoal kit: sky volume, far glass buoys, mid coral, near rail dressing | home | prop | `stages/s01-*.webp` | stand-in |
 | V3-FX-SHOT | Friendly shot, enemy shot, intercept flash, charge cue | home / code | prop | code spheres today | needed |
 
-Pilot portraits, comms faces and cinema plates stay 2D (`reuse-2d`).
+Comms faces and cinema plates stay 2D (`reuse-2d`).
+
+## Wave 0B — the captain's bridge and the big sky
+
+Holodeck's seated bridge (t-181) is where this campaign is flown from, so its own pieces are final
+assets too. All **sculpt**, all needed for the first flight.
+
+| ID | Asset | Budget | Status |
+| --- | --- | --- | --- |
+| V3-BRIDGE-SHELL | Shell with the cat-eared viewport, open back, deck | 20k | stand-in |
+| V3-BRIDGE-CHAIR | Captain's chair | 3k | stand-in |
+| V3-BRIDGE-DESK | Curved desk, knobs, Lilt's lamp | 4k | stand-in |
+| V3-BRIDGE-POSTS | Four crew consoles, each with its pilot's mark | 6k | stand-in |
+| V3-HULL | The ship round the bridge: gun paws ahead, long back, fins, tail | 12k | stand-in |
+| V3-SKY | Painted nebula sky, one for each Act | texture | stand-in |
+| V3-SKY-MOON | Turquoise ring moon | 1k | needed |
+| V3-SKY-LEVIATHAN | The far Prism Leviathan, free and luminous, crossing the sky (B08 later meets it up close) | 6k | needed |
+| V3-SET-ARCH | Coral road arches to fly through, two kinds | 4k each | stand-in |
+| V3-SET-KELP | Foreground kelp, olive and gold | 400 | needed |
+| V3-SET-CORAL | Fan, tube and crown coral, and a rock to stand them on | 600 each | stand-in |
+| V3-CREW | Maribel, Azure, Solenne, Vivi in 3D | 9k each | stand-in (flat portraits), batch A |
+| V3-LILT | Lilt-7 | 6k | stand-in (flat portrait), batch C |
 
 ## Wave 1 — remaining player craft and copilots
 
@@ -200,33 +234,26 @@ versions, not a second soundtrack identity.
 Home ACE-Step / existing audio ArtJobs are enough to draft. A dedicated sound
 design pass still belongs after the campaign plays.
 
-## Suggested generation order
+## Order
 
-1. Finish or explicitly waive t-069 style scoring, or accept Fever Dream refs
-   as the interim identity lock.
-2. Wave 0 Meshy: Petal Wing and giant Pearl Seahorse.
-3. Wave 0 home: Picket, station, collar, pearl pod, S01 kit.
-4. Wire Wave 0 into the existing Three.js slice, then Holodeck t-181.
-5. Waves 1–5 follow t-072 campaign order: S02, X1, S03, and onward.
-
-Do not start a full Meshy batch from this file alone. Wave 0 is the first
-credit spend that changes the playable slice.
+1. Wave 0 and 0B, sculpted and in the headset. Claimed under holodeck t-181.
+2. Crew (Meshy batch A) if Silas says yes; otherwise their portraits are regraded to this look.
+3. Waves 1 and 5 (ships, pickups): shared by every Act, and by Hidden Worlds.
+4. Waves 2 to 4 by Act, as t-072 reaches them: S02, X1, S03 and onward. An Act is ready when its
+   enemies, stage kit, sky and boss are all final together.
 
 ## Counts
 
-| Group | Meshes / cues | Lane |
-| --- | --- | --- |
-| Ships | 4 | Meshy |
-| Copilots | 4 | Meshy or home |
-| Enemies | 26 | home |
-| Bosses + flagship | 10 | Meshy |
-| Detour guardians | 4 | Meshy |
-| Stage kits | 13 | home |
-| Shared rescue props | 6 | home |
-| Pickups | 12 | home |
-| Slice FX | 1 set | home / code |
+| Group | Pieces | Lane |
+| --- | ---: | --- |
+| Bridge, hull and sky | 13 | sculpt, crew and Lilt by Meshy |
+| Ships | 4 | sculpt |
+| Cats | 4 | Meshy batch B, or sculpt |
+| Enemies | 26 | sculpt or home |
+| Bosses and flagship | 10 | sculpt |
+| Detour guardians | 4 | sculpt |
+| Stage kits | 13 | sculpt |
+| Shared rescue props | 6 | sculpt or home |
+| Pickups | 12 | sculpt or home |
+| Slice effects | 1 set | code |
 | Audio groups | 5 | home |
-
-Approximate hero Meshy count if copilots stay home-generated: **18** (4 ships +
-10 bosses/flagship + 4 guardians). Home mesh count: **about 62** plus stage
-dressing instances.
