@@ -873,8 +873,8 @@ tasks:
   - id: t-037
     milestone: m9
     title: "Nuclear Sunset expansion: reusable character and scenery assets and polish verification"
-    status: claimed
-    updated: '2027-01-02T00:36:35Z'
+    status: ready
+    updated: '2027-01-02T02:06:56Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -912,9 +912,6 @@ tasks:
       Holodeck worker branch head 760a85556720a6268b9ddbad39e929faeab84070 reuses the merged Crabigail catalog lifecycle for the exact reviewed Tsunamona pilot; both keep independent fallbacks and revoke on room/access change. Seven local tests pass. Blender 4.3.2 rebuilt the four-arm pilot (4032 triangles, four materials, 11 joints) but output differs from the reviewed Blender 4.5 GLB hash and must not be enrolled. Keep strict pilot hash, private asset and no host/deployment change. Production enrollment and physical Quest remain open.
 
       Holodeck #612 merged 887e679bb28825f6dd9d136b13d61bbbaf79c665 after exact head 760a85556720a6268b9ddbad39e929faeab84070 passed bootstrap-tests, client-build and GitGuardian (3/3). Shared authenticated caller now independently mounts Crabigail and the exact reviewed Tsunamona pilot, clearing on zone/room/account loss with procedural fallbacks, seven local regression tests pass. No configured production asset enrollment or live deploy. Blender 4.3.2 generated pilot differs from the reviewed 4.5 digest, deliberately not substituted. New private textured four-arm candidate from Library source libfile_a31d3b77914c819195e255b5e9b3ec90: GLB libfile_b397c5d635f08191a4990798c9eb9012, Blender libfile_c518b051818c8191bdc575fefaa7a368, preview libfile_9aa2ecae6e4c8191ab2f15a293c8fe2a, recipe/tests libfile_9cf97fa37d748191ae2c72c477c983c3. GLB SHA256 9a453b1a7d8a33df329c490c44047430af116b36757c47a54fb66b423c2b4d2f, 4460852 bytes, 7356 triangles, one texture/material/skin, 15 joints, three named clips; reimported; nine evaluated poses per clip finite and four independently animated arms move. Shoulder joins and clipping need visual refinement; do not enable it in production or change exact reviewed pilot hash. Remaining canonical eight-arm Kickline, no-extra-limb Pompadorsal, catalog enrollment, configured browser and actual Quest frame-time tests. No new paid generation.
-    owner: worker
-    claimed_by: cast-8bc4-20270102T003635Z
-    claimed_at: '2027-01-02T00:36:35Z'
   - id: t-038
     milestone: m9
     title: "Use equipped Superfamous powers inside all Soundscapes"
