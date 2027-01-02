@@ -96,3 +96,11 @@ Holodeck 245683a66f04d98afabeca58678b90503f208277 adds explicit local Midnight G
 
 Holodeck #597 merged as ae10e2f1c6c35097b2935f765f69140818df45e1. At the tall-board handoff, an explicitly selected original browser-local Midnight-Cat.glb plays the plumb-ladder test and retreat, with optional local cat-meow.wav and a side-on Stage Cam-only shot. Real-asset built Chromium verified one meow, restore to Debbie, immediate player-selected dive and clean entry, no asset fallback, retry, sound mute and reduce motion. All 139 Hidden Worlds tests, local typecheck/build and all exact-head CI/security checks passed. No binary publication, rollout, account asset registration or physical Quest verification. The separate t-135 cat closeups remain open.
 <!-- note:end t-148 -->
+
+## t-149 — Show Debbie Danger on the Break a Leg navigation card
+
+<!-- note:begin t-149 -->
+Direct feedback reproduced: the live Holodeck shortcut image contains unrelated neon Rainbow Princess imagery. A 12.8 kB portrait is rendered from only the digest-pinned public Debbie game rig, not private references. KR 96a6b08ee50a95745dba952ca81beade4f8fcbaa provides the canonical WebP and channel frontmatter binding; Holodeck 0d01b399dd29c1ea24fab840919aeb0c40464224 shares the same path for its studio card and Cat Room shortcut. Verified real KR channel resolvers and 390px mobile crop fixture; Holodeck navigation regressions and hosted checks follow. Both are source-only; no live changes.
+
+Kind Robots kind_robots#8129 merged b0c9d135994cd3b1197c198654844c1d3a8028aa; Holodeck #632 merged d074acc271818db1d65faac34b1f3d7be8397bf5. Correct public Debbie game-rig portrait now has one scoped canonical path used by KR dashboard/nav and Holodeck Places/City/Cat Room. Exact hosted checks and security passed for both. KR actual resolver and inspected small browser crops passed. In a real loopback Holodeck build, Tablet Places fetched the proposed WebP and pressing the existing card requested plumber.html with 200. Full studio browser completion and physical headset are not asserted; no production deployment was performed.
+<!-- note:end t-149 -->
