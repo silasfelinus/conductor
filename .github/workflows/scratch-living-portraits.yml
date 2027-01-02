@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 350
     env:
       REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
-      WORK: ${{ runner.temp }}/work
+      WORK: /tmp/living-portraits
     steps:
       - uses: actions/checkout@v4
       - name: Receive the look pictures
