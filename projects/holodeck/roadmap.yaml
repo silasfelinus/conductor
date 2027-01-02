@@ -4737,7 +4737,7 @@ tasks:
   - id: t-243
     milestone: m16
     title: "Toys that knock into each other"
-    status: claimed
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4751,10 +4751,17 @@ tasks:
     note: >-
       Today every toy meets only the room and trampolines (toyWorlds.ts, hold.ts). Keep the trace
       and under contract, so AR gets this for free.
+
+      Done 2027-01-02 in holodeck#622; cost before and after in docs/toy-contact.md
+      (holodeck#631), which also says how a toy joins in (Play.solids, ToyScene.solids). Clubs
+      and torches have two ends, stand when set down and are knocked over. Hat surprises join
+      through solids() in t-245. Tilted tray tested in Node; there is no tray toy yet.
+      Emulated Quest 3 only, no headset try.
     owner: worker
     claimed_by: 2027-01-02T01:06:00Z-toys-collide-7c41
     claimed_at: '2027-01-02T01:03:38Z'
-    updated: '2027-01-02T01:03:38Z'
+    updated: '2027-01-02T01:52:36Z'
+    implementation_pr: 'silasfelinus/holodeck#622'
 
   - id: t-244
     milestone: m16
