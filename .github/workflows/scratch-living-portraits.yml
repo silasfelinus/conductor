@@ -42,9 +42,9 @@ jobs:
       - name: Queue drawings and pack what is finished
         env:
           KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
-          WAIT_MINUTES: '2'
+          WAIT_MINUTES: '3'
         run: |
-          for pass in $(seq 165); do
+          for pass in $(seq 90); do
             before=$(ls "$WORK/out" | wc -l)
             python3 scratch-review/portraits.py scratch-review/jobs.json "$WORK/looks" "$WORK/out" "$WORK/state.json" | tee "$WORK/log"
             # States only, no pictures: what was asked, and where each drawing stands.
