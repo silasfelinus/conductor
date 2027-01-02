@@ -4384,7 +4384,7 @@ tasks:
   - id: t-213
     milestone: m4
     title: "Animator Studio: classify, verify and route authorized Unreal assets"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-203, t-211, t-225]
@@ -4426,10 +4426,9 @@ tasks:
       Kind Robots #8218 merged (reviewed be4a6484, merge 5210b5a3), adding prepared unregistered Unreal candidates to My Models separately from registered imports and reusing explicit private 3D-preview approval. Synthetic UI/API checks and hosted CI passed; no production deployment or mount change. Stage-independent PC vault browsing remains in Holodeck. Remaining: authorized pre-conversion pack discovery from Studio, classification, rig mapping and eligible destination routing. Production import storage configuration remains unverified.
 
       Partial source slice: reversible owner-scoped Model type classification for already authorized private imports, with no grant, rig-ready state, or public or Familiar destination mutation. Synthetic direct handler and Studio DOM checks passed. Pre-conversion pack browsing within Studio and rig and routing acceptance still open; t-214 and t-215 remain waiting.
-    updated: '2027-01-02T12:48:30Z'
-    owner: worker
-    claimed_by: 2027-01-02T124000Z-holodeck-t-213-classify-617c
-    claimed_at: '2027-01-02T12:45:21Z'
+
+      Merged Kind Robots #8224 (f54ee7ce0e9e895d1a3910a2417299a0991ed3a3) after scoped review and passing current-head hosted PR checks. Owner-only classification of existing authorized imports now persists labels without widening rights or granting rig readiness or placement. Branch removed automatically. Pre-conversion pack discovery, rig mapping, destination routing and downstream acceptance remain; no deployment or real asset QA claimed.
+    updated: '2027-01-02T12:54:21Z'
 
   - id: t-214
     milestone: m4
