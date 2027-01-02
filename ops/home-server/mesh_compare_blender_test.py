@@ -6,13 +6,17 @@ import unittest
 from pathlib import Path
 
 import bpy
+import bmesh  # available only once bpy is loaded
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from relay_mesh_compare import Changed, compare
 
 
-def write_arm(path, *, smooth=False, upper=1.0, joint=1.0, swing=0.8, colour=0.2, drop=False):
-    """A two-bone arm: a tall box whose top half follows the upper bone."""
+def write_arm(path, *, smooth=False, upper=1.0, joint=1.0, swing=0.8, colour=0.2, drop=False, peak=None):
+    """A two-bone arm: a tall box whose top half follows the upper bone.
+
+    A peak adds one point above the middle of the top face.
+    """
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.object.armature_add()
     rig = bpy.context.object
@@ -29,6 +33,13 @@ def write_arm(path, *, smooth=False, upper=1.0, joint=1.0, swing=0.8, colour=0.2
         polygon.use_smooth = smooth
     if drop:
         box.data.vertices[0].co.x *= 1.1
+    if peak is not None:
+        shape = bmesh.new()
+        shape.from_mesh(box.data)
+        top = max(shape.faces, key=lambda face: face.calc_center_median().z)
+        bmesh.ops.poke(shape, faces=[top])["verts"][0].co.z += peak
+        shape.to_mesh(box.data)
+        shape.free()
     for name, vertices, weight in (
         ("lower", [v.index for v in box.data.vertices if v.co.z < 0], 1.0),
         ("upper", [v.index for v in box.data.vertices if v.co.z > 0], upper),
@@ -86,6 +97,17 @@ class MeshCompareTests(unittest.TestCase):
                 copy = write_arm(self.root / "damaged.glb", **damage)
                 with self.assertRaisesRegex(Changed, reason):
                     compare(self.source, copy)
+
+    def test_a_slimmed_copy_passes_only_while_its_surface_stays_put(self):
+        source = write_arm(self.root / "peak.glb", peak=0.01)
+        report = compare(source, self.source, slimmed=True)
+        self.assertEqual(report["triangles"][0] - report["triangles"][1], 2)
+        self.assertLess(0.001, report["surfaceGapShare"])
+        self.assertLess(report["surfaceGapShare"], 0.01)
+        with self.assertRaisesRegex(Changed, "surface"):
+            compare(write_arm(self.root / "tall.glb", peak=0.3), self.source, slimmed=True)
+        with self.assertRaisesRegex(Changed, "vertices"):
+            compare(self.source, write_arm(self.root / "weak.glb", upper=0.5), slimmed=True)
 
 
 if __name__ == "__main__":

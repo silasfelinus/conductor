@@ -72,10 +72,22 @@ is uploaded or saved, and the original bytes are checked again afterwards.
 * **Proof:** the copy is only offered when every remaining triangle corner,
   the node tree, skin binds, clips, materials and image bytes equal the source,
   apart from the rebuilt normals. Anything else is refused.
-* **Not here:** triangle reduction stays with the t-015 Blender step. The tab
-  compares a generated model with the optimized copy that step already made.
+* **Holes:** small holes can be closed with new triangles between points the
+  model already has, so weights and textures need no guessing. Outer edges, such
+  as hems and sleeves, openings with something inside, such as eye sockets, and
+  holes that cross a texture seam are left alone and counted.
+* **Slimming:** a copy can drop to three quarters, half or a quarter of its
+  triangles, rigged or not. Every point left is one of the original's own, so its
+  weights, face shapes and texture place come with it. The surface may move at
+  most 0.3% of the model's size. Open edges, face-shape points and layers that
+  nearly touch are kept whole. A model that cannot lose 5% of its triangles
+  within that limit, or would leave a joint moving nothing, is refused.
+* **Shared with t-091:** this is rigged reduction for models already in the
+  Studio. The t-015 Blender step still makes the optimized copy of a generated
+  model, and the tab compares the two.
 * **Second opinion:** `relay_mesh_compare.py` bends and plays both files in
-  Blender and reports the furthest difference. Arguments: source, copy, report.
+  Blender and reports the furthest difference. Arguments: source, copy, report,
+  and `--slimmed` for a slimmed copy, which also measures the surface gap.
 
 Still open: saving a repaired copy of a private model (needs owner-private
-storage and t-221 visibility), filling holes, and reducing skinned models.
+storage and t-221 visibility).
