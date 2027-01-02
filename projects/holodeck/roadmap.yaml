@@ -4153,23 +4153,10 @@ tasks:
       Use the same card handling for tablet and grabbable in-world deck/hand
       interactions, with seated, desktop, touch and controller paths. Check pile,
       hand, table, pagination, empty/reset, room isolation and bounded rendering.
-    note: |-
-      Direct owner request 2026-12-30 PT. This is free play, not a new game: no rules, effects, readings, battle actions or spawning what is on a card. Procedural prototype faces are not final illustrated art.
+    note: >-
+      Direct owner request 2026-12-30 PT.
 
-      Partial tablet prototype exact head 9a453c8f5eb17fc447f76079924d00083beba4aa. Three focused unit tests, client typecheck/build, and actual Chromium desktop and phone-touch tests passed. Keep physical hand/table placement, durable recipes, final art and later canonical source adapters open. No deployment or paid art.
-
-      Partial tablet prototype merged in Holodeck #537 at b648bb2e5b5348d22ccd8b31cca7cc50a68c6a55. Reviewed exact head 9a453c8f5eb17fc447f76079924d00083beba4aa; client-build, bootstrap-tests and GitGuardian passed. Worker reported three focused unit tests and desktop/phone Chromium fixture. Session-local classic and Kind Robots decks, custom selection, draw/take/lay/reset and pagination shipped. Physical cards and room isolation, durable recipes, illustrated art and source integrations remain. No deployment or paid art. Return Ready.
-
-      Silas, 2027-01-01 PT: "I expect to be able to hold virtual deck that can be set to pull tarot cards, kind robots resource objects like characters, or standard cards." One held deck, its contents set on the tablet, is the next slice and comes first in TOYBOX.md: hold it in one hand, draw, fan, flip and deal with the other, put a card on a table or the floor and pick it up, in VR, in AR and on the page. That closes this task and frees t-206 and t-207. Saved recipes go with t-196, painted faces with t-206.
-
-      Done 2027-01-01 PT in Holodeck #626 at 4dc1c37806aede0deade1479367219b08007395a. One
-      deck to hold in VR, AR and on the page: shuffle, draw, fan, flip, deal, lay down, throw.
-      Classic and Kind Robots cards with painted faces; the tablet page works on the same
-      deck. Unit tests, typecheck and build passed; Chromium with mouse, finger and an
-      emulated Quest 3 in VR and AR passed. No physical headset try. Others in a shared room
-      do not see the cards yet (m14). Tarot (t-206) and resource cards (t-207) give the same
-      deck new cards: a card without a rank already gets a named plate in cardArt.ts for their
-      pictures. No card calls anything (t-252 is the owner's).
+      Full history: projects/holodeck/HISTORY.md#t-205
     owner: worker
     claimed_by: 2027-01-02T01:03:43Z-held-deck
     claimed_at: '2027-01-02T01:03:44Z'
@@ -4178,7 +4165,7 @@ tasks:
   - id: t-206
     milestone: m15
     title: "Use canonical Tarot and game decks in Holodeck free play"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-205]
@@ -4196,7 +4183,7 @@ tasks:
   - id: t-207
     milestone: m15
     title: "Build Holodeck decks from Kind Robots resources"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-205]
@@ -4615,8 +4602,8 @@ tasks:
   - id: t-222
     milestone: m4
     title: "Animation Foundry: non-destructive mesh workshop"
-    status: review
-    updated: '2027-01-02T02:14:54Z'
+    status: ready
+    updated: '2027-01-02T02:21:42Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4644,9 +4631,8 @@ tasks:
       Merged kind_robots #8116 at 9f48ce16 and conductor #9654 at 510e41a5 (small hole filling and slimming on copies, rigged models included), kind_robots #8119 at 6f905d3a (Repair side panel width, and a message when a browser can't draw 3D) and #8121 at 9344eddc (face-forward copies of both starter figures, originals untouched). All required checks green. Looked at on the live site at 1440, 768 and 500 px; the 3D view itself was not seen because that browser has no 3D graphics. Left: save a repaired copy of a private model; a look at the 3D view in an ordinary browser. Found for another task: raised arms stretch the skin on all four rigged figures, which is in the weights.
 
       Smooth-arm copies on kind_robots worker/holodeck-t222-smooth-arms at e2205fe2: Serendipity, Sabrina and both face-forward starters, with only the skin weights under and around the arms changed. Silas said yes to the copies; originals are untouched and stay the default. Offered in Looks, Scene and Repair. Compared with the originals in Blender renders and by edge stretch over rest, arms forward, hug, handstand, two-high hold and the clips. The 3D view on the live page is not seen from here.
-    owner: worker
-    claimed_by: 20270102T015452Z-holodeck-t222-arms-e57a
-    claimed_at: '2027-01-02T01:54:53Z'
+
+      Merged kind_robots #8131 at d7cc796b, all required checks green: smooth-arm copies of Serendipity, Sabrina and both face-forward starters in Looks, Scene and Repair. Only the skin weights under and around the arms differ; originals are untouched and stay the default, and nothing in Holodeck was swapped. Left on this task: save a repaired copy of a private model; a look at the 3D view in an ordinary browser.
 
   - id: t-223
     milestone: m4
@@ -4904,7 +4890,7 @@ tasks:
   - id: t-251
     milestone: m16
     title: "The rest of the card table: dice, chips, hourglass, spinner and stands"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-205, t-243]

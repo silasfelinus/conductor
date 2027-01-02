@@ -246,7 +246,7 @@ tasks:
   - id: t-020
     milestone: m3
     title: "A mind for familiars: what do I feel like doing?"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -257,19 +257,18 @@ tasks:
       keeps out of the player's path and face, and always comes when called. First on Debbie in VR:
       left alone for three minutes she visits at least four places and does at least six different
       things.
-    note: |-
-      Today she only closes the distance when the player walks away, and stands still otherwise (familiar-motion.ts). Uses t-002, t-003 and t-007 as they land and does not wait for them.
+    note: >-
+      Today she only closes the distance when the player walks away, and stands still otherwise (familiar-motion.ts).
 
-      Holodeck worker/holodeck-residents-t020-mind-9c3e. One seeded mind (familiar-mind.ts) with needs, temper and a list of moves, feet with a route round furniture (familiar-motion.ts, familiar-route.ts) and a body that plays any clip set (familiarBody.ts). Debbie has thirteen moves beside walking and running. Unit tests hold her to four places and six things in three minutes over forty seeds. Call button and one word on the tablet.
-    owner: worker
+      Full history: projects/holodeck-residents/HISTORY.md#t-020
     claimed_by: hw-familiar-mind-9c3e
     claimed_at: '2027-01-02T01:04:00Z'
-    updated: '2027-01-02T01:29:42Z'
+    updated: '2027-01-02T02:22:05Z'
 
   - id: t-021
     milestone: m3
     title: "The first cat with a life: an animated cat as a familiar"
-    status: review
+    status: needs-human
     passes: 0
     stakes: reversible
     depends_on: []
@@ -283,10 +282,13 @@ tasks:
       Opens the seam in privateFamiliar.ts from one exact clip to a clip set. The fastest way to a lively familiar, with nothing to generate. Check in the library which cats and clips are really there first. Rights: private use only.
 
       silasfelinus/holodeck PR 624, together with t-020. Any rigged model with named clips can now be a familiar, and the first cat comes from the owner's private library through the private model route. Proven with a made-up cat only. A real one from the library still has to be tried on the owner's computer and in the headset.
-    owner: worker
+
+      The code is merged in silasfelinus/holodeck PR 624 and proven with a made-up cat. Left to meet the acceptance: one real cat from the owner's private library, called out on the owner's own computer or headset (Familiar tab, second card, signed in). The tablet lists the clips that cat lacks. Only admin-only 3D libraries are searched.
     claimed_by: hw-familiar-cat-9c3e
     claimed_at: '2027-01-02T01:29:42Z'
-    updated: '2027-01-02T01:35:02Z'
+    updated: '2027-01-02T02:22:05Z'
+    soft_gate: true
+    gate_reason: physical-access
 
   - id: t-022
     milestone: m3
@@ -311,7 +313,7 @@ tasks:
   - id: t-023
     milestone: m3
     title: "Familiars walk about in your real room"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-020]
@@ -344,7 +346,7 @@ tasks:
   - id: t-025
     milestone: m3
     title: "The Familiar page: who is out and what they are up to"
-    status: waiting
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-020]

@@ -1219,3 +1219,24 @@ Done 2027-01-02 in holodeck#622; cost before and after in docs/toy-contact.md (h
 Today there are three surprises and each is gone after four seconds (toyMagic.ts). Rare ones use packages/resonance/rare.ts. Bodies follow the mesh rule in TOYBOX.md, and existing approved models count.
 Merged as 53dc630c (holodeck#630). Twenty-four surprises: ten plain ones finished in code, six wearing approved models, eight stand-ins (rabbit, flowers, chicken, gloves; and teeth, umbrella, pumpkin, owl, which wait for t-247). Checked in simulated AR and VR and on the page, not on a real headset.
 <!-- note:end t-245 -->
+
+## t-205 — Play with loose decks of cards in Holodeck
+
+<!-- note:begin t-205 -->
+Direct owner request 2026-12-30 PT. This is free play, not a new game: no rules, effects, readings, battle actions or spawning what is on a card. Procedural prototype faces are not final illustrated art.
+
+Partial tablet prototype exact head 9a453c8f5eb17fc447f76079924d00083beba4aa. Three focused unit tests, client typecheck/build, and actual Chromium desktop and phone-touch tests passed. Keep physical hand/table placement, durable recipes, final art and later canonical source adapters open. No deployment or paid art.
+
+Partial tablet prototype merged in Holodeck #537 at b648bb2e5b5348d22ccd8b31cca7cc50a68c6a55. Reviewed exact head 9a453c8f5eb17fc447f76079924d00083beba4aa; client-build, bootstrap-tests and GitGuardian passed. Worker reported three focused unit tests and desktop/phone Chromium fixture. Session-local classic and Kind Robots decks, custom selection, draw/take/lay/reset and pagination shipped. Physical cards and room isolation, durable recipes, illustrated art and source integrations remain. No deployment or paid art. Return Ready.
+
+Silas, 2027-01-01 PT: "I expect to be able to hold virtual deck that can be set to pull tarot cards, kind robots resource objects like characters, or standard cards." One held deck, its contents set on the tablet, is the next slice and comes first in TOYBOX.md: hold it in one hand, draw, fan, flip and deal with the other, put a card on a table or the floor and pick it up, in VR, in AR and on the page. That closes this task and frees t-206 and t-207. Saved recipes go with t-196, painted faces with t-206.
+
+Done 2027-01-01 PT in Holodeck #626 at 4dc1c37806aede0deade1479367219b08007395a. One
+deck to hold in VR, AR and on the page: shuffle, draw, fan, flip, deal, lay down, throw.
+Classic and Kind Robots cards with painted faces; the tablet page works on the same
+deck. Unit tests, typecheck and build passed; Chromium with mouse, finger and an
+emulated Quest 3 in VR and AR passed. No physical headset try. Others in a shared room
+do not see the cards yet (m14). Tarot (t-206) and resource cards (t-207) give the same
+deck new cards: a card without a rank already gets a named plate in cardArt.ts for their
+pictures. No card calls anything (t-252 is the owner's).
+<!-- note:end t-205 -->

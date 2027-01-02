@@ -40,3 +40,13 @@ Holodeck worker/holodeck-residents-t009-pose-studio-1a7e at 4accbd18 implements 
 
 Holodeck #590 merged at cadd8752 after expected-head bootstrap-tests, client-build and GitGuardian checks passed. Pose Studio uses Debbie's existing 12 bounded linked joints on both Familiar tablets with a four-second scrub, captured keys and interpolated playback, optional loop, named browser-local save/load, and discard. Exact built desktop and simulated Quest authored, reopened after reload, and discarded a three-key wave; 123 relevant unit tests, typecheck, build, cannon and Cat Playground apparatus regressions also passed. No physical headset or deployment.
 <!-- note:end t-009 -->
+
+## t-020 — A mind for familiars: what do I feel like doing?
+
+<!-- note:begin t-020 -->
+Today she only closes the distance when the player walks away, and stands still otherwise (familiar-motion.ts). Uses t-002, t-003 and t-007 as they land and does not wait for them.
+
+Holodeck worker/holodeck-residents-t020-mind-9c3e. One seeded mind (familiar-mind.ts) with needs, temper and a list of moves, feet with a route round furniture (familiar-motion.ts, familiar-route.ts) and a body that plays any clip set (familiarBody.ts). Debbie has thirteen moves beside walking and running. Unit tests hold her to four places and six things in three minutes over forty seeds. Call button and one word on the tablet.
+
+Merged in silasfelinus/holodeck PR 624. Checked by unit tests and in a browser with a simulated Quest; not yet on a real headset.
+<!-- note:end t-020 -->
