@@ -55,3 +55,10 @@ def test_a_refused_request_is_not_recorded_so_the_next_sweep_tries_again(tmp_pat
 def test_a_bad_request_is_refused_here(spec):
     with pytest.raises(ValueError):
         meshes.mesh_request({"round": "r"}, {"key": "k", "mesh3d": spec}, 1)
+
+
+def test_a_colored_model_can_be_asked_for(tmp_path):
+    path = ledger_file(tmp_path, mesh3d={"profile": "trellis2", "seed": 5}, art={"krea2": {"status": "DONE", "art_image_id": 9}})
+    sent = []
+    meshes.sync_meshes(path, post=lambda body: (sent.append(body), (201, {"data": {"jobId": 1, "status": "PENDING"}}))[1], get=never)
+    assert sent[0]["payload"]["mesh3d"]["profile"] == "trellis2"

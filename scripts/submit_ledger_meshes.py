@@ -24,7 +24,8 @@ except ImportError:  # pragma: no cover - direct script execution
     import consume_art_queue_core as core
     import enqueue_art_requests as enq
 
-PROFILES = ("mv-turbo", "v2.1")
+# trellis2 is the colored one; its jobs go only to a relay that says it can make them.
+PROFILES = ("mv-turbo", "v2.1", "trellis2")
 
 
 def wants_mesh(subject) -> bool:
