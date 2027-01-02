@@ -4582,8 +4582,8 @@ tasks:
   - id: t-222
     milestone: m4
     title: "Animation Foundry: non-destructive mesh workshop"
-    status: review
-    updated: '2027-01-02T00:12:58Z'
+    status: ready
+    updated: '2027-01-02T00:27:57Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4603,9 +4603,8 @@ tasks:
       Merged conductor #9647 at f770363bdd37f29d1c3fbb86c92ac416c7444c57; 18/18 hosted checks passed and independent Blender 4.3.2 fixture tests 2/2 passed. Partial read-only inspection harness; Studio integration and candidate review/rig-preserving repair remain.
 
       Mesh workshop on kind_robots worker/holodeck-t222-mesh-workshop-9d3e at c23be78c: a Repair tab in Animator Studio that measures a bundled or owner-private model and makes a cleaned copy in the browser beside the original, refused unless every remaining corner, the rig, weights, clips, materials and textures equal the source. Conductor worker/holodeck-t222-repair-proof-9d3e at f83a622 adds the Blender comparison and stops the inspector counting Blender's bone sphere. 68 bundled models tried, none refused; both starter figures were already clean. Blender 4.3.0 and 5.3.1 show no difference for Serendipity and Sabrina across poses and clips. Not viewed in a real browser. Saving repaired private copies, hole filling and skinned reduction stay open.
-    owner: worker
-    claimed_by: 20270102T000500Z-holodeck-t222-9d3e
-    claimed_at: '2027-01-01T23:59:06Z'
+
+      Merged kind_robots #8108 at eddd2641a73c19140f9f34865c12965fc7af43df and conductor #9652 at 129290457d9041e01576674b5b54223725912d43, all hosted checks green. Animator Studio has a Repair tab: inspection, provable repaired copies, before and after view, rig bend, and comparison with the relay's optimized copy. Left: look at it in a real browser at 390, 768 and 1440 px; save a repaired copy of a private model (needs owner-private storage and t-221 visibility, so downloads of private models stay off); filling holes; reducing skinned models, which t-091 also needs.
 
   - id: t-223
     milestone: m4
