@@ -24,9 +24,9 @@ Use current placement rules (t-071), generator and reachability (t-072/t-073), i
 
 ## More pitches to build the list, not commitments
 
-- **Split-Gate Hamster Run:** a transparent rolling ball can hit only one gate per lap. The inside path sends a giant marker to the finish first; the outside path lowers its ramp. Debbie has to switch routes on a quick second lap.
-- **Tea-Tray Switchback:** Debbie runs across three see-saw trays carrying oversized marbles. Each tipped tray opens the next bridge, but leaning too far dumps the marble into a visible catch pocket and opens a shorter recovery lane.
-- **Pinball Stagehands:** oversized cartoon side flippers mostly move the *track*, not Debbie. Time a trigger to rotate a section toward a stunt pad or spin it toward a slower floor route. The same launcher can open an alternate return without demanding a perfect shot.
+- **Split-Gate Hamster Run:** a transparent rolling ball can hit only one gate per lap. The player can switch between the hamster-ball fork and a marble chute trigger; the inside path sends a giant marker to the finish first, and the outside path lowers its ramp. Debbie has to switch routes on a quick second lap.
+- **Tea-Tray Switchback:** Debbie runs across three see-saw trays carrying oversized marbles. Where she lands on the seesaw decides which bridge opens, but leaning too far dumps the marble into a visible catch pocket and opens a shorter recovery lane.
+- **Pinball Stagehands:** oversized cartoon side flippers mostly move the *track*, not Debbie. Time a trigger to rotate a section toward a stunt pad or spin it toward a slower floor route. As a separate optional setup, a virtual flipper can send Debbie to either of two clearly marked crash pads. An accessible floor return remains open after a miss.
 - **Laundry Day Relay:** flaps temporarily hide silhouettes of low obstacles. Choose a brush tunnel that rinses you in a noisy shortcut or a dry bypass, then surface next to the pool on common ground.
 - **Wind-Up Carousel:** a turning drum swaps entrances to three small acts. One ride raises a balance plank, a second pulls a curtain aside, and a third intentionally does nothing but reveal a tiny possum applauding. Every choice keeps a floor escape.
 
