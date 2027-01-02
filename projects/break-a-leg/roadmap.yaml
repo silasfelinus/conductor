@@ -358,14 +358,14 @@ tasks:
   - id: t-025
     milestone: m8
     title: "Controls help and accessible persistent settings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-024, t-008]
     acceptance: >-
       Help/tutorial and shared volume, mute, motion, text, contrast and control settings; verify focus,
       keyboard, touch/controller use and persistence.
-    updated: '2027-01-02T03:41:37.282Z'
+    updated: '2027-01-02T03:44:02.497Z'
     note: |-
       Partial seated controller/help slice at exact Holodeck candidate 91cdbe9482526595de838b96bfd841dd4ee6fcc6. Same authored Cat Room, standard tracked controller actions, keyboard/touch/gamepad fallback and no physical-room capture. Exact local build and focused unit tests pass; IWER confirmed cannon landing, trapeze and retry, with longer route/exit regression still repeating. Broad persistent settings remain open; no physical headset or deployment.
 
@@ -374,6 +374,8 @@ tasks:
       Partial next t-025 slice at exact Holodeck candidate a0bf1de343f4029b5b265739a0eabd65cf7ddf0a. Browser-local master sound, optional effects, larger text/high contrast including the in-VR help card. Production typecheck/build; five preference/input tests, and actual Chromium keyboard, phone touch, focus, contrast/text, media query overrides, persistence and reset passed. Audio regression checks are running. Controller remapping and physical headset settings QA remain outside this slice. No deployment, service/settings, or published assets.
 
       Holodeck #638 merged at 34a8dc9ea0861a2ca9073357db6e3f169787c428 from exact all-green a0bf1de343f4029b5b265739a0eabd65cf7ddf0a. Browser-local master volume/mute, device/reduced/standard optional effects, larger text, high contrast, reset and VR help appearance are complete for this slice. Typecheck/build, 18 focused tests, built keyboard/touch persistence, opt-in immersive preference/exit, native foley master gain and source checks, Clockwork master/stop, and the verified Bowl's saved paused opening, two real splash audio buffers and scoped Escape/pool return passed. Broader legacy waveform and long software-rendered replay probes hit timing limits; deterministic scoped proofs passed. Keep remappable controls and physical-headset accessibility verification open. No deployment, hardware QA or account/host changes.
+
+      Exact Holodeck candidate c5cc6957e53ebcc7371beea879d12d8f14865f68 adds a single browser-local virtual Cat Room plaster appearance setting, with labeled presets, custom RGB, live material application, and isolated reset. Four preference tests and typecheck passed; entry smoke in progress. No tracked room or physics changes, no deployment or headset verification.
     owner: worker
     claimed_by: 20270102T034137282Z-wall-color-t025-93da
     claimed_at: '2027-01-02T03:41:37.282Z'
