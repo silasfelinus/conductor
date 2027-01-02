@@ -196,15 +196,18 @@ tasks:
   - id: t-005
     milestone: m2
     title: "Interactive tutorial for hopping and air strafing"
-    status: claimed
+    status: review
     depends_on: t-001
     owner: worker
     passes: 0
     stakes: reversible
-    note: "Air strafing is hard to read about. Teach it by doing, with a speed target per step."
+    note: |-
+      Air strafing is hard to read about. Teach it by doing, with a speed target per step.
+
+      Practice controls branch is ready for review: isolated short arena, four real movement checkpoints, and no score, progress, or save writes. Four focused real-physics tests and Vue compilation passed. Browser acceptance and hosted CI are pending.
     claimed_by: 20270102T1134Z-bhop-t005-c4e9
     claimed_at: '2027-01-02T11:34:00Z'
-    updated: '2027-01-02T11:34:00Z'
+    updated: '2027-01-02T11:40:00Z'
 
   - id: t-006
     milestone: m2
