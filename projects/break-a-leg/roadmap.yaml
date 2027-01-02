@@ -840,10 +840,7 @@ tasks:
   - id: t-071
     milestone: m5
     title: "Gym-mode room bounds and placement contract"
-    status: review
-    owner: dot
-    claimed_by: 270102-cat-route-4ac1
-    claimed_at: '2027-01-02T02:25:34.625Z'
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-024]
@@ -851,7 +848,7 @@ tasks:
       Use shared confirmed room geometry or authored virtual bounds; define sanitized gym build inputs,
       clearance margins, placement anchors and fallback space. No sensor duplication or room geometry
       persistence.
-    updated: '2027-01-02T02:28:28.740Z'
+    updated: '2027-01-02T02:36:18.647Z'
     note: |-
       First authored virtual Cat Room playground: bounded piece placement and continuous rehearsal loop using existing equipment. No private room scan or saved layout mutation.
 
@@ -860,6 +857,8 @@ tasks:
       Holodeck #589 merged 6bd9fd69; exact 0c13036d passed bootstrap, build and GitGuardian. Local 121 tests, typecheck/build, real rig Cat Room, both browser launch-and-return paths, existing studio and portal checks. Authored virtual stage delivered; room-derived XR placement and broader gym contract remain. No headset or deployment.
 
       First coherent authored Cat Room gym route slice. Route and apparatus physics checks pass; exact built browser verification before merge. Existing real-room placement contract remains open.
+
+      Holodeck #633 merged as 5662bc3914f0adb344e607d3652dae3dd1441078. Verified exact hosted checks and built Chromium with the authorized pinned Debbie rig in one continuous Cat Room loop: cannon to pad, trapeze, pole, pool, high dive, return. Nine focused tests include east rope landing pad, clearance and alternate floor routes. The existing fictional shell now signals optional branches with original scenery cues; no private scan or production changes. Authored route shipped in source; reusable room-dependent placement and physical controller coverage remain separate.
   - id: t-072
     milestone: m5
     title: "Seeded procedural gym layout generator"
