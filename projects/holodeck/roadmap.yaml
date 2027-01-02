@@ -4658,7 +4658,7 @@ tasks:
   - id: t-240
     milestone: m16
     title: "A register of every toy that says what is real"
-    status: review
+    status: done
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4672,10 +4672,17 @@ tasks:
     note: >-
       Starting values are the audit table in TOYBOX.md. An emulator or a passing test is never
       written down as a headset try.
+
+      Holodeck #621 merged 91e4791d0aa76ad54575afa161c4f437baceb5e0 after bootstrap-tests,
+      client-build and GitGuardian passed. REGISTER in packages/toys/items.ts holds every toy,
+      the cauldron, the decks, the three popup targets and Debbie; npm run toys prints 17 of
+      100. No headset try is claimed: six toys carry the first AR playtest, marked as changed
+      since.
     owner: worker
     claimed_by: 2027-01-02T01:08:30Z-toy-register-hat24
     claimed_at: '2027-01-02T01:03:49Z'
-    updated: '2027-01-02T01:09:17Z'
+    updated: '2027-01-02T01:15:07Z'
+    implementation_pr: 'silasfelinus/holodeck#621'
 
   - id: t-241
     milestone: m16
