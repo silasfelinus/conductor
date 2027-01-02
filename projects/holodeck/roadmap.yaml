@@ -4211,7 +4211,7 @@ tasks:
   - id: t-207
     milestone: m15
     title: "Build Holodeck decks from Kind Robots resources"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-205]
@@ -4228,7 +4228,10 @@ tasks:
       First scope: one existing held deck, Characters plus All Facets volumes and canonical facet types. Existing KR public and exact viewer-owned metadata, no mature/inactive/shared/private-art upload, no recipe saving or spawning. Local client typecheck/build, focused tests and real HTTP guest plus independent account fixture passed. Built UI smoke pending. Bots, other catalogs, art and saved authorized recipes remain open; no deployment or physical Quest verification.
 
       Holodeck #644 merged source-only at 5741b57d9c4ace414fc85a1e5669ea5cfb48d8c0 (exact verified head a47d53dee5b6e79cca428defe86e2327f552febe). The existing held deck now offers Characters, All Facets in bounded volumes, and each available canonical Facet type separately. Guests get current public cards; a verified room account also sees its own eligible active non-mature cards; drawing is data only and never shares a private card to room state. Exact CI and security checks green. Normal guest Chromium mouse/touch and synthetic signed-in private Draw verified; HTTP two-viewer isolation, scope clear, and combined Tarot and card-table controls verified in independent fixtures. No live account, physical Quest, or deployment. Remaining scope: Bots, individual Dream/Scenario/Reward categories and subtypes, protected art, and exact mixed selections or saved recipes re-resolved against current access.
-    updated: '2027-01-02T10:02:41.900Z'
+    updated: '2027-01-02T10:03:30.972Z'
+    owner: worker
+    claimed_by: 20270102T100330972Z-hd-t207-catalog-2f51
+    claimed_at: '2027-01-02T10:03:30.972Z'
 
   - id: t-208
     milestone: m15
