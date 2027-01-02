@@ -1,0 +1,8 @@
+version: 1
+project: holodeck
+task: t-225
+operation: review
+session: 20270102T000620490Z-studio-approval-c4e6
+updated: '2027-01-02T00:08:57.919Z'
+note: >-
+  Kind Robots worker/holodeck-t225-study-approval-http exercises the existing Add to Studio HTTP handler with synthetic owner-private approval, exact-owner authentication, private no-store, generation of the canonical ArtJob import payload, revocation during approval and concurrent duplicate idempotency in an in-memory commit-bound transaction. Existing Fab handler and Prisma code are unchanged. Production has no private resolver or adapter configured. Leave t-225 open for a real commit-bound canonical database adapter and its separate authorized synthetic database proof before enabling a producer; no deployment or actual registrations.
