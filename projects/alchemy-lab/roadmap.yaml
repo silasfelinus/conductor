@@ -262,7 +262,7 @@ tasks:
   - id: t-016
     milestone: m4
     title: "The laboratory in your own room (AR)"
-    status: claimed
+    status: done
     owner: worker
     passes: 0
     stakes: reversible
@@ -278,9 +278,18 @@ tasks:
       "where reasonable". Re-pointed from t-011, whose code is on Holodeck main and which waits only for a signed-in
       save seen live; nothing here needs that. Extends the portable station (t-017): one cauldron, its sounds and the
       secrets that suit a real room, not a second station.
+
+      Done 2027-01-02: holodeck#620 on main. The portable cauldron in passthrough AR is now
+      the whole laboratory, set out from the room's own surfaces: cauldron on a table, shelves
+      on a clear wall, globes to the hand from anywhere, smashed ones back, sounds, mute and
+      hidden things included, all from a chair. In the Hidden Worlds register and Clear all;
+      no part of a room is saved. Verified in an emulated Quest 3 in an invented room and by
+      unit tests in the Hidden Worlds fixtures. Not seen yet, for Silas's own visit: feel,
+      frame rate, how his headset labels his room, sound by ear, a signed-in save.
     claimed_by: 2027-01-02T0030Z-alchemy-ar-home-c8u
     claimed_at: '2027-01-02T00:06:25Z'
-    updated: '2027-01-02T00:06:25Z'
+    updated: '2027-01-02T01:09:06Z'
+    implementation_pr: 'silasfelinus/holodeck#620'
   - id: t-017
     milestone: m4
     title: "Portable cauldron and Endless Ingredient Box"
