@@ -25,7 +25,6 @@ jobs:
       - name: Receive the look pictures
         run: |
           mkdir -p "$WORK/looks" "$WORK/out"
-          grep -q '"look"' scratch-review/commands.json || exit 0
           cd "$WORK"
           openssl req -x509 -newkey rsa:3072 -nodes -keyout key.pem -out cert.pem -days 1 -subj "/CN=run-${{ github.run_id }}" 2>/dev/null
           publish() { # branch file message
@@ -40,21 +39,14 @@ jobs:
           done
           openssl cms -decrypt -binary -inform DER -in in/looks.p7m -inkey key.pem -recip cert.pem -out looks.tar
           tar -C looks -xf looks.tar && ls looks && rm -rf key.pem looks.tar in
-      - name: Save looks, queue drawings and pack what is finished
+      - name: Queue drawings and pack what is finished
         env:
           KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
           WAIT_MINUTES: '2'
         run: |
-          cp scratch-review/commands.json "$WORK/commands.json"
           for pass in $(seq 150); do
             before=$(ls "$WORK/out" | wc -l)
-            python3 scratch-review/portraits.py run "$WORK/commands.json" "$WORK/looks" "$WORK/out" | tee "$WORK/log"
-            python3 - "$WORK/commands.json" <<'P'
-          import json, sys
-          p = sys.argv[1]
-          who = sorted({c['who'] for c in json.load(open(p))})
-          json.dump([{'who': w, 'action': 'watch'} for w in who], open(p, 'w'))
-          P
+            python3 scratch-review/portraits.py scratch-review/jobs.json "$WORK/looks" "$WORK/out" "$WORK/state.json" | tee "$WORK/log"
             # States only, no pictures: what was asked, and where each drawing stands.
             cat "$WORK/log" >> "$WORK/progress.txt"
             (rm -rf "$WORK/prog" && mkdir "$WORK/prog" && cp "$WORK/progress.txt" "$WORK/prog/" && cd "$WORK/prog" \

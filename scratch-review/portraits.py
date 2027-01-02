@@ -1,14 +1,16 @@
-"""Living portraits courier: saves looks, queues art, and packs new drawings for review.
+"""Living portraits courier: queue drawings through the normal art queue and collect finished ones.
 
-Usage: portraits.py run <commands.json> <looks dir or -> <out dir>
-Commands: {"who","action"[,"key"]}; action look reads <looks dir>/<who>-look.png.
-Prints only slot names and states. Pictures leave the runner only inside the encrypted package."""
-import base64, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+Usage: portraits.py <jobs.json> <source pictures dir> <out dir> <state.json>
+Each job: {name, body, <image field>: <source picture name>}. Prints names and states only; pictures
+leave the runner only inside the encrypted package."""
+import base64, io, json, os, sys, time, urllib.error, urllib.request
 from pathlib import Path
+from urllib.parse import urljoin, urlparse
 
 BASE = os.environ.get('KR_BASE_URL', 'https://kindrobots.org')
 TOKEN = os.environ['KR_API_TOKEN']
-CAST = ('ruby', 'vivienne', 'serendipity', 'sabrina')
+IMAGES = ('sourceImageBase64', 'firstImageBase64', 'secondImageBase64')
+TYPES = {'image/webp': 'webp', 'image/png': 'png', 'image/jpeg': 'jpg', 'video/mp4': 'mp4', 'video/webm': 'webm'}
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -19,84 +21,85 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 opener = urllib.request.build_opener(NoRedirect)
 
 
-def call(path, body=None):
+def call(url, body=None):
     headers = {'Authorization': 'Bearer ' + TOKEN}
-    data = None
     if body is not None:
-        data = json.dumps(body).encode()
         headers['Content-Type'] = 'application/json'
-    req = urllib.request.Request(BASE + '/api/serendipity/living-portraits/' + path, data=data, headers=headers)
+        body = json.dumps(body).encode()
     try:
-        with opener.open(req, timeout=120) as r:
-            return r.status, r.headers.get('Content-Type', ''), r.read()
+        with opener.open(urllib.request.Request(url, data=body, headers=headers), timeout=120) as r:
+            return r.status, r.headers, r.read()
     except urllib.error.HTTPError as e:
-        return e.code, '', e.read()
+        return e.code, e.headers, e.read()
     except OSError as e:
-        return type(e).__name__, '', b''
+        return type(e).__name__, {}, b''
 
 
-def report(who):
+def picture(folder, name):
+    path = next(p for p in sorted(folder.glob(name + '.*')))
+    kind = {'.png': 'png', '.webp': 'webp', '.jpg': 'jpeg'}[path.suffix]
+    return f'data:image/{kind};base64,' + base64.b64encode(path.read_bytes()).decode()
+
+
+def save(image, out, name):
+    url = f'{BASE}/api/art/images/{image}/file'
     for _ in range(4):
-        code, _, body = call(who)
-        if code == 200:
-            return json.loads(body)['data']
-        time.sleep(10)
-    print(who, 'report failed', code, flush=True)
-    return None
+        code, headers, body = call(url)
+        if code not in (301, 302, 303, 307, 308):
+            break
+        url = urljoin(url, headers['Location'])
+        assert urlparse(url).scheme == 'https' and urlparse(url).netloc == urlparse(BASE).netloc
+    kind = (headers.get('Content-Type') or '').split(';')[0]
+    if code != 200 or kind not in TYPES:
+        return f'file {code} {kind}'
+    (out / f'{name}.{TYPES[kind]}').write_bytes(body)
+    return f'saved {len(body)} bytes'
 
 
-def main(commands, looks, out):
-    out.mkdir(parents=True, exist_ok=True)
-    touched = []
-    for c in commands:
-        who, action = c['who'], c['action']
-        assert who in CAST and action in ('look', 'start', 'make', 'keep', 'redo', 'watch')
-        if who not in touched:
-            touched.append(who)
-        if action == 'watch':
+jobs, sources, out, state_file = json.loads(Path(sys.argv[1]).read_text()), *map(Path, sys.argv[2:5])
+out.mkdir(parents=True, exist_ok=True)
+state = json.loads(state_file.read_text()) if state_file.exists() else {}
+say = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
+for job in jobs:
+    name = job['name']
+    if name in state:
+        continue
+    body = dict(job['body'])
+    for field in IMAGES:
+        if field in job:
+            body[field] = picture(sources, job[field])
+    code, _, raw = call(f'{BASE}/api/art/enqueue', body)
+    try:
+        answer = json.loads(raw)
+    except ValueError:
+        answer = {}
+    data = answer.get('data') or {}
+    say(name, 'queued' if data.get('jobId') else 'REFUSED', code, data.get('jobId', ''), str(answer.get('message', ''))[:160])
+    if data.get('jobId'):
+        state[name] = {'job': data['jobId'], 'status': 'PENDING'}
+end, had = time.time() + 60 * float(os.environ.get('WAIT_MINUTES', '2')), len(list(out.iterdir()))
+while True:
+    for name, held in state.items():
+        if held['status'] in ('SAVED', 'FAILED', 'CANCELLED'):
             continue
-        body = {'action': action, 'key': c.get('key', '')}
-        if action == 'look':
-            if (report(who) or {}).get('look'):
-                print(who, 'already has a look; left alone', flush=True)
-                continue
-            body['image'] = 'data:image/png;base64,' + base64.b64encode((looks / f'{who}-look.png').read_bytes()).decode()
-        code, _, raw = call(who, body)
-        try:
-            said = json.loads(raw).get('message', '')
-        except ValueError:
-            said = ''
-        print(who, action, c.get('key', ''), code, said[:120], flush=True)
-    had = len(list(out.iterdir()))
-    end = time.time() + 60 * float(os.environ.get('WAIT_MINUTES', '60'))
-    seen = {}
-    while True:
-        busy = False
-        for who in touched:
-            r = report(who)
-            if not r:
-                busy = True
-                continue
-            for slot, s in r['slots'].items():
-                mark = (s['state'], s['take'], s['candidate'])
-                if s['state'] != 'wanted' and seen.get((who, slot)) != mark:
-                    seen[(who, slot)] = mark
-                    print(time.strftime('%H:%M:%S'), who, slot, s['state'], 'take', s['take'], flush=True)
-                busy |= s['state'] in ('drawing', 'waiting')
-                name = out / f"{who}__{slot.replace(':', '-')}__t{s['take']}"
-                if s['candidate'] and not list(out.glob(name.name + '.*')):
-                    code, kind, raw = call(f'{who}/media?candidate=1&slot=' + urllib.parse.quote(slot))
-                    if code == 200:
-                        ext = kind.split('/')[-1].split(';')[0]
-                        Path(f'{name}.{ext}').write_bytes(raw)
-                    else:
-                        print(who, slot, 'file', code, flush=True)
-        if not busy:
-            print('nothing in progress', flush=True)
-            return
-        if time.time() > end or len(list(out.iterdir())) > had:
-            return
-        time.sleep(float(os.environ.get('POLL_SECONDS', '45')))
-
-
-main(json.loads(Path(sys.argv[2]).read_text()), Path(sys.argv[3]), Path(sys.argv[4]))
+        code, _, raw = call(f"{BASE}/api/art/queue/{held['job']}")
+        if code != 200:
+            say(name, held['job'], 'status', code)
+            continue
+        row = json.loads(raw)['data']['job']
+        status = row.get('status')
+        if status == 'DONE' and row.get('artImageId'):
+            note = save(row['artImageId'], out, name)
+            held['image'] = row['artImageId']
+            say(name, held['job'], 'DONE image', row['artImageId'], note)
+            status = 'SAVED' if note.startswith('saved') else status
+        elif status != held['status']:
+            say(name, held['job'], status)
+        held['status'] = status
+    state_file.write_text(json.dumps(state))
+    if all(h['status'] in ('SAVED', 'FAILED', 'CANCELLED') for h in state.values()):
+        print('nothing in progress', flush=True)
+        break
+    if time.time() > end or len(list(out.iterdir())) > had:
+        break
+    time.sleep(float(os.environ.get('POLL_SECONDS', '30')))
