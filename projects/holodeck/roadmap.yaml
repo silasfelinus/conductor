@@ -4673,14 +4673,9 @@ tasks:
       bubble gun never counts as a new experience. One test fails when a toy has no entry, and one
       command prints the count toward the hundred.
     note: >-
-      Starting values are the audit table in TOYBOX.md. An emulator or a passing test is never
-      written down as a headset try.
+      Starting values are the audit table in TOYBOX.md.
 
-      Holodeck #621 merged 91e4791d0aa76ad54575afa161c4f437baceb5e0 after bootstrap-tests,
-      client-build and GitGuardian passed. REGISTER in packages/toys/items.ts holds every toy,
-      the cauldron, the decks, the three popup targets and Debbie; npm run toys prints 17 of
-      100. No headset try is claimed: six toys carry the first AR playtest, marked as changed
-      since.
+      Full history: projects/holodeck/HISTORY.md#t-240
     owner: worker
     claimed_by: 2027-01-02T01:08:30Z-toy-register-hat24
     claimed_at: '2027-01-02T01:03:49Z'
@@ -5228,7 +5223,7 @@ tasks:
   - id: t-275
     milestone: m4
     title: "Animator Studio: family avatars and cats in the rig picker"
-    status: ready
+    status: claimed
     passes: 0
     stakes: reversible
     depends_on: [t-211]
@@ -5245,6 +5240,10 @@ tasks:
       is missing is the files, their calibration check and picker access. The
       rig audit in t-211 lists what was found: shared 16 joints across the four
       avatars, 19 joints for Ariel and 22 for Midnight.
+    owner: worker
+    claimed_by: 20270102T011949231Z-holodeck-t275-6781dd
+    claimed_at: '2027-01-02T01:19:49.231Z'
+    updated: '2027-01-02T01:19:49.231Z'
 
   - id: t-225
     milestone: m4

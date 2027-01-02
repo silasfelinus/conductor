@@ -1184,3 +1184,10 @@ Delivered by kind_robots #8118 on top of #8101, #8102 and #8104. Any upright hum
 <!-- note:begin t-212 -->
 Delivered by kind_robots #8120. Scene has a Hold tool: a hand, foot or whole body stays on another character's joint, a prop, the character's own body or a stage spot, for the whole loop or part of it. Shared timing, separate rig selection and per-character placement came with #8106 and #8110. A test keeps five contacts across four different rigs and a prop within 1 mm through a moving loop. One button clears a single character. Scenes are now version 3 and older ones still open. Drafts stay with the account that made them and nothing was published.
 <!-- note:end t-212 -->
+
+## t-240 — A register of every toy that says what is real
+
+<!-- note:begin t-240 -->
+Starting values are the audit table in TOYBOX.md. An emulator or a passing test is never written down as a headset try.
+Holodeck #621 merged 91e4791d0aa76ad54575afa161c4f437baceb5e0 after bootstrap-tests, client-build and GitGuardian passed. REGISTER in packages/toys/items.ts holds every toy, the cauldron, the decks, the three popup targets and Debbie; npm run toys prints 17 of 100. No headset try is claimed: six toys carry the first AR playtest, marked as changed since.
+<!-- note:end t-240 -->
