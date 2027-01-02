@@ -435,7 +435,7 @@ tasks:
   - id: t-025
     milestone: m6
     title: "The room as a level: what can be reached from where"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-002]
@@ -482,10 +482,9 @@ tasks:
       Holodeck #574 merged at bcef5eafdba6ef2e651b7187ec7ab64daf18d4f5. One optional detected wall can be previewed and confirmed; simulated tracking loss clears it. Physical validation and broader course integration remain open. No deployment claimed.
 
       Holodeck worker/hidden-t025-room-gym-a5d2 at da1b3c3a4a9bf88d7a459ecf766f356cf1876c20 adds pure seeded room gym previews. Explicitly confirmed flat support, manual rectangle or isolated virtual mat; floor patch nearest center fits a finite sampled disk around confirmed wall segments and boxes, not invented solids or raw scans. Swept platform route and optional floor bypass with shared spawn and finish; omit placements that fail and report why. Five new plus 22 adjacent tests and strict TypeScript passed, including a real game-controller run, jump, landing and finish in a synthetic room. Prompt UI, placement/apply flow, stunt-specific cannon landing, actual Quest and deployment remain outside this slice; preserve authored Cat Room and return Ready after merge.
-    updated: '2027-01-02T02:36:42Z'
-    owner: worker
-    claimed_by: 2027-01-02T0233Z-hidden-t025-gym-a5d2
-    claimed_at: '2027-01-02T02:33:05Z'
+
+      Holodeck #635 merged at 6d789c129a5cc4b68d3a280719dd080462187148 from exact all-green da1b3c3a4a9bf88d7a459ecf766f356cf1876c20. A pure, seeded gym preview finds a bounded clear circle near center from explicitly confirmed surfaces or a manual rectangle / standalone virtual mat, avoids confirmed walls and furniture, and verifies swept virtual platform routes with an optional same-finish bypass. 27 focused tests incl. a real PlumberController synthetic landing/finish, strict TS, hosted bootstrap-tests, client-build and GitGuardian pass. Existing Cat Room and settings untouched. Optional room inventory/marking, visual preview/apply, specialized stunt landing verification and actual Quest remain open. No deployment.
+    updated: '2027-01-02T02:42:05Z'
   - id: t-026
     milestone: m6
     title: "Save the Plumber at room size: the first level"
