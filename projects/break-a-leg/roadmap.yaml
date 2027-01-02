@@ -344,18 +344,20 @@ tasks:
   - id: t-025
     milestone: m8
     title: "Controls help and accessible persistent settings"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-024, t-008]
     acceptance: >-
       Help/tutorial and shared volume, mute, motion, text, contrast and control settings; verify focus,
       keyboard, touch/controller use and persistence.
-    updated: '2027-01-02T02:48:38.099Z'
+    updated: '2027-01-02T02:55:43.484Z'
     note: |-
       Partial seated controller/help slice at exact Holodeck candidate 91cdbe9482526595de838b96bfd841dd4ee6fcc6. Same authored Cat Room, standard tracked controller actions, keyboard/touch/gamepad fallback and no physical-room capture. Exact local build and focused unit tests pass; IWER confirmed cannon landing, trapeze and retry, with longer route/exit regression still repeating. Broad persistent settings remain open; no physical headset or deployment.
 
       Holodeck #636 merged at 338192347de40ddeb140c6a1265d4b5992837f3e from exact all-green 91cdbe9482526595de838b96bfd841dd4ee6fcc6. Seated virtual Movement Studio now accepts native WebXR immersive-vr and tracked controller movement/jump/use/retry/exit with a contextual help card; flat fallback remains. Built IWER ran real Debbie cannon landing, trapeze, pool, two retries and return to browser; conflict-free combination with #633 passed typecheck/build, 21 focused tests and built desktop cannon, trapeze, pole, pool, high-dive, no-reset return and saved theme. Persistent shared accessibility/audio/motion/text/contrast/control settings remain open. No deployment or physical headset QA. This is not a scanned room or production performance claim.
+
+      Partial next t-025 slice at exact Holodeck candidate a0bf1de343f4029b5b265739a0eabd65cf7ddf0a. Browser-local master sound, optional effects, larger text/high contrast including the in-VR help card. Production typecheck/build; five preference/input tests, and actual Chromium keyboard, phone touch, focus, contrast/text, media query overrides, persistence and reset passed. Audio regression checks are running. Controller remapping and physical headset settings QA remain outside this slice. No deployment, service/settings, or published assets.
     owner: worker
     claimed_by: 20270102T024838099Z-studio-access-t025-ce41
     claimed_at: '2027-01-02T02:48:38.099Z'
@@ -434,18 +436,18 @@ tasks:
   - id: t-033
     milestone: m6
     title: "Generate big-top environment art and modular set assets"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-001]
     acceptance: >-
       Produce original tent, curtains, lighting, ring, seating and backdrop kit with coherent scale/materials,
       stable catalog IDs and successful authorized render receipts. Reuse existing suitable assets.
-    owner: worker
-    claimed_by: 20270102T024841Z-break-a-leg-big-top-ring-9dab
-    claimed_at: '2027-01-02T02:48:41Z'
-    updated: '2027-01-02T02:49:48Z'
-    note: 'Ring-only progress: exact Old Big Top Canvas GLB accepted by Holodeck inspector (170320 bytes, 2016 triangles, 1 primitive/material and embedded image); Blender import and render verified. Source receipt cb216de8aaf00799436f8eb8e183ff82e81ba27a records digest, existing authored rug fit, collision separation and the approved catalog handoff. No catalog ID, runtime changes or deployment. Remaining Big Top kit, actual enrollment and dependent t-020 integration remain open.'
+    updated: '2027-01-02T02:55:50Z'
+    note: |-
+      Ring-only progress: exact Old Big Top Canvas GLB accepted by Holodeck inspector (170320 bytes, 2016 triangles, 1 primitive/material and embedded image); Blender import and render verified. Source receipt cb216de8aaf00799436f8eb8e183ff82e81ba27a records digest, existing authored rug fit, collision separation and the approved catalog handoff. No catalog ID, runtime changes or deployment. Remaining Big Top kit, actual enrollment and dependent t-020 integration remain open.
+
+      Ring catalog intake receipt merged as Holodeck #637 (11b36d66c371708e91af8440769f897b481d81a5); exact cb216de8 hosted build, bootstrap and security passed. Exact mat GLB preflight, five inspect-glb tests, measured authored rug fit and Blender render verified. No catalog enrollment or runtime placement. Tent, curtain, lighting, seating and backdrop remain; t-020 is still dependent on the actual catalog kit and t-037.
   - id: t-034
     milestone: m6
     title: "Generate pickup and reward asset set"
