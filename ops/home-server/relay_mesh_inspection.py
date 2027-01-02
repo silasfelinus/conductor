@@ -39,10 +39,20 @@ def preflight(path):
     return hashlib.sha256(source).hexdigest()
 
 
+def model_meshes():
+    """Scene meshes without the sphere Blender's importer adds to draw bones."""
+    helpers = {
+        bone.custom_shape for obj in bpy.context.scene.objects if obj.type == "ARMATURE"
+        for bone in obj.pose.bones if bone.custom_shape is not None
+    }
+    return [obj for obj in bpy.context.scene.objects
+            if obj.type == "MESH" and obj not in helpers]
+
+
 def inspect(path):
     source_hash = preflight(path)
     import_mesh(path)
-    meshes = [obj for obj in bpy.context.scene.objects if obj.type == "MESH"]
+    meshes = model_meshes()
     if not meshes or len(meshes) > MAX_MESHES:
         raise ValueError("Mesh object count outside inspection limit")
     triangles = vertices = degenerate = coincident = zero_normals = 0
