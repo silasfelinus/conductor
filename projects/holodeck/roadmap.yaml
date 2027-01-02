@@ -4528,7 +4528,7 @@ tasks:
   - id: t-216
     milestone: m4
     title: "Holodeck tablet Animate: authorized actor and real clip playback"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: [t-210]
@@ -4543,16 +4543,15 @@ tasks:
       mapping support it. Verify desktop and emulated VR/AR tablet inputs,
       owner/mode changes, real playback and cleanup; separate physical headset
       verification. No public access changes or live deployment.
-    updated: '2027-01-02T12:08:00Z'
+    updated: '2027-01-02T12:55:58Z'
     note: |-
       Scoped source change adds an authored actor picker and actual in-place Idle/Walk on the existing shared tablet, with Preview once, Play loop, Stop and the original Pose Studio. Eighteen focused regressions, strict client typecheck and production build passed. Built desktop and simulated XR browser matrix is in progress; keep draft until the user entry points and cleanup are verified. No new catalog, rig permission, private asset, or live release.
 
       Holodeck #619 merged at 4e1de5606ab74fd8b2019cf3242e10cc1cb50ba0. The shared Animate tablet now offers the approved Debbie rig, real Idle and Walk in place, one-pass Preview, Play loop and Stop, and links the unchanged Pose Studio. Exact-head hosted checks and 32 focused regressions passed. Built desktop and simulated Quest AR checked clip advancement, controls, ordinary tab/stow and sign-out cleanup and Pose Studio; independent simulated VR verified actual tablet summon, frame play, explicit Stop and immersive exit cleanup. No other actor registrations, new permissions, private assets, physical Quest or live deployment. Leave wider compatible actor/clip sourcing and safe cross-rig editor capture/save integration open; do not migrate existing local Pose Studio drafts.
 
       Focused existing Debbie Pose Studio slice: translucent VR handles, All/Selected, bounded tracked rotation and constrained limb endpoint movement. Local pose data remains unchanged. Client typecheck/build, seven existing and focused Node tests, and three Babylon NullEngine tests passed. Emulated Quest route verification underway before ready-for-review. No other actors, live deploy or physical headset.
-    owner: worker
-    claimed_by: 20270102T1205Z-holodeck-t216-vr-pose-c742
-    claimed_at: '2027-01-02T12:05:00Z'
+
+      Holodeck #663 merged at 9c415ee2990489526d544c704890df388ab19d27 from exact ecf1b1bb1736c34af577b5e801c3a5e807af9638 after both hosted checks passed. Familiar > Debbie > Pose Studio has translucent blue All/Selected joint handles, tracked squeeze rotation for mapped joints, and bounded limb movement for elbows, wrists and ankles. Existing flat editor, v1 local clips, current gripTurn, toy and AR behaviors remain intact. Eleven focused tests, client typecheck/build, and the actual built IWER Quest 3 route passed: tablet summon, All/Selected, real Debbie head rotation, wrist Move that bends the forearm, release and exit cleanup. The emulator fixture used tracked 6DoF spaces; the product still rejects untracked/emulated samples. No physical Quest or deployment. Further compatible actor/clip sourcing and shared rig authoring remain open; this is a partial t-216 delivery.
 
   - id: t-217
     milestone: m4
