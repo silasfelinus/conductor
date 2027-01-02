@@ -1,0 +1,69 @@
+name: Scratch living portraits courier (temporary, not for merge)
+
+# Lives only on its scratch branch. Silas approved encrypted copies of the living portrait looks and
+# drawings on 2027-01-01 PT. Pictures enter and leave the runner only as encrypted packages.
+on:
+  push:
+    branches: [scratch/living-portraits]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scratch-living-portraits
+  cancel-in-progress: true
+
+jobs:
+  courier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+      WORK: ${{ runner.temp }}/work
+    steps:
+      - uses: actions/checkout@v4
+      - name: Receive the look pictures
+        run: |
+          mkdir -p "$WORK/looks" "$WORK/out"
+          grep -q '"look"' scratch-review/commands.json || exit 0
+          cd "$WORK"
+          openssl req -x509 -newkey rsa:3072 -nodes -keyout key.pem -out cert.pem -days 1 -subj "/CN=run-${{ github.run_id }}" 2>/dev/null
+          publish() { # branch file message
+            rm -rf pub && mkdir pub && cp "$2" pub/ && (cd pub && git init -q -b "$1" \
+              && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' \
+              && git add . && git commit -qm "$3" && git push -q --force "$REMOTE" "$1")
+          }
+          publish art-review/living-portraits-key cert.pem "One-time certificate for run ${{ github.run_id }}"
+          for i in $(seq 60); do
+            rm -rf in && git clone -q --depth 1 -b "art-review/living-portraits-in-${{ github.run_id }}" "$REMOTE" in 2>/dev/null && break
+            sleep 10
+          done
+          openssl cms -decrypt -binary -inform DER -in in/looks.p7m -inkey key.pem -recip cert.pem -out looks.tar
+          tar -C looks -xf looks.tar && ls looks && rm -rf key.pem looks.tar in
+      - name: Save looks, queue drawings and pack what is finished
+        env:
+          KR_API_TOKEN: ${{ secrets.KR_API_TOKEN }}
+          WAIT_MINUTES: '8'
+        run: |
+          cp scratch-review/commands.json "$WORK/commands.json"
+          for pass in $(seq 40); do
+            before=$(ls "$WORK/out" | wc -l)
+            python3 scratch-review/portraits.py run "$WORK/commands.json" "$WORK/looks" "$WORK/out" | tee "$WORK/log"
+            python3 - "$WORK/commands.json" <<'P'
+          import json, sys
+          p = sys.argv[1]
+          who = sorted({c['who'] for c in json.load(open(p))})
+          json.dump([{'who': w, 'action': 'watch'} for w in who], open(p, 'w'))
+          P
+            after=$(ls "$WORK/out" | wc -l)
+            if [ "$after" -gt "$before" ]; then
+              rm -rf "$WORK/pkg" && mkdir "$WORK/pkg" && tar -C "$WORK/out" -cf "$WORK/review.tar" .
+              openssl cms -encrypt -binary -aes256 -in "$WORK/review.tar" -out "$WORK/pkg/review.p7m" -outform DER scratch-review/living-portraits.cert.pem
+              (cd "$WORK/pkg" && git init -q -b art-review/living-portraits \
+                && git config user.name 'github-actions[bot]' && git config user.email '41898282+github-actions[bot]@users.noreply.github.com' \
+                && git add . && git commit -qm "Encrypted review package, pass $pass of run ${{ github.run_id }}" \
+                && git push -q --force "$REMOTE" art-review/living-portraits)
+              echo "published $after files"
+            fi
+            grep -q "nothing in progress" "$WORK/log" && break
+          done
