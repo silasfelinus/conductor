@@ -1,8 +1,11 @@
 # Monstrique band in 3D: audit, rigs, moves and cost
 
-holodeck t-184, 2027-01-02. Plan and price only: **no Meshy credit is approved by this page**, and
-nothing has been generated, uploaded or published. Silas picked "3D band" on 2027-01-02 PT from a
-list that described it as an audit and a costed plan.
+holodeck t-184, redone 2027-01-02. **On hold for art: no Meshy credit, upload or render is approved.**
+
+Silas, 2027-01-02, after seeing the first two models: "Before we create more meshes I want a redo of
+their plan. I don't love drculina and Siobhan and I want a redo. I will give better art when I find the
+right versions, we should be using a krea2 version but not whatever did those card images". The card
+images, and the references for the first two models, were made with FLUX.2-klein.
 
 Canon owners, which win over this page: Kind Robots `utils/monstrique/albumHistory.ts` and
 `characterModels.ts`, and [CHARACTER-LOOKBOOK](../monstress-convention/CHARACTER-LOOKBOOK.md) and
@@ -10,11 +13,69 @@ Canon owners, which win over this page: Kind Robots `utils/monstrique/albumHisto
 
 ## The short version
 
-- Eleven performers. None has a 3D model in Kind Robots or Holodeck.
-- The dances need no credits. `packages/choreography` in Holodeck drives the 24 bones that Meshy's
-  default biped rig makes, so a Meshy-rigged performer can use it without retargeting.
-- First step: **Siobhan and Draculina, 42 credits.** Whole band: **204 credits** at one try each.
-- Redoing a performer costs 21 (15 for Albina) and is always asked for by name.
+- Eleven performers. **None has an approved 3D model.** Siobhan and Draculina were tried once and are
+  to be redone.
+- **Art first.** Silas picks or approves Krea 2 art of a woman, then a front view made from it, and only
+  then does anything go to Meshy. Nobody skips a step for anybody.
+- **204 credits for the whole band at one try each**, Siobhan and Draculina included. 42 are spent, so
+  246 in all. A further redo is 21 (15 for Albina) and is always asked for by name. 636 were left on
+  2027-01-02.
+- The dances need no credits and are written: `packages/choreography` in Holodeck drives the 24 bones
+  that Meshy's default biped rig makes.
+
+## From art to stage
+
+| | Step | Who decides | Cost |
+| --- | --- | --- | --- |
+| 1 | **Her look.** Krea 2 art that Silas sends, or picks from what exists. The same look serves her character card and her model. | Silas, per woman | none |
+| 2 | **Her front view**, from that look, in Krea 2: facing the front, arms and legs clear of the body, hands empty, no tail or wings. Rendered on Silas's PC, several tries, face checked beside the art. | Silas approves one | none |
+| 3 | **Meshy**: mesh, rig check, rig. | Silas's yes to the picture and the credits | 21 |
+| 4 | **Her likeness, before anything else is built on it**: face close up, front, side and back, beside the art. | Silas | none |
+| 5 | Stage: her file and measurements go in, and she takes her place from the stand-in. | | none |
+
+One woman goes through all five before a second one reaches step 3, so that a fault in the method is
+paid for once.
+
+**What to send for a woman:** one full figure, head to shoe, and one large face, in the same style. A
+front view is best, because step 2 can then be skipped. What the picture shows is what Meshy copies.
+
+**How Krea 2 pictures are made here.** A ledger in `projects/monstress-convention/art/` with the lane
+`krea2` (Krea 2 Turbo on the PC's ComfyUI), private and `is_mature: false`. With `auto_submit: true` a
+merge is a render order, so it stays false until Silas wants the render. Krea 2 can start from a picture
+(`source_image_id`, `denoise`), but it keeps the whole frame: three of three tries in
+`shifting-desks/art/KREA-IMG2IMG-CORRECTION-PILOT-1.yaml` missed the one detail asked for. So a new pose
+is more likely from fresh tries with the same words than from turning a three-quarter figure. Not tried
+yet for these women.
+
+**What exists in Krea 2, general edition:** a full figure and at least one face for ten of the eleven, in
+Kind Robots `public/monstress-convention/` (`cast/`, `portraits/`). The full figures are three-quarter
+views or hold something. **Roxie has none**: her card portrait is FLUX.2-klein, and her other pictures
+are mature ones from another model. She needs a look from Silas before anything else.
+
+## What went wrong with the first two
+
+Compared by eye with `cast/siobhan.webp` and `cast/draculina.webp`, the Krea 2 figures they came from.
+
+| | Kept | Lost |
+| --- | --- | --- |
+| Siobhan | kilt, torn tee, tights, boots, collar, fur colors | her amber eyes under heavy lids became small brown ones that stare with white all round; the sly closed smile became bared teeth; the long muzzle is shorter and the full mane flatter |
+| Draculina | bob, coat, gloves, brooch, heels | the large, lidded eyes and warm smile became a small, severe mask; the shine in her hair is gone, so it reads as a helmet; grey edges drawn on the coat are not in her art |
+
+Causes, as far as can be told:
+
+1. **The references were redrawn in another model.** FLUX.2-klein made the front views. It already opened
+   Siobhan's eyes wide, shrank Draculina's smile and drew the broad grey lapels and edges on her coat.
+2. **One whole figure in one picture.** The face was a small part of it, so Meshy had few pixels for the
+   thing that matters most. Siobhan's amber eyes and closed smile were still in her reference and were
+   lost here, and so was most of what was left of Draculina's charm.
+3. **The check was too kind.** Pose, costume and rig were checked closely, and the faces were called good
+   without the art beside them.
+
+Steps 1, 2 and 4 above answer these. A larger face in the reference, or a second picture for it, is to
+be tried only where Meshy's price stays the same.
+
+The two files are public in Kind Robots `public/holodeck/sets/monstrique-stage/`. They stay there,
+nothing loads them, and the redone models replace them under the same names.
 
 ## Who was in the band
 
@@ -39,11 +100,13 @@ Canon owners, which win over this page: Kind Robots `utils/monstrique/albumHisto
 
 ## What exists
 
-| Performer | 2D picture | 2D rig and signature move | 3D | Missing before a mesh |
+Besides an approved look and front view, which everybody needs:
+
+| Performer | 2D picture | 2D rig and signature move | 3D | To mind in the front view |
 | --- | --- | --- | --- | --- |
-| Draculina | yes | yes, queenly wave | none | straight front A-pose |
-| Siobhan | yes, wolf-headed A-pose | yes, headbang | none | straight front A-pose |
-| Roxie | **none in the game's cast folder**; only mature pin-up entries were found | none | none | first general-edition design, then A-pose |
+| Draculina | yes | yes, queenly wave | first try, to be redone | coat open over the legs |
+| Siobhan | yes, wolf-headed A-pose | yes, headbang | first try, to be redone | wolf head straight to the front |
+| Roxie | card portrait only, not Krea 2 | none | none | everything: she has no look yet |
 | Laguna | yes | yes, hoses her gills | none | A-pose, robe open or knee length |
 | Cleo | yes | yes, mummy reach | none | A-pose, skirt split so the legs show |
 | Francesca | yes | yes, eureka | none | straight front A-pose, no tools in hand |
@@ -57,9 +120,8 @@ The 2D rigs are cut-out pictures, so their parts cannot be reused in 3D. Their s
 they are the brief for the 3D versions. The existing A-pose paintings are three-quarter views, and
 Meshy's rig check wants a model that faces the front with arms and legs clear of the body.
 
-Checked: Kind Robots `public/holodeck/sets` and `public/monstress-convention`, Holodeck source, and
-the Meshy mentions in Conductor. **Not checked:** the private catalog, the PC's storage and the Meshy
-account, because this session has no access to them. Look there before the first paid call.
+Checked: Kind Robots `public/holodeck/sets` and `public/monstress-convention`, Holodeck source, and the
+art ledgers in Conductor. The private originals of the Krea 2 art cannot be opened from a cloud session.
 
 ## Look, rig and instrument
 
@@ -183,13 +245,12 @@ Read on 2027-01-02 from Meshy's own pages: [pricing](https://docs.meshy.ai/en/ap
 | The same on the standard Meshy 7.5 model (30) | 36 |
 | Library animation, each | 3, none planned |
 
-21 matches what was really paid: four household avatars cost 84 credits on 2026-12-29
-([PRIVATE-AVATAR-PACK](PRIVATE-AVATAR-PACK.md)). Smart Topology comes out light enough for the
-headset. It takes one picture, so the back is Meshy's guess; that is what a redo is for.
+21 is what was really paid: 42 for two on 2027-01-02. Smart Topology comes out light enough for the
+headset (about 15,000 triangles each). It takes one picture, so the back is Meshy's guess.
 
 | Order | Performers | Credits, one try | If every one is redone once |
 | --- | --- | ---: | ---: |
-| **1** | **Siobhan, Draculina** | **42** | 42 more |
+| **1** | **Siobhan and Draculina again**, one after the other | **42** | 42 more |
 | 2 | Roxie, Vixie, Francesca, Vespa | 84 | 84 more |
 | 3 | Cleo, Coral, Laguna | 63 | 63 more |
 | 4 | Albina, mesh only | 15 | 15 more |
@@ -198,31 +259,35 @@ headset. It takes one picture, so the back is Meshy's guess; that is what a redo
 
 - Meshy refunds tasks that fail. It does not refund a finished model that looks wrong.
 - Stop after the rig check if it says no: that try costs 16, not 21.
-- The last balance on record was 1,126 on 2026-12-29. Read it again before spending.
+- The 42 of the first try come on top: 246 spent in all at one try each.
+- The last balance on record was 636 on 2027-01-02. Read it again before spending.
 
-**Why Siobhan and Draculina first.** Together they settle the two open questions. Siobhan has the
-clearest limbs and the picture closest to ready, and she shows whether a wolf head survives the rig.
-Draculina is the star, a human face, and shows whether a coat does. They shared the 2017 stage, so
-they can perform together at once. Roxie is on as many albums, but has to be designed first.
+The order follows the art: whoever Silas approves first goes first. Siobhan and Draculina are at the top
+because their costumes, measurements and moves are ready, so only the likeness is open.
+
+## The stage
+
+Holodeck has a stage for them, the Velvet Crypt, the glam club of 1974 (`docs/velvet-crypt.md` there).
+Until a woman's model is approved, Serendipity and Sabrina keep the places, at stand microphones, with the
+band's own moves. A redone woman needs her file, one entry in `packages/velvet-crypt/plan.json`, and no
+new code.
 
 ## Order of work
 
-Free, and not waiting for credits:
+Free, and not waiting for art:
 
-1. Front A-pose references for Siobhan and Draculina, checked against their sheets before Silas sees them.
-2. Let `packages/choreography` hold any number of dancers. Today `Slug`, `Troupe` and every move's
-   `likes` know only the two sisters.
-3. The shared mic, guitar and keys loops, tried on the sisters.
-4. Roxie's general-edition design, then the other references.
-5. Blobzo's sculpt and rig.
+1. Done: `packages/choreography` takes any number of dancers, with each woman's own moves, and the
+   microphone, guitar and keys loops.
+2. Blobzo's sculpt and rig, from art that Silas approves.
 
-Then, each on Silas's yes: wave 1, look at both in the headset budget, wave 2, and so on.
+Waiting for Silas: the art (step 1 above), then each front view, then each 21 credits.
 
-Uploading a reference to Meshy is part of that yes. Keep task IDs, costs and files in private
+Uploading a reference to Meshy is part of that last yes. Keep task IDs, costs and files in private
 storage and out of Git.
 
 ## Open for Silas
 
-1. The 42 credits for Siobhan and Draculina.
-2. Which Laguna performs. This plan uses her present-day self with the porch guitar. The other canon
-   look is her 1974 glamour. It matters only at wave 3.
+1. Better Krea 2 art of Siobhan and Draculina, or a pick from what exists.
+2. A first Krea 2 look for Roxie.
+3. Which Laguna performs: her present-day self with the porch guitar, as planned here, or her 1974
+   glamour. It matters only when her turn comes.
