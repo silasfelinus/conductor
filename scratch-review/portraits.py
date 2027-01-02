@@ -77,6 +77,12 @@ for job in jobs:
     say(name, 'queued' if data.get('jobId') else 'REFUSED', code, data.get('jobId', ''), str(answer.get('message', ''))[:160])
     if data.get('jobId'):
         state[name] = {'job': data['jobId'], 'status': 'PENDING'}
+for path in ('control', 'estimate'):
+    # Numbers and switches only, so nothing about other art is shown.
+    code, _, raw = call(f'{BASE}/api/art/queue/{path}')
+    data = (json.loads(raw).get('data') or {}) if code == 200 else {}
+    flat = {f'{k}.{j}': w for k, v in data.items() if isinstance(v, dict) for j, w in v.items()} | data
+    say('queue', path, code, {k: v for k, v in flat.items() if isinstance(v, (bool, int, float))})
 end, had = time.time() + 60 * float(os.environ.get('WAIT_MINUTES', '2')), len(list(out.iterdir()))
 while True:
     for name, held in state.items():
