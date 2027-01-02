@@ -25,8 +25,8 @@ pass there and the client builds. Each toy's body was drawn and looked at. Nothi
   that somebody confirmed by hand. Nobody else in a room sees them.
 - **One familiar works: Debbie.** She follows, takes steering, and plays Idle or Walk on request. She does not wander, and in AR she stands
   on one spot. Midnight exists only as a small private model for one scene in the high dive.
-- **The deck lives on the tablet.** Standard and Kind Robots playing cards can be drawn, taken, laid out and built into a
-  deck there. There is no card to hold, no tarot, no resource cards, and the faces are text.
+- **The deck can be held** (t-205, after this audit). Standard and Kind Robots cards have painted faces and are shuffled,
+  drawn, fanned, flipped, dealt and thrown in VR, AR and on the page. Tarot (t-206) and resource cards (t-207) are next.
 - **The tablet is full.** Eleven toys in three columns leaves each card 54 pixels high, and its name takes 32 of them.
 
 | Toy | VR and flat | AR | Body | Group | Note |
@@ -56,7 +56,7 @@ pass there and the client builds. Each toy's body was drawn and looked at. Nothi
 | --- | --- |
 | Portable cauldron | Works in VR, AR and flat with the real recipes and saves. A ball, a ring and a disc for a body. |
 | Popup targets: bullseye, mosquito, balloon | AR only, one at a time, standing still |
-| Card decks | Tablet only |
+| Card decks | Held in VR, AR and on the page since t-205; tablet sets what is in them |
 | Debbie | Custom mesh with seven clips; as a familiar she stands, walks and runs |
 | Handheld video player | Works for its owner; not a toy |
 
@@ -69,7 +69,7 @@ hat, the juggling kit, the targets, the suction-cup gun, the cauldron or Debbie 
 1. **Life.** Familiars have no will of their own, and only one can be out.
 2. **Chemistry.** Toys ignore each other, so nothing surprising can follow from two of them.
 3. **Discovery.** Three hat surprises are the only secrets in the toybox.
-4. **Whole groups.** Music has none, tabletop has half a deck, curiosities have none.
+4. **Whole groups.** Music has none, tabletop has one deck, curiosities have none.
 5. **Bodies.** Eighteen toys and the cauldron need a custom mesh under his rule, the plain ones first. The bubble gun
    retires and the ball may stay a ball.
 
@@ -90,10 +90,10 @@ His target. "Have" means it works today, whatever its body looks like.
 | Music | 10 | 0 | drums, handpan, xylophone t-261; theremin, laser harp, baton t-262; loops, sound blocks, music boxes, jukebox t-263 |
 | Paint | 10 | 1: rainbow brush | kaleidoscope, light ribbon t-264; spray, stamps t-265; clay, wheel t-266; puppets, stage, camera t-267 |
 | Games | 12 | 4: bullseye, mosquito, balloon, bubble popping | ring toss, basketball, darts, bowling t-268; mini golf, pinball, cup-and-ball, creature net t-269 |
-| Tabletop | 8 | 0, and half a deck | deck t-205 to t-207; dice, chips, hourglass, spinner, stand, board, pieces t-251 |
+| Tabletop | 8 | 1: deck | tarot and resource cards for it t-206, t-207; dice, chips, hourglass, spinner, stand, board, pieces t-251 |
 | Curiosities | 6 | 0 | chest, egg t-270; impossible door, pocket universe t-271; telephone, puzzle box t-272 |
 | Familiars | 12 | 1: Debbie | residents t-021 to t-032 |
-| **Total** | **100** | **17** | **83** |
+| **Total** | **100** | **18** | **82** |
 
 Seven more that he has are on no list: laser gun, cat bazooka, butterfly, sparkler, confetti cannon, pocket disco and bubble
 machine. They stay, as extras over the hundred.
