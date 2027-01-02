@@ -21,6 +21,9 @@ Flow per claimed row:
 
 Other file-backed resource types retain their direct category-root catalog path.
 
+Finished 3D models for Holodeck come through their own lane on the same poll
+loop: relay_model_install.py, explained in MODEL-INSTALLS.md.
+
 Reuses relay_agent's log() / http_json() / auth token so the two agents share
 one convention. Auth is Authorization: Bearer <KR_RELAY_TOKEN>, which the lora
 download + resource endpoints accept (x-api-key OR bearer).
@@ -390,10 +393,25 @@ def main():
             timeout=30,
         )
 
+    import relay_model_install
+
+    models = relay_model_install.ModelLane(
+        relay.KR_BASE_URL,
+        relay.KR_RELAY_TOKEN,
+        lambda method, url, body=None: relay.http_json(
+            method, url, body, bearer=relay.KR_RELAY_TOKEN, timeout=30
+        ),
+        relay.log,
+    )
+
     # Alternate lanes when enabled so neither can starve the other.
     prefer_language = False
     while True:
         request = None
+        try:
+            models.process()
+        except Exception as error:  # noqa: BLE001 - the other lanes must go on
+            relay.log(f"3D model lane unavailable ({type(error).__name__}); continuing")
         try:
             if language_capabilities and prefer_language:
                 prefer_language = False
