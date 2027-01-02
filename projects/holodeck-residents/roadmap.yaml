@@ -69,14 +69,16 @@ tasks:
   - id: t-003
     milestone: m1
     title: "Finish the idle and roaming animation set"
-    status: claimed
+    status: review
     owner: worker
     passes: 0
     stakes: reversible
-    updated: '2027-01-02T12:56:43Z'
+    updated: '2027-01-02T13:04:36Z'
     depends_on: []
-    note: >-
+    note: |-
       Audit and reuse Debbie's available idle, walk, turn, cartwheel and roll clips or motion logic. Verify an idle loop, clean start/stop and a return to idle after each optional flourish on the shipped rig. Fill only idle/transition gaps that are actually visible in the hub; skip unavailable optional flourishes gracefully. No second rig, no duplicate animation pack and no paid generation.
+
+      Scoped owner playtest fix for Debbie Familiar ordinary stand/gaze only. The approved native Idle had exaggerated arm swing while looking around. Shoulder, upper-arm, elbow and wrist rotations now ease toward the measured quiet body- space orientation of its own 1.6-second frame while preserving torso, native fingers, idle dynamics, locomotion, gameplay, collision and authored poses. Strict client typecheck/build, twelve focused tests and real browser Familiar close-up comparison passed with the same pinned model and camera. Wrist depth peaks fell from 0.406/0.383 m to 0.098/0.119 m at full rig scale; sampled Peer, Wave, Sit, Walk and Run were equal. All 30 finger bones already have separate weights and tracks; no hand topology, finger controls, host or deployment work.
     claimed_by: 20270102T125643Z-residents-t003-debbie-default-arms-c766
     claimed_at: '2027-01-02T12:56:43Z'
   - id: t-004
