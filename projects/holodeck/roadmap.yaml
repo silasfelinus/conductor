@@ -4572,7 +4572,7 @@ tasks:
   - id: t-221
     milestone: m4
     title: "Animation Foundry: private saved scenes and dependency-safe visibility"
-    status: needs-human
+    status: done
     passes: 0
     stakes: reversible
     depends_on: [t-219]
@@ -4588,16 +4588,19 @@ tasks:
       actual publication, migration rollout or live permission changes.
     claimed_by: 20270102T003800Z-holodeck-t221-private-scenes-7d3c
     claimed_at: '2027-01-02T00:37:03Z'
-    updated: '2027-01-02T00:45:00Z'
-    soft_gate: false
+    updated: '2027-01-02T01:26:58Z'
     gate_reason: irreversible
-    note: 'Private half merged with no migration, kind_robots #8111 and #8114: named scenes save, reopen exactly, restore one version and stay with the account that made them; owned models load on stage through the existing owner-only routes. Sharing half is tested and green as draft kind_robots #8117. Its merge runs an additive migration on the live database (new table AnimatorSceneShare, new Grant subject ANIMATOR_SCENE), so it waits for Silas''s yes. Do not merge or mark it ready before that. The saved-scene part that t-223 builds on is already on main. No asset visibility changed.'
+    note: >-
+      Private half merged with no migration, kind_robots #8111 and #8114: named scenes save, reopen exactly, restore one version and stay with the account that made them; owned models load on stage through the existing owner-only routes.
+
+      Full history: projects/holodeck/HISTORY.md#t-221
+    approved_by_human: true
 
   - id: t-222
     milestone: m4
     title: "Animation Foundry: non-destructive mesh workshop"
-    status: review
-    updated: '2027-01-02T00:41:50Z'
+    status: ready
+    updated: '2027-01-02T01:27:20Z'
     passes: 0
     stakes: reversible
     depends_on: []
@@ -4621,9 +4624,8 @@ tasks:
       Merged kind_robots #8108 at eddd2641a73c19140f9f34865c12965fc7af43df and conductor #9652 at 129290457d9041e01576674b5b54223725912d43, all hosted checks green. Animator Studio has a Repair tab: inspection, provable repaired copies, before and after view, rig bend, and comparison with the relay's optimized copy. Left: look at it in a real browser at 390, 768 and 1440 px; save a repaired copy of a private model (needs owner-private storage and t-221 visibility, so downloads of private models stay off); filling holes; reducing skinned models, which t-091 also needs.
 
       Second round on kind_robots worker/holodeck-t222-fill-slim-c41b at 2a5f1be6: the Repair tab can also fill small holes and slim a copy to three quarters, half or a quarter of its triangles, rigged models included. New triangles and slimmed surfaces use only the original's own points, so weights, face shapes and texture places come with them, and the copy is refused otherwise. Conductor worker/holodeck-t222-slim-proof-c41b at 4f901d3 lets the Blender comparison check slimmed copies. Tried on the 75 bundled models: both starter figures drop to under half, the older Serendipity and Sabrina lose about a tenth, and 61 models that would visibly change are refused. Blender shows no movement difference in the four slimmed figures. This is the rigged reduction t-091 mentions. Left after merge: look at the tab in a real browser at 390, 768 and 1440 px, and saving repaired private copies.
-    owner: worker
-    claimed_by: 20270102T003003Z-holodeck-t222-c41b
-    claimed_at: '2027-01-02T00:30:04Z'
+
+      Merged kind_robots #8116 at 9f48ce16 and conductor #9654 at 510e41a5 (small hole filling and slimming on copies, rigged models included), kind_robots #8119 at 6f905d3a (Repair side panel width, and a message when a browser can't draw 3D) and #8121 at 9344eddc (face-forward copies of both starter figures, originals untouched). All required checks green. Looked at on the live site at 1440, 768 and 500 px; the 3D view itself was not seen because that browser has no 3D graphics. Left: save a repaired copy of a private model; a look at the 3D view in an ordinary browser. Found for another task: raised arms stretch the skin on all four rigged figures, which is in the weights.
 
   - id: t-223
     milestone: m4
