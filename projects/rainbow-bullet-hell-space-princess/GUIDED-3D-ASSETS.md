@@ -35,15 +35,23 @@ the campaign needs, which way each is made, and what it would cost. It spends no
 
 | Batch | Pieces | Credits |
 | --- | --- | ---: |
-| **A. Crew** | Maribel, Azure, Solenne, Vivi, full figure, textured (30) and rigged (5) | 140 |
-| **B. Cats** | Biscuit, Comet, Butter, Glitch, textured (30); moved by our own code | 120 |
-| **C. Lilt-7** | One figure, textured and rigged | 35 |
-| Redos | One in four, only if a piece fails review | up to 75 |
+| **A. Crew** | Maribel, Azure, Solenne, Vivi, full figure, textured and rigged | **done, 84 of the 140 approved** |
+| **B. Cats** | Biscuit, Comet, Butter, Glitch | none: sculpted in code |
+| **C. Lilt-7** | One figure, textured and rigged | 21 |
+| Redos | Only if a piece fails review | 21 each |
 
-Prices are Meshy's own list: image to 3D with texture 30, rigging 5, animation 3 an action. Batch A is
-the one that matters: the crew is the only part of the bridge that is still flat pictures. Each needs a
-clean front, side and back first, which the PC draws for nothing. Bosses, ships and enemies are
-sculpted; if one fails, it is 30 credits and is asked for by name.
+Prices are Meshy's own list, read 2027-01-02: smart topology (`meshy-t2.5`) with a 4K texture 15, rig check 1,
+rigging 5. Smart topology makes the mesh at the size asked for (9,000 triangles), so nothing has to be thinned
+afterwards. Bosses, ships and enemies are sculpted; if one fails, it is asked for by name.
+
+**How the crew were made, for the next figure.** One front view each was drawn from the pilot's own portrait in
+Kind Robots `public/rainbow-princess-portraits` with FLUX.2 klein 4B (Apache 2.0) on a cloud computer's processor, at
+no cost: 832 by 1088, four steps, about three minutes each. The prompt asks for one figure, straight front view, arms
+out at 45 degrees with empty hands, legs apart, plain gray ground, clean ink and flat color. Colors that drifted from
+the portrait (skin, Azure's gold sleeve, Vivi's comet) were put right before the picture went to Meshy. Smart topology
+takes that one picture and makes up the back. All four were right on the first try. Holodeck
+`tools/space-princess-set/pilots.py` then fits the rigged file to the bridge. Meshy lightens skin, so that tool takes
+it back to the portrait's.
 
 Status values: `stand-in` (2D billboard, or plain code shapes on the bridge), `making`, `final` (in
 the game, in this look), `needed` (no 3D yet), `reuse-2d` (keep the shipped plate for menus, comms or
@@ -52,8 +60,8 @@ Meshy for a ship, boss or guardian, it is now **sculpt**.
 
 **2027-01-02:** everything marked `final` below was sculpted and painted in code by Holodeck
 `tools/space-princess-set` and lives in Kind Robots `public/holodeck/sets/space-princess`. That includes the
-four ships and the Pearl Seahorse, which this list had down for Meshy: they came out well enough without it, so
-no credits were spent.
+four ships, the Pearl Seahorse and the four cats, which this list had down for Meshy: they came out well enough
+without it. Only the four pilots were made with Meshy.
 
 ## Wave 0 — Pinkwake slice (replace current billboards)
 
@@ -90,7 +98,7 @@ assets too. All **sculpt**, all needed for the first flight.
 | V3-SET-ARCH | Coral road arches to fly through, two kinds | 4k each | final |
 | V3-SET-KELP | Foreground kelp, olive and gold | 400 | final |
 | V3-SET-CORAL | Fan, tube and crown coral, and a rock to stand them on | 600 each | final |
-| V3-CREW | Maribel, Azure, Solenne, Vivi in 3D | 9k each | stand-in (their own portraits, cut out, with their cats), batch A |
+| V3-CREW | Maribel, Azure, Solenne, Vivi in 3D | 9k each | final |
 | V3-LILT | Lilt-7 | 6k | stand-in (flat portrait), batch C |
 
 ## Wave 1 — remaining player craft and copilots
@@ -103,10 +111,10 @@ or chase-cam meshes after the four hulls work.
 | V3-SHIP-P2 | Prism Lance | Meshy | hero | `ships/prism-lance.webp` | final |
 | V3-SHIP-P3 | Halo Fin | Meshy | hero | `ships/halo-fin.webp` | final |
 | V3-SHIP-P4 | Comet Crown | Meshy | hero | `ships/comet-crown.webp` | final |
-| V3-CAT-01 | Biscuit | Meshy if hero close-up, else home | character / prop | CAST-BIBLE / doodle copilots | needed |
-| V3-CAT-02 | Comet | same | character / prop | CAST-BIBLE | needed |
-| V3-CAT-03 | Butter | same | character / prop | CAST-BIBLE | needed |
-| V3-CAT-04 | Glitch | same | character / prop | CAST-BIBLE | needed |
+| V3-CAT-01 | Biscuit | sculpt | character / prop | CAST-BIBLE / doodle copilots | final, on the bridge |
+| V3-CAT-02 | Comet | same | character / prop | CAST-BIBLE | final, on the bridge |
+| V3-CAT-03 | Butter | same | character / prop | CAST-BIBLE | final, on the bridge |
+| V3-CAT-04 | Glitch | same | character / prop | CAST-BIBLE | final, on the bridge |
 
 Each hull keeps the shared fair collision core. Silhouette is cosmetic.
 
@@ -242,7 +250,7 @@ design pass still belongs after the campaign plays.
 ## Order
 
 1. Wave 0 and 0B, sculpted and in the headset. Claimed under holodeck t-181.
-2. Crew (Meshy batch A) if Silas says yes; otherwise their portraits are regraded to this look.
+2. Crew and cats, on the bridge in the round. Done 2027-01-02.
 3. Waves 1 and 5 (ships, pickups): shared by every Act, and by Hidden Worlds.
 4. Waves 2 to 4 by Act, as t-072 reaches them: S02, X1, S03 and onward. An Act is ready when its
    enemies, stage kit, sky and boss are all final together.
@@ -253,7 +261,7 @@ design pass still belongs after the campaign plays.
 | --- | ---: | --- |
 | Bridge, hull and sky | 13 | sculpt, crew and Lilt by Meshy |
 | Ships | 4 | sculpt |
-| Cats | 4 | Meshy batch B, or sculpt |
+| Cats | 4 | sculpt |
 | Enemies | 26 | sculpt or home |
 | Bosses and flagship | 10 | sculpt |
 | Detour guardians | 4 | sculpt |
