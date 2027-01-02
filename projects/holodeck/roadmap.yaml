@@ -3033,7 +3033,7 @@ tasks:
   - id: t-161
     milestone: m9
     title: "One universal Holodeck tablet and optional compact header"
-    status: review
+    status: ready
     passes: 0
     stakes: reversible
     depends_on: []
@@ -3064,10 +3064,9 @@ tasks:
       Holodeck #584 merged at f726a2dde9db0d490b37e839a250c0175890ba81 after all hosted checks. Desktop and simulated Quest verify the open tablet takes precedence over city and headset hints. The broader universal tablet work remains independent; no deployment.
 
       Scoped continuation of #584. Superfamous power and movement notices use an upper screen lane and normal scene depth in immersive XR, so hands and props can draw in front. Tablet suppression, flat positioning, tutorial, and safety/permission prompts are untouched. Six focused tests, client typecheck and build passed. Browser tablet regression is running; physical headset and deployment are not verified.
-    updated: '2027-01-02T11:57:00Z'
-    owner: worker
-    claimed_by: 20270102T1154Z-holodeck-t161-hand-clear-d812
-    claimed_at: '2027-01-02T11:54:00Z'
+
+      Holodeck #657 merged at 63db3304f6587e5760758b4e93c25545b7fb63a9 after hosted bootstrap and client checks passed. City notices move to the upper view and share ordinary scene depth in XR; tablet suppression and flat mode stay unchanged. Six focused tests and local typecheck/build passed; browser startup timed out before the notice assertion, so no physical-device or full emulation claim. No deploy. Wider tablet parity remains open.
+    updated: '2027-01-02T12:07:00Z'
   - id: t-162
     milestone: m9
     title: "Controls: any key or gamepad button can be given another job"
@@ -4516,7 +4515,7 @@ tasks:
   - id: t-216
     milestone: m4
     title: "Holodeck tablet Animate: authorized actor and real clip playback"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-210]
@@ -4531,11 +4530,13 @@ tasks:
       mapping support it. Verify desktop and emulated VR/AR tablet inputs,
       owner/mode changes, real playback and cleanup; separate physical headset
       verification. No public access changes or live deployment.
-    updated: '2027-01-02T12:05:00Z'
+    updated: '2027-01-02T12:08:00Z'
     note: |-
       Scoped source change adds an authored actor picker and actual in-place Idle/Walk on the existing shared tablet, with Preview once, Play loop, Stop and the original Pose Studio. Eighteen focused regressions, strict client typecheck and production build passed. Built desktop and simulated XR browser matrix is in progress; keep draft until the user entry points and cleanup are verified. No new catalog, rig permission, private asset, or live release.
 
       Holodeck #619 merged at 4e1de5606ab74fd8b2019cf3242e10cc1cb50ba0. The shared Animate tablet now offers the approved Debbie rig, real Idle and Walk in place, one-pass Preview, Play loop and Stop, and links the unchanged Pose Studio. Exact-head hosted checks and 32 focused regressions passed. Built desktop and simulated Quest AR checked clip advancement, controls, ordinary tab/stow and sign-out cleanup and Pose Studio; independent simulated VR verified actual tablet summon, frame play, explicit Stop and immersive exit cleanup. No other actor registrations, new permissions, private assets, physical Quest or live deployment. Leave wider compatible actor/clip sourcing and safe cross-rig editor capture/save integration open; do not migrate existing local Pose Studio drafts.
+
+      Focused existing Debbie Pose Studio slice: translucent VR handles, All/Selected, bounded tracked rotation and constrained limb endpoint movement. Local pose data remains unchanged. Client typecheck/build, seven existing and focused Node tests, and three Babylon NullEngine tests passed. Emulated Quest route verification underway before ready-for-review. No other actors, live deploy or physical headset.
     owner: worker
     claimed_by: 20270102T1205Z-holodeck-t216-vr-pose-c742
     claimed_at: '2027-01-02T12:05:00Z'
