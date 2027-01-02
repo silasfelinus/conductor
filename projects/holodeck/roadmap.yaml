@@ -4909,7 +4909,7 @@ tasks:
   - id: t-251
     milestone: m16
     title: "The rest of the card table: dice, chips, hourglass, spinner and stands"
-    status: claimed
+    status: review
     passes: 0
     stakes: reversible
     depends_on: [t-205, t-243]
@@ -4917,12 +4917,14 @@ tasks:
       A dice cup with six kinds of dice that land fairly, stacks of chips, an hourglass that runs, a
       spinner with labels the player picks, stands that hold one card upright, and a plain board
       with pieces. They live with the deck on any table. Reset tidies all of them.
-    note: >-
+    note: |-
       Deck behavior stays in t-205 to t-207. No rules, no betting and no money.
+
+      Holodeck candidate 54a3e3581a22113d79c6728bc0df216faa9ccb5f implements the placeable table foundation: finite support for physical decks, a measured nine-card layout and separate park lane, clean-up on stow, and deliberately no AR placement. Three focused geometry tests passed; browser path and hosted build are pending. Approved catalog enrollment and the rest of the tabletop accessories are not part of this slice. No deploy.
     owner: worker
     claimed_by: 20270102T093057888Z-card-table-t251-938d
     claimed_at: '2027-01-02T09:30:57.888Z'
-    updated: '2027-01-02T09:30:57.888Z'
+    updated: '2027-01-02T09:37:26.663Z'
 
   - id: t-252
     milestone: m16
