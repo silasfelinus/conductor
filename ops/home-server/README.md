@@ -20,6 +20,7 @@ Files in this folder:
 | `preflight.ps1` | read-only "if I reboot now, does it all come back?" check — verifies the **saved** state (persistent mappings, `dump.pm2` and its env), not just the running state |
 | `relay_agent.py` | pull-based bridge: claims ArtJobs from kind_robots and drives local ComfyUI (enable after art-generator-connect/t-010 deploys) |
 | `relay_download_agent.py` | pull-based model downloader: claims queued LoRA/checkpoint downloads, fetches them onto the engine dirs, and catalogs them as Resources (the `kr-download` app) |
+| `relay_model_install.py` | the downloader's lane for finished 3D models: puts a GLB in Holodeck's 3D assets, see `MODEL-INSTALLS.md` |
 | `folder_agent.py` | Serendipity's hands on the files here and on Alexandria (the `kr-folders` app): she reads every drive and the `pc` and `personal` shares, single folders he opens in `appdata`, and changes or runs things only in folders with full access. Names listed as digests in `files_index.py` are kept away from her everywhere. `folder_agent.py setup` starts it, `status` says what she reaches and how far the map is. It starts itself again when a pull brings new code |
 | `files_index.py` | the map of the drives that `folder_agent.py` searches, kept in `%LOCALAPPDATA%\KindRobots`. Reads Word, Excel, PowerPoint, e-book and text files, and PDFs once `pypdf` is installed |
 | `files_change.py` | the changes and programs, with what was there before kept for 30 days in `.kindrobots-kept` on the same drive |

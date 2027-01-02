@@ -5364,6 +5364,27 @@ tasks:
     claimed_by: 20270102T121907Z-holodeck-t275-debbie-rig-f981
     claimed_at: '2027-01-02T12:19:07Z'
 
+  - id: t-276
+    milestone: m4
+    title: "Install finished 3D models without moving files by hand"
+    status: needs-human
+    passes: 0
+    stakes: reversible
+    depends_on: []
+    soft_gate: true
+    gate_reason: owner-decision
+    acceptance: >-
+      Silas, 2027-01-02: "in the future this should be fixes, we should have a pipeline to
+      install glbs as we have a downloader and a pm2 relays". A finished GLB goes from an agent's
+      session into Holodeck's 3D assets library through kr-download, with its name, skeleton and
+      moves intact. A file that is not a model is refused, nothing already there is replaced, and
+      no model enters a public repository. Cats also show under Familiar.
+    note: |-
+      Route and use: ops/home-server/MODEL-INSTALLS.md. A hash-and-size record on main is the permission, Kind Robots holds the matching bytes for a moment, and the new lane in kr-download saves them. No database change and no new token. It is separate from t-214, whose drop folders feed Animator Studio's owner registry.
+
+      Tried on one machine with a real rigged cat (36 joints, 24 moves), using the site's own route code and the downloader's own lane: same bytes, same name. Not yet tried on Ferngrotto or the live site. Two steps are Silas's: yes to opening uploads on the live site (MODEL_INSTALLS_OPEN in Kind Robots, closed until then), and one pull and restart of kr-download.
+    updated: '2027-01-02T12:45:00Z'
+
   - id: t-225
     milestone: m4
     title: "Animator Studio: owner-approved private model receipt foundation"
