@@ -2,6 +2,8 @@
 
 This is an open pitch list, not a production slate or a change to the first Cat Room Playground release. Keep adding pitches. A useful submission says **what Debbie does → what the room does → how the player reads the result → what a miss does**, plus a compact version if the route needs a large set. Bring odd one-room gags as well as elaborate acts. Post the next candidates in the project discussion or add them here; ideas do not create roadmap tasks on their own.
 
+**Update (2027-01-01 PT):** Silas asked for the obstacle machine as roadmap work. The full catalog, the first playable run and its tasks (t-150 to t-182) are in [OBSTACLE-MACHINE.md](OBSTACLE-MACHINE.md). The lead pitch below is now that work; the other pitches here stay uncommitted ideas.
+
 ## Lead pitch: Debbie in the works
 
 An oversized transparent hamster ball and a marble-run/Rube Goldberg maze. The player steers Debbie through short rolling channels, decides which gate to open with their weight, then watches that choice make something downstream happen. Start with a fixed run that can be rehearsed: roll onto a marked lever → see the split gate swing → take a short slide → tumble gently into a virtual ball pit → exit under the rinse curtain. A freestanding driver can use the same chain without the ball or a wall; keep at least one steerable bypass. Make the chain readable through shape, motion and optional cues, not color alone. No automatic camera takeover in a headset.
@@ -15,7 +17,7 @@ An oversized transparent hamster ball and a marble-run/Rube Goldberg maze. The p
 
 ### Acceptance for the existing work lanes
 
-Use current placement rules (t-071), generator and reachability (t-072/t-073), integration (t-074), mixed apparatus (t-096) and QA (t-101), not parallel task IDs. Use existing water (t-018), bowl sequence (t-142) and optional unicycle (t-061/t-093) interfaces only when available.
+Use current placement rules (t-071), generator and reachability (t-072/t-073), integration (t-074), mixed apparatus (t-096) and QA (t-101), not parallel task IDs. The pieces themselves now belong to t-150 to t-182; the lanes named here still own placement, generation, mixed courses and QA. Use existing water (t-018), bowl sequence (t-142) and optional unicycle (t-061/t-093) interfaces only when available.
 
 1. Drive the fixed route in flat play and with supported XR inputs; demonstrate a choice, visible chained handoffs, retry and a safe walk-back or exit. Report simulated XR separately from hardware.
 2. Run seeded small and obstructed fixtures: clear start, transfers and exits; predictable colliders consistent with the visible cause/effect; reject disconnected or overlapping layouts. Optional wall modules require an authored virtual mount. Keep the base path when unavailable.

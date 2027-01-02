@@ -1120,6 +1120,8 @@ tasks:
       Author three original mixed-equipment chains with meaningful pickup routes and diverse combos; verify
       actual reachability, objective completion and score variety.
     note: >-
+      The obstacle machine has its own tasks, t-150 to t-182; see projects/break-a-leg/OBSTACLE-MACHINE.md. This
+      task keeps its three mixed-equipment chains.
       See projects/break-a-leg/OBSTACLE-ACT-PITCHES.md for the lead hamster-ball/marble-run act and
       open pitch intake. Consider one fixed modular cause-and-effect chain plus a seeded compact variant,
       with recoverable failures and shared visual-only slime/mud, rinse and drying across water entries.
@@ -1802,76 +1804,99 @@ tasks:
 
   - id: t-150
     milestone: m3
-    title: "Modular obstacle connection and chain-reaction contract"
-    status: waiting
+    title: "Shared obstacle piece contract"
+    status: ready
     passes: 0
     stakes: reversible
-    depends_on: [t-019]
+    depends_on: [t-009]
     acceptance: >-
-      Reusable snap points, dimensions, direction, timing, speed, triggers, physics and reset; deterministic bounded chain reactions with cycle protection. Reuse apparatus and editor contracts.
+      Extend the existing placeable apparatus and serialized layout (as the t-009 cannon uses them), not a new
+      system: entry and exit connection points, dimensions, trigger, speed, direction, timing, physics limits,
+      cosmetic effect and reset state. Two sample pieces built only from the contract snap together, rotate,
+      resize, trigger, reset, and survive export and import; existing saved layouts still load. No
+      course-specific fields. Linked triggers are t-161. Rules: projects/break-a-leg/OBSTACLE-MACHINE.md.
   - id: t-151
     milestone: m3
-    title: "Hamster ball and transparent tube traversal"
+    title: "Clear hamster ball and transparent tubes"
     status: waiting
     passes: 0
     stakes: reversible
     depends_on: [t-150]
     acceptance: >-
-      Playable rolling sphere, branching transparent tubes, hamster wheel, spiral chute, gravity funnel and pneumatic transport; test entry, exit, camera comfort and recovery.
+      Steerable transparent rolling ball with Debbie tumbling inside, plus straight, curved, sloped and two-way
+      branching tube pieces she can also crawl or slide through without the ball. Test entry, exit, fork choice,
+      slow and fast rolls, a stalled ball, recovery and reset. Stable headset view; in flat play the camera
+      follows through clear walls. Wheel, chute, funnel and vacuum tubes are t-164.
   - id: t-152
     milestone: m3
-    title: "Pinball and pachinko obstacle collection"
+    title: "Pinball bumpers, flippers, launcher and targets"
     status: waiting
     passes: 0
     stakes: reversible
     depends_on: [t-150]
     acceptance: >-
-      Bumpers, flippers, spring launchers, pegs, scoring pockets and targets; integrate trick scoring without duplicate rewards.
+      Reusable bumper, left and right flipper, spring launcher and lit target with configurable force, angle and
+      size, working for Debbie with or without the clear ball. Targets report through the existing trick score
+      engine with no duplicate rewards. A drained ball reaches a soft return lane. Test trapped-between-bumpers,
+      maximum speed, repeat hits and reset. Pachinko, gumball and popcorn are t-165.
   - id: t-153
     milestone: m3
-    title: "Mechanical obstacle collection"
+    title: "Conveyors, rotating barrel and accordion corridor"
     status: waiting
     passes: 0
     stakes: reversible
     depends_on: [t-150]
     acceptance: >-
-      Conveyors, rotating barrel, pendulums, domino bridge, pistons, boxing gloves, accordion corridor, flower launcher, mousetrap and rat catapult; test collision and reset.
+      Conveyor belts with junctions and reversible direction, a rotating barrel tunnel and a breathing accordion
+      corridor, each with configurable speed, size and timing. Test running with and against motion, direction
+      changes mid-ride, a gentle squeeze that never pins Debbie, safe exit and reset. Catalog 7, 8 and 15 in
+      projects/break-a-leg/OBSTACLE-MACHINE.md; launchers, swinging pieces and moving rooms are t-166 to t-168.
   - id: t-154
     milestone: m7
-    title: "Layered cosmetic mess and wash effects"
-    status: waiting
+    title: "Muddy, slimy, soapy, wet and blow-dried Debbie"
+    status: ready
     passes: 0
     stakes: reversible
-    depends_on: [t-018]
+    depends_on: [t-004]
     acceptance: >-
-      Mud, slime, soap, flour, glitter, feathers, rainbow paint, soot, static hair and confetti; water including floating goldfish bowl clears dirt and slime and applies wet hair/clothes; dryer removes wetness. Cosmetic by default; reset and reduced-effects support.
+      One shared cosmetic state for mud, slime, soap, water and drying, usable by any piece. Mud and slime build
+      up in layers; soap foams and fades; pool water, rinses and the water inside the goldfish bowl (not its
+      shell) clear dirt and slime and leave hair and clothes wet; a dryer or time removes wetness with
+      exaggerated hair. Movement, hitbox, timing and score are proven unchanged. Reset clears everything; a
+      reduced-effects setting keeps the state readable. Other coatings are t-172.
   - id: t-155
     milestone: m6
-    title: "Original obstacle assets and character reactions"
+    title: "Original obstacle machine meshes and materials"
     status: waiting
     passes: 0
     stakes: reversible
     depends_on: [t-150]
     acceptance: >-
-      Produce reusable original meshes and materials for mechanical, hamster, pinball and wash collections; Debbie bracing, tumbling, sliding, dizziness and comic recovery. Existing authorized pipeline only; no paid generation.
+      Coherent original meshes and materials for the mechanical, hamster, pinball, kitchen and wash families in
+      projects/break-a-leg/OBSTACLE-MACHINE.md, with stable asset IDs, resizable parts, connection points and
+      receipts, integrated without changing collision or timing. Pieces stay playable on simple shapes
+      meanwhile. Use existing approved sources only: any Meshy or other paid generation needs Silas's approval
+      first. No look-alikes of commercial toys or games. Debbie's reactions are t-173.
   - id: t-156
     milestone: m5
     title: "Obstacle machine editor and automatic marble runs"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-150, t-151, t-152, t-153, t-097]
+    depends_on: [t-150, t-151, t-152, t-153, t-161, t-097]
     acceptance: >-
       Extend existing editor with connection validation, undo, test runs, direct Acrobat mode, Hamster Ball mode, automatic Marble Run mode and safe reset; reuse save and sharing infrastructure.
   - id: t-157
     milestone: m5
-    title: "Six themed obstacle showcase courses"
+    title: "Obstacle machine showcase set"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-154, t-155, t-156]
+    depends_on: [t-155, t-156, t-176, t-177, t-178, t-179, t-180, t-181]
     acceptance: >-
-      Human Hamster Hotel, Improbability Factory, Deluxe Debbie Wash, Pinball Acrobat, Rat-a-tat Engineering and Recipe for Disaster. Include washing machine, bubble elevator, gumball machine, cuckoo clock, popcorn machine, rotating room, zipper, reverse waterfall, plumbing shortcut and oversized kitchen mechanisms as candidate pitches.
+      Bring the six showcase courses (t-176 to t-181) together: each opens in the editor as ordinary reusable
+      pieces, can be copied and rearranged, appears in course selection, and plays start to finish with final
+      art, retry and reset. Confirm no course contains a piece that other courses cannot use.
   - id: t-158
     milestone: m7
     title: "Director mode and stunt-chain scoring"
@@ -1892,10 +1917,278 @@ tasks:
       Support miniature tabletop and room-scale machines using confirmed bounds, furniture collision and seated controls; preserve privacy and existing Hidden Worlds integration.
   - id: t-160
     milestone: m5
-    title: "Expand obstacle catalog and verify machine showcases"
+    title: "Obstacle catalog count and machine QA"
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-157, t-158, t-159]
+    depends_on: [t-157, t-158, t-159, t-163, t-169, t-173, t-175, t-182]
     acceptance: >-
-      Target at least 40 distinct reusable obstacle types across collections and six playable showcases; verify physics stability, reset, saves, accessibility and device performance. Treat pitches as a partial list, solicit additional inventive pitches and keep optional future ideas nonblocking. Distinguish emulation from physical Quest tests.
+      Check every one of the first 40 pieces in projects/break-a-leg/OBSTACLE-MACHINE.md against a working
+      reusable piece, and all six showcases and four modes against play. Test physics stability over long
+      automatic runs, reset, saves, accessibility and frame behavior with a large machine at Quest-class
+      settings; keep simulated and physical Quest evidence apart. Ideas marked as not commitments there never
+      block this task.
+  - id: t-161
+    milestone: m3
+    title: "Chain reactions between obstacle pieces"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150]
+    acceptance: >-
+      Any piece's finish, hit or weight can trigger another piece after a set delay, with splits and joins. The
+      same machine and the same inputs give the same run. Loops are limited so every machine settles; a visible
+      cue shows what triggered what. Test a nine-piece chain, a loop, a missing target, a mid-chain reset and a
+      save round trip.
+  - id: t-162
+    milestone: m3
+    title: "Circus car wash"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150, t-154]
+    acceptance: >-
+      A walk-in or roll-through car wash made of separate reusable brush, soap, water jet and blow dryer pieces
+      that also work alone. Debbie goes in dirty and comes out clean with enormous hair, on foot or in the clear
+      ball. Test order changes, a skipped stage, a stuck ball, reset and reduced effects.
+  - id: t-163
+    milestone: m5
+    title: "First playable machine: The Reluctant Pinball"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-151, t-152, t-162]
+    acceptance: >-
+      One fixed run, launched and left from the Movement Studio: clear ball, tube, a real fork, small pinball
+      deck, and a target that opens the car wash. Authored as layout data from reusable pieces on simple shapes;
+      does not wait for the full editor, chain system, showcases or final art. Playable in flat and simulated XR
+      with retry after an early and a late miss, and a clean reset. Run described in
+      projects/break-a-leg/OBSTACLE-MACHINE.md.
+  - id: t-164
+    milestone: m3
+    title: "Hamster wheel, spiral chute, gravity funnel and vacuum tubes"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-151]
+    acceptance: >-
+      Four reusable pieces: a wheel that stores running speed and launches from its exit, a spiral chute for the
+      clear ball, a funnel that circles the rim before the drop, and vacuum tubes linking two distant points.
+      Configurable size, speed and direction. Test slow entry, overspeed, a blocked far exit, recovery and
+      reset. Catalog 2, 4, 13 and 21.
+  - id: t-165
+    milestone: m3
+    title: "Pachinko board, gumball machine and popcorn machine"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-152]
+    acceptance: >-
+      Three reusable bouncing pieces: a peg board with steerable falls and scoring pockets, a crank-driven
+      gumball machine, and a popcorn machine whose pops build with heat. Loose balls and kernels have a fixed
+      limit and clean up on reset. Every pocket leads to an exit. Test worst-case bounces and repeatable seeded
+      runs. Catalog 12, 16 and 20.
+  - id: t-166
+    milestone: m3
+    title: "Mousetrap, boxing gloves, mechanical flower and rat catapult"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150]
+    acceptance: >-
+      Four reusable launchers sharing one aim, force and landing preview. The catapult is unreliable from a seed
+      and shows which way it will go wrong before it fires; use stand-in rats until the troupe (t-035) is ready.
+      Every launch has a reachable padded landing. Test early and late triggers, extreme settings and reset.
+      Catalog 5, 6, 14 and 24.
+  - id: t-167
+    milestone: m3
+    title: "Pendulum gauntlet, domino bridge and giant cuckoo clock"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-161]
+    acceptance: >-
+      Three reusable timing pieces: padded pendulums that can be dodged or ridden, a bridge of tiles that fall
+      behind Debbie and can trigger the next piece, and a climbable clock whose bird launches her on the hour.
+      Test timing at slow and fast speeds, standing still, a missed ride and a full reset of every tile and
+      weight. Catalog 17, 18 and 19.
+  - id: t-168
+    milestone: m3
+    title: "Washing machine, rotating room and giant zipper"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150, t-154]
+    acceptance: >-
+      Three reusable moving spaces: a washing machine with a spin and ejection, a room whose furniture becomes
+      floor, wall and ceiling, and a zipper pull that opens a new route. Only the virtual set moves, never the
+      headset view; offer a slow or outside-view option. Test standing in every spot while it turns, stopping
+      midway and reset. Catalog 9, 22 and 23.
+  - id: t-169
+    milestone: m3
+    title: "Bubble elevator, reverse waterfall and giant toilet"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150, t-154]
+    acceptance: >-
+      Three reusable lifts and shortcuts: a floating bubble popped to get off, an upward current that hands
+      Debbie to aerial pieces, and an optional clean-water plumbing shortcut with more than one exit. Water wets
+      her through the shared cosmetic state. Test early pops, side exits, a blocked exit and reset. Catalog 11,
+      25 and 26.
+  - id: t-170
+    milestone: m3
+    title: "Kitchen set pieces"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150, t-154]
+    acceptance: >-
+      Five reusable pieces: spin-up mixing bowl, soft eggbeaters, rolling pins, wobbly jelly trampoline and a
+      custard pool that holds a runner but not someone standing still. Start from existing trampoline and pool
+      behavior where it is available. Test stopping, slow and fast crossings, sinking and climbing out, and
+      reset. Catalog 32 to 36.
+  - id: t-171
+    milestone: m3
+    title: "Hamster and wash set pieces"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150, t-154]
+    acceptance: >-
+      Five reusable pieces: weight-driven seesaw, giant water bottle with a ball tip, mud pit, slime tank and
+      giant towel rollers. Mud, slime, water and drying use the shared cosmetic state. Test an empty and an
+      overloaded seesaw, slow exits from mud and slime, rollers that never pin Debbie, and reset. Catalog 27 to
+      31.
+  - id: t-172
+    milestone: m7
+    title: "Flour, glitter, feathers, paint, static, soot and confetti"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-154]
+    acceptance: >-
+      Add the remaining seven coatings to the shared cosmetic state, in the layer order in
+      projects/break-a-leg/OBSTACLE-MACHINE.md: feathers stick only to wet or sticky areas, each obstacle can
+      add its own paint color, glitter lasts until washed, static lifts hair, confetti is brief. Test
+      combinations, washing, drying, reset, particle limits and reduced effects, with movement and score
+      unchanged.
+  - id: t-173
+    milestone: m7
+    title: "Debbie reacts to the machinery"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150]
+    acceptance: >-
+      Bracing, tumbling, sliding, dizziness and comic recovery that any piece can request by name, blended on
+      the existing rig from existing authorized clips and procedural motion. Control returns promptly, no
+      reaction changes the physics, and reactions interrupt each other cleanly. Test rapid hits, a reaction
+      during reset and reduced motion. New clips belong to t-036 and t-065; paid generation needs Silas's
+      approval.
+  - id: t-174
+    milestone: m3
+    title: "The Copy Machine and the Big Metronome"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-161]
+    acceptance: >-
+      The Copy Machine prints a paper Debbie that repeats her last few seconds exactly and can hold a switch;
+      limit how many copies exist. The Big Metronome changes the speed of every linked piece while it runs,
+      within safe limits. Test a copy replaying on a moved layout, copies during reset, and a tempo change
+      mid-launch. Catalog 37 and 38.
+  - id: t-175
+    milestone: m3
+    title: "The Flattener and the Sneeze Cannon"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-150]
+    acceptance: >-
+      The Flattener gives Debbie a short paper-thin state that fits under low gaps and rides fan drafts, then
+      re-inflates at a pump, on a timer or on reset, and never inside something solid. The Sneeze Cannon is a
+      feather-triggered launcher with a clear build-up. Comic and non-graphic. Test running out of time in a
+      gap, retry and reset. Catalog 39 and 40.
+  - id: t-176
+    milestone: m5
+    title: "Showcase course: The Human Hamster Hotel"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-163, t-164, t-171]
+    acceptance: >-
+      Tubes, wheels, rolling balls, tunnels, seesaws and the giant water bottle, ending with checkout by wheel
+      launch. Authored only as layout data from reusable pieces, with a clear start, at least one real route
+      choice, recoverable misses, retry, full reset and a seated-friendly flat and XR layout.
+  - id: t-177
+    milestone: m5
+    title: "Showcase course: The Improbability Factory"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-153, t-166, t-167, t-174]
+    acceptance: >-
+      An interconnected machine where every action triggers another, from one push to one tiny bell. It repeats
+      exactly and always settles. Authored only as layout data from reusable pieces, with a clear start, at
+      least one real route choice, recoverable misses, retry, full reset and a seated-friendly flat and XR
+      layout.
+  - id: t-178
+    milestone: m5
+    title: "Showcase course: The Deluxe Debbie Wash"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-162, t-168, t-171, t-172]
+    acceptance: >-
+      Mud pit, slime tank, brushes, rinse cycles, washing machine, giant towels and industrial dryers, ending on
+      the hair reveal. Authored only as layout data from reusable pieces, with a clear start, at least one real
+      route choice, recoverable misses, retry, full reset and a seated-friendly flat and XR layout.
+  - id: t-179
+    milestone: m5
+    title: "Showcase course: Pinball Acrobat"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-152, t-165, t-048]
+    acceptance: >-
+      Debbie is the ball: tricks, bumper combos, and a limited multiball where clear balls of rats join her.
+      Scoring uses the existing engine. Authored only as layout data from reusable pieces, with a clear start,
+      at least one real route choice, recoverable misses, retry, full reset and a seated-friendly flat and XR
+      layout.
+  - id: t-180
+    milestone: m5
+    title: "Showcase course: Rat-a-tat Engineering"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-166, t-167, t-035]
+    acceptance: >-
+      A course the rat clowns built, with visibly questionable repairs, a seeded unreliable catapult and a
+      safety inspection finale. It looks broken but never strands the player. Authored only as layout data from
+      reusable pieces, with a clear start, at least one real route choice, recoverable misses, retry, full reset
+      and a seated-friendly flat and XR layout.
+  - id: t-181
+    milestone: m5
+    title: "Showcase course: Recipe for Disaster"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-165, t-170, t-172]
+    acceptance: >-
+      Mixing bowls, eggbeaters, rolling pins, flour clouds, jelly trampolines, popcorn and a custard pool,
+      ending with Debbie as the cherry on top. Authored only as layout data from reusable pieces, with a clear
+      start, at least one real route choice, recoverable misses, retry, full reset and a seated-friendly flat
+      and XR layout.
+  - id: t-182
+    milestone: m8
+    title: "Save, duplicate and share custom machines"
+    status: waiting
+    passes: 0
+    stakes: reversible
+    depends_on: [t-156, t-026, t-075]
+    acceptance: >-
+      Custom machines save, load, duplicate and share through the existing account saves and level sharing,
+      keeping connections, triggers and settings. A copy never changes the original, and an unknown or newer
+      piece fails clearly instead of breaking the machine. Never store room geometry. Test round trips,
+      conflicts and a guest save. Nothing becomes public without the existing sharing rules.
