@@ -1217,3 +1217,22 @@ Direct owner direction 2026-12-29 PT; see VR-REVIVAL.md.
 Audited Kind Robots 28c745cd against the live 2D campaign and wrote GUIDED-3D-AUDIT.md plus GUIDED-3D-ADAPTATION.md / guided3dRoute.json for t-071. 2D cabinet, local co-op and saves stay; online multiplayer remains waived.
 Merged conductor#9580 after latest-head CI passed. Audit and guided 3D adaptation spec are on main; t-071 owns the playable S01/B01 slice.
 <!-- note:end t-070 -->
+
+## t-069 — Run 20 checkpoint style pitches and five Krea 2 treatments
+
+<!-- note:begin t-069 -->
+Direct owner direction 2026-12-29 PT; see VR-REVIVAL.md.
+
+Ninety-five new private ArtJob cells preflighted across three ledgers; five existing Krea jobs retained. Render receipts and scoring remain required.
+
+Reviewer 2026-12-31 PT: conductor #9529 queued the comparison cells, but render
+receipts, scoring, narrowing to five and the second round remain. No open implementation
+PR. Returned to ready.
+
+Round one scored from delivered private ArtImages. Five Krea 2 finalists advanced. Round
+two queued as ArtJobs 85828-85887; those cells were still PENDING at handoff.
+
+Silas chose technicolor-sublime on 2027-01-01 PT ("technicolor sublime is the winner";
+"enough to move beyond the demo and actually start developing final assets"). Guide:
+TECHNICOLOR-SUBLIME.md. Assets: GUIDED-3D-ASSETS.md.
+<!-- note:end t-069 -->
