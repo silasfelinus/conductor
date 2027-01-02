@@ -6,6 +6,8 @@ This is the design and the full obstacle catalog. [roadmap.yaml](roadmap.yaml) o
 
 Items marked **Silas** come from that request. Items marked **new** were added by Claude as answers to "more ideas"; Silas has not picked among them.
 
+**Timing (Silas, 2027-01-01 PT):** the main game does not wait for the machine. These tasks are a follow-on and never hold up the main game's playtest (t-011).
+
 ## Rules for every piece
 
 1. **Reusable, never hardcoded.** A piece works in any course, in the editor, in a seeded layout and in AR. A course is data that places pieces.

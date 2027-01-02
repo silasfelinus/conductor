@@ -201,11 +201,15 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
-    depends_on: [t-027, t-100, t-101, t-102, t-103, t-104, t-160]
+    depends_on: [t-027, t-100, t-101, t-102, t-103, t-104]
     acceptance: >-
-      Confirm every finite task and actual asset receipt, automated QA, app navigation and authorized build;
+      Confirm every finite main-game task and actual asset receipt, automated QA, app navigation and authorized build;
       record unavailable physical/live evidence as observations. Follow Conductor playtest handoff; preserve
       publication and deployment gates.
+    note: >-
+      Owner direction 2027-01-01 PT: Silas said "I want it out sooner" when asked whether the main game should
+      wait for the obstacle machine. The machine (t-150 to t-182, OBSTACLE-MACHINE.md) is a follow-on marked
+      `playtest_iteration` and does not hold up this handoff. Main-game tasks come first unless he asks.
   - id: t-012
     milestone: m3
     title: "Ramp collision and traversal"
@@ -1829,6 +1833,7 @@ tasks:
     status: ready
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-009]
     acceptance: >-
       Extend the existing placeable apparatus and serialized layout (as the t-009 cannon uses them), not a new
@@ -1842,6 +1847,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150]
     acceptance: >-
       Steerable transparent rolling ball with Debbie tumbling inside, plus straight, curved, sloped and two-way
@@ -1854,6 +1860,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150]
     acceptance: >-
       Reusable bumper, left and right flipper, spring launcher and lit target with configurable force, angle and
@@ -1866,6 +1873,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150]
     acceptance: >-
       Conveyor belts with junctions and reversible direction, a rotating barrel tunnel and a breathing accordion
@@ -1878,6 +1886,7 @@ tasks:
     status: ready
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-004]
     acceptance: >-
       One shared cosmetic state for mud, slime, soap, water and drying, usable by any piece. Mud and slime build
@@ -1891,6 +1900,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150]
     acceptance: >-
       Coherent original meshes and materials for the mechanical, hamster, pinball, kitchen and wash families in
@@ -1904,6 +1914,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150, t-151, t-152, t-153, t-161, t-097]
     acceptance: >-
       Extend existing editor with connection validation, undo, test runs, direct Acrobat mode, Hamster Ball mode, automatic Marble Run mode and safe reset; reuse save and sharing infrastructure.
@@ -1913,6 +1924,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-155, t-156, t-176, t-177, t-178, t-179, t-180, t-181]
     acceptance: >-
       Bring the six showcase courses (t-176 to t-181) together: each opens in the editor as ordinary reusable
@@ -1924,6 +1936,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-156, t-048]
     acceptance: >-
       Activate mechanisms, follow cameras, slow time and replay automatic stunt runs; score variety, timing, precision and chains using existing scoring. No forced spectator camera or recording publication.
@@ -1933,6 +1946,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-156, t-099]
     acceptance: >-
       Support miniature tabletop and room-scale machines using confirmed bounds, furniture collision and seated controls; preserve privacy and existing Hidden Worlds integration.
@@ -1942,6 +1956,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-157, t-158, t-159, t-163, t-169, t-173, t-175, t-182]
     acceptance: >-
       Check every one of the first 40 pieces in projects/break-a-leg/OBSTACLE-MACHINE.md against a working
@@ -1955,6 +1970,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150]
     acceptance: >-
       Any piece's finish, hit or weight can trigger another piece after a set delay, with splits and joins. The
@@ -1967,6 +1983,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150, t-154]
     acceptance: >-
       A walk-in or roll-through car wash made of separate reusable brush, soap, water jet and blow dryer pieces
@@ -1978,6 +1995,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-151, t-152, t-162]
     acceptance: >-
       One fixed run, launched and left from the Movement Studio: clear ball, tube, a real fork, small pinball
@@ -1991,6 +2009,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-151]
     acceptance: >-
       Four reusable pieces: a wheel that stores running speed and launches from its exit, a spiral chute for the
@@ -2003,6 +2022,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-152]
     acceptance: >-
       Three reusable bouncing pieces: a peg board with steerable falls and scoring pockets, a crank-driven
@@ -2015,6 +2035,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150]
     acceptance: >-
       Four reusable launchers sharing one aim, force and landing preview. The catapult is unreliable from a seed
@@ -2027,6 +2048,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-161]
     acceptance: >-
       Three reusable timing pieces: padded pendulums that can be dodged or ridden, a bridge of tiles that fall
@@ -2039,6 +2061,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150, t-154]
     acceptance: >-
       Three reusable moving spaces: a washing machine with a spin and ejection, a room whose furniture becomes
@@ -2051,6 +2074,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150, t-154]
     acceptance: >-
       Three reusable lifts and shortcuts: a floating bubble popped to get off, an upward current that hands
@@ -2063,6 +2087,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150, t-154]
     acceptance: >-
       Five reusable pieces: spin-up mixing bowl, soft eggbeaters, rolling pins, wobbly jelly trampoline and a
@@ -2075,6 +2100,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150, t-154]
     acceptance: >-
       Five reusable pieces: weight-driven seesaw, giant water bottle with a ball tip, mud pit, slime tank and
@@ -2087,6 +2113,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-154]
     acceptance: >-
       Add the remaining seven coatings to the shared cosmetic state, in the layer order in
@@ -2100,6 +2127,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150]
     acceptance: >-
       Bracing, tumbling, sliding, dizziness and comic recovery that any piece can request by name, blended on
@@ -2113,6 +2141,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-161]
     acceptance: >-
       The Copy Machine prints a paper Debbie that repeats her last few seconds exactly and can hold a switch;
@@ -2125,6 +2154,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-150]
     acceptance: >-
       The Flattener gives Debbie a short paper-thin state that fits under low gaps and rides fan drafts, then
@@ -2137,6 +2167,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-163, t-164, t-171]
     acceptance: >-
       Tubes, wheels, rolling balls, tunnels, seesaws and the giant water bottle, ending with checkout by wheel
@@ -2148,6 +2179,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-153, t-166, t-167, t-174]
     acceptance: >-
       An interconnected machine where every action triggers another, from one push to one tiny bell. It repeats
@@ -2160,6 +2192,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-162, t-168, t-171, t-172]
     acceptance: >-
       Mud pit, slime tank, brushes, rinse cycles, washing machine, giant towels and industrial dryers, ending on
@@ -2171,6 +2204,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-152, t-165, t-048]
     acceptance: >-
       Debbie is the ball: tricks, bumper combos, and a limited multiball where clear balls of rats join her.
@@ -2183,6 +2217,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-166, t-167, t-035]
     acceptance: >-
       A course the rat clowns built, with visibly questionable repairs, a seeded unreliable catapult and a
@@ -2195,6 +2230,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-165, t-170, t-172]
     acceptance: >-
       Mixing bowls, eggbeaters, rolling pins, flour clouds, jelly trampolines, popcorn and a custard pool,
@@ -2207,6 +2243,7 @@ tasks:
     status: waiting
     passes: 0
     stakes: reversible
+    playtest_iteration: true
     depends_on: [t-156, t-026, t-075]
     acceptance: >-
       Custom machines save, load, duplicate and share through the existing account saves and level sharing,
