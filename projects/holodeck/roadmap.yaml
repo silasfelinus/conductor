@@ -4569,7 +4569,7 @@ tasks:
   - id: t-221
     milestone: m4
     title: "Animation Foundry: private saved scenes and dependency-safe visibility"
-    status: claimed
+    status: needs-human
     passes: 0
     stakes: reversible
     depends_on: [t-219]
@@ -4583,10 +4583,12 @@ tasks:
       before returning bytes or publishing. Test owner/non-owner, account
       switching, stale/revoked assets, nested dependencies and rollback. No
       actual publication, migration rollout or live permission changes.
-    owner: worker
     claimed_by: 20270102T003800Z-holodeck-t221-private-scenes-7d3c
     claimed_at: '2027-01-02T00:37:03Z'
-    updated: '2027-01-02T00:37:03Z'
+    updated: '2027-01-02T00:45:00Z'
+    soft_gate: false
+    gate_reason: irreversible
+    note: 'Private half merged with no migration, kind_robots #8111 and #8114: named scenes save, reopen exactly, restore one version and stay with the account that made them; owned models load on stage through the existing owner-only routes. Sharing half is tested and green as draft kind_robots #8117. Its merge runs an additive migration on the live database (new table AnimatorSceneShare, new Grant subject ANIMATOR_SCENE), so it waits for Silas''s yes. Do not merge or mark it ready before that. The saved-scene part that t-223 builds on is already on main. No asset visibility changed.'
 
   - id: t-222
     milestone: m4
