@@ -48,10 +48,10 @@ and scores 75%.
 | Boulder | Rolls in from far ahead, straight at you |
 | Laser Fence | A tall laser that blinks on and off |
 | Dust Hound | Chases you, turns badly |
-| Spinner | Sweeps low beams around every key and the middle; hop them |
+| Spinner | Sweeps low beams around the middle and three other spots; hop them |
 | Stomper | Slams out a ring; hop it |
 | Wall Builder | Raises tall walls in front of you |
-| Gatekeeper | Puts tall turning walls with gaps around every key and the middle |
+| Gatekeeper | Puts tall turning walls with gaps around the middle and three other spots |
 | Ram | Lines you up, then charges in a straight line |
 | Sky Ray | Circles high, then dives; faster when you are high; cannot reach the ground |
 | Swarm | A cloud of little biters that follows you into the sky |
@@ -74,7 +74,7 @@ builders are drafted, walls rise at least 1.3 seconds apart.
 | Jump Orbs | Scattered all over the sky; bounce between them without landing |
 | Speed Strips | Multiply your speed by 1.5 |
 | Freeze Flakes | Freeze every enemy for three seconds |
-| Warp Doors | Go in one, come out in front of the next key |
+| Warp Doors | Go in one, come out much closer to the middle |
 | Bubble Shields | The next hit pops it instead of you; carry two |
 | Glide Wings | Fall slowly for eight seconds while you hold hop |
 | Speed Rings | Hoops in the sky that multiply your speed by 1.5 |
@@ -108,7 +108,7 @@ Everything that helps is green.
 - **Sound:** soft and layered, not retro.
 - **The ring grows every other round.**
 - **No speed limit.** Speed-ups multiply speed by 1.5.
-- **The whole ring matters.** Keys, enemies and assists cover all of it.
+- **The whole ring matters.** Enemies and assists cover all of it.
 - **The sky is not a safe place.** Many enemies reach it.
 - **Big cards** and the fonts Russo One and Chakra Petch.
 - **Full screen** while playing, with a switch in Settings.

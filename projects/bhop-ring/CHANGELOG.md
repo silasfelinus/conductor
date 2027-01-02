@@ -14,3 +14,6 @@
 
 ## 2026-12-31
 - Family workshop note: removed the three keys. The middle is open from the start.
+
+## 2027-01-02
+- After the keys: Warp Doors stop short of the middle, and the round-time awards and speed points are back to their values from before the keys.
