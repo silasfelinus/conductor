@@ -1212,3 +1212,10 @@ Done. Private saving merged in kind_robots #8111 and #8114. Sharing merged in ki
 Today every toy meets only the room and trampolines (toyWorlds.ts, hold.ts). Keep the trace and under contract, so AR gets this for free.
 Done 2027-01-02 in holodeck#622; cost before and after in docs/toy-contact.md (holodeck#631), which also says how a toy joins in (Play.solids, ToyScene.solids). Clubs and torches have two ends, stand when set down and are knocked over. Hat surprises join through solids() in t-245. Tilted tray tested in Node; there is no tray toy yet. Emulated Quest 3 only, no headset try.
 <!-- note:end t-243 -->
+
+## t-245 — The top hat: two dozen surprises that stay
+
+<!-- note:begin t-245 -->
+Today there are three surprises and each is gone after four seconds (toyMagic.ts). Rare ones use packages/resonance/rare.ts. Bodies follow the mesh rule in TOYBOX.md, and existing approved models count.
+Merged as 53dc630c (holodeck#630). Twenty-four surprises: ten plain ones finished in code, six wearing approved models, eight stand-ins (rabbit, flowers, chicken, gloves; and teeth, umbrella, pumpkin, owl, which wait for t-247). Checked in simulated AR and VR and on the page, not on a real headset.
+<!-- note:end t-245 -->
