@@ -58,3 +58,24 @@ interaction anchors, and tool privacy are in scope. No explicit sexual
 asset design, retrieval or generation is commissioned by this workstream.
 Keep all preexisting access restrictions intact; no paid generation, private
 asset publication, live configuration, account changes or deployment.
+
+## Mesh workshop (t-222)
+
+Animator Studio's Repair tab opens a bundled studio model or one of the owner's
+private models, measures it, and makes a repaired copy in the browser. Nothing
+is uploaded or saved, and the original bytes are checked again afterwards.
+
+* **Repairs:** merge points that are identical in every stored value, drop
+  unused points, repeated triangles and flat triangles, rebuild zero-length
+  normals. On a rig or a face-shape mesh a flat triangle stays unless it is flat
+  in every pose, because bending can open it.
+* **Proof:** the copy is only offered when every remaining triangle corner,
+  the node tree, skin binds, clips, materials and image bytes equal the source,
+  apart from the rebuilt normals. Anything else is refused.
+* **Not here:** triangle reduction stays with the t-015 Blender step. The tab
+  compares a generated model with the optimized copy that step already made.
+* **Second opinion:** `relay_mesh_compare.py` bends and plays both files in
+  Blender and reports the furthest difference. Arguments: source, copy, report.
+
+Still open: saving a repaired copy of a private model (needs owner-private
+storage and t-221 visibility), filling holes, and reducing skinned models.
